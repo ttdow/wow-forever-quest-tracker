@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const colors = ['Orange', 'Yellow', 'Green', 'Grey'];
+const skillColorOrder = ['orange', 'yellow', 'green', 'grey', 'red', 'unknown'];
 const bindingLabels = new Map([
   ['boe', ['BoE', 'Binds when equipped']],
   ['bop', ['BoP', 'Binds when picked up']],
@@ -29,6 +30,16 @@ function reference(text, path) {
 
 function detail(text) {
   return element('span', 'recipe-detail', text);
+}
+
+function colorAtSkill({ learn, orange, yellow, green, grey }, skill) {
+  if (!Number.isFinite(learn)) return 'unknown';
+  if (skill < learn) return 'red';
+  if (Number.isFinite(grey) && skill >= grey) return 'grey';
+  if (Number.isFinite(green) && skill >= green && skill < grey) return 'green';
+  if (Number.isFinite(yellow) && skill >= yellow && skill < green) return 'yellow';
+  if (Number.isFinite(orange) && skill >= orange && skill < yellow) return 'orange';
+  return 'unknown';
 }
 
 function sourceList(sources, sourceLabels) {
@@ -65,6 +76,8 @@ function createRecipeGuide(profession, slug, progress) {
   const search = $('search');
   const collectionFilter = $('collection');
   const skillFilter = $('skill');
+  const colorFilter = $('skill-color');
+  const skillError = $('skill-error');
   const rangeMin = $('range-min');
   const rangeMax = $('range-max');
   const rangeError = $('range-error');
@@ -85,6 +98,7 @@ function createRecipeGuide(profession, slug, progress) {
   let entries;
   let pending;
   let version = 0;
+  let sortedAt = null;
   let knownRecipes = new Set();
   let progressReady = false;
 
@@ -152,6 +166,9 @@ function createRecipeGuide(profession, slug, progress) {
     } else if (classicSkill) {
       skill.append(detail('Learning skill uses a Classic trainer reference'));
     }
+    const currentColor = detail('');
+    currentColor.hidden = true;
+    skill.append(currentColor);
 
     const acquisition = cell('Learn from');
     for (const pattern of recipe.patterns) {
@@ -164,7 +181,7 @@ function createRecipeGuide(profession, slug, progress) {
     }
     appendSources(acquisition, recipe.patterns.length > 1 ? recipe.sources.filter(source => !source.patternId) : recipe.sources, sourceLabels);
     row.append(name, ingredients, skill, acquisition);
-    return { row, checkbox };
+    return { row, checkbox, currentColor };
   }
 
   async function load() {
@@ -198,6 +215,12 @@ function createRecipeGuide(profession, slug, progress) {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const collection = progressReady ? collectionFilter.value : '';
     const currentSkill = skillFilter.valueAsNumber;
+    const hasSkill = Number.isFinite(currentSkill);
+    const colorMode = colorFilter.value;
+    const skillMessage = !skillFilter.validity.valid || (colorMode && !hasSkill)
+      ? `Enter a whole skill level from ${skillFilter.min} to ${skillFilter.max}.` : '';
+    skillError.textContent = skillMessage;
+    skillError.hidden = !skillMessage;
     const minLearn = rangeMin.valueAsNumber;
     const maxGrey = rangeMax.valueAsNumber;
     let rangeMessage = '';
@@ -209,14 +232,19 @@ function createRecipeGuide(profession, slug, progress) {
     rangeError.textContent = rangeMessage;
     rangeError.hidden = !rangeMessage;
     const source = sourceFilter.value;
+    const sortAt = colorMode === 'sort' && !skillMessage ? currentSkill : null;
+    const reorder = sortAt !== sortedAt;
+    const groups = reorder && sortAt !== null ? new Map(skillColorOrder.map(color => [color, []])) : null;
     let matches = 0;
     let knownCount = 0;
     for (const entry of entries) {
-      const { recipe, row, checkbox } = entry;
+      const { recipe, row, checkbox, currentColor } = entry;
       const known = knownRecipes.has(checkbox.dataset.knownRecipe);
       const { learn, grey } = recipe.skill;
-      const show = !rangeMessage &&
-        (!Number.isFinite(currentSkill) || (learn !== null && learn <= currentSkill)) &&
+      const color = colorMode && !skillMessage ? colorAtSkill(recipe.skill, currentSkill) : null;
+      const matchesSkill = colorMode ? colorMode === 'sort' || color === colorMode
+        : !hasSkill || (learn !== null && learn <= currentSkill);
+      const show = !skillMessage && !rangeMessage && matchesSkill &&
         (!Number.isFinite(minLearn) || (learn !== null && learn >= minLearn)) &&
         (!Number.isFinite(maxGrey) || (grey !== null && grey <= maxGrey)) &&
         (!source || recipe.sources.some(location => location.type === source)) &&
@@ -225,12 +253,23 @@ function createRecipeGuide(profession, slug, progress) {
       row.hidden = !show;
       checkbox.checked = known;
       checkbox.disabled = !progressReady;
+      currentColor.hidden = !show || !color;
+      if (show && color) {
+        const label = color === 'unknown' ? 'Unknown colour' : color[0].toUpperCase() + color.slice(1);
+        currentColor.className = `recipe-detail recipe-${color}`;
+        currentColor.textContent = `${label} at ${currentSkill}`;
+      }
+      if (groups) groups.get(color).push(row);
       if (show) matches++;
       if (known) knownCount++;
     }
+    if (reorder) {
+      rows.replaceChildren(...(groups ? [...groups.values()].flat() : entries.map(entry => entry.row)));
+      sortedAt = sortAt;
+    }
     const totals = progressReady ? ` · ${knownCount} known · ${entries.length - knownCount} needed` : '';
     count.textContent = `${matches} of ${entries.length} recipes${totals}`;
-    empty.hidden = matches > 0 || Boolean(rangeMessage);
+    empty.hidden = matches > 0 || Boolean(rangeMessage || skillMessage);
   }
 
   function readProgress() {
@@ -288,6 +327,7 @@ function createRecipeGuide(profession, slug, progress) {
   search.addEventListener('input', render);
   collectionFilter.addEventListener('change', render);
   skillFilter.addEventListener('input', render);
+  colorFilter.addEventListener('change', render);
   rangeMin.addEventListener('input', render);
   rangeMax.addEventListener('input', render);
   sourceFilter.addEventListener('change', render);

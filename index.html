@@ -8,13 +8,13 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=64">
+  <link rel="stylesheet" href="./style.css?v=65">
   <script src="./progress.js?v=61" defer></script>
   <script src="./drops.js?v=81" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=78" defer></script>
   <script src="./cooking.js?v=58" defer></script>
-  <script src="./recipe-guide.js?v=1" defer></script>
+  <script src="./recipe-guide.js?v=2" defer></script>
   <script src="./professions.js?v=60" defer></script>
   <script src="./app.js?v=83" defer></script>
 </head>
@@ -147,8 +147,20 @@
             <option value="known">Known recipes</option>
             <option value="needed">Needed recipes</option>
           </select>
-          <label class="sr-only" for="leatherworking-skill">Maximum Leatherworking skill required to learn</label>
-          <input id="leatherworking-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your Leatherworking skill">
+          <label class="sr-only" for="leatherworking-skill">Your Leatherworking skill</label>
+          <input id="leatherworking-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your Leatherworking skill" aria-describedby="leatherworking-skill-error">
+          <label class="sr-only" for="leatherworking-skill-color">Skill-up colour at your Leatherworking skill</label>
+          <select id="leatherworking-skill-color" aria-describedby="leatherworking-skill-error">
+            <option value="">Any skill-up colour</option>
+            <option value="sort">Sort by skill-up colour</option>
+            <optgroup label="Show only this colour">
+              <option value="red">Red (skill too low)</option>
+              <option value="orange">Orange</option>
+              <option value="yellow">Yellow</option>
+              <option value="green">Green</option>
+              <option value="grey">Grey</option>
+            </optgroup>
+          </select>
           <label class="sr-only" for="leatherworking-source">Acquisition method</label>
           <select id="leatherworking-source">
             <option value="">All sources</option>
@@ -159,6 +171,7 @@
             <option value="quest">Quest</option>
             <option value="unknown">Unknown method</option>
           </select>
+          <p id="leatherworking-skill-error" class="recipe-skill-error" role="status" hidden></p>
         </div>
         <div class="recipe-range" role="group" aria-label="Recipe skill range">
           <label for="leatherworking-range-min">Minimum learn skill
@@ -170,7 +183,7 @@
           <p id="leatherworking-range-error" role="status" hidden></p>
         </div>
       </div>
-      <p class="recipe-note">Colors show when skill-up chances change. A dash means the skill is unknown. Green is estimated from the yellow and grey thresholds. When thresholds coincide, the earlier color is skipped.</p>
+      <p class="recipe-note">Enter your skill to sort or filter by colour. Red means your skill is below the learning requirement. A dash means the threshold is unknown. Green is estimated from yellow and grey. Equal thresholds skip the earlier colour.</p>
       <div id="leatherworking-error" class="error" role="alert" hidden><span>Could not load Leatherworking.</span><button id="leatherworking-retry" type="button">Retry</button></div>
       <p id="leatherworking-save-error" class="error recipe-save-error" role="alert" hidden></p>
       <div class="table-wrap">
@@ -194,8 +207,20 @@
             <option value="known">Known recipes</option>
             <option value="needed">Needed recipes</option>
           </select>
-          <label class="sr-only" for="first-aid-skill">Maximum First Aid skill required to learn</label>
-          <input id="first-aid-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your First Aid skill">
+          <label class="sr-only" for="first-aid-skill">Your First Aid skill</label>
+          <input id="first-aid-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your First Aid skill" aria-describedby="first-aid-skill-error">
+          <label class="sr-only" for="first-aid-skill-color">Skill-up colour at your First Aid skill</label>
+          <select id="first-aid-skill-color" aria-describedby="first-aid-skill-error">
+            <option value="">Any skill-up colour</option>
+            <option value="sort">Sort by skill-up colour</option>
+            <optgroup label="Show only this colour">
+              <option value="red">Red (skill too low)</option>
+              <option value="orange">Orange</option>
+              <option value="yellow">Yellow</option>
+              <option value="green">Green</option>
+              <option value="grey">Grey</option>
+            </optgroup>
+          </select>
           <label class="sr-only" for="first-aid-source">Acquisition method</label>
           <select id="first-aid-source">
             <option value="">All sources</option>
@@ -206,6 +231,7 @@
             <option value="quest">Quest</option>
             <option value="unknown">Unknown method</option>
           </select>
+          <p id="first-aid-skill-error" class="recipe-skill-error" role="status" hidden></p>
         </div>
         <div class="recipe-range" role="group" aria-label="Recipe skill range">
           <label for="first-aid-range-min">Minimum learn skill
@@ -217,7 +243,7 @@
           <p id="first-aid-range-error" role="status" hidden></p>
         </div>
       </div>
-      <p class="recipe-note">Colors show when skill-up chances change. A dash means the skill is unknown. Green is estimated from the yellow and grey thresholds. When thresholds coincide, the earlier color is skipped.</p>
+      <p class="recipe-note">Enter your skill to sort or filter by colour. Red means your skill is below the learning requirement. A dash means the threshold is unknown. Green is estimated from yellow and grey. Equal thresholds skip the earlier colour.</p>
       <div id="first-aid-error" class="error" role="alert" hidden><span>Could not load First Aid.</span><button id="first-aid-retry" type="button">Retry</button></div>
       <p id="first-aid-save-error" class="error recipe-save-error" role="alert" hidden></p>
       <div class="table-wrap">
