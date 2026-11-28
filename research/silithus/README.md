@@ -32,7 +32,7 @@ There are **39 prerequisite references and two earlier/active-quest links**, bac
 - **Taking Back Silithus is an optional introduction** to Securing the Supply Lines. It appears under Earlier in chain, not Prerequisites.
 - **Field Duty Papers requires Field Duty active**, not completed. Its expanded objective preserves that distinction. Assignment briefings are item requirements, not invented mandatory completion links between all assignments.
 - **Wasteland links to the Alliance Rabine Saturna introduction (6762)**; the Horde alternative is omitted. The Ectoplasmic Distiller links to its external guide.
-- Cooking 285, Cenarion Circle reputation, briefing items, raid access, and event windows are listed where supported. Repeatable records remain individually checkable; completing a repeatable does not automatically reset it or complete a different quest ID.
+- Cooking 285, Cenarion Circle reputation, briefing items, raid access, and event windows are listed where supported. Repeatable records show the repeat icon in All quests and are excluded from completion totals.
 
 Thunderfury, Ahn'Qiraj raid hand-ins, Colossus researchers, and seasonal tasks have detail labels for their respective content phases or events. The existing stage field carries these visible conditions; the notes field retains additional research metadata.
 

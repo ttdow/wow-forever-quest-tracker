@@ -61,6 +61,11 @@ function questListGroup(zone) {
   return isDungeon(zone) ? 'dungeons' : 'zones';
 }
 
+function completionCounts(quests) {
+  const tracked = quests.filter(quest => quest.repeatable !== true);
+  return { total: tracked.length, completed: tracked.filter(quest => state.completed.has(quest.id)).length };
+}
+
 function renderZoneNavigation() {
   const selection = state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
@@ -99,9 +104,10 @@ function renderZoneNavigation() {
     }
     for (const button of list.children) {
       const quests = state.quests.filter(quest => quest.zone === button.dataset.zone);
+      const progress = completionCounts(quests);
       button.setAttribute('aria-pressed', String(state.section !== 'professions' && button.dataset.zone === state.zone));
       const count = button.querySelector('.zone-count');
-      count.textContent = `${quests.filter(quest => state.completed.has(quest.id)).length}/${quests.length}`;
+      count.textContent = `${progress.completed}/${progress.total}`;
       count.setAttribute('aria-label', `${count.textContent} quests completed`);
     }
   }
@@ -258,7 +264,7 @@ function referenceRow(quest) {
   if (!groups.length) return null;
   const row = document.createElement('tr');
   row.className = 'quest-references';
-  row.classList.toggle('completed', state.completed.has(quest.id));
+  row.classList.toggle('completed', quest.repeatable !== true && state.completed.has(quest.id));
   row.id = `${questElementID(quest)}-references`;
   row.hidden = !state.expanded.has(`${quest.zone}:${quest.id}`);
   const content = document.createElement('td');
@@ -275,10 +281,12 @@ function referenceRow(quest) {
         || state.quests.find(item => item.id === reference.id);
       const item = document.createElement('li');
       const status = document.createElement('span');
+      const repeatable = target?.repeatable === true;
+      const completed = !repeatable && state.completed.has(reference.id);
       status.className = 'reference-status';
-      status.textContent = state.completed.has(reference.id) ? '✓' : '○';
+      status.textContent = repeatable ? '↻' : completed ? '✓' : '○';
       status.setAttribute('role', 'img');
-      status.setAttribute('aria-label', state.completed.has(reference.id) ? 'Completed' : 'Not marked complete');
+      status.setAttribute('aria-label', repeatable ? 'Repeatable' : completed ? 'Completed' : 'Not marked complete');
       const link = document.createElement('a');
       if (target) {
         link.href = questHash(target);
@@ -325,10 +333,10 @@ function render() {
   }
   globalThis.ProfessionGuide?.hide();
   const zoneQuests = state.quests.filter(quest => quest.zone === state.zone);
-  const count = zoneQuests.filter(quest => state.completed.has(quest.id)).length;
-  $('#progress-text').textContent = `${count} / ${zoneQuests.length} completed`;
-  $('#progress').max = zoneQuests.length || 1;
-  $('#progress').value = count;
+  const progress = completionCounts(zoneQuests);
+  $('#progress-text').textContent = `${progress.completed} / ${progress.total} completed`;
+  $('#progress').max = progress.total || 1;
+  $('#progress').value = progress.completed;
 
   const dungeon = isDungeon(state.zone);
   const map = hasMap(state.zone);
@@ -354,31 +362,44 @@ function render() {
   const search = $('#search').value.trim().toLocaleLowerCase();
   const status = $('#status').value;
   const visible = zoneQuests.filter(quest => {
+    const repeatable = quest.repeatable === true;
     const completed = state.completed.has(quest.id);
-    return (status === 'all' || (status === 'completed' ? completed : !completed)) &&
-      (!search || [quest.name, quest.stage, quest.id, quest.level, quest.giver, quest.area, quest.coordinates, quest.objective].join(' ').toLocaleLowerCase().includes(search));
+    return (status === 'all' || (!repeatable && completed === (status === 'completed'))) &&
+      (!search || [quest.name, quest.stage, quest.id, quest.level, quest.giver, quest.area, quest.coordinates, quest.objective, repeatable ? 'repeatable' : ''].join(' ').toLocaleLowerCase().includes(search));
   });
   const sort = $('#sort').value;
   visible.sort((a, b) => sort === 'level' ? a.level - b.level : sort === 'level-desc' ? b.level - a.level : a[sort].localeCompare(b[sort]));
   const fragment = document.createDocumentFragment();
   for (const quest of visible) {
+    const repeatable = quest.repeatable === true;
+    const completed = !repeatable && state.completed.has(quest.id);
     const row = document.createElement('tr');
     const rowKey = `${quest.zone}:${quest.id}`;
     row.className = 'quest-row';
     row.id = questElementID(quest);
     const references = referenceRow(quest);
     row.classList.toggle('expanded', state.expanded.has(rowKey));
-    row.classList.toggle('completed', state.completed.has(quest.id));
+    row.classList.toggle('completed', completed);
     const checkCell = document.createElement('td');
     checkCell.className = 'check';
-    const check = document.createElement('input');
-    check.type = 'checkbox';
-    check.checked = state.completed.has(quest.id);
-    check.disabled = !state.storageReady;
-    check.dataset.id = quest.id;
-    check.setAttribute('aria-label', `Completed: ${quest.name}${quest.stage ? `, ${quest.stage}` : ''} (ID ${quest.id})`);
-    check.addEventListener('change', () => toggleQuest(quest.id, check.checked));
-    checkCell.append(check);
+    if (repeatable) {
+      const icon = document.createElement('span');
+      icon.className = 'repeatable-icon';
+      icon.textContent = '↻';
+      icon.title = 'Repeatable quest';
+      icon.setAttribute('role', 'img');
+      icon.setAttribute('aria-label', 'Repeatable quest');
+      checkCell.append(icon);
+    } else {
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = completed;
+      check.disabled = !state.storageReady;
+      check.dataset.id = quest.id;
+      check.setAttribute('aria-label', `Completed: ${quest.name}${quest.stage ? `, ${quest.stage}` : ''} (ID ${quest.id})`);
+      check.addEventListener('change', () => toggleQuest(quest.id, check.checked));
+      checkCell.append(check);
+    }
     const name = cell('', 'quest');
     name.replaceChildren();
     const toggle = document.createElement('button');
@@ -424,7 +445,8 @@ function render() {
   $('#empty').textContent = dungeon && !zoneQuests.length
     ? 'No Alliance or Rogue quests recorded for this dungeon.'
     : 'No quests match your filters.';
-  $('#result-count').textContent = `${visible.length} of ${zoneQuests.length} quests`;
+  const repeatables = visible.filter(quest => quest.repeatable === true).length;
+  $('#result-count').textContent = `${visible.length - repeatables} of ${progress.total} quests${repeatables ? ` · ${repeatables} repeatable` : ''}`;
 }
 
 function toggleQuest(id, completed) {

@@ -50,6 +50,7 @@ tbody tr:hover { background: #202c23; }
 td.check { padding-left: 18px; padding-right: 5px; }
 input[type="checkbox"] { display: block; padding: 0; width: 17px; height: 17px; margin: 2px 0; cursor: pointer; accent-color: #8fc69b; }
 input[type="checkbox"]:disabled { cursor: wait; }
+.repeatable-icon { display: block; width: 17px; margin: 2px 0; color: #a9bddb; font-size: 18px; line-height: 17px; text-align: center; }
 .quest-name { color: #e1ebe2; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .quest-toggle { display: grid; grid-template-columns: 10px minmax(0, 1fr); align-items: start; gap: 6px; width: 100%; min-height: 22px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; line-height: 22px; }
 .quest-toggle::before { content: '›'; display: block; color: #8fc69b; font-size: 19px; line-height: 22px; text-align: center; }

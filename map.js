@@ -286,10 +286,12 @@ function popup(points) {
       const list = element('ul', undefined, 'map-popup-quests');
       for (const quest of quests) {
         const item = element('li');
-        const completed = state.context.completed?.has(quest.id);
-        const link = element('a', `${completed ? '✓ ' : ''}${quest.name} (#${quest.id})`);
+        const repeatable = quest.repeatable === true;
+        const completed = !repeatable && state.context.completed?.has(quest.id);
+        const link = element('a', `${repeatable ? '↻ ' : completed ? '✓ ' : ''}${quest.name} (#${quest.id})`);
         link.href = `#${new URLSearchParams({ zone: quest.zone, id: quest.id })}`;
-        if (completed) link.title = 'Marked complete';
+        if (repeatable) link.title = 'Repeatable quest';
+        else if (completed) link.title = 'Marked complete';
         link.addEventListener('click', event => {
           if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !state.context.onQuest) return;
           event.preventDefault();
