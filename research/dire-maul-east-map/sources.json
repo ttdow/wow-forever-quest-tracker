@@ -1,0 +1,232 @@
+{
+  "checked": "2026-11-28",
+  "zone": "Dire Maul East",
+  "instanceId": 429,
+  "clientBuild": "1.60.1.71139",
+  "sources": {
+    "client-map": {
+      "name": "ForeverDB client minimaps and classic comparison points",
+      "url": "https://foreverdb.net/data/dungeons/429.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Dire Maul instance data",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql"
+    },
+    "classic-snapshot": {
+      "name": "CMaNGOS Classic snapshot",
+      "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    },
+    "classic-script": {
+      "name": "CMaNGOS Dire Maul instance events",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp"
+    },
+    "att": {
+      "name": "All The Things Dire Maul quest objects and encounters",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    },
+    "walkthrough": {
+      "name": "Warcraft Tavern East entrance and route walkthrough",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-east/"
+    },
+    "quests": {
+      "name": "Dire Maul East quest and loot coverage",
+      "url": "https://ttdow.github.io/wow-forever-quest-tracker/research/dire-maul-east/README.md"
+    },
+    "classic-portals": {
+      "name": "Classic client area triggers via Wago Tools",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.15.9.70576"
+    },
+    "forever-portals": {
+      "name": "Forever client area triggers via Wago Tools",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.60.1.71139"
+    },
+    "feralas": {
+      "name": "ForeverDB Feralas client map",
+      "url": "https://foreverdb.net/maps/1444"
+    }
+  },
+  "images": {
+    "1": {
+      "url": "https://foreverdb.net/img/dungeonmaps/429/1.webp",
+      "size": [
+        2048,
+        1468
+      ],
+      "sha256": "8742d756c7a755720fae8061b961557d6696122070affd1ca2d510ead1b130b5",
+      "projection": {
+        "originX": 951.76,
+        "originY": 1007.45,
+        "pixelsPerYard": 1.07631
+      }
+    },
+    "2": {
+      "url": "https://foreverdb.net/img/dungeonmaps/429/2.webp",
+      "size": [
+        2048,
+        1170
+      ],
+      "sha256": "b27d4b1736c36b5aa660cce88e833238bf78c47ae49946ba3738089770fde504",
+      "projection": {
+        "originX": 530.35,
+        "originY": 612.01,
+        "pixelsPerYard": 1.49269
+      }
+    },
+    "approach": {
+      "url": "https://foreverdb.net/maps/1444",
+      "zoneBounds": [
+        -7000.0,
+        -1508.3,
+        -2366.7,
+        5441.7
+      ]
+    }
+  },
+  "classicSnapshot": {
+    "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "releasePublished": "2026-11-13T13:34:58Z",
+    "sha256": "daa16e44b95a9d4a0d17b8f8e3a91cf0b4be1af7d9b3bfc8ac71707a02399f5f"
+  },
+  "projectionChecks": {
+    "Hydrospawn": {
+      "floor": "1",
+      "expected": [
+        75.99,
+        69.45
+      ],
+      "actual": [
+        75.9859,
+        69.4455
+      ],
+      "maxDeviation": 0.0045
+    },
+    "Zevrim Thornhoof": {
+      "floor": "1",
+      "expected": [
+        76.49,
+        72.35
+      ],
+      "actual": [
+        76.49,
+        72.3461
+      ],
+      "maxDeviation": 0.0039
+    },
+    "Lethtendris": {
+      "floor": "2",
+      "expected": [
+        76.76,
+        68.36
+      ],
+      "actual": [
+        76.7581,
+        68.3576
+      ],
+      "maxDeviation": 0.0024
+    },
+    "Alzzin the Wildshaper": {
+      "floor": "2",
+      "expected": [
+        75.75,
+        32.6
+      ],
+      "actual": [
+        75.7468,
+        32.5975
+      ],
+      "maxDeviation": 0.0032
+    }
+  },
+  "portalCoordinates": {
+    "3183": {
+      "outdoorTrigger": [
+        -3730.4799804688,
+        933.97497558594,
+        160.97300720215
+      ],
+      "insideDestination": [
+        47.4501,
+        -153.665,
+        -2.71439
+      ]
+    },
+    "3184": {
+      "outdoorTrigger": [
+        -3981.580078125,
+        771.19299316406,
+        160.96200561523
+      ],
+      "insideDestination": [
+        -203.166,
+        -322.997,
+        -2.72467
+      ]
+    },
+    "3185": {
+      "outdoorTrigger": [
+        -4028.2099609375,
+        123.96600341797,
+        26.8108997345
+      ],
+      "insideDestination": [
+        10.5786,
+        -836.991,
+        -32.3988
+      ]
+    },
+    "3197": {
+      "indoorTrigger": [
+        194.3509979248,
+        -240.82099914551,
+        -25.63069915771
+      ],
+      "outdoorDestination": [
+        -3585.84,
+        847.367,
+        138.641
+      ]
+    }
+  },
+  "portalsInCheckedForeverAreaTriggerTable": [],
+  "chestPool": {
+    "id": 47297,
+    "classicMaxActive": 1,
+    "spawnGuids": [
+      4290371,
+      4290372,
+      4290373
+    ],
+    "objectVariants": [
+      153464,
+      153469
+    ]
+  },
+  "coverage": {
+    "entries": 50,
+    "bySection": {
+      "1": 34,
+      "2": 10,
+      "approach": 6
+    },
+    "byLayer": {
+      "boss": 7,
+      "npc": 5,
+      "landmark": 2,
+      "quest-object": 6,
+      "dungeon-chest": 3,
+      "gathering": 17,
+      "entrance": 8,
+      "quest-giver": 2
+    },
+    "linkedQuests": [
+      "5526",
+      "7441",
+      "7488",
+      "7494",
+      "7498",
+      "8990",
+      "96076"
+    ],
+    "distinctDustyTomePositions": 5
+  }
+}

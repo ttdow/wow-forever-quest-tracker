@@ -1,0 +1,1344 @@
+{
+  "zone": "Dire Maul East",
+  "updated": "2026-11-28",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/429-dire-maul"
+  },
+  "floors": [
+    {
+      "id": "1",
+      "name": "Warpwood Quarter & lower halls",
+      "focus": [
+        58.5,
+        46.5,
+        100,
+        88
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "2",
+      "name": "Upper chamber & Alzzin’s room",
+      "focus": [
+        55,
+        15,
+        92,
+        91
+      ],
+      "image": "./assets/maps/dire-maul-east-2.webp",
+      "width": 2048,
+      "height": 1170,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/2.webp"
+    },
+    {
+      "id": "approach",
+      "name": "Feralas approach",
+      "image": "./assets/maps/feralas.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/maps/1444",
+      "note": "Classic portal references for the three East entrances. Lariss Pavilion is the locked back entrance."
+    }
+  ],
+  "note": "Classic locations on Forever client artwork. The indoor views frame the East wing. Enable Chest spawns or Gathering for optional sites.",
+  "points": [
+    {
+      "id": "boss-13280",
+      "name": "Hydrospawn",
+      "category": "boss",
+      "floor": "1",
+      "x": 75.9859,
+      "y": 69.4455,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "quests"
+      ],
+      "drops": true,
+      "npcId": "13280",
+      "spawnGuid": 4290882,
+      "world": {
+        "map": 429,
+        "x": 4.57887,
+        "y": -438.407,
+        "z": -59.954
+      },
+      "note": "In the lower pool room. Lethtendris is in the chamber above."
+    },
+    {
+      "id": "boss-11490",
+      "name": "Zevrim Thornhoof",
+      "category": "boss",
+      "floor": "1",
+      "x": 76.49,
+      "y": 72.3461,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "quests"
+      ],
+      "drops": true,
+      "npcId": "11490",
+      "spawnGuid": 4290560,
+      "world": {
+        "map": 429,
+        "x": -34.983,
+        "y": -448,
+        "z": -37.8785
+      },
+      "note": "Kill Zevrim, then speak to Old Ironbark in the garden to open the Conservatory Door."
+    },
+    {
+      "id": "boss-14327",
+      "name": "Lethtendris",
+      "category": "boss",
+      "floor": "2",
+      "x": 76.7581,
+      "y": 68.3576,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "quests"
+      ],
+      "drops": true,
+      "npcId": "14327",
+      "spawnGuid": 4290918,
+      "world": {
+        "map": 429,
+        "x": -5.45062,
+        "y": -441.126,
+        "z": 16.4179
+      },
+      "questIds": [
+        "7488"
+      ],
+      "note": "Upper chamber above Hydrospawn. Pimgib fights alongside her."
+    },
+    {
+      "id": "boss-11492",
+      "name": "Alzzin the Wildshaper",
+      "category": "boss",
+      "floor": "2",
+      "x": 75.7468,
+      "y": 32.5975,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "quests"
+      ],
+      "drops": true,
+      "npcId": "11492",
+      "spawnGuid": 4290562,
+      "world": {
+        "map": 429,
+        "x": 274.844,
+        "y": -427.251,
+        "z": -119.962
+      },
+      "questIds": [
+        "5526",
+        "96076"
+      ],
+      "note": "Defeat Alzzin for the Felvine Seed. The nearby Felvine Shard is a separate quest objective."
+    },
+    {
+      "id": "boss-14349",
+      "name": "Pimgib",
+      "category": "boss",
+      "floor": "2",
+      "x": 76.7581,
+      "y": 68.3576,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "npcId": "14349",
+      "spawnGuid": 4290920,
+      "drops": true,
+      "world": {
+        "map": 429,
+        "x": -6.91042,
+        "y": -440.736,
+        "z": 16.4178
+      },
+      "note": "Shares Lethtendris’s pin. His collar has a separate Drops card.",
+      "sourceCoordinates": {
+        "x": 76.7297,
+        "y": 68.5439
+      }
+    },
+    {
+      "id": "pusillin-stop-1",
+      "name": "Pusillin · 1. Talk",
+      "category": "npc",
+      "floor": "1",
+      "x": 63.3456,
+      "y": 63.4617,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "walkthrough",
+        "att"
+      ],
+      "npcId": "14354",
+      "waypoint": 1,
+      "world": {
+        "map": 429,
+        "x": 86.1935,
+        "y": -197.888,
+        "z": -4.05657
+      },
+      "questIds": [
+        "7441"
+      ],
+      "note": "Speak to Pusillin on the upper ledge near the courtyard arrival."
+    },
+    {
+      "id": "pusillin-stop-2",
+      "name": "Pusillin · 2. Talk",
+      "category": "npc",
+      "floor": "1",
+      "x": 67.5741,
+      "y": 80.7915,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "walkthrough",
+        "att"
+      ],
+      "npcId": "14354",
+      "waypoint": 9,
+      "world": {
+        "map": 429,
+        "x": -150.171,
+        "y": -278.348,
+        "z": -4.14787
+      },
+      "questIds": [
+        "7441"
+      ],
+      "note": "Speak to him again on the garden’s upper walkway."
+    },
+    {
+      "id": "pusillin-stop-3",
+      "name": "Pusillin · 3. Talk",
+      "category": "npc",
+      "floor": "1",
+      "x": 71.65,
+      "y": 61.8701,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "walkthrough",
+        "att"
+      ],
+      "npcId": "14354",
+      "waypoint": 19,
+      "world": {
+        "map": 429,
+        "x": 107.902,
+        "y": -355.904,
+        "z": -4.12403
+      },
+      "questIds": [
+        "7441"
+      ],
+      "note": "Talk to him on the far ledge before following him into the east passage."
+    },
+    {
+      "id": "pusillin-stop-4",
+      "name": "Pusillin · 4. Talk",
+      "category": "npc",
+      "floor": "1",
+      "x": 86.1084,
+      "y": 66.0832,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "walkthrough",
+        "att"
+      ],
+      "npcId": "14354",
+      "waypoint": 32,
+      "world": {
+        "map": 429,
+        "x": 50.4384,
+        "y": -631.018,
+        "z": -25.1082
+      },
+      "questIds": [
+        "7441"
+      ],
+      "note": "Speak to him in the east passage before he runs to the final room."
+    },
+    {
+      "id": "pusillin-stop-5",
+      "name": "Pusillin · 5. Fight",
+      "category": "boss",
+      "floor": "1",
+      "x": 90.0578,
+      "y": 68.8457,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "walkthrough",
+        "att"
+      ],
+      "npcId": "14354",
+      "waypoint": 38,
+      "drops": true,
+      "world": {
+        "map": 429,
+        "x": 12.7601,
+        "y": -706.167,
+        "z": -12.6426
+      },
+      "questIds": [
+        "7441"
+      ],
+      "note": "Fight Pusillin on the raised platform. Loot the Book of Incantations and Crescent Key here."
+    },
+    {
+      "id": "old-ironbark",
+      "name": "Old Ironbark",
+      "category": "npc",
+      "floor": "1",
+      "x": 67.8318,
+      "y": 75.0728,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "walkthrough"
+      ],
+      "npcId": "11491",
+      "world": {
+        "map": 429,
+        "x": -72.1719,
+        "y": -283.252,
+        "z": -57.7497
+      },
+      "note": "Return here after defeating Zevrim Thornhoof. Speak to Ironbark so he opens the Conservatory Door."
+    },
+    {
+      "id": "object-176907",
+      "name": "Conservatory Door",
+      "category": "landmark",
+      "floor": "1",
+      "x": 67.6026,
+      "y": 60.1556,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "objectId": "176907",
+      "world": {
+        "map": 429,
+        "x": 131.28582763671875,
+        "y": -278.88970947265625,
+        "z": -56.5211067199707
+      },
+      "note": "Old Ironbark opens this route to Alzzin after Zevrim is defeated."
+    },
+    {
+      "id": "object-177220",
+      "name": "Crumble Wall",
+      "category": "landmark",
+      "floor": "2",
+      "x": 74.1192,
+      "y": 35.4703,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "objectId": "177220",
+      "world": {
+        "map": 429,
+        "x": 252.32688903808594,
+        "y": -404.9205322265625,
+        "z": -120.62020111083984
+      },
+      "note": "The Alzzin encounter opens the wall into the escape tunnel."
+    },
+    {
+      "id": "felvine-shard",
+      "name": "Felvine Shard",
+      "category": "quest-object",
+      "floor": "2",
+      "x": 75.7468,
+      "y": 32.5975,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "att"
+      ],
+      "objectId": "179559",
+      "spawnGuids": [
+        4290325,
+        4290326,
+        4290327,
+        4290328,
+        4290329
+      ],
+      "world": {
+        "map": 429,
+        "x": 275.1532287597656,
+        "y": -424.8905944824219,
+        "z": -119.96180725097656
+      },
+      "questIds": [
+        "5526"
+      ],
+      "note": "Collect a shard beside the Felvine after defeating Alzzin. Shares Alzzin’s pin.",
+      "sourceCoordinates": {
+        "x": 75.5748,
+        "y": 32.5581
+      }
+    },
+    {
+      "id": "boss-16097",
+      "name": "Isalien (summoned)",
+      "category": "boss",
+      "floor": "2",
+      "x": 77.6009,
+      "y": 34.0601,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "npcId": "16097",
+      "objectId": "181047",
+      "drops": true,
+      "approximate": true,
+      "world": {
+        "map": 429,
+        "x": 263.38,
+        "y": -452.69,
+        "z": -119.96
+      },
+      "questIds": [
+        "8990"
+      ],
+      "note": "Marks the brazier focus in Alzzin’s room. Use the Brazier of Beckoning for the Isalien quest branch."
+    },
+    {
+      "id": "tome-4290455",
+      "name": "A Dusty Tome",
+      "category": "quest-object",
+      "floor": "2",
+      "x": 76.0246,
+      "y": 31.2809,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "objectId": "179548",
+      "spawnGuid": 4290455,
+      "world": {
+        "map": 429,
+        "x": 285.164,
+        "y": -431.063,
+        "z": -119.962
+      },
+      "questIds": [
+        "7498"
+      ],
+      "note": "Near Alzzin. This possible book source can contain several class books, including the Rogue book. Bosses can also drop it.",
+      "aliases": [
+        "Near Alzzin",
+        "Class book",
+        "Garona"
+      ]
+    },
+    {
+      "id": "tome-4290456",
+      "name": "A Dusty Tome",
+      "category": "quest-object",
+      "floor": "1",
+      "x": 71.5379,
+      "y": 70.5229,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "objectId": "179548",
+      "spawnGuid": 4290456,
+      "world": {
+        "map": 429,
+        "x": -10.1152,
+        "y": -353.771,
+        "z": -54.0434
+      },
+      "questIds": [
+        "7498"
+      ],
+      "note": "Conservatory garden. This possible book source can contain several class books, including the Rogue book. Bosses can also drop it.",
+      "aliases": [
+        "Conservatory garden",
+        "Class book",
+        "Garona"
+      ]
+    },
+    {
+      "id": "tome-4290457",
+      "name": "A Dusty Tome",
+      "category": "quest-object",
+      "floor": "1",
+      "x": 66.6872,
+      "y": 61.1284,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "objectId": "179548",
+      "spawnGuid": 4290457,
+      "world": {
+        "map": 429,
+        "x": 118.018,
+        "y": -261.472,
+        "z": -4.14639
+      },
+      "questIds": [
+        "7498"
+      ],
+      "note": "Upper garden ledge. This possible book source can contain several class books, including the Rogue book. Bosses can also drop it.",
+      "aliases": [
+        "Upper garden ledge",
+        "Class book",
+        "Garona"
+      ]
+    },
+    {
+      "id": "tome-4290458",
+      "name": "A Dusty Tome",
+      "category": "quest-object",
+      "floor": "2",
+      "x": 76.4987,
+      "y": 67.0884,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "objectId": "179548",
+      "spawnGuid": 4290458,
+      "world": {
+        "map": 429,
+        "x": 4.49781,
+        "y": -437.567,
+        "z": 16.4125
+      },
+      "questIds": [
+        "7498"
+      ],
+      "note": "Lethtendris’s chamber. This possible book source can contain several class books, including the Rogue book. Bosses can also drop it.",
+      "aliases": [
+        "Lethtendris’s chamber",
+        "Class book",
+        "Garona"
+      ]
+    },
+    {
+      "id": "tome-4290459",
+      "name": "A Dusty Tome",
+      "category": "quest-object",
+      "floor": "1",
+      "x": 63.917,
+      "y": 77.7124,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "objectId": "179548",
+      "spawnGuid": 4290459,
+      "world": {
+        "map": 429,
+        "x": -108.174,
+        "y": -208.762,
+        "z": -56.0361
+      },
+      "questIds": [
+        "7498"
+      ],
+      "note": "Conservatory garden wall. This possible book source can contain several class books, including the Rogue book. Bosses can also drop it.",
+      "aliases": [
+        "Conservatory garden wall",
+        "Class book",
+        "Garona"
+      ]
+    },
+    {
+      "id": "chest-4290371",
+      "name": "Treasure chest site 1",
+      "category": "dungeon-chest",
+      "floor": "2",
+      "x": 73.5549,
+      "y": 58.9368,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "spawnGuid": 4290371,
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "world": {
+        "map": 429,
+        "x": 68.3917,
+        "y": -397.177,
+        "z": -4.22106
+      },
+      "note": "Upper ledge. Classic pool 47297 selects one of the three chest sites. Live Forever spawn rules are unverified."
+    },
+    {
+      "id": "chest-4290372",
+      "name": "Treasure chest site 2",
+      "category": "dungeon-chest",
+      "floor": "1",
+      "x": 73.0815,
+      "y": 66.6138,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "spawnGuid": 4290372,
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "world": {
+        "map": 429,
+        "x": 43.20124435424805,
+        "y": -383.1430969238281,
+        "z": -58.61960220336914
+      },
+      "note": "Lower halls. Classic pool 47297 selects one of the three chest sites. Live Forever spawn rules are unverified."
+    },
+    {
+      "id": "chest-4290373",
+      "name": "Treasure chest site 3",
+      "category": "dungeon-chest",
+      "floor": "1",
+      "x": 73.1153,
+      "y": 70.9652,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "spawnGuid": 4290373,
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "world": {
+        "map": 429,
+        "x": -16.1474,
+        "y": -383.786,
+        "z": -58.62
+      },
+      "note": "Lower halls. Classic pool 47297 selects one of the three chest sites. Live Forever spawn rules are unverified."
+    },
+    {
+      "id": "vein-4290440",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 66.973,
+      "y": 50.4441,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290440,
+      "world": {
+        "map": 429,
+        "x": 263.743,
+        "y": -266.911,
+        "z": -59.9769
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290441",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 71.7936,
+      "y": 51.0713,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290441,
+      "world": {
+        "map": 429,
+        "x": 255.18910217285156,
+        "y": -358.63763427734375,
+        "z": -107.36454772949219
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290442",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 71.2833,
+      "y": 49.4697,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290442,
+      "world": {
+        "map": 429,
+        "x": 277.033,
+        "y": -348.927,
+        "z": -101.016
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290443",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 69.2124,
+      "y": 48.6325,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290443,
+      "world": {
+        "map": 429,
+        "x": 288.45233154296875,
+        "y": -309.5224914550781,
+        "z": -84.5660400390625
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290444",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 66.9971,
+      "y": 53.339,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290444,
+      "world": {
+        "map": 429,
+        "x": 224.259,
+        "y": -267.369,
+        "z": -40.5731
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290445",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 67.0702,
+      "y": 51.7307,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290445,
+      "world": {
+        "map": 429,
+        "x": 246.195,
+        "y": -268.761,
+        "z": -52.933
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290446",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 68.0124,
+      "y": 49.9417,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290446,
+      "world": {
+        "map": 429,
+        "x": 270.596,
+        "y": -286.689,
+        "z": -70.5572
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290447",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 69.9524,
+      "y": 49.4785,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290447,
+      "world": {
+        "map": 429,
+        "x": 276.913,
+        "y": -323.602,
+        "z": -90.5699
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "vein-4290448",
+      "name": "Rich Thorium Vein",
+      "category": "gathering",
+      "floor": "1",
+      "x": 68.0009,
+      "y": 49.278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "175404",
+      "spawnGuid": 4290448,
+      "world": {
+        "map": 429,
+        "x": 279.648,
+        "y": -286.47,
+        "z": -73.0888
+      },
+      "note": "Possible Classic mining site along the Alzzin escape tunnel. Follow the tunnel after the fight."
+    },
+    {
+      "id": "pod-4290053",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 69.7323,
+      "y": 79.4483,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290053,
+      "world": {
+        "map": 429,
+        "x": -131.8512420654297,
+        "y": -319.41412353515625,
+        "z": -56.79062271118164
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290056",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 88.7658,
+      "y": 67.503,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290056,
+      "world": {
+        "map": 429,
+        "x": 31.07356071472168,
+        "y": -681.5841064453125,
+        "z": -25.16160011291504
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290060",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 74.4822,
+      "y": 68.1732,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290060,
+      "world": {
+        "map": 429,
+        "x": 21.932649612426758,
+        "y": -409.79534912109375,
+        "z": -58.61423873901367
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290062",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 65.8746,
+      "y": 62.2626,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290062,
+      "world": {
+        "map": 429,
+        "x": 102.54902648925781,
+        "y": -246.01063537597656,
+        "z": -56.36471176147461
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290063",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "2",
+      "x": 86.0371,
+      "y": 34.0585,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290063,
+      "world": {
+        "map": 429,
+        "x": 263.3927307128906,
+        "y": -568.4358520507812,
+        "z": -111.97569274902344
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290078",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 92.8884,
+      "y": 65.4526,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290078,
+      "world": {
+        "map": 429,
+        "x": 59.03925323486328,
+        "y": -760.0275268554688,
+        "z": -25.095495223999023
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290093",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 73.991,
+      "y": 65.0297,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290093,
+      "world": {
+        "map": 429,
+        "x": 64.80738830566406,
+        "y": -400.44805908203125,
+        "z": -58.60443115234375
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "pod-4290115",
+      "name": "Warpwood Pod",
+      "category": "gathering",
+      "floor": "1",
+      "x": 73.4887,
+      "y": 76.6931,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "walkthrough"
+      ],
+      "objectIds": [
+        "179526",
+        "179528",
+        "179532",
+        "179533"
+      ],
+      "spawnGuid": 4290115,
+      "world": {
+        "map": 429,
+        "x": -94.2725,
+        "y": -390.892,
+        "z": -58.5771
+      },
+      "note": "Representative Classic gathering site. Pods can provide Runn Tum Tubers and other effects."
+    },
+    {
+      "id": "arrival-3183",
+      "name": "Courtyard entrance · arrival",
+      "category": "entrance",
+      "floor": "1",
+      "x": 61.0215,
+      "y": 66.3023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-snapshot",
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3183,
+      "world": {
+        "map": 429,
+        "x": 47.4501,
+        "y": -153.665,
+        "z": -2.71439
+      },
+      "note": "Arrives near Pusillin’s first stop. Use the east wall of the main Dire Maul courtyard."
+    },
+    {
+      "id": "portal-3183",
+      "name": "Courtyard entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 64.8594,
+      "y": 29.4343,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3183,
+      "world": {
+        "map": 1,
+        "x": -3730.4799804688,
+        "y": 933.97497558594,
+        "z": 160.97300720215
+      },
+      "note": "Arrives near Pusillin’s first stop. Use the east wall of the main Dire Maul courtyard."
+    },
+    {
+      "id": "arrival-3184",
+      "name": "Eldreth Row entrance · arrival",
+      "category": "entrance",
+      "floor": "1",
+      "x": 69.9206,
+      "y": 84.677,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-snapshot",
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3184,
+      "world": {
+        "map": 429,
+        "x": -203.166,
+        "y": -322.997,
+        "z": -2.72467
+      },
+      "note": "The southern entrance arrives on the upper garden walkway."
+    },
+    {
+      "id": "portal-3184",
+      "name": "Eldreth Row entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 67.2015,
+      "y": 34.8538,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3184,
+      "world": {
+        "map": 1,
+        "x": -3981.580078125,
+        "y": 771.19299316406,
+        "z": 160.96200561523
+      },
+      "note": "The southern entrance arrives on the upper garden walkway."
+    },
+    {
+      "id": "arrival-3185",
+      "name": "Lariss Pavilion back entrance · arrival",
+      "category": "entrance",
+      "floor": "1",
+      "x": 96.9331,
+      "y": 69.0057,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-snapshot",
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3185,
+      "world": {
+        "map": 429,
+        "x": 10.5786,
+        "y": -836.991,
+        "z": -32.3988
+      },
+      "note": "The locked east-side door arrives beyond Pusillin’s chase. The Crescent Key opens the door."
+    },
+    {
+      "id": "portal-3185",
+      "name": "Lariss Pavilion back entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 76.5142,
+      "y": 35.8602,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "walkthrough"
+      ],
+      "triggerId": 3185,
+      "world": {
+        "map": 1,
+        "x": -4028.2099609375,
+        "y": 123.96600341797,
+        "z": 26.8108997345
+      },
+      "note": "The locked east-side door arrives beyond Pusillin’s chase. The Crescent Key opens the door."
+    },
+    {
+      "id": "alzzin-exit",
+      "name": "Alzzin escape tunnel · exit",
+      "category": "entrance",
+      "floor": "1",
+      "x": 65.6019,
+      "y": 55.5318,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "classic-script"
+      ],
+      "triggerId": 3197,
+      "world": {
+        "map": 429,
+        "x": 194.3509979248,
+        "y": -240.82099914551,
+        "z": -25.63069915771
+      },
+      "note": "Feralas exit at the far end of the tunnel behind Alzzin."
+    },
+    {
+      "id": "alzzin-exit-outside",
+      "name": "Alzzin tunnel · Feralas exit",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 66.1055,
+      "y": 26.3126,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-snapshot",
+        "classic-script"
+      ],
+      "triggerId": 3197,
+      "world": {
+        "map": 1,
+        "x": -3585.84,
+        "y": 847.367,
+        "z": 138.641
+      },
+      "note": "Return point after taking the one-way escape tunnel."
+    },
+    {
+      "id": "giver-7441",
+      "name": "Azj’Tordin",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 76.9,
+      "y": 37.4,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "walkthrough"
+      ],
+      "questIds": [
+        "7441"
+      ]
+    },
+    {
+      "id": "giver-7488",
+      "name": "Latronicus Moonspear",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 30.4,
+      "y": 46.2,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "walkthrough"
+      ],
+      "questIds": [
+        "7488",
+        "7494"
+      ]
+    }
+  ],
+  "sources": {
+    "client-map": {
+      "name": "ForeverDB client minimaps and classic comparison points",
+      "url": "https://foreverdb.net/data/dungeons/429.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Dire Maul instance data",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql"
+    },
+    "classic-snapshot": {
+      "name": "CMaNGOS Classic snapshot",
+      "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    },
+    "classic-script": {
+      "name": "CMaNGOS Dire Maul instance events",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp"
+    },
+    "att": {
+      "name": "All The Things Dire Maul quest objects and encounters",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    },
+    "walkthrough": {
+      "name": "Warcraft Tavern East entrance and route walkthrough",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-east/"
+    },
+    "quests": {
+      "name": "Dire Maul East quest and loot coverage",
+      "url": "https://ttdow.github.io/wow-forever-quest-tracker/research/dire-maul-east/README.md"
+    },
+    "classic-portals": {
+      "name": "Classic client area triggers via Wago Tools",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.15.9.70576"
+    },
+    "forever-portals": {
+      "name": "Forever client area triggers via Wago Tools",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.60.1.71139"
+    },
+    "feralas": {
+      "name": "ForeverDB Feralas client map",
+      "url": "https://foreverdb.net/maps/1444"
+    }
+  },
+  "license": "GPL-3.0 for CMaNGOS-derived reference positions; Blizzard artwork retains its copyright."
+}

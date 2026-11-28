@@ -17,6 +17,7 @@ const categories = {
   'quest-chest': { label: 'Quest chests', symbol: '▣', color: '#f4d484' },
   'dungeon-chest': { label: 'Chest spawns', symbol: '▣', color: '#f4d484' },
   'supply-crate': { label: 'Supply crates', symbol: '▤', color: '#edbb78' },
+  gathering: { label: 'Gathering', symbol: '+', color: '#a8d998' },
   boss: { label: 'Bosses', symbol: '◆', color: '#f19595' },
   npc: { label: 'NPCs', symbol: '●', color: '#a6d7ed' },
   entrance: { label: 'Entrance', symbol: '↪', color: '#e3e7df' },
@@ -57,6 +58,11 @@ const zones = {
     },
   },
   "Zul'Farrak": { file: 'zulfarrak', guide: 'https://foreverdb.net/dungeon/209-zulfarrak', report: 'zulfarrak-map' },
+  'Dire Maul East': {
+    file: 'dire-maul-east', guide: 'https://foreverdb.net/dungeon/429-dire-maul', report: 'dire-maul-east-map',
+    defaultHiddenLayers: ['dungeon-chest', 'gathering'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
+  },
   'Blackrock Depths': { file: 'blackrock-depths', guide: 'https://foreverdb.net/dungeon/230-blackrock-depths', report: 'blackrock-depths', defaultHiddenLayers: ['dungeon-chest'] },
   'Sunken Temple': {
     file: 'sunken-temple', guide: 'https://foreverdb.net/dungeon/109-sunken-temple', report: 'sunken-temple-map',
@@ -193,9 +199,20 @@ function showError() {
 function fit() {
   if (!state.map || !state.active) return;
   state.map.invalidateSize({ pan: false });
-  const zoom = state.map.getBoundsZoom(state.bounds, false, [12, 12]);
-  state.map.setMinZoom(zoom - 0.5).setMaxZoom(zoom + (state.data.map?.appearance === 'dungeon' ? 4 : 2.5));
-  state.map.stop().fitBounds(state.bounds, { padding: [12, 12], animate: false });
+  const padding = [12, 12];
+  const wholeMapZoom = state.map.getBoundsZoom(state.bounds, false, padding);
+  const focus = state.floor.focus;
+  let bounds = state.bounds;
+  if (Array.isArray(focus) && focus.length === 4 &&
+      focus.every(value => Number.isFinite(value) && value >= 0 && value <= 100)) {
+    const [left, top, right, bottom] = focus;
+    if (left < right && top < bottom) {
+      bounds = L.latLngBounds([pointPosition({ x: left, y: bottom }), pointPosition({ x: right, y: top })]);
+    }
+  }
+  const zoom = state.map.getBoundsZoom(bounds, false, padding);
+  state.map.setMinZoom(wholeMapZoom - 0.5).setMaxZoom(zoom + (state.data.map?.appearance === 'dungeon' ? 4 : 2.5));
+  state.map.stop().fitBounds(bounds, { padding, animate: false });
   state.fitted = true;
 }
 
