@@ -1,0 +1,501 @@
+{
+  "checked": "2026-11-28",
+  "zone": "Mount Hyjal",
+  "clientBuild": "1.60.1.71139",
+  "uiMapId": 2482,
+  "areaId": 616,
+  "questieRevision": "47a4756b775e8c73687fd3066d6c13f0bc43a55e",
+  "allTheThingsRevision": "3b5a8ce4def64a4277b670c3f62c5954f679b325",
+  "clientZone": {
+    "region": [
+      3989.6,
+      -4395.8,
+      6304.2,
+      -922.9
+    ],
+    "poly": [
+      [
+        [
+          11216,
+          6768,
+          11120,
+          6736,
+          10928,
+          6544,
+          10448,
+          6352,
+          10160,
+          6352,
+          10064,
+          6416,
+          9872,
+          6448,
+          9712,
+          6576,
+          9488,
+          6640,
+          8720,
+          6672,
+          8720,
+          6896,
+          8656,
+          6960,
+          8592,
+          6960,
+          8592,
+          7088,
+          8560,
+          7120,
+          8400,
+          7120,
+          8272,
+          7248,
+          8272,
+          7664,
+          8368,
+          7696,
+          8368,
+          7920,
+          8464,
+          8016,
+          8688,
+          8016,
+          8880,
+          8144,
+          9232,
+          8176,
+          9488,
+          8304,
+          10064,
+          8304,
+          10352,
+          8176,
+          10576,
+          8144,
+          10768,
+          7952,
+          10864,
+          7952,
+          10960,
+          7856,
+          10960,
+          7632,
+          11120,
+          7472,
+          11152,
+          7248,
+          11216,
+          7152
+        ]
+      ]
+    ]
+  },
+  "artwork": {
+    "url": "https://foreverdb.net/img/maps/game/2482.webp",
+    "sha256": "39ace8b47a124d96fa8daf3705f27c883972924c8fd703851aa8eb79c20a87bf",
+    "size": [
+      1002,
+      668
+    ]
+  },
+  "sources": {
+    "quests": {
+      "name": "Tracker quest coverage and locations",
+      "url": "https://ttdow.github.io/wow-forever-quest-tracker/research/mount-hyjal/README.md"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC observations",
+      "url": "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object observations",
+      "url": "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "client-flight": {
+      "name": "Forever client TaxiNodes via ForeverDB",
+      "url": "https://foreverdb.net/data/maps/layer-flight.json"
+    },
+    "client-bounds": {
+      "name": "Forever client map bounds via ForeverDB",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "addon": {
+      "name": "All The Things Mount Hyjal records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/zones/kalimdor/mount%20hyjal.lua"
+    },
+    "bof": {
+      "name": "Bind on Forever Mount Hyjal zone guide",
+      "url": "https://bindonforever.com/zones/mount-hyjal"
+    },
+    "access": {
+      "name": "Darkwhisper Gorge access guide",
+      "url": "https://www.wofwforever.com/en/guides/wow-forever-mount-hyjal-access/"
+    },
+    "wowhead-object-613848": {
+      "name": "Wowhead Forever: Battle Cache",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/613848"
+    },
+    "wowhead-object-654150": {
+      "name": "Wowhead Forever: Broken Fishing Basket",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/654150"
+    },
+    "wowhead-npc-248709": {
+      "name": "Wowhead Forever: Sunderbark",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/248709"
+    },
+    "wowhead-npc-249051": {
+      "name": "Wowhead Forever: Celastrus the Bitter",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249051"
+    },
+    "wowhead-npc-259875": {
+      "name": "Wowhead Forever: Chieftain Deeproar",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/259875"
+    },
+    "wowhead-npc-260148": {
+      "name": "Wowhead Forever: Scourge Reanimator",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260148"
+    },
+    "wowhead-npc-260440": {
+      "name": "Wowhead Forever: Brashann Grimdark",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260440"
+    },
+    "wowhead-npc-260443": {
+      "name": "Wowhead Forever: Dazka Shadowsleep",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260443"
+    },
+    "wowhead-npc-260444": {
+      "name": "Wowhead Forever: Tyaeha Darkoath",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260444"
+    },
+    "wowhead-npc-260818": {
+      "name": "Wowhead Forever: Frezzlie Popwhiz",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260818"
+    },
+    "wowhead-npc-260826": {
+      "name": "Wowhead Forever: Zarrat Wormwing",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260826"
+    },
+    "wowhead-npc-263394": {
+      "name": "Wowhead Forever: Bethra'zel",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/263394"
+    },
+    "wowhead-npc-252457": {
+      "name": "Wowhead Forever: Mazzogore",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/252457"
+    },
+    "wowhead-npc-264508": {
+      "name": "Wowhead Forever: Blackthorne Courier",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/264508"
+    },
+    "wowhead-npc-264867": {
+      "name": "Wowhead Forever: Ghansurok",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/264867"
+    },
+    "wowhead-npc-251488": {
+      "name": "Wowhead Forever: Ghansurok",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/251488"
+    },
+    "wowhead-npc-267182": {
+      "name": "Wowhead Forever: Ve'han Talongrasp",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/267182"
+    },
+    "wowhead-npc-267439": {
+      "name": "Wowhead Forever: Doomguard Xarkul",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/267439"
+    },
+    "wowhead-npc-41861": {
+      "name": "Wowhead Forever: Fayran Elthas",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/41861"
+    },
+    "wowhead-npc-260626": {
+      "name": "Wowhead Forever: Bluebell",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260626"
+    },
+    "wowhead-npc-249226": {
+      "name": "Wowhead Forever: Death Wailer",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249226"
+    },
+    "wowhead-npc-249238": {
+      "name": "Wowhead Forever: Legion Hulk",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249238"
+    },
+    "wowhead-npc-256830": {
+      "name": "Wowhead Forever: Bannerwing Survivor",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/256830"
+    },
+    "wowhead-npc-255183": {
+      "name": "Wowhead Forever: Jezerelle the Swaying",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/255183"
+    },
+    "wowhead-npc-260823": {
+      "name": "Wowhead Forever: Overseer Myoleth",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260823"
+    },
+    "wowhead-npc-263935": {
+      "name": "Wowhead Forever: Old Rusthowl",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/263935"
+    }
+  },
+  "stats": {
+    "entries": 163,
+    "markers": 148,
+    "categories": {
+      "quest-giver": 49,
+      "quest-object": 11,
+      "quest-chest": 2,
+      "npc": 20,
+      "landmark": 2,
+      "rare": 17,
+      "quest-material": 62
+    },
+    "linkedQuests": 146,
+    "unmappedQuests": [
+      {
+        "id": "93406",
+        "name": "Unfrozen Deliveries",
+        "area": "Everlook, Winterspring"
+      },
+      {
+        "id": "95006",
+        "name": "Stolen Power",
+        "area": "Moonglade"
+      },
+      {
+        "id": "96209",
+        "name": "The Ancient, Orokai",
+        "area": "Nighthaven, Moonglade"
+      },
+      {
+        "id": "97490",
+        "name": "Halt the Hail",
+        "area": "Everlook, Winterspring"
+      }
+    ],
+    "rarePositions": {
+      "249226": {
+        "name": "Death Wailer",
+        "level": "61",
+        "rank": "Rare elite",
+        "traceCount": 107,
+        "wowheadCount": 11,
+        "positions": [
+          [
+            26.87,
+            57.41
+          ],
+          [
+            22.48,
+            45.29
+          ],
+          [
+            20.96,
+            58.82
+          ],
+          [
+            25.58,
+            50.66
+          ],
+          [
+            21.31,
+            51.18
+          ]
+        ]
+      },
+      "249238": {
+        "name": "Legion Hulk",
+        "level": "60",
+        "rank": "Rare elite",
+        "traceCount": 134,
+        "wowheadCount": 10,
+        "positions": [
+          [
+            63.35,
+            35.0
+          ],
+          [
+            58.16,
+            28.78
+          ],
+          [
+            62.34,
+            44.18
+          ],
+          [
+            63.04,
+            27.12
+          ],
+          [
+            66.66,
+            40.11
+          ],
+          [
+            58.73,
+            39.69
+          ]
+        ]
+      },
+      "256830": {
+        "name": "Bannerwing Survivor",
+        "level": "60",
+        "rank": "Rare elite",
+        "traceCount": 31,
+        "wowheadCount": 3,
+        "positions": [
+          [
+            41.44,
+            35.73
+          ],
+          [
+            72.38,
+            49.98
+          ],
+          [
+            40.14,
+            43.64
+          ]
+        ]
+      },
+      "255183": {
+        "name": "Jezerelle the Swaying",
+        "level": "61",
+        "rank": "Rare elite",
+        "traceCount": 11,
+        "wowheadCount": 8,
+        "positions": [
+          [
+            48.02,
+            31.26
+          ]
+        ]
+      },
+      "260823": {
+        "name": "Overseer Myoleth",
+        "level": "58",
+        "rank": "Rare",
+        "traceCount": 8,
+        "wowheadCount": 4,
+        "positions": [
+          [
+            51.38,
+            72.57
+          ]
+        ]
+      },
+      "263935": {
+        "name": "Old Rusthowl",
+        "level": "57–58",
+        "rank": "Rare elite",
+        "traceCount": 11,
+        "wowheadCount": 6,
+        "positions": [
+          [
+            54.26,
+            67.77
+          ]
+        ]
+      }
+    },
+    "gatheringPositions": {
+      "562377": {
+        "name": "Untainted Soil",
+        "totalPositions": 42,
+        "displayed": 6
+      },
+      "577746": {
+        "name": "Hyjal Owl Nest",
+        "totalPositions": 10,
+        "displayed": 3
+      },
+      "617262": {
+        "name": "Moonveil Moss",
+        "totalPositions": 43,
+        "displayed": 6
+      },
+      "617265": {
+        "name": "Bear Berries",
+        "totalPositions": 78,
+        "displayed": 6
+      },
+      "617435": {
+        "name": "Thorn Bush",
+        "totalPositions": 26,
+        "displayed": 2
+      },
+      "626685": {
+        "name": "Scarlet Dart Tuber",
+        "totalPositions": 23,
+        "displayed": 6
+      },
+      "637622": {
+        "name": "Crystallized Fel-Slime",
+        "totalPositions": 20,
+        "displayed": 3
+      },
+      "644820": {
+        "name": "Hyjal Owl Egg",
+        "totalPositions": 43,
+        "displayed": 6
+      },
+      "650902": {
+        "name": "Tarnished Highfeather Bangle",
+        "totalPositions": 7,
+        "displayed": 3
+      },
+      "651048": {
+        "name": "Prickly Pinecone",
+        "totalPositions": 12,
+        "displayed": 4
+      },
+      "656518": {
+        "name": "Sun-Bleached Bonepile",
+        "totalPositions": 26,
+        "displayed": 2
+      },
+      "656604": {
+        "name": "Abandoned Supplies",
+        "totalPositions": 19,
+        "displayed": 4
+      },
+      "656809": {
+        "name": "Pile of Nails",
+        "totalPositions": 5,
+        "displayed": 1
+      },
+      "656812": {
+        "name": "Bracket",
+        "totalPositions": 7,
+        "displayed": 2
+      },
+      "642129": {
+        "name": "Untainted Flower",
+        "totalPositions": 10,
+        "displayed": 3
+      },
+      "642130": {
+        "name": "Untainted Flower",
+        "totalPositions": 9,
+        "displayed": 2
+      },
+      "642131": {
+        "name": "Untainted Flower",
+        "totalPositions": 10,
+        "displayed": 3
+      }
+    }
+  },
+  "treasureReview": {
+    "randomChestPositionsVerified": 0,
+    "questChestObjectId": 613848,
+    "questPackNpcId": 254644,
+    "note": "Checked Questie Forever object observations, the zone guide, ForeverDB map layers, and the Classic chest layer. Battle Cache and Personal Survival Pack are quest targets."
+  },
+  "unplottedRare": {
+    "id": 10201,
+    "name": "Lady Hederine",
+    "reason": "ForeverDB lists it on the Hyjal map page, but its rare page and the Wowhead map coordinates place it in Winterspring.",
+    "links": [
+      "https://foreverdb.net/rare/10201",
+      "https://nether.wowhead.com/forever/tooltip/npc/10201"
+    ]
+  }
+}

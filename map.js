@@ -38,6 +38,10 @@ const zones = {
     file: 'winterspring', guide: 'https://foreverdb.net/maps/1452', report: 'winterspring-map',
     defaultHiddenLayers: ['dungeon-chest'],
   },
+  'Mount Hyjal': {
+    file: 'mount-hyjal', guide: 'https://foreverdb.net/maps/2482', report: 'mount-hyjal-map',
+    defaultHiddenLayers: ['quest-material'],
+  },
   Gnomeregan: { file: 'gnomeregan', guide: 'https://foreverdb.net/dungeon/90-gnomeregan', report: 'gnomeregan-map' },
   'Razorfen Kraul': { file: 'razorfen-kraul', guide: 'https://foreverdb.net/dungeon/47-razorfen-kraul', report: 'razorfen-kraul-map', defaultHiddenLayers: ['quest-object'] },
   'Razorfen Downs': { file: 'razorfen-downs', guide: 'https://foreverdb.net/dungeon/129-razorfen-downs', report: 'razorfen-downs-map' },

@@ -1,0 +1,3317 @@
+{
+  "zone": "Mount Hyjal",
+  "updated": "2026-11-28",
+  "map": {
+    "image": "./assets/maps/mount-hyjal.webp",
+    "width": 1002,
+    "height": 668,
+    "source": "https://foreverdb.net/maps/2482",
+    "coordinateSystem": "zone-percent",
+    "region": [
+      3989.6,
+      -4395.8,
+      6304.2,
+      -922.9
+    ],
+    "attribution": "World of Warcraft © Blizzard Entertainment; client map via ForeverDB"
+  },
+  "note": "Rare markers show representative sightings. Quest chests include Fenwick’s pack and the Battle Cache. Enable Quest materials for gathering sites.",
+  "points": [
+    {
+      "id": "npc-244517",
+      "name": "Sefira Everbright",
+      "category": "quest-giver",
+      "x": 15.67,
+      "y": 54.66,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "244517",
+      "questIds": [
+        "90750",
+        "92449",
+        "94832",
+        "91688",
+        "92591",
+        "91882",
+        "95218",
+        "91881",
+        "90702"
+      ],
+      "aliases": [
+        "Elderwild"
+      ]
+    },
+    {
+      "id": "npc-256222",
+      "name": "Ketharas",
+      "category": "quest-giver",
+      "x": 73.34,
+      "y": 81.88,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256222",
+      "questIds": [
+        "90487",
+        "93747",
+        "93759",
+        "95568",
+        "95569",
+        "95611",
+        "96796",
+        "90647",
+        "92171",
+        "92612",
+        "96930",
+        "91952",
+        "94479",
+        "96833",
+        "92317",
+        "92500",
+        "93773",
+        "96131",
+        "92335",
+        "93848"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "npc-248367",
+      "name": "Hyacinth",
+      "category": "quest-giver",
+      "x": 54.2,
+      "y": 84.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "248367",
+      "questIds": [
+        "91754",
+        "91755",
+        "91770"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ],
+      "displayGroup": "Tainted Foothills outpost",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 54.05,
+        "y": 84.39
+      },
+      "note": "Tainted Foothills outpost shared pin. Reference coordinates 54.05, 84.39."
+    },
+    {
+      "id": "npc-249235",
+      "name": "Kaylaena Springwhisper",
+      "category": "quest-giver",
+      "x": 60.1,
+      "y": 61.18,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "249235",
+      "questIds": [
+        "92008",
+        "92328",
+        "92594",
+        "92011",
+        "92329",
+        "92009",
+        "96796"
+      ],
+      "aliases": [
+        "Kaylaena’s workshop"
+      ]
+    },
+    {
+      "id": "npc-249234",
+      "name": "Johun \"Punchy\" Dillas",
+      "category": "quest-giver",
+      "x": 43.91,
+      "y": 37.81,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "249234",
+      "questIds": [
+        "92015",
+        "92014",
+        "96992",
+        "92593",
+        "96494",
+        "96529",
+        "96676"
+      ],
+      "aliases": [
+        "Cradle of Tranquility"
+      ]
+    },
+    {
+      "id": "npc-249549",
+      "name": "Fenwick Togglespring",
+      "category": "quest-giver",
+      "x": 25.31,
+      "y": 75.87,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "249549",
+      "questIds": [
+        "92064",
+        "92702",
+        "96559",
+        "92094"
+      ],
+      "aliases": [
+        "Lower Mount Hyjal"
+      ],
+      "note": "Fenwick’s rescue site. Rocket Gnomes points here as an objective; the pickup remains unverified."
+    },
+    {
+      "id": "npc-248366",
+      "name": "Fraxinus",
+      "category": "quest-giver",
+      "x": 54.2,
+      "y": 84.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "248366",
+      "questIds": [
+        "92959",
+        "95766",
+        "90487",
+        "91770"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ],
+      "displayGroup": "Tainted Foothills outpost",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 53.4,
+        "y": 84.33
+      },
+      "note": "Tainted Foothills outpost shared pin. Reference coordinates 53.40, 84.33."
+    },
+    {
+      "id": "object-650234",
+      "name": "Loose Cog",
+      "category": "quest-object",
+      "x": 75.27,
+      "y": 77.38,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "650234",
+      "questIds": [
+        "94479"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "npc-264521",
+      "name": "Daythor Brellan",
+      "category": "quest-giver",
+      "x": 15.8,
+      "y": 52.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "264521",
+      "questIds": [
+        "95218",
+        "96077",
+        "90750",
+        "94832"
+      ],
+      "aliases": [
+        "Elderwild"
+      ],
+      "displayGroup": "Elderwild north camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 15.55,
+        "y": 52.07
+      },
+      "note": "Elderwild north camp shared pin. Reference coordinates 15.55, 52.07."
+    },
+    {
+      "id": "npc-248419",
+      "name": "Mirt",
+      "category": "quest-giver",
+      "x": 15.8,
+      "y": 52.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "248419",
+      "questIds": [
+        "96674"
+      ],
+      "aliases": [
+        "Elderwild"
+      ],
+      "displayGroup": "Elderwild north camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 15.93,
+        "y": 52.72
+      },
+      "note": "Elderwild north camp shared pin. Reference coordinates 15.93, 52.72."
+    },
+    {
+      "id": "npc-266803",
+      "name": "Quintus Wainworth",
+      "category": "quest-giver",
+      "x": 79.85,
+      "y": 70.69,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "266803",
+      "questIds": [
+        "96833",
+        "92842"
+      ]
+    },
+    {
+      "id": "npc-249968",
+      "name": "Hnaz Blunderflame",
+      "category": "quest-giver",
+      "x": 15.6,
+      "y": 50.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "249968",
+      "questIds": [
+        "91564",
+        "92433",
+        "95027"
+      ],
+      "aliases": [
+        "Elderwild"
+      ],
+      "displayGroup": "Elderwild workshop",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 15.64,
+        "y": 49.99
+      },
+      "note": "Elderwild workshop shared pin. Reference coordinates 15.64, 49.99."
+    },
+    {
+      "id": "npc-256646",
+      "name": "Osi Mistpaw",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256646",
+      "questIds": [
+        "91697",
+        "93831",
+        "92111"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 21.08,
+        "y": 80.19
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 21.08, 80.19."
+    },
+    {
+      "id": "npc-257753",
+      "name": "Curious Crow",
+      "category": "quest-giver",
+      "x": 48.26,
+      "y": 85.72,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "257753",
+      "questIds": [
+        "91881",
+        "95316",
+        "95317",
+        "95320",
+        "95380",
+        "96262",
+        "96131",
+        "96931",
+        "95766",
+        "96321",
+        "96322",
+        "96930"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "npc-265586",
+      "name": "Thylaen",
+      "category": "quest-giver",
+      "x": 54.2,
+      "y": 84.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "265586",
+      "questIds": [
+        "91923"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ],
+      "displayGroup": "Tainted Foothills outpost",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 54.83,
+        "y": 84.56
+      },
+      "note": "Tainted Foothills outpost shared pin. Reference coordinates 54.83, 84.56."
+    },
+    {
+      "id": "npc-256978",
+      "name": "Brerufa",
+      "category": "quest-giver",
+      "x": 20.56,
+      "y": 71.73,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256978",
+      "questIds": [
+        "92111",
+        "93925",
+        "93952",
+        "91696"
+      ],
+      "aliases": [
+        "Deadwood Den"
+      ]
+    },
+    {
+      "id": "npc-265866",
+      "name": "Trigg Ironhand",
+      "category": "quest-giver",
+      "x": 15.6,
+      "y": 50.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "265866",
+      "questIds": [
+        "92189"
+      ],
+      "aliases": [
+        "Elderwild"
+      ],
+      "displayGroup": "Elderwild workshop",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 15.75,
+        "y": 50.73
+      },
+      "note": "Elderwild workshop shared pin. Reference coordinates 15.75, 50.73."
+    },
+    {
+      "id": "npc-254644",
+      "name": "Personal Survival Pack",
+      "category": "quest-chest",
+      "x": 25.46,
+      "y": 74.62,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "254644",
+      "questIds": [
+        "93383",
+        "96559"
+      ],
+      "aliases": [
+        "Lower Mount Hyjal"
+      ]
+    },
+    {
+      "id": "npc-255683",
+      "name": "Shalla'kal",
+      "category": "quest-giver",
+      "x": 31.3,
+      "y": 50.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "255683",
+      "questIds": [
+        "93615"
+      ],
+      "aliases": [
+        "Cradle of Tranquility"
+      ]
+    },
+    {
+      "id": "npc-255693",
+      "name": "Kala'th",
+      "category": "quest-giver",
+      "x": 28.68,
+      "y": 43.04,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "255693",
+      "questIds": [
+        "93617",
+        "96978"
+      ],
+      "aliases": [
+        "Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "npc-260661",
+      "name": "Suma Mossmane",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "260661",
+      "questIds": [
+        "93825"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 20.82,
+        "y": 79.81
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 20.82, 79.81."
+    },
+    {
+      "id": "npc-256627",
+      "name": "Elder Mistpaw",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256627",
+      "questIds": [
+        "93826",
+        "94504",
+        "93832",
+        "95107",
+        "91697",
+        "95108",
+        "91696"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 21.77,
+        "y": 78.98
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 21.77, 78.98."
+    },
+    {
+      "id": "npc-256626",
+      "name": "Fennar Mossmane",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256626",
+      "questIds": [
+        "93828",
+        "93830",
+        "95273"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 20.16,
+        "y": 77.99
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 20.16, 77.99."
+    },
+    {
+      "id": "npc-256650",
+      "name": "Elder Pinespeaker",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256650",
+      "questIds": [
+        "93833",
+        "96666",
+        "95108",
+        "93826",
+        "95107"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 21.77,
+        "y": 79.18
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 21.77, 79.18."
+    },
+    {
+      "id": "npc-256629",
+      "name": "Dala Fairmaw",
+      "category": "quest-giver",
+      "x": 21.1,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256629",
+      "questIds": [
+        "93834"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ],
+      "displayGroup": "Barkskin Burrow",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 21.08,
+        "y": 78.51
+      },
+      "note": "Barkskin Burrow shared pin. Reference coordinates 21.08, 78.51."
+    },
+    {
+      "id": "npc-263757",
+      "name": "Felflick",
+      "category": "quest-giver",
+      "x": 48.58,
+      "y": 73.54,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "263757",
+      "questIds": [
+        "95318",
+        "95319",
+        "95378",
+        "95379",
+        "96322",
+        "96435",
+        "95320",
+        "96255"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "npc-267158",
+      "name": "Jereman",
+      "category": "quest-giver",
+      "x": 41.27,
+      "y": 45.33,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "267158",
+      "questIds": [
+        "96978",
+        "96939",
+        "96964",
+        "96931",
+        "99670"
+      ],
+      "aliases": [
+        "Cradle of Tranquility"
+      ]
+    },
+    {
+      "id": "npc-267109",
+      "name": "Galvinquam Leafsyre",
+      "category": "quest-giver",
+      "x": 32.89,
+      "y": 54.44,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "267109",
+      "questIds": [
+        "96979",
+        "96991"
+      ],
+      "aliases": [
+        "Cradle of Tranquility"
+      ]
+    },
+    {
+      "id": "object-651262",
+      "name": "Unmarked Grave",
+      "category": "quest-object",
+      "x": 22.49,
+      "y": 48.64,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "651262",
+      "questIds": [
+        "90702"
+      ],
+      "aliases": [
+        "Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "npc-264089",
+      "name": "Eluneth",
+      "category": "quest-giver",
+      "x": 18.8,
+      "y": 62.01,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "264089",
+      "questIds": [
+        "90865"
+      ]
+    },
+    {
+      "id": "npc-244425",
+      "name": "Barkskin Matriarch",
+      "category": "quest-giver",
+      "x": 31.5,
+      "y": 58.62,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "244425",
+      "questIds": [
+        "91696",
+        "91698"
+      ],
+      "aliases": [
+        "Deadwood Den"
+      ]
+    },
+    {
+      "id": "npc-255009",
+      "name": "Veteran of the Third War",
+      "category": "quest-giver",
+      "x": 20.38,
+      "y": 59.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "255009",
+      "questIds": [
+        "92100"
+      ],
+      "aliases": [
+        "Western edge of Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "npc-255038",
+      "name": "Veteran of the Third War",
+      "category": "quest-giver",
+      "x": 8.79,
+      "y": 46.46,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "255038",
+      "questIds": [
+        "92101",
+        "93510",
+        "96550"
+      ],
+      "aliases": [
+        "Elderwild overlook"
+      ]
+    },
+    {
+      "id": "npc-260825",
+      "name": "Phoebe Highfeather",
+      "category": "quest-giver",
+      "x": 54.4,
+      "y": 63.9,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "260825",
+      "questIds": [
+        "92147",
+        "96252",
+        "96145",
+        "96296"
+      ],
+      "aliases": [
+        "Shrine of Aviana"
+      ],
+      "displayGroup": "Shrine of Aviana",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 54.48,
+        "y": 63.91
+      },
+      "note": "Shrine of Aviana shared pin. Reference coordinates 54.48, 63.91."
+    },
+    {
+      "id": "npc-267113",
+      "name": "Marrosis",
+      "category": "quest-giver",
+      "x": 27.1,
+      "y": 49.99,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "267113",
+      "questIds": [
+        "92317",
+        "96957",
+        "96939"
+      ],
+      "aliases": [
+        "Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "npc-254131",
+      "name": "Skylord Omnuron",
+      "category": "quest-giver",
+      "x": 54.4,
+      "y": 63.9,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "254131",
+      "questIds": [
+        "92500",
+        "91883",
+        "92171"
+      ],
+      "aliases": [
+        "Shrine of Aviana"
+      ],
+      "displayGroup": "Shrine of Aviana",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 54.31,
+        "y": 63.95
+      },
+      "note": "Shrine of Aviana shared pin. Reference coordinates 54.31, 63.95."
+    },
+    {
+      "id": "npc-243815",
+      "name": "Sebelia",
+      "category": "quest-giver",
+      "x": 70.8,
+      "y": 51.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "243815",
+      "questIds": [
+        "93197",
+        "93269"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit east camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 70.87,
+        "y": 51.55
+      },
+      "note": "Summit east camp shared pin. Reference coordinates 70.87, 51.55."
+    },
+    {
+      "id": "npc-265375",
+      "name": "Veteran of the Third War",
+      "category": "quest-giver",
+      "x": 27.5,
+      "y": 50.88,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "265375",
+      "questIds": [
+        "93567",
+        "96558",
+        "92102",
+        "93551"
+      ],
+      "aliases": [
+        "Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "npc-256660",
+      "name": "Thobon Sapclaw",
+      "category": "quest-giver",
+      "x": 18.52,
+      "y": 78.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "256660",
+      "questIds": [
+        "93827"
+      ],
+      "aliases": [
+        "Barkskin Burrow"
+      ]
+    },
+    {
+      "id": "npc-268168",
+      "name": "Lisbael Highfeather",
+      "category": "quest-giver",
+      "x": 42.07,
+      "y": 52.08,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "268168",
+      "questIds": [
+        "96145"
+      ],
+      "aliases": [
+        "Mourning’s Rest"
+      ]
+    },
+    {
+      "id": "object-652449",
+      "name": "Bone Pile",
+      "category": "quest-object",
+      "x": 40.83,
+      "y": 80.24,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "652449",
+      "questIds": [
+        "96255",
+        "96435"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "object-651409",
+      "name": "Corrupted Growth",
+      "category": "quest-object",
+      "x": 48.54,
+      "y": 56.32,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "651409",
+      "questIds": [
+        "96296"
+      ],
+      "aliases": [
+        "Near the Shrine of Aviana"
+      ]
+    },
+    {
+      "id": "npc-278305",
+      "name": "Velician",
+      "category": "quest-giver",
+      "x": 36.67,
+      "y": 78.25,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "278305",
+      "questIds": [
+        "96321"
+      ],
+      "aliases": [
+        "Tainted Foothills"
+      ]
+    },
+    {
+      "id": "object-654121",
+      "name": "Embroidered Scabbard",
+      "category": "quest-object",
+      "x": 8.75,
+      "y": 46.48,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "654121",
+      "questIds": [
+        "96550",
+        "92100"
+      ],
+      "aliases": [
+        "Elderwild"
+      ]
+    },
+    {
+      "id": "npc-264795",
+      "name": "Marn Euhorn",
+      "category": "quest-giver",
+      "x": 68.65,
+      "y": 47.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "264795",
+      "questIds": [
+        "92017",
+        "92016",
+        "96301",
+        "96302",
+        "96991"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit north camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 68.3,
+        "y": 46.71
+      },
+      "note": "Summit north camp shared pin. Reference coordinates 68.30, 46.71."
+    },
+    {
+      "id": "npc-40833",
+      "name": "Tiala Whitemane",
+      "category": "quest-giver",
+      "x": 69.0,
+      "y": 50.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "40833",
+      "questIds": [
+        "92169",
+        "92833",
+        "93127",
+        "93407",
+        "93547",
+        "93848",
+        "99670",
+        "92020",
+        "90647",
+        "93521"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 68.85,
+        "y": 50.6
+      },
+      "note": "Summit camp shared pin. Reference coordinates 68.85, 50.60."
+    },
+    {
+      "id": "npc-259695",
+      "name": "Renalard",
+      "category": "quest-giver",
+      "x": 60.04,
+      "y": 49.35,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "259695",
+      "questIds": [
+        "92335",
+        "96971",
+        "96964"
+      ]
+    },
+    {
+      "id": "npc-263406",
+      "name": "Elaena Moonwhisper",
+      "category": "quest-giver",
+      "x": 43.75,
+      "y": 32.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "263406",
+      "questIds": [
+        "92960",
+        "96025",
+        "96003"
+      ],
+      "aliases": [
+        "Dae'gun"
+      ],
+      "displayGroup": "Dae'gun outpost",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 43.77,
+        "y": 32.24
+      },
+      "note": "Dae'gun outpost shared pin. Reference coordinates 43.77, 32.24."
+    },
+    {
+      "id": "npc-249052",
+      "name": "Witherbeard",
+      "category": "quest-giver",
+      "x": 43.75,
+      "y": 32.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "249052",
+      "questIds": [
+        "95793"
+      ],
+      "aliases": [
+        "Dae'gun"
+      ],
+      "displayGroup": "Dae'gun outpost",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 43.74,
+        "y": 31.94
+      },
+      "note": "Dae'gun outpost shared pin. Reference coordinates 43.74, 31.94."
+    },
+    {
+      "id": "npc-267121",
+      "name": "Yashiro",
+      "category": "quest-giver",
+      "x": 49.33,
+      "y": 32.63,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "267121",
+      "questIds": [
+        "96959",
+        "96983"
+      ],
+      "aliases": [
+        "Dae'gun"
+      ]
+    },
+    {
+      "id": "npc-267097",
+      "name": "Maerion Thaelemaches",
+      "category": "quest-giver",
+      "x": 63.32,
+      "y": 25.89,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "267097",
+      "questIds": [
+        "97009",
+        "97010",
+        "91877"
+      ],
+      "aliases": [
+        "Dae'gun"
+      ]
+    },
+    {
+      "id": "npc-243855",
+      "name": "Toron Rockhoof",
+      "category": "quest-giver",
+      "x": 68.65,
+      "y": 47.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "243855",
+      "questIds": [
+        "92533"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit north camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 68.88,
+        "y": 48.35
+      },
+      "note": "Summit north camp shared pin. Reference coordinates 68.88, 48.35."
+    },
+    {
+      "id": "npc-255151",
+      "name": "Rhylin Stonethorn",
+      "category": "quest-giver",
+      "x": 70.8,
+      "y": 51.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "255151",
+      "questIds": [
+        "93422"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit east camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 70.66,
+        "y": 51.25
+      },
+      "note": "Summit east camp shared pin. Reference coordinates 70.66, 51.25."
+    },
+    {
+      "id": "npc-41861",
+      "name": "Fayran Elthas",
+      "category": "quest-giver",
+      "x": 68.65,
+      "y": 47.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "41861",
+      "questIds": [
+        "93444"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit north camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 68.71,
+        "y": 46.8
+      },
+      "note": "Summit north camp shared pin. Reference coordinates 68.71, 46.80."
+    },
+    {
+      "id": "object-710894",
+      "name": "Bookshelf",
+      "category": "quest-object",
+      "x": 76.92,
+      "y": 35.43,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "object-traces"
+      ],
+      "objectId": "710894",
+      "questIds": [
+        "93521"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ]
+    },
+    {
+      "id": "npc-254915",
+      "name": "Thisalee Crow",
+      "category": "quest-giver",
+      "x": 69.0,
+      "y": 50.2,
+      "verification": "forever-confirmed",
+      "sources": [
+        "quests",
+        "npc-traces"
+      ],
+      "npcId": "254915",
+      "questIds": [
+        "93584",
+        "96303",
+        "91688",
+        "96025"
+      ],
+      "aliases": [
+        "Summit of Eternity"
+      ],
+      "displayGroup": "Summit camp",
+      "approximate": true,
+      "sourceCoordinates": {
+        "x": 68.99,
+        "y": 49.99
+      },
+      "note": "Summit camp shared pin. Reference coordinates 68.99, 49.99."
+    },
+    {
+      "id": "object-613848",
+      "name": "Battle Cache",
+      "category": "quest-chest",
+      "x": 29.0,
+      "y": 52.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "wowhead-object-613848",
+        "quests"
+      ],
+      "note": "Buried cache for Soldier’s Solace, near the broken cannon.",
+      "objectId": "613848",
+      "questIds": [
+        "96558"
+      ]
+    },
+    {
+      "id": "object-654150",
+      "name": "Broken Fishing Basket",
+      "category": "quest-object",
+      "x": 35.74,
+      "y": 45.16,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "wowhead-object-654150",
+        "quests"
+      ],
+      "note": "Deliver the Fishing Trip note to the basket by the ruined Alliance lumbermill.",
+      "objectId": "654150",
+      "questIds": [
+        "96561"
+      ]
+    },
+    {
+      "id": "object-653120",
+      "name": "Sturdy Tree Branch",
+      "category": "quest-object",
+      "x": 24.77,
+      "y": 77.68,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "note": "Recover the branch to reach Fenwick.",
+      "objectId": "653120",
+      "questIds": [
+        "92702"
+      ]
+    },
+    {
+      "id": "object-650219",
+      "name": "The Jewel of the Horizon",
+      "category": "quest-object",
+      "x": 47.75,
+      "y": 59.45,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "note": "Wormwing nest objective for A Bit of the Sky.",
+      "objectId": "650219",
+      "questIds": [
+        "92500"
+      ]
+    },
+    {
+      "id": "object-650227",
+      "name": "Azgalor's Remains",
+      "category": "quest-object",
+      "x": 49.39,
+      "y": 34.48,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "note": "Collect Azgalor’s Ashes in Dae’gun.",
+      "objectId": "650227",
+      "questIds": [
+        "92335"
+      ]
+    },
+    {
+      "id": "object-652442",
+      "name": "Pristine Crystallized Fel-Slime",
+      "category": "quest-object",
+      "x": 48.06,
+      "y": 82.64,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "note": "Pristine Fel-Slime Crystal reference near the pools.",
+      "objectId": "652442",
+      "questIds": [
+        "95319"
+      ]
+    },
+    {
+      "id": "npc-255685",
+      "name": "Solstice",
+      "category": "npc",
+      "x": 38.51,
+      "y": 47.31,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "quests"
+      ],
+      "note": "One of Shalla’kal’s missing kittens.",
+      "npcId": "255685",
+      "questIds": [
+        "93615"
+      ]
+    },
+    {
+      "id": "npc-255771",
+      "name": "Whisperfur",
+      "category": "npc",
+      "x": 27.08,
+      "y": 61.98,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "quests"
+      ],
+      "note": "One of Shalla’kal’s missing kittens.",
+      "npcId": "255771",
+      "questIds": [
+        "93615"
+      ]
+    },
+    {
+      "id": "npc-255773",
+      "name": "Brie",
+      "category": "npc",
+      "x": 42.18,
+      "y": 37.32,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "quests"
+      ],
+      "note": "One recorded position for this roaming kitten.",
+      "npcId": "255773",
+      "questIds": [
+        "93615"
+      ]
+    },
+    {
+      "id": "npc-256809",
+      "name": "Predatory Hyjal Stag",
+      "category": "npc",
+      "x": 35.16,
+      "y": 41.81,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "quests"
+      ],
+      "note": "Representative hunting location east of Kala’th.",
+      "npcId": "256809",
+      "questIds": [
+        "93617"
+      ]
+    },
+    {
+      "id": "npc-248709",
+      "name": "Sunderbark",
+      "category": "npc",
+      "x": 63.13,
+      "y": 76.44,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-248709",
+        "quests"
+      ],
+      "note": "Representative position. Use the seed in Sunderbark’s remains.",
+      "npcId": "248709",
+      "questIds": [
+        "92959"
+      ]
+    },
+    {
+      "id": "npc-249051",
+      "name": "Celastrus the Bitter",
+      "category": "npc",
+      "x": 65.7,
+      "y": 73.55,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249051",
+        "quests"
+      ],
+      "note": "Representative position for Celastrus the Bitter.",
+      "npcId": "249051",
+      "questIds": [
+        "91923"
+      ]
+    },
+    {
+      "id": "npc-259875",
+      "name": "Chieftain Deeproar",
+      "category": "npc",
+      "x": 27.44,
+      "y": 61.14,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-259875",
+        "quests"
+      ],
+      "note": "Representative position in Deadwood Den.",
+      "npcId": "259875",
+      "questIds": [
+        "95107"
+      ]
+    },
+    {
+      "id": "npc-260148",
+      "name": "Scourge Reanimator",
+      "category": "npc",
+      "x": 25.14,
+      "y": 54.0,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260148",
+        "quests"
+      ],
+      "note": "One recorded position for the quest’s summoned Scourge Reanimator.",
+      "npcId": "260148",
+      "questIds": [
+        "92591"
+      ]
+    },
+    {
+      "id": "npc-260440",
+      "name": "Brashann Grimdark",
+      "category": "npc",
+      "x": 49.53,
+      "y": 70.86,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260440",
+        "quests"
+      ],
+      "note": "One recorded position for Brashann Grimdark.",
+      "npcId": "260440",
+      "questIds": [
+        "95379"
+      ]
+    },
+    {
+      "id": "npc-260443",
+      "name": "Dazka Shadowsleep",
+      "category": "npc",
+      "x": 45.21,
+      "y": 68.91,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260443",
+        "quests"
+      ],
+      "note": "One recorded position for Dazka Shadowsleep.",
+      "npcId": "260443",
+      "questIds": [
+        "95378"
+      ]
+    },
+    {
+      "id": "npc-260444",
+      "name": "Tyaeha Darkoath",
+      "category": "npc",
+      "x": 46.59,
+      "y": 68.72,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260444",
+        "quests"
+      ],
+      "note": "One recorded position for Tyaeha Darkoath.",
+      "npcId": "260444",
+      "questIds": [
+        "95378"
+      ]
+    },
+    {
+      "id": "npc-260818",
+      "name": "Frezzlie Popwhiz",
+      "category": "npc",
+      "x": 43.36,
+      "y": 71.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260818",
+        "quests"
+      ],
+      "note": "One recorded position for Frezzlie Popwhiz.",
+      "npcId": "260818",
+      "questIds": [
+        "95378"
+      ]
+    },
+    {
+      "id": "npc-260826",
+      "name": "Zarrat Wormwing",
+      "category": "npc",
+      "x": 50.55,
+      "y": 57.97,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260826",
+        "quests"
+      ],
+      "note": "Representative Wormwing hunting area.",
+      "npcId": "260826",
+      "questIds": [
+        "91883"
+      ]
+    },
+    {
+      "id": "npc-263394",
+      "name": "Bethra'zel the Feeble",
+      "category": "npc",
+      "x": 58.83,
+      "y": 32.61,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-263394",
+        "quests"
+      ],
+      "note": "Representative position for Bethra’zel.",
+      "npcId": "263394",
+      "questIds": [
+        "96003"
+      ]
+    },
+    {
+      "id": "npc-252457",
+      "name": "Mazzogore",
+      "category": "npc",
+      "x": 50.6,
+      "y": 38.21,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-252457",
+        "quests"
+      ],
+      "note": "Representative position for Mazzogore.",
+      "npcId": "252457",
+      "questIds": [
+        "96003"
+      ]
+    },
+    {
+      "id": "npc-264508",
+      "name": "Blackthorne Courier",
+      "category": "npc",
+      "x": 76.42,
+      "y": 33.51,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-264508",
+        "quests"
+      ],
+      "note": "One observed position for the moving Blackthorne Courier.",
+      "npcId": "264508",
+      "questIds": [
+        "93422"
+      ]
+    },
+    {
+      "id": "npc-264867",
+      "name": "Ghansurok",
+      "category": "npc",
+      "x": 69.24,
+      "y": 22.87,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-264867",
+        "quests"
+      ],
+      "note": "Northern ridge reference for Bait the Beast.",
+      "npcId": "264867",
+      "questIds": [
+        "93444"
+      ]
+    },
+    {
+      "id": "npc-251488",
+      "name": "Ghansurok",
+      "category": "npc",
+      "x": 59.16,
+      "y": 64.07,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-251488",
+        "quests"
+      ],
+      "note": "Workshop-area Ghansurok encounter reference.",
+      "npcId": "251488",
+      "questIds": [
+        "92329"
+      ]
+    },
+    {
+      "id": "npc-267182",
+      "name": "Ve'han Talongrasp",
+      "category": "npc",
+      "x": 76.0,
+      "y": 34.05,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-267182",
+        "quests"
+      ],
+      "note": "Representative position in the Blackthorne camp.",
+      "npcId": "267182",
+      "questIds": [
+        "92833"
+      ]
+    },
+    {
+      "id": "npc-267439",
+      "name": "Doomguard Xarkul",
+      "category": "npc",
+      "x": 61.52,
+      "y": 31.35,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-267439",
+        "quests"
+      ],
+      "note": "A recorded location for the escort’s fight with Xarkul.",
+      "npcId": "267439",
+      "questIds": [
+        "96983"
+      ]
+    },
+    {
+      "id": "flight-559",
+      "name": "Summit of Eternity flight path",
+      "category": "landmark",
+      "x": 68.64,
+      "y": 44.1113,
+      "verification": "forever-confirmed",
+      "sources": [
+        "client-flight",
+        "addon",
+        "wowhead-npc-41861"
+      ],
+      "npcId": "41861",
+      "note": "Flight master: Fayran Elthas.",
+      "world": {
+        "map": 1,
+        "x": 5283.2,
+        "y": -3306.7
+      },
+      "aliases": [
+        "Fayran Elthas",
+        "Flight master"
+      ]
+    },
+    {
+      "id": "flight-3242",
+      "name": "Tainted Foothills flight path",
+      "category": "landmark",
+      "x": 55.098,
+      "y": 82.5499,
+      "verification": "forever-confirmed",
+      "sources": [
+        "client-flight",
+        "addon",
+        "wowhead-npc-260626"
+      ],
+      "npcId": "260626",
+      "note": "Flight master: Bluebell.",
+      "world": {
+        "map": 1,
+        "x": 4393.5,
+        "y": -2836.4
+      },
+      "aliases": [
+        "Bluebell",
+        "Flight master"
+      ]
+    },
+    {
+      "id": "rare-249226-1",
+      "name": "Death Wailer",
+      "category": "rare",
+      "x": 26.87,
+      "y": 57.41,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249226"
+      ],
+      "npcId": "249226",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249226-2",
+      "name": "Death Wailer",
+      "category": "rare",
+      "x": 22.48,
+      "y": 45.29,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249226"
+      ],
+      "npcId": "249226",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249226-3",
+      "name": "Death Wailer",
+      "category": "rare",
+      "x": 20.96,
+      "y": 58.82,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249226"
+      ],
+      "npcId": "249226",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249226-4",
+      "name": "Death Wailer",
+      "category": "rare",
+      "x": 25.58,
+      "y": 50.66,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249226"
+      ],
+      "npcId": "249226",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249226-5",
+      "name": "Death Wailer",
+      "category": "rare",
+      "x": 21.31,
+      "y": 51.18,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249226"
+      ],
+      "npcId": "249226",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-1",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 63.35,
+      "y": 35.0,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-2",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 58.16,
+      "y": 28.78,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-3",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 62.34,
+      "y": 44.18,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-4",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 63.04,
+      "y": 27.12,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-5",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 66.66,
+      "y": 40.11,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-249238-6",
+      "name": "Legion Hulk",
+      "category": "rare",
+      "x": 58.73,
+      "y": 39.69,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-249238"
+      ],
+      "npcId": "249238",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-256830-1",
+      "name": "Bannerwing Survivor",
+      "category": "rare",
+      "x": 41.44,
+      "y": 35.73,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-256830"
+      ],
+      "npcId": "256830",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-256830-2",
+      "name": "Bannerwing Survivor",
+      "category": "rare",
+      "x": 72.38,
+      "y": 49.98,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-256830"
+      ],
+      "npcId": "256830",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-256830-3",
+      "name": "Bannerwing Survivor",
+      "category": "rare",
+      "x": 40.14,
+      "y": 43.64,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-256830"
+      ],
+      "npcId": "256830",
+      "note": "Rare elite, level 60. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-255183-1",
+      "name": "Jezerelle the Swaying",
+      "category": "rare",
+      "x": 48.02,
+      "y": 31.26,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-255183"
+      ],
+      "npcId": "255183",
+      "note": "Rare elite, level 61. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-260823-1",
+      "name": "Overseer Myoleth",
+      "category": "rare",
+      "x": 51.38,
+      "y": 72.57,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-260823"
+      ],
+      "npcId": "260823",
+      "note": "Rare, level 58. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "rare-263935-1",
+      "name": "Old Rusthowl",
+      "category": "rare",
+      "x": 54.26,
+      "y": 67.77,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces",
+        "wowhead-npc-263935"
+      ],
+      "npcId": "263935",
+      "note": "Rare elite, level 57–58. Representative player-recorded location near Wowhead’s Forever map points."
+    },
+    {
+      "id": "material-562377-1",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 61.54,
+      "y": 83.43,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-562377-2",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 72.1,
+      "y": 81.99,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-562377-3",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 51.58,
+      "y": 88.5,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-562377-4",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 57.19,
+      "y": 90.42,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-562377-5",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 66.12,
+      "y": 78.41,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-562377-6",
+      "name": "Untainted Soil",
+      "category": "quest-material",
+      "x": 56.26,
+      "y": 82.18,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "562377",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "91754"
+      ]
+    },
+    {
+      "id": "material-577746-1",
+      "name": "Hyjal Owl Nest",
+      "category": "quest-material",
+      "x": 32.84,
+      "y": 81.12,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "577746",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95027"
+      ]
+    },
+    {
+      "id": "material-577746-2",
+      "name": "Hyjal Owl Nest",
+      "category": "quest-material",
+      "x": 21.91,
+      "y": 72.96,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "577746",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95027"
+      ]
+    },
+    {
+      "id": "material-577746-3",
+      "name": "Hyjal Owl Nest",
+      "category": "quest-material",
+      "x": 33.24,
+      "y": 70.51,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "577746",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95027"
+      ]
+    },
+    {
+      "id": "material-617262-1",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 29.03,
+      "y": 74.31,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617262-2",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 14.53,
+      "y": 46.12,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617262-3",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 18.14,
+      "y": 65.44,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617262-4",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 38.17,
+      "y": 68.39,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617262-5",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 36.55,
+      "y": 80.03,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617262-6",
+      "name": "Moonveil Moss",
+      "category": "quest-material",
+      "x": 13.46,
+      "y": 57.16,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617262",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93825"
+      ]
+    },
+    {
+      "id": "material-617265-1",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 29.51,
+      "y": 74.86,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617265-2",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 12.14,
+      "y": 47.91,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617265-3",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 19.36,
+      "y": 64.51,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617265-4",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 40.08,
+      "y": 65.68,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617265-5",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 35.61,
+      "y": 83.13,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617265-6",
+      "name": "Bear Berries",
+      "category": "quest-material",
+      "x": 23.53,
+      "y": 78.85,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617265",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93831"
+      ]
+    },
+    {
+      "id": "material-617435-1",
+      "name": "Thorn Bush",
+      "category": "quest-material",
+      "x": 74.47,
+      "y": 39.79,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617435",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93407"
+      ]
+    },
+    {
+      "id": "material-617435-2",
+      "name": "Thorn Bush",
+      "category": "quest-material",
+      "x": 79.49,
+      "y": 36.36,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "617435",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93407"
+      ]
+    },
+    {
+      "id": "material-626685-1",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 69.86,
+      "y": 72.25,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-626685-2",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 57.05,
+      "y": 74.9,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-626685-3",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 67.43,
+      "y": 82.33,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-626685-4",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 74.5,
+      "y": 78.46,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-626685-5",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 63.95,
+      "y": 70.33,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-626685-6",
+      "name": "Scarlet Dart Tuber",
+      "category": "quest-material",
+      "x": 59.21,
+      "y": 82.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "626685",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "93759"
+      ]
+    },
+    {
+      "id": "material-637622-1",
+      "name": "Crystallized Fel-Slime",
+      "category": "quest-material",
+      "x": 44.66,
+      "y": 81.9,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "637622",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95319"
+      ]
+    },
+    {
+      "id": "material-637622-2",
+      "name": "Crystallized Fel-Slime",
+      "category": "quest-material",
+      "x": 42.55,
+      "y": 72.67,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "637622",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95319"
+      ]
+    },
+    {
+      "id": "material-637622-3",
+      "name": "Crystallized Fel-Slime",
+      "category": "quest-material",
+      "x": 47.72,
+      "y": 75.46,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "637622",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95319"
+      ]
+    },
+    {
+      "id": "material-644820-1",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 75.38,
+      "y": 75.73,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-644820-2",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 58.8,
+      "y": 75.28,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-644820-3",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 85.13,
+      "y": 69.68,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-644820-4",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 67.17,
+      "y": 85.04,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-644820-5",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 66.84,
+      "y": 71.04,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-644820-6",
+      "name": "Hyjal Owl Egg",
+      "category": "quest-material",
+      "x": 79.02,
+      "y": 68.59,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "644820",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95569"
+      ]
+    },
+    {
+      "id": "material-650902-1",
+      "name": "Tarnished Highfeather Bangle",
+      "category": "quest-material",
+      "x": 47.73,
+      "y": 59.37,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "650902",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96252"
+      ]
+    },
+    {
+      "id": "material-650902-2",
+      "name": "Tarnished Highfeather Bangle",
+      "category": "quest-material",
+      "x": 52.96,
+      "y": 60.51,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "650902",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96252"
+      ]
+    },
+    {
+      "id": "material-650902-3",
+      "name": "Tarnished Highfeather Bangle",
+      "category": "quest-material",
+      "x": 44.86,
+      "y": 55.19,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "650902",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96252"
+      ]
+    },
+    {
+      "id": "material-651048-1",
+      "name": "Prickly Pinecone",
+      "category": "quest-material",
+      "x": 48.17,
+      "y": 87.96,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "651048",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96262"
+      ]
+    },
+    {
+      "id": "material-651048-2",
+      "name": "Prickly Pinecone",
+      "category": "quest-material",
+      "x": 39.95,
+      "y": 83.18,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "651048",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96262"
+      ]
+    },
+    {
+      "id": "material-651048-3",
+      "name": "Prickly Pinecone",
+      "category": "quest-material",
+      "x": 50.01,
+      "y": 81.57,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "651048",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96262"
+      ]
+    },
+    {
+      "id": "material-651048-4",
+      "name": "Prickly Pinecone",
+      "category": "quest-material",
+      "x": 42.76,
+      "y": 87.83,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "651048",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96262"
+      ]
+    },
+    {
+      "id": "material-656518-1",
+      "name": "Sun-Bleached Bonepile",
+      "category": "quest-material",
+      "x": 24.33,
+      "y": 52.27,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656518",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96957"
+      ]
+    },
+    {
+      "id": "material-656518-2",
+      "name": "Sun-Bleached Bonepile",
+      "category": "quest-material",
+      "x": 22.76,
+      "y": 46.52,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656518",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96957"
+      ]
+    },
+    {
+      "id": "material-656604-1",
+      "name": "Abandoned Supplies",
+      "category": "quest-material",
+      "x": 53.78,
+      "y": 33.96,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656604",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96971"
+      ]
+    },
+    {
+      "id": "material-656604-2",
+      "name": "Abandoned Supplies",
+      "category": "quest-material",
+      "x": 56.78,
+      "y": 44.06,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656604",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96971"
+      ]
+    },
+    {
+      "id": "material-656604-3",
+      "name": "Abandoned Supplies",
+      "category": "quest-material",
+      "x": 58.69,
+      "y": 34.93,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656604",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96971"
+      ]
+    },
+    {
+      "id": "material-656604-4",
+      "name": "Abandoned Supplies",
+      "category": "quest-material",
+      "x": 49.52,
+      "y": 36.97,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656604",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96971"
+      ]
+    },
+    {
+      "id": "material-656809-1",
+      "name": "Pile of Nails",
+      "category": "quest-material",
+      "x": 33.85,
+      "y": 48.17,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656809",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96992"
+      ]
+    },
+    {
+      "id": "material-656812-1",
+      "name": "Bracket",
+      "category": "quest-material",
+      "x": 33.3,
+      "y": 42.28,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656812",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96992"
+      ]
+    },
+    {
+      "id": "material-656812-2",
+      "name": "Bracket",
+      "category": "quest-material",
+      "x": 33.78,
+      "y": 48.39,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "656812",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "96992"
+      ]
+    },
+    {
+      "id": "material-642129-1",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 77.31,
+      "y": 72.42,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642129",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642129-2",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 66.41,
+      "y": 71.33,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642129",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642129-3",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 73.55,
+      "y": 80.46,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642129",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642130-1",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 82.07,
+      "y": 70.17,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642130",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642130-2",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 86.12,
+      "y": 71.28,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642130",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642131-1",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 76.97,
+      "y": 74.05,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642131",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642131-2",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 72.25,
+      "y": 80.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642131",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    },
+    {
+      "id": "material-642131-3",
+      "name": "Untainted Flower",
+      "category": "quest-material",
+      "x": 78.98,
+      "y": 68.76,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces",
+        "quests"
+      ],
+      "objectId": "642131",
+      "note": "Representative player-recorded gathering site.",
+      "questIds": [
+        "95568"
+      ]
+    }
+  ],
+  "sources": {
+    "quests": {
+      "name": "Tracker quest coverage and locations",
+      "url": "https://ttdow.github.io/wow-forever-quest-tracker/research/mount-hyjal/README.md"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC observations",
+      "url": "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object observations",
+      "url": "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "client-flight": {
+      "name": "Forever client TaxiNodes via ForeverDB",
+      "url": "https://foreverdb.net/data/maps/layer-flight.json"
+    },
+    "client-bounds": {
+      "name": "Forever client map bounds via ForeverDB",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "addon": {
+      "name": "All The Things Mount Hyjal records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/zones/kalimdor/mount%20hyjal.lua"
+    },
+    "bof": {
+      "name": "Bind on Forever Mount Hyjal zone guide",
+      "url": "https://bindonforever.com/zones/mount-hyjal"
+    },
+    "access": {
+      "name": "Darkwhisper Gorge access guide",
+      "url": "https://www.wofwforever.com/en/guides/wow-forever-mount-hyjal-access/"
+    },
+    "wowhead-object-613848": {
+      "name": "Wowhead Forever: Battle Cache",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/613848"
+    },
+    "wowhead-object-654150": {
+      "name": "Wowhead Forever: Broken Fishing Basket",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/654150"
+    },
+    "wowhead-npc-248709": {
+      "name": "Wowhead Forever: Sunderbark",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/248709"
+    },
+    "wowhead-npc-249051": {
+      "name": "Wowhead Forever: Celastrus the Bitter",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249051"
+    },
+    "wowhead-npc-259875": {
+      "name": "Wowhead Forever: Chieftain Deeproar",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/259875"
+    },
+    "wowhead-npc-260148": {
+      "name": "Wowhead Forever: Scourge Reanimator",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260148"
+    },
+    "wowhead-npc-260440": {
+      "name": "Wowhead Forever: Brashann Grimdark",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260440"
+    },
+    "wowhead-npc-260443": {
+      "name": "Wowhead Forever: Dazka Shadowsleep",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260443"
+    },
+    "wowhead-npc-260444": {
+      "name": "Wowhead Forever: Tyaeha Darkoath",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260444"
+    },
+    "wowhead-npc-260818": {
+      "name": "Wowhead Forever: Frezzlie Popwhiz",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260818"
+    },
+    "wowhead-npc-260826": {
+      "name": "Wowhead Forever: Zarrat Wormwing",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260826"
+    },
+    "wowhead-npc-263394": {
+      "name": "Wowhead Forever: Bethra'zel",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/263394"
+    },
+    "wowhead-npc-252457": {
+      "name": "Wowhead Forever: Mazzogore",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/252457"
+    },
+    "wowhead-npc-264508": {
+      "name": "Wowhead Forever: Blackthorne Courier",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/264508"
+    },
+    "wowhead-npc-264867": {
+      "name": "Wowhead Forever: Ghansurok",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/264867"
+    },
+    "wowhead-npc-251488": {
+      "name": "Wowhead Forever: Ghansurok",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/251488"
+    },
+    "wowhead-npc-267182": {
+      "name": "Wowhead Forever: Ve'han Talongrasp",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/267182"
+    },
+    "wowhead-npc-267439": {
+      "name": "Wowhead Forever: Doomguard Xarkul",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/267439"
+    },
+    "wowhead-npc-41861": {
+      "name": "Wowhead Forever: Fayran Elthas",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/41861"
+    },
+    "wowhead-npc-260626": {
+      "name": "Wowhead Forever: Bluebell",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260626"
+    },
+    "wowhead-npc-249226": {
+      "name": "Wowhead Forever: Death Wailer",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249226"
+    },
+    "wowhead-npc-249238": {
+      "name": "Wowhead Forever: Legion Hulk",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/249238"
+    },
+    "wowhead-npc-256830": {
+      "name": "Wowhead Forever: Bannerwing Survivor",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/256830"
+    },
+    "wowhead-npc-255183": {
+      "name": "Wowhead Forever: Jezerelle the Swaying",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/255183"
+    },
+    "wowhead-npc-260823": {
+      "name": "Wowhead Forever: Overseer Myoleth",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/260823"
+    },
+    "wowhead-npc-263935": {
+      "name": "Wowhead Forever: Old Rusthowl",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/263935"
+    }
+  }
+}
