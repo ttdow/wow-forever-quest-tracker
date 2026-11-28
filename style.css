@@ -168,48 +168,48 @@ tr.completed { background: #1b261e; }
 .cooking-name > a { font-weight: 550; }.cooking-detail { display: block; margin-top: 3px; color: #a3b3a5; font-size: 11px; line-height: 1.5; }
 .cooking-ingredients ul { list-style: none; padding: 0; margin: 0; }.cooking-ingredients li + li { margin-top: 4px; }
 #cooking-skill { width: 155px; padding: 8px 10px; }
-.leatherworking-note { margin: 0; padding: 12px 20px; color: #a3b3a5; border-bottom: 1px solid #344237; line-height: 1.5; }
-.leatherworking-save-error { margin: 0; }
-#leatherworking-panel .filters { flex-wrap: wrap; }
-#leatherworking-skill { width: 175px; padding: 8px 10px; }
-.leatherworking-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; flex-basis: 100%; }
-.leatherworking-range label { display: inline-flex; align-items: center; gap: 8px; color: #a3b3a5; }
-.leatherworking-range input { width: 80px; padding: 8px 10px; }
-.leatherworking-range p { margin: 0; color: #ffb6a7; }
-.col-leatherworking-name { width: 22%; }
-.col-leatherworking-ingredients { width: 25%; }
-.col-leatherworking-skill { width: 215px; }
-.leatherworking-table { min-width: 0; font-size: 14px; }
-.leatherworking-table td { padding: 14px 12px; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
-.leatherworking-table a { color: #dce6dd; text-decoration: underline; text-decoration-color: #627a68; text-underline-offset: 3px; }
-.leatherworking-table a:hover { color: #adddb9; }
-.leatherworking-recipe { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 8px; }
-.leatherworking-known { display: grid; width: 24px; height: 24px; place-items: center; cursor: pointer; }
-.leatherworking-known input { margin: 0; }
-.leatherworking-recipe-name { font-weight: 650; }
-.leatherworking-detail { display: block; margin-top: 3px; color: #a3b3a5; font-size: 12px; line-height: 1.5; }
-.leatherworking-table a.leatherworking-detail { width: fit-content; color: #bdcbbf; }
-.leatherworking-table ul { margin: 0; padding: 0; list-style: none; }
-.leatherworking-table li + li { margin-top: 3px; }
-.leatherworking-pattern + .leatherworking-pattern { margin-top: 8px; }
-.leatherworking-table details { margin-top: 5px; }
-.leatherworking-table summary { color: #adddb9; cursor: pointer; }
-.leatherworking-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; text-align: center; }
-.leatherworking-colors div { padding: 3px 0; border: 1px solid #405046; border-radius: 4px; }
-.leatherworking-colors dt { font-size: 11px; }
-.leatherworking-colors dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
-.leatherworking-orange { color: #ffb47c; }
-.leatherworking-yellow { color: #f2d679; }
-.leatherworking-green { color: #a8dca5; }
-.leatherworking-grey { color: #b5bfba; }
+.recipe-note { margin: 0; padding: 12px 20px; color: #a3b3a5; border-bottom: 1px solid #344237; line-height: 1.5; }
+.recipe-save-error { margin: 0; }
+.recipe-filters { flex-wrap: wrap; }
+.recipe-skill-filter { width: 175px; padding: 8px 10px; }
+.recipe-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; flex-basis: 100%; }
+.recipe-range label { display: inline-flex; align-items: center; gap: 8px; color: #a3b3a5; }
+.recipe-range input { width: 80px; padding: 8px 10px; }
+.recipe-range p { margin: 0; color: #ffb6a7; }
+.col-recipe-name { width: 22%; }
+.col-recipe-ingredients { width: 25%; }
+.col-recipe-skill { width: 215px; }
+.recipe-table { min-width: 0; font-size: 14px; }
+.recipe-table td { padding: 14px 12px; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+.recipe-table a { color: #dce6dd; text-decoration: underline; text-decoration-color: #627a68; text-underline-offset: 3px; }
+.recipe-table a:hover { color: #adddb9; }
+.recipe-heading { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 8px; }
+.recipe-known { display: grid; width: 24px; height: 24px; place-items: center; cursor: pointer; }
+.recipe-known input { margin: 0; }
+.recipe-link { font-weight: 650; }
+.recipe-detail { display: block; margin-top: 3px; color: #a3b3a5; font-size: 12px; line-height: 1.5; }
+.recipe-table a.recipe-detail { width: fit-content; color: #bdcbbf; }
+.recipe-table ul { margin: 0; padding: 0; list-style: none; }
+.recipe-table li + li { margin-top: 3px; }
+.recipe-pattern + .recipe-pattern { margin-top: 8px; }
+.recipe-table details { margin-top: 5px; }
+.recipe-table summary { color: #adddb9; cursor: pointer; }
+.recipe-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; text-align: center; }
+.recipe-colors div { padding: 3px 0; border: 1px solid #405046; border-radius: 4px; }
+.recipe-colors dt { font-size: 11px; }
+.recipe-colors dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.recipe-orange { color: #ffb47c; }
+.recipe-yellow { color: #f2d679; }
+.recipe-green { color: #a8dca5; }
+.recipe-grey { color: #b5bfba; }
 @media (max-width: 1100px) and (min-width: 701px) {
-  table.leatherworking-table { min-width: 0; }
+  table.recipe-table { min-width: 0; }
 }
 @media (max-width: 700px) {
-  .leatherworking-note { padding: 12px 16px; }
-  .leatherworking-table tr { padding: 14px 16px; gap: 10px 16px; }
-  .leatherworking-table td { grid-column: 1 / -1; padding: 0; }
-  .leatherworking-colors { max-width: 250px; }
+  .recipe-note { padding: 12px 16px; }
+  .recipe-table tr { padding: 14px 16px; gap: 10px 16px; }
+  .recipe-table td { grid-column: 1 / -1; padding: 0; }
+  .recipe-colors { max-width: 250px; }
 }
 .error { background: #39221f; color: #ffb6a7; padding: 13px 20px; font-size: 13px; }
 [hidden] { display: none !important; }

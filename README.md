@@ -14,6 +14,7 @@ Open [the GitHub Pages website](https://ttdow.github.io/wow-forever-quest-tracke
 - Open **Rogue simulator** to compare dual-wield weapons and Sinister Strike ranks. Set the weapon type, damage, and swing speed for each hand to model Hack and Slash. Adjust sheet stats, target armour, attack position, and fight length to test different fights. [Model assumptions and sources](rogue-model/research.md)
 - Choose **Professions → Fishing** for a searchable table of fish, catch locations, water/catch types, minimum Fishing, and no-fail Fishing. Fish with recorded recipes link to Cooking.
 - Choose **Professions → Cooking** for 39 fish/shellfish recipe records with Cooking requirements, ingredient quantities, food effects, and learning references. Search or filter by your Cooking skill; ingredients with Fishing records link back to their catch locations. Unverified recipe availability is labeled.
+- Choose **Professions → First Aid** for 32 WoW Forever recipe records, including bandages, healing potions, cures, and camping crafts. Search recipes, ingredients, and sources, filter by skill or acquisition method, and check off the recipes you know. Progress saves in this browser. [First Aid data notes](research/first-aid/README.md)
 - Choose **Professions → Leatherworking** for 592 WoW Forever recipe records. Check recipes you know and filter by known or needed. Progress saves in this browser. Each row lists crafted item binding, ingredient quantities, skill color thresholds, and available acquisition details. Set a minimum learn skill and maximum grey skill to show recipes whose full skill range fits. [Leatherworking data notes](research/leatherworking/README.md)
 - Filter completed / not completed quests, or sort by level, name, or area.
 - In dungeon lists, switch between **Quests** and **Drops**. Each boss with recorded equipment has a card with an expandable loot table. Drops have item names, required levels, base stats/effects, and source evidence, with search, source filtering, and an optional Rogue filter.
@@ -29,7 +30,7 @@ Progress saves automatically in this browser's local storage. It survives closin
 
 Use a separate repository for this tracker; existing Pages websites are unaffected.
 
-1. Upload `index.html`, `style.css`, `app.js`, `progress.js`, `drops.js`, `map.js`, `cooking.js`, `leatherworking.js`, `professions.js`, `.nojekyll`, and the `data/`, `assets/`, `vendor/`, `research/`, and `rogue-model/` folders to the repository root.
+1. Upload `index.html`, `style.css`, `app.js`, `progress.js`, `drops.js`, `map.js`, `cooking.js`, `recipe-guide.js`, `professions.js`, `.nojekyll`, and the `data/`, `assets/`, `vendor/`, `research/`, and `rogue-model/` folders to the repository root.
 2. In **Settings → Pages**, choose **Deploy from a branch**.
 3. Select **main** and **/ (root)**, then save.
 4. Open the website URL shown by GitHub Pages after deployment completes.

@@ -178,26 +178,30 @@ function hideFishing() {
   state.active = false; ++state.version; panel.hidden = true;
 }
 
+const guides = new Map([
+  ['Fishing', { show: () => show('Fishing'), hide: hideFishing }],
+  ['Cooking', globalThis.CookingGuide],
+  ['Leatherworking', globalThis.LeatherworkingGuide],
+  ['First Aid', globalThis.FirstAidGuide],
+]);
+
 globalThis.ProfessionGuide = Object.freeze({
-  hasProfession: profession => ['Fishing', 'Cooking', 'Leatherworking'].includes(profession),
+  hasProfession: profession => guides.has(profession),
   show: profession => {
-    if (profession !== 'Fishing') hideFishing();
-    if (profession !== 'Cooking') globalThis.CookingGuide.hide();
-    if (profession !== 'Leatherworking') globalThis.LeatherworkingGuide.hide();
-    if (profession === 'Fishing') show('Fishing');
-    if (profession === 'Cooking') globalThis.CookingGuide.show();
-    if (profession === 'Leatherworking') globalThis.LeatherworkingGuide.show();
+    for (const [name, guide] of guides) {
+      if (name !== profession) guide.hide();
+    }
+    guides.get(profession)?.show();
   },
   hide: () => {
-    hideFishing();
-    globalThis.CookingGuide.hide();
-    globalThis.LeatherworkingGuide.hide();
+    for (const guide of guides.values()) guide.hide();
   },
   prepareFishingLinks: load,
   hasFishingItem: itemId => Boolean(state.data?.fish.some(fish => fish.itemId === itemId)),
   filterItem: (profession, itemId) => {
-    if (profession === 'Leatherworking' || !/^\d+$/.test(itemId || '')) return;
+    if (!/^\d+$/.test(itemId || '')) return;
     if (profession === 'Cooking') return globalThis.CookingGuide.filterItem(itemId);
+    if (profession !== 'Fishing') return;
     state.itemId = itemId; state.view = 'fish';
     $('#fishing-search').value = state.data?.fish.find(fish => fish.itemId === itemId)?.name || itemId;
   },

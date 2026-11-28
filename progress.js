@@ -23,4 +23,5 @@
 
   globalThis.QuestProgress = progressStore(`wow-forever:completed:v1:${directory}`);
   globalThis.LeatherworkingProgress = progressStore(`wow-forever:known-leatherworking:v1:${directory}`);
+  globalThis.FirstAidProgress = progressStore(`wow-forever:known-first-aid:v1:${directory}`);
 })();

@@ -1,0 +1,352 @@
+{
+  "profession": "First Aid",
+  "clientBuild": "1.60.1.71139",
+  "recipes": [
+    {
+      "spellId": 3275,
+      "itemId": 1251,
+      "name": "Linen Bandage",
+      "yield": 1,
+      "skill": {"learn": 1, "orange": 1, "yellow": 30, "green": 45, "grey": 60},
+      "ingredients": [{"itemId": 2589, "name": "Linen Cloth", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "automatic"}]
+    },
+    {
+      "spellId": 1244431,
+      "itemId": 118,
+      "name": "Minor Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 1, "orange": 1, "yellow": 55, "green": 75, "grey": 95},
+      "ingredients": [{"itemId": 3371, "name": "Empty Vial", "quantity": 1}, {"itemId": 2678, "name": "Mild Spices", "quantity": 1}, {"itemId": 2447, "name": "Peacebloom", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1230117,
+      "itemId": 279968,
+      "name": "First Aid Kit",
+      "yield": 1,
+      "skill": {"learn": 20, "orange": null, "yellow": 20, "green": 20, "grey": 20},
+      "ingredients": [{"itemId": 1251, "name": "Linen Bandage", "quantity": 3}, {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}],
+      "patterns": [],
+      "sources": [
+        {"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"},
+        {"type": "quest", "name": "Camping 101: First Aid", "path": "https://www.wowhead.com/forever/spell=1230117/first-aid-kit#reward-from-q"}
+      ]
+    },
+    {
+      "spellId": 3276,
+      "itemId": 2581,
+      "name": "Heavy Linen Bandage",
+      "yield": 1,
+      "skill": {"learn": 40, "orange": 40, "yellow": 50, "green": 75, "grey": 100},
+      "ingredients": [{"itemId": 2589, "name": "Linen Cloth", "quantity": 2}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1244432,
+      "itemId": 858,
+      "name": "Lesser Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 55, "orange": 55, "yellow": 85, "green": 105, "grey": 125},
+      "ingredients": [{"itemId": 3371, "name": "Empty Vial", "quantity": 1}, {"itemId": 2678, "name": "Mild Spices", "quantity": 2}, {"itemId": 2450, "name": "Briarthorn", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 7934,
+      "itemId": 6452,
+      "name": "Anti-Venom",
+      "yield": 3,
+      "skill": {"learn": 80, "orange": null, "yellow": 80, "green": 115, "grey": 150},
+      "ingredients": [{"itemId": 1475, "name": "Small Venom Sac", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 3277,
+      "itemId": 3530,
+      "name": "Wool Bandage",
+      "yield": 1,
+      "skill": {"learn": 80, "orange": null, "yellow": 80, "green": 115, "grey": 150},
+      "ingredients": [{"itemId": 2592, "name": "Wool Cloth", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1259342,
+      "itemId": 255716,
+      "name": "Simple Poultice",
+      "yield": 3,
+      "skill": {"learn": 90, "orange": null, "yellow": 90, "green": 125, "grey": 160},
+      "ingredients": [{"itemId": 3174, "name": "Spider Ichor", "quantity": 1}, {"itemId": 2678, "name": "Mild Spices", "quantity": 1}, {"itemId": 2723, "name": "Bottle of Dalaran Noir", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1244433,
+      "itemId": 929,
+      "name": "Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 110, "orange": 110, "yellow": 135, "green": 155, "grey": 175},
+      "ingredients": [{"itemId": 3372, "name": "Leaded Vial", "quantity": 1}, {"itemId": 2692, "name": "Hot Spices", "quantity": 1}, {"itemId": 2453, "name": "Bruiseweed", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 3278,
+      "itemId": 3531,
+      "name": "Heavy Wool Bandage",
+      "yield": 1,
+      "skill": {"learn": 115, "orange": null, "yellow": 115, "green": 150, "grey": 185},
+      "ingredients": [{"itemId": 2592, "name": "Wool Cloth", "quantity": 2}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1259347,
+      "itemId": 255720,
+      "name": "Woolen Tourniquet",
+      "yield": 1,
+      "skill": {"learn": 120, "orange": null, "yellow": 120, "green": 155, "grey": 190},
+      "ingredients": [{"itemId": 2592, "name": "Wool Cloth", "quantity": 2}, {"itemId": 2321, "name": "Fine Thread", "quantity": 2}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 7935,
+      "itemId": 6453,
+      "name": "Strong Anti-Venom",
+      "yield": 3,
+      "skill": {"learn": 130, "orange": null, "yellow": 130, "green": 165, "grey": 200},
+      "ingredients": [{"itemId": 1288, "name": "Large Venom Sac", "quantity": 1}],
+      "patterns": [{"itemId": 6454, "name": "Manual: Strong Anti-Venom"}],
+      "sources": [{"type": "drop", "name": "World drop"}]
+    },
+    {
+      "spellId": 1259343,
+      "itemId": 255717,
+      "name": "Clever Poultice",
+      "yield": 3,
+      "skill": {"learn": 140, "orange": 140, "yellow": 160, "green": 190, "grey": 220},
+      "ingredients": [{"itemId": 1468, "name": "Murloc Fin", "quantity": 1}, {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}, {"itemId": 2686, "name": "Thunder Ale", "quantity": 1}],
+      "patterns": [{"itemId": 255724, "name": "Manual: Clever Poultice"}],
+      "sources": [{"type": "drop", "name": "Defias Enchanter", "location": "Duskwood", "path": "https://www.wowhead.com/forever/npc=910"}]
+    },
+    {
+      "spellId": 1262996,
+      "itemId": 279940,
+      "name": "Toxin Study",
+      "yield": 1,
+      "skill": {"learn": 140, "orange": null, "yellow": 140, "green": 142, "grey": 145},
+      "ingredients": [{"itemId": 6452, "name": "Anti-Venom", "quantity": 1}, {"itemId": 8544, "name": "Mageweave Bandage", "quantity": 2}, {"itemId": 4470, "name": "Simple Wood", "quantity": 2}],
+      "patterns": [{"itemId": 273105, "name": "Blueprint: Toxin Study"}],
+      "sources": [{"type": "drop", "name": "Commander Springvale", "location": "Shadowfang Keep", "path": "https://www.wowhead.com/forever/npc=4278"}]
+    },
+    {
+      "spellId": 7928,
+      "itemId": 6450,
+      "name": "Silk Bandage",
+      "yield": 1,
+      "skill": {"learn": 150, "orange": null, "yellow": 150, "green": 180, "grey": 210},
+      "ingredients": [{"itemId": 4306, "name": "Silk Cloth", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "First Aid trainer", "path": "profession/first-aid#trainers"}]
+    },
+    {
+      "spellId": 1244434,
+      "itemId": 1710,
+      "name": "Greater Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 155, "orange": 155, "yellow": 175, "green": 195, "grey": 215},
+      "ingredients": [{"itemId": 3372, "name": "Leaded Vial", "quantity": 1}, {"itemId": 2692, "name": "Hot Spices", "quantity": 3}, {"itemId": 3357, "name": "Liferoot", "quantity": 1}],
+      "patterns": [{"itemId": 255723, "name": "Manual: Greater Healing Potion"}],
+      "sources": [{"type": "drop", "name": "Syndicate Mercenary", "location": "Arathi Highlands", "path": "https://www.wowhead.com/forever/npc=2589"}]
+    },
+    {
+      "spellId": 7929,
+      "itemId": 6451,
+      "name": "Heavy Silk Bandage",
+      "yield": 1,
+      "skill": {"learn": 180, "orange": null, "yellow": 180, "green": 210, "grey": 240},
+      "ingredients": [{"itemId": 4306, "name": "Silk Cloth", "quantity": 2}],
+      "patterns": [{"itemId": 16112, "name": "Manual: Heavy Silk Bandage"}],
+      "sources": [
+        {"type": "vendor", "name": "Deneb Walker", "location": "Stromgarde Keep, Arathi Highlands · Alliance", "path": "https://www.wowhead.com/forever/npc=2805"},
+        {"type": "vendor", "name": "Balai Lok'Wein", "location": "Brackenwall Village, Dustwallow Marsh · Horde", "path": "https://www.wowhead.com/forever/npc=13476"}
+      ]
+    },
+    {
+      "spellId": 1259348,
+      "itemId": 255721,
+      "name": "Leather Tourniquet",
+      "yield": 1,
+      "skill": {"learn": 200, "orange": 200, "yellow": 220, "green": 250, "grey": 280},
+      "ingredients": [{"itemId": 4304, "name": "Thick Leather", "quantity": 2}, {"itemId": 4291, "name": "Silken Thread", "quantity": 2}],
+      "patterns": [{"itemId": 255726, "name": "Manual: Leather Tourniquet"}],
+      "sources": [{"type": "drop", "name": "Shadowforge Tunneler", "location": "Badlands", "path": "https://www.wowhead.com/forever/npc=2739"}]
+    },
+    {
+      "spellId": 10840,
+      "itemId": 8544,
+      "name": "Mageweave Bandage",
+      "yield": 1,
+      "skill": {"learn": 210, "orange": null, "yellow": 210, "green": 240, "grey": 270},
+      "ingredients": [{"itemId": 4338, "name": "Mageweave Cloth", "quantity": 1}],
+      "patterns": [{"itemId": 16113, "name": "Manual: Mageweave Bandage"}],
+      "sources": [
+        {"type": "vendor", "name": "Deneb Walker", "location": "Stromgarde Keep, Arathi Highlands · Alliance", "path": "https://www.wowhead.com/forever/npc=2805"},
+        {"type": "vendor", "name": "Balai Lok'Wein", "location": "Brackenwall Village, Dustwallow Marsh · Horde", "path": "https://www.wowhead.com/forever/npc=13476"}
+      ]
+    },
+    {
+      "spellId": 1259344,
+      "itemId": 255718,
+      "name": "Superior Poultice",
+      "yield": 3,
+      "skill": {"learn": 210, "orange": 210, "yellow": 225, "green": 255, "grey": 285},
+      "ingredients": [{"itemId": 7070, "name": "Elemental Water", "quantity": 1}, {"itemId": 2692, "name": "Hot Spices", "quantity": 1}, {"itemId": 2596, "name": "Skin of Dwarven Stout", "quantity": 1}],
+      "patterns": [{"itemId": 255727, "name": "Manual: Superior Poultice"}],
+      "sources": [{"type": "drop", "name": "Syndicate Sentry", "location": "Alterac Mountains", "path": "https://www.wowhead.com/forever/npc=2243"}]
+    },
+    {
+      "spellId": 1259341,
+      "itemId": 255715,
+      "name": "Potent Anti-Venom",
+      "yield": 3,
+      "skill": {"learn": 215, "orange": 215, "yellow": 230, "green": 260, "grey": 290},
+      "ingredients": [{"itemId": 255645, "name": "Swollen Venom Sac", "quantity": 1}],
+      "patterns": [{"itemId": 255728, "name": "Manual: Potent Anti-Venom"}],
+      "sources": [{"type": "drop", "name": "Lost One Muckdweller", "location": "Swamp of Sorrows", "path": "https://www.wowhead.com/forever/npc=760"}]
+    },
+    {
+      "spellId": 1244435,
+      "itemId": 3928,
+      "name": "Superior Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 215, "orange": 215, "yellow": 230, "green": 250, "grey": 270},
+      "ingredients": [{"itemId": 8925, "name": "Crystal Vial", "quantity": 1}, {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}, {"itemId": 8838, "name": "Sungrass", "quantity": 1}],
+      "patterns": [{"itemId": 255725, "name": "Manual: Superior Healing Potion"}],
+      "sources": [{"type": "drop", "name": "Gordunni Shaman", "location": "Feralas", "path": "https://www.wowhead.com/forever/npc=5236"}]
+    },
+    {
+      "spellId": 10841,
+      "itemId": 8545,
+      "name": "Heavy Mageweave Bandage",
+      "yield": 1,
+      "skill": {"learn": 240, "orange": null, "yellow": 240, "green": 270, "grey": 300},
+      "ingredients": [{"itemId": 4338, "name": "Mageweave Cloth", "quantity": 2}],
+      "patterns": [],
+      "sources": [
+        {"type": "trainer", "name": "Doctor Gustaf VanHowzen", "location": "Theramore Isle, Dustwallow Marsh · Alliance", "path": "https://www.wowhead.com/forever/npc=12939"},
+        {"type": "trainer", "name": "Doctor Gregory Victor", "location": "Hammerfall, Arathi Highlands · Horde", "path": "https://www.wowhead.com/forever/npc=12920"}
+      ]
+    },
+    {
+      "spellId": 18629,
+      "itemId": 14529,
+      "name": "Runecloth Bandage",
+      "yield": 1,
+      "skill": {"learn": 260, "orange": null, "yellow": 260, "green": 290, "grey": 320},
+      "ingredients": [{"itemId": 14047, "name": "Runecloth", "quantity": 1}],
+      "patterns": [],
+      "sources": [
+        {"type": "trainer", "name": "Doctor Gustaf VanHowzen", "location": "Theramore Isle, Dustwallow Marsh · Alliance", "path": "https://www.wowhead.com/forever/npc=12939"},
+        {"type": "trainer", "name": "Doctor Gregory Victor", "location": "Hammerfall, Arathi Highlands · Horde", "path": "https://www.wowhead.com/forever/npc=12920"}
+      ]
+    },
+    {
+      "spellId": 1259349,
+      "itemId": 255722,
+      "name": "Surgical Tourniquet",
+      "yield": 1,
+      "skill": {"learn": 265, "orange": 265, "yellow": 280, "green": 310, "grey": 340},
+      "ingredients": [{"itemId": 8170, "name": "Rugged Leather", "quantity": 2}, {"itemId": 14047, "name": "Runecloth", "quantity": 2}, {"itemId": 8343, "name": "Heavy Silken Thread", "quantity": 2}],
+      "patterns": [{"itemId": 255730, "name": "Manual: Surgical Tourniquet"}],
+      "sources": [{"type": "drop", "name": "Scarlet Trainee", "location": "Scarlet Monastery Armory", "path": "https://www.wowhead.com/forever/npc=6575"}]
+    },
+    {
+      "spellId": 1244436,
+      "itemId": 13446,
+      "name": "Major Healing Potion",
+      "yield": 1,
+      "skill": {"learn": 275, "orange": 275, "yellow": 290, "green": 310, "grey": 330},
+      "ingredients": [{"itemId": 8925, "name": "Crystal Vial", "quantity": 1}, {"itemId": 3713, "name": "Soothing Spices", "quantity": 3}, {"itemId": 13464, "name": "Golden Sansam", "quantity": 1}],
+      "patterns": [{"itemId": 255729, "name": "Manual: Major Healing Potion"}],
+      "sources": [
+        {"type": "vendor", "name": "Pexmit", "location": "Mount Hyjal", "path": "https://www.wowhead.com/forever/npc=266901"},
+        {"type": "quest", "name": "A Rest Without Pain", "location": "Mount Hyjal", "path": "https://www.wowhead.com/forever/quest=96622"}
+      ]
+    },
+    {
+      "spellId": 1259345,
+      "itemId": 255719,
+      "name": "Powerful Poultice",
+      "yield": 3,
+      "skill": {"learn": 280, "orange": 280, "yellow": 295, "green": 325, "grey": 355},
+      "ingredients": [{"itemId": 7080, "name": "Essence of Water", "quantity": 1}, {"itemId": 2692, "name": "Hot Spices", "quantity": 1}, {"itemId": 2594, "name": "Flagon of Dwarven Honeymead", "quantity": 1}],
+      "patterns": [{"itemId": 255731, "name": "Manual: Powerful Poultice"}],
+      "sources": [{"type": "quest", "name": "Transmuted Tincture", "location": "Azshara", "path": "https://www.wowhead.com/forever/quest=86812"}]
+    },
+    {
+      "spellId": 18630,
+      "itemId": 14530,
+      "name": "Heavy Runecloth Bandage",
+      "yield": 1,
+      "skill": {"learn": 290, "orange": null, "yellow": 290, "green": 320, "grey": 350},
+      "ingredients": [{"itemId": 14047, "name": "Runecloth", "quantity": 2}],
+      "patterns": [],
+      "sources": [
+        {"type": "trainer", "name": "Doctor Gustaf VanHowzen", "location": "Theramore Isle, Dustwallow Marsh · Alliance", "path": "https://www.wowhead.com/forever/npc=12939"},
+        {"type": "trainer", "name": "Doctor Gregory Victor", "location": "Hammerfall, Arathi Highlands · Horde", "path": "https://www.wowhead.com/forever/npc=12920"}
+      ]
+    },
+    {
+      "spellId": 470349,
+      "itemId": 232433,
+      "name": "Dense Runecloth Bandage",
+      "yield": 1,
+      "skill": {"learn": 300, "orange": 300, "yellow": 315, "green": 327, "grey": 340},
+      "ingredients": [{"itemId": 14530, "name": "Heavy Runecloth Bandage", "quantity": 2}],
+      "patterns": [{"itemId": 232434, "name": "Manual: Dense Runecloth Bandage"}],
+      "sources": [{"type": "unknown"}]
+    },
+    {
+      "spellId": 1263001,
+      "itemId": 279951,
+      "name": "Plague Doctor's Laboratory",
+      "yield": 1,
+      "skill": {"learn": 300, "orange": null, "yellow": 300, "green": 300, "grey": 300},
+      "ingredients": [{"itemId": 4470, "name": "Simple Wood", "quantity": 2}, {"itemId": 6453, "name": "Strong Anti-Venom", "quantity": 2}, {"itemId": 14530, "name": "Heavy Runecloth Bandage", "quantity": 5}],
+      "patterns": [{"itemId": 273118, "name": "Blueprint: Plague Doctor's Laboratory"}],
+      "sources": [{"type": "drop", "name": "Doctor Theolen Krastinov", "location": "Scholomance", "path": "https://www.wowhead.com/forever/npc=11261"}]
+    },
+    {
+      "spellId": 23787,
+      "itemId": 19440,
+      "name": "Powerful Anti-Venom",
+      "yield": 3,
+      "skill": {"learn": 300, "orange": null, "yellow": 300, "green": 330, "grey": 360},
+      "ingredients": [{"itemId": 19441, "name": "Huge Venom Sac", "quantity": 1}],
+      "patterns": [{"itemId": 19442, "name": "Formula: Powerful Anti-Venom"}],
+      "sources": [
+        {"type": "vendor", "name": "Argent Quartermaster Hasana", "location": "Tirisfal Glades · Horde", "path": "https://www.wowhead.com/forever/npc=10856", "requirements": "Argent Dawn — Honored", "evidence": "classic"},
+        {"type": "vendor", "name": "Argent Quartermaster Lightspark", "location": "Western Plaguelands · Alliance", "path": "https://www.wowhead.com/forever/npc=10857", "requirements": "Argent Dawn — Honored", "evidence": "classic"},
+        {"type": "vendor", "name": "Quartermaster Miranda Breechlock", "location": "Eastern Plaguelands", "path": "https://www.wowhead.com/forever/npc=11536", "requirements": "Argent Dawn — Honored", "evidence": "classic"}
+      ]
+    },
+    {
+      "spellId": 30021,
+      "itemId": 23684,
+      "name": "Crystal Infused Bandage",
+      "yield": 4,
+      "availability": "Live availability unverified",
+      "skill": {"learn": null, "orange": null, "yellow": 300, "green": 330, "grey": 360},
+      "ingredients": [{"itemId": 23567, "name": "Deprecated reagent (23567)", "quantity": 1}, {"itemId": 14047, "name": "Runecloth", "quantity": 10}],
+      "patterns": [],
+      "sources": [{"type": "unknown"}]
+    }
+  ]
+}
