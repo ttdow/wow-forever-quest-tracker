@@ -253,16 +253,18 @@ function createRecipeGuide(profession, slug, progress) {
       ? `Enter a whole skill level from ${skillFilter.min} to ${skillFilter.max}.` : '';
     skillError.textContent = skillMessage;
     skillError.hidden = !skillMessage;
-    const minLearn = rangeMin.valueAsNumber;
-    const maxGrey = rangeMax.valueAsNumber;
+    const minLearn = rangeMin?.valueAsNumber;
+    const maxGrey = rangeMax?.valueAsNumber;
     let rangeMessage = '';
-    if (!rangeMin.validity.valid || !rangeMax.validity.valid) {
+    if ((rangeMin && !rangeMin.validity.valid) || (rangeMax && !rangeMax.validity.valid)) {
       rangeMessage = 'Enter whole skill values of 1 or higher.';
     } else if (minLearn > maxGrey) {
       rangeMessage = 'Maximum grey skill must be at least the minimum learn skill.';
     }
-    rangeError.textContent = rangeMessage;
-    rangeError.hidden = !rangeMessage;
+    if (rangeError) {
+      rangeError.textContent = rangeMessage;
+      rangeError.hidden = !rangeMessage;
+    }
     const source = sourceFilter.value;
     const station = stationFilter?.value;
     const sortAt = colorMode === 'sort' && !skillMessage ? currentSkill : null;
@@ -384,8 +386,8 @@ function createRecipeGuide(profession, slug, progress) {
   collectionFilter.addEventListener('change', render);
   skillFilter.addEventListener('input', render);
   colorFilter.addEventListener('change', render);
-  rangeMin.addEventListener('input', render);
-  rangeMax.addEventListener('input', render);
+  rangeMin?.addEventListener('input', render);
+  rangeMax?.addEventListener('input', render);
   sourceFilter.addEventListener('change', render);
   stationFilter?.addEventListener('change', render);
   $('retry').addEventListener('click', show);
