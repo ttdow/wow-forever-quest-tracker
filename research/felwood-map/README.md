@@ -1,6 +1,11 @@
 # Felwood map
 
-Open **Zones → Felwood → Map** for 78 searchable entries that link all 80 tracked quests. Quest links open the corresponding tracker row. A quest that starts outside Felwood can appear at its local objective or turn-in. Emerald Sanctuary, Timbermaw Hold, and the Shadow Hold equipment room use shared pins for nearby entries. Their popups give each entry’s original coordinates. [Map data](../../data/maps/felwood.json) · [Quest coverage](../felwood/README.md)
+Open **Zones → Felwood → Map** for 80 searchable entries that link all 80 tracked quests. Quest links open the corresponding tracker row. A quest that starts outside Felwood can appear at its local objective or turn-in. Emerald Sanctuary, Timbermaw Hold, Talonbranch Glade, and the Shadow Hold equipment room use shared pins for nearby entries. Their popups give each entry’s original coordinates. [Map data](../../data/maps/felwood.json) · [Quest coverage](../felwood/README.md)
+
+## Vendors
+
+- **Talonbranch Glade** has Malygen for general goods and Recipe: Monster Omelet at **62.2, 25.6**, and Mylini Frostmoon for weapons at **62.4, 25.8**. Classic records list Mylini as a repair vendor. [Malygen](https://bindonforever.com/npc/2803) · [Mylini Frostmoon](https://bindonforever.com/npc/15315)
+- **Timbermaw Hold** has Gorn One Eye for supplies and Furbolg medicine gear at **65.18, 2.68**, and Meilosh for tailoring supplies and reputation recipes at **65.69, 2.81**. Both merchants also appear in the Quest givers layer. [Gorn One Eye](https://bindonforever.com/npc/11555) · [Meilosh](https://bindonforever.com/npc/11557)
 
 ## Plants and quests
 

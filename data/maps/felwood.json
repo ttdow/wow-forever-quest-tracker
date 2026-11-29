@@ -1,6 +1,6 @@
 {
   "zone": "Felwood",
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "map": {
     "image": "./assets/maps/felwood.webp",
     "width": 1002,
@@ -358,7 +358,8 @@
         "classic",
         "givers",
         "quests",
-        "bounds"
+        "bounds",
+        "vendor-11555"
       ],
       "npcId": "11555",
       "spawnGuid": 39065,
@@ -372,7 +373,17 @@
       },
       "approximate": true,
       "displayGroup": "Timbermaw Hold",
-      "note": "Timbermaw Hold shared marker. Source position 65.18, 2.68."
+      "note": "Timbermaw Hold shared marker. Source position 65.18, 2.68. Sells general goods, ammunition, bags, and the Furbolg Medicine Pouch and Totem.",
+      "secondaryLayer": "vendor",
+      "aliases": [
+        "Vendor",
+        "Timbermaw Hold",
+        "General Goods",
+        "Ammo",
+        "Bags",
+        "Furbolg Medicine Pouch",
+        "Furbolg Medicine Totem"
+      ]
     },
     {
       "id": "npc-11557",
@@ -391,7 +402,8 @@
         "classic",
         "givers",
         "quests",
-        "bounds"
+        "bounds",
+        "vendor-11557"
       ],
       "npcId": "11557",
       "spawnGuid": 39349,
@@ -405,7 +417,18 @@
       },
       "approximate": true,
       "displayGroup": "Timbermaw Hold",
-      "note": "Timbermaw Hold shared marker. Source position 65.69, 2.81."
+      "note": "Timbermaw Hold shared marker. Source position 65.69, 2.81. Sells tailoring supplies, Warbear patterns, and Timbermaw reputation recipes. Some stock requires reputation.",
+      "secondaryLayer": "vendor",
+      "aliases": [
+        "Vendor",
+        "Timbermaw Hold",
+        "Tailoring Supplies",
+        "Reputation vendor",
+        "Warbear Patterns",
+        "Enchant Weapon - Agility",
+        "Alchemy",
+        "Enchanting"
+      ]
     },
     {
       "id": "npc-11558",
@@ -1955,6 +1978,66 @@
         "Level 56"
       ],
       "note": "Level 56 rare elite. Classic spawn reference."
+    },
+    {
+      "id": "npc-2803",
+      "name": "Malygen",
+      "category": "vendor",
+      "x": 62.3,
+      "y": 25.7,
+      "npcId": "2803",
+      "sourceCoordinates": {
+        "x": 62.2,
+        "y": 25.6
+      },
+      "displayGroup": "Talonbranch Glade",
+      "verification": "community-reference",
+      "approximate": true,
+      "sources": [
+        "vendor-2803",
+        "felwood-vendors",
+        "vendor-location-2803"
+      ],
+      "aliases": [
+        "Vendor",
+        "Talonbranch Glade",
+        "General Goods",
+        "Recipe: Monster Omelet",
+        "Food",
+        "Drink",
+        "Ammo",
+        "Bags"
+      ],
+      "note": "Talonbranch Glade, Alliance general goods. Sells food, drinks, ammunition, bags, and Recipe: Monster Omelet. Vendor reference 62.20, 25.60."
+    },
+    {
+      "id": "npc-15315",
+      "name": "Mylini Frostmoon",
+      "category": "vendor",
+      "x": 62.3,
+      "y": 25.7,
+      "npcId": "15315",
+      "sourceCoordinates": {
+        "x": 62.4,
+        "y": 25.8
+      },
+      "displayGroup": "Talonbranch Glade",
+      "verification": "community-reference",
+      "approximate": true,
+      "sources": [
+        "vendor-15315",
+        "felwood-vendors",
+        "vendor-location-15315",
+        "classic"
+      ],
+      "aliases": [
+        "Vendor",
+        "Talonbranch Glade",
+        "Weapons",
+        "Repair",
+        "Weapon Merchant"
+      ],
+      "note": "Talonbranch Glade, Alliance weapon merchant. Classic records also list repairs. Vendor reference 62.40, 25.80."
     }
   ],
   "sources": {
@@ -2013,6 +2096,34 @@
     "rescue": {
       "name": "Forever Rescue From Jaedenar objective",
       "url": "https://questing.wiki/wow-forever/quests/5203/"
+    },
+    "felwood-vendors": {
+      "name": "All The Things Felwood vendor records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/zones/kalimdor/felwood.lua#L1381"
+    },
+    "vendor-2803": {
+      "name": "Malygen vendor stock and location",
+      "url": "https://bindonforever.com/npc/2803"
+    },
+    "vendor-location-2803": {
+      "name": "Malygen Forever location tooltip",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/2803"
+    },
+    "vendor-15315": {
+      "name": "Mylini Frostmoon vendor stock and location",
+      "url": "https://bindonforever.com/npc/15315"
+    },
+    "vendor-location-15315": {
+      "name": "Mylini Frostmoon Forever location tooltip",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/15315"
+    },
+    "vendor-11555": {
+      "name": "Gorn One Eye vendor stock and location",
+      "url": "https://bindonforever.com/npc/11555"
+    },
+    "vendor-11557": {
+      "name": "Meilosh vendor stock and location",
+      "url": "https://bindonforever.com/npc/11557"
     }
   }
 }

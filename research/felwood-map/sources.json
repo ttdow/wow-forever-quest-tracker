@@ -59,6 +59,34 @@
     "rescue": {
       "name": "Forever Rescue From Jaedenar objective",
       "url": "https://questing.wiki/wow-forever/quests/5203/"
+    },
+    "felwood-vendors": {
+      "name": "All The Things Felwood vendor records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/zones/kalimdor/felwood.lua#L1381"
+    },
+    "vendor-2803": {
+      "name": "Malygen vendor stock and location",
+      "url": "https://bindonforever.com/npc/2803"
+    },
+    "vendor-location-2803": {
+      "name": "Malygen Forever location tooltip",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/2803"
+    },
+    "vendor-15315": {
+      "name": "Mylini Frostmoon vendor stock and location",
+      "url": "https://bindonforever.com/npc/15315"
+    },
+    "vendor-location-15315": {
+      "name": "Mylini Frostmoon Forever location tooltip",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/15315"
+    },
+    "vendor-11555": {
+      "name": "Gorn One Eye vendor stock and location",
+      "url": "https://bindonforever.com/npc/11555"
+    },
+    "vendor-11557": {
+      "name": "Meilosh vendor stock and location",
+      "url": "https://bindonforever.com/npc/11557"
     }
   },
   "image": {
@@ -102,5 +130,52 @@
     "zoneRowsInClassicChestLayer": 0,
     "inZoneTreasureChestsInSnapshot": 0,
     "questChestObjectId": 176225
+  },
+  "vendors": {
+    "checked": "2026-11-29",
+    "included": [
+      {
+        "npcId": "2803",
+        "name": "Malygen",
+        "coords": [
+          62.2,
+          25.6
+        ],
+        "faction": "Alliance"
+      },
+      {
+        "npcId": "15315",
+        "name": "Mylini Frostmoon",
+        "coords": [
+          62.4,
+          25.8
+        ],
+        "faction": "Alliance"
+      },
+      {
+        "npcId": "11555",
+        "name": "Gorn One Eye",
+        "coords": [
+          65.183,
+          2.676
+        ],
+        "faction": "Timbermaw Hold"
+      },
+      {
+        "npcId": "11557",
+        "name": "Meilosh",
+        "coords": [
+          65.6937,
+          2.8088
+        ],
+        "faction": "Timbermaw Hold"
+      }
+    ],
+    "excluded": {
+      "2806": "Horde-only",
+      "10379": "Horde-only",
+      "14522": "Warlock-only stock"
+    },
+    "note": "Talonbranch vendors use current Forever tooltip coordinates. The Timbermaw vendors retain the Classic coordinates corroborated by the current vendor records."
   }
 }

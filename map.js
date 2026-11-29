@@ -9,6 +9,7 @@ const categories = {
   'footlocker-179493': { label: 'Mossy Footlocker', symbol: '▤', color: '#77d7c0' },
   'footlocker-179497': { label: 'Mossy Footlockers', symbol: '▤', color: '#77d7c0' },
   'quest-giver': { label: 'Quest givers', symbol: '!', color: '#b7efb5' },
+  vendor: { label: 'Vendors', symbol: '¤', color: '#f3ca76' },
   rare: { label: 'Rares', symbol: '◆', color: '#d1afff' },
   'quest-object': { label: 'Quest objects', symbol: '?', color: '#e3e7df' },
   'quest-jewel': { label: 'Quest jewels', symbol: '◈', color: '#91d9dc' },
