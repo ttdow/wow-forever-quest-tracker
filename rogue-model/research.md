@@ -1,6 +1,6 @@
 # Level-29 Combat Rogue model: research and validation plan
 
-Researched November 11, 2026 using Chrome. The browser prototype covers weapon swings and Sinister Strike. Its results are hypothetical until the combat rules are validated against Forever logs.
+Initial research began November 11, 2026. The browser prototype estimates damage under the assumptions below.
 
 ## Browser prototype
 
@@ -32,6 +32,8 @@ The opener starts at full Energy. Sinister Strike fires as soon as the Rogue has
 The first auto-attacks occur after one weapon interval. Attacks exactly at the selected end time count. The tool weights each possible Sinister Strike cast time and Energy state by its probability to calculate expected attempts and DPS. It also rolls the outcomes and schedules casts in 1,000 repeatable fights to show the middle 90% of results. That range describes fight-to-fight variance under the selected assumptions. Individual weapon procs such as Thrash Blade are outside its scope.
 
 Each weapon can use Instant Poison I–VI or no coating. The model assumes a 20% proc chance per eligible landed hit while the coating is active. Auto-attacks use the swinging weapon's coating. Sinister Strike and landed Hack and Slash extra swings use the main-hand coating. The base Nature damage range comes from the Forever tooltip and each proc adds 1% of AP. Poison DPS is estimated before Nature resistance and spell crit and assumes charges last through the fight. The November 28 Sunken Temple log includes partial resists and critical procs. The rank breakdown combines both hands when they use the same rank. [I](https://www.wowhead.com/forever/item=6947/instant-poison) · [II](https://www.wowhead.com/forever/item=6949/instant-poison-ii) · [III](https://www.wowhead.com/forever/item=6950/instant-poison-iii) · [IV](https://www.wowhead.com/forever/item=8926/instant-poison-iv) · [V](https://www.wowhead.com/forever/item=8927/instant-poison-v) · [VI](https://www.wowhead.com/forever/item=8928/instant-poison-vi)
+
+Eviscerate can use ranks I–IX. From zero combo points, each landed Sinister Strike awards a point until the selected threshold of 1–5, then the finisher takes priority. With Flawless Execution, Eviscerate costs 20 Energy. It shares the one-second global cooldown and provisionally keeps combo points and refunds 16 Energy when avoided. A landed finisher spends all points and rolls 40% to return one with 2/3 Ruthlessness. Eviscerate uses the main-hand special attack table, armour mitigation, and provisional weapon proc rules, including the main-hand poison. The exact estimate tracks possible next casts by time, Energy and combo points. Spell rank records for the top ranks are [VIII](https://www.wowhead.com/forever/spell=11300/eviscerate) and [IX](https://www.wowhead.com/forever/spell=31016/eviscerate).
 
 Expandable rows show the sample mean and standard deviation of DPS per fight, including zero contributions in trials without damage from that source. Extra swing damage is counted on the Hack and Slash row. The attack chances use the model’s table per attempt. Mean damage per landed hit accounts for armour, crits, and glancing blows.
 
@@ -89,7 +91,7 @@ The current Rank-4 tooltip lists base ranges:
 
 This is a base mean of `20 + 31 * CP`, before AP, talents, crit and armour. The record says damage increases with AP and includes a server-side script. It does **not** establish the AP coefficient. The prior conversation's `0.03 * AP * CP` is an inherited Classic assumption, not a verified Forever formula.
 
-Similarly, `1.20 * 1.15 = 1.38` for the two damage talents is provisional. The alternative additive combination is `1 + 0.20 + 0.15 = 1.35`. Test or retain both as sensitivity cases before interpreting close talent/rotation rankings.
+The simulator uses `0.03 * AP * CP` and multiplies the base-plus-AP damage by `1.20 * 1.15 = 1.38` for the two damage talents. The alternative additive combination is `1 + 0.20 + 0.15 = 1.35`. Both AP scaling and talent stacking need validation before interpreting close rotation rankings.
 
 ## Analytical checks before simulation
 

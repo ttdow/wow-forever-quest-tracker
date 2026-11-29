@@ -1,6 +1,6 @@
 import {
-  estimateDamage, INSTANT_POISON_RANKS, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS,
-} from "./simulator.js?v=8";
+  estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS,
+} from "./simulator.js?v=9";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -20,7 +20,7 @@ let comparisonBaseline;
 function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
-  for (const field of [fields.strikeRank, fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
+  for (const field of [fields.strikeRank, fields.eviscerateRank, fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
     const options = Array.from(field.options);
     for (const option of options) {
       option.disabled = Number(option.dataset.level ?? 0) > level;
@@ -29,6 +29,7 @@ function syncRanks() {
       field.value = options.findLast((option) => !option.disabled).value;
     }
   }
+  fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
 }
 
 function validateDamageRanges() {
@@ -86,7 +87,7 @@ function dpsMetrics({ meanDps, dpsStandardDeviation }) {
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
   const isPoison = type === "poison";
-  const expansionKey = isPoison ? name : index;
+  const expansionKey = isPoison ? name : type ?? index;
   const row = document.createElement("tr");
   const heading = document.createElement("th");
   heading.scope = "row";
@@ -221,6 +222,8 @@ function render() {
   const settings = {
     level: fields.level.valueAsNumber,
     strikeRank: fields.strikeRank.value,
+    eviscerateRank: fields.eviscerateRank.value,
+    evisceratePoints: Number(fields.evisceratePoints.value),
     attackPower: fields.attackPower.valueAsNumber,
     crit: fields.crit.valueAsNumber,
     hit: fields.hit.valueAsNumber,
@@ -294,6 +297,11 @@ async function loadPreset() {
     option.dataset.level = level;
     fields.strikeRank.add(option);
   }
+  for (const { rank, level } of EVISCERATE_RANKS) {
+    const option = new Option(`${rank} (Lv ${level})`, rank);
+    option.dataset.level = level;
+    fields.eviscerateRank.add(option);
+  }
   for (const field of [fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
     for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
       const option = new Option(`${rank} · ${minDamage}–${maxDamage} (Lv ${level})`, rank);
@@ -306,6 +314,7 @@ async function loadPreset() {
     `The sample weapons and sheet stats come from your saved level ${character.level} build. Replace them with your current gear and stats.`;
   form.addEventListener("input", validateDamageRanges);
   fields.level.addEventListener("input", syncRanks);
+  fields.eviscerateRank.addEventListener("change", syncRanks);
   for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlash, fields.offHandMaceArmour]) {
     field.addEventListener("change", syncHackAndSlash);
   }

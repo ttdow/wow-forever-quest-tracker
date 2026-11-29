@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=5">
-  <script type="module" src="./page.js?v=8"></script>
+  <script type="module" src="./page.js?v=9"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -16,7 +16,7 @@
     <header class="sim-heading">
       <p class="eyebrow">WOW: FOREVER</p>
       <h1>Rogue damage simulator</h1>
-      <p>Compare dual-wield weapons, Sinister Strike ranks, and Instant Poison against a single target of your level.</p>
+      <p>Compare weapons, ability ranks, and Instant Poison against a single target of your level.</p>
     </header>
     <noscript>Enable JavaScript to run the simulator.</noscript>
     <p id="sim-error" role="alert" hidden>Could not load the Rogue preset. Reload the page to try again.</p>
@@ -27,6 +27,16 @@
         <div class="sim-fields">
           <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" value="53" required></label>
           <label>Sinister Strike rank<select name="strikeRank" required></select></label>
+          <label>Eviscerate rank<select name="eviscerateRank"><option value="" selected>None</option></select></label>
+          <label>Combo points to Eviscerate
+            <select name="evisceratePoints" disabled>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+            </select>
+          </label>
           <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
           <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.1" required></label>
           <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.1" required></label>
@@ -158,12 +168,14 @@
     <details class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
       <p>Assumes max weapon skill, 3/3 Aggression, and 2/2 Efficient Strikes. Enter your sheet AP, hit, and expertise, and your crit before the weapon-specific Hack and Slash bonus. The default 0 armour is a reference target.</p>
-      <p>Each fight starts at 100 Energy and regenerates 10 per second. Sinister Strike requires 40 Energy to cast. A miss, dodge, or parry refunds 32 Energy in this model. The one-second global cooldown still applies. First swings occur after one weapon interval.</p>
+      <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 40 Energy, awards one point on a hit, and refunds 32 Energy on a miss, dodge, or parry. First swings occur after one weapon interval.</p>
+      <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Eviscerate costs 20 Energy with Flawless Execution and shares the one-second global cooldown. The model refunds 16 Energy and keeps the combo points on a miss, dodge, or parry. Ruthlessness (2/3) gives a 40% chance to return one point on a successful finisher.</p>
+      <p>Eviscerate uses its rank and combo-point damage with 3/3 Aggression and 3/3 Coup de Grace applied multiplicatively. The 3% AP per combo point and the main-hand attack table and proc rules for Eviscerate are estimates.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Hack and Slash adds 5 percentage points of crit to attacks from daggers and fist weapons. Sinister Strike uses the main hand’s bonus. Landed sword and axe attacks have a 5% chance to grant a main-hand swing in the model. Extra swings use the normal main-hand hit table and leave the regular swing timer in place. Each eligible hit rolls independently, and extra swings do not trigger another extra swing.</p>
       <p>A main-hand mace reduces target armour for both hands and Sinister Strike. Use 15% for the talent tooltip or about 9% to reproduce the measured effect on Saltwater Snapjaws. The switches for an off-hand mace or off-hand sword or axe let you test the unverified cases. Off-hand swings default to 75% damage for 2/2 Dual Wield Specialization.</p>
-      <p>Instant Poison rolls at 20% on landed swings from each coated weapon, including Hack and Slash extra swings. Sinister Strike uses the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
-      <p>Item procs such as Thrash Blade, Poised, Shank, finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
+      <p>Instant Poison rolls at 20% on landed swings from each coated weapon, including Hack and Slash extra swings. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
+      <p>Item procs such as Thrash Blade, Poised, Shank, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
 </body>

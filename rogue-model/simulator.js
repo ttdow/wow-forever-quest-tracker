@@ -9,6 +9,18 @@ export const SINISTER_STRIKE_RANKS = [
   { rank: "VIII", level: 54, bonusDamage: 68 },
 ];
 
+export const EVISCERATE_RANKS = [
+  { rank: "I", level: 1, minDamage: 1, maxDamage: 5, damagePerPoint: 5 },
+  { rank: "II", level: 8, minDamage: 3, maxDamage: 11, damagePerPoint: 11 },
+  { rank: "III", level: 16, minDamage: 6, maxDamage: 20, damagePerPoint: 19 },
+  { rank: "IV", level: 24, minDamage: 10, maxDamage: 30, damagePerPoint: 31 },
+  { rank: "V", level: 32, minDamage: 15, maxDamage: 45, damagePerPoint: 45 },
+  { rank: "VI", level: 40, minDamage: 22, maxDamage: 66, damagePerPoint: 71 },
+  { rank: "VII", level: 48, minDamage: 34, maxDamage: 102, damagePerPoint: 110 },
+  { rank: "VIII", level: 56, minDamage: 48, maxDamage: 144, damagePerPoint: 151 },
+  { rank: "IX", level: 60, minDamage: 54, maxDamage: 162, damagePerPoint: 170 },
+];
+
 export const INSTANT_POISON_RANKS = [
   { rank: "I", level: 20, minDamage: 13, maxDamage: 17 },
   { rank: "II", level: 28, minDamage: 20, maxDamage: 26 },
@@ -28,11 +40,18 @@ const INSTANT_POISON_OUTCOMES = [
 const SINISTER_STRIKE = {
   energyCost: 40,
   avoidedCost: 8,
-  globalCooldown: 1,
-  aggressionMultiplier: 1.15,
 };
+const EVISCERATE = {
+  energyCost: 20,
+  avoidedCost: 4,
+  attackPowerPerPoint: 0.03,
+  coupDeGraceMultiplier: 1.20,
+};
+const AGGRESSION_MULTIPLIER = 1.15;
+const RUTHLESSNESS_CHANCE = 0.40;
 const ENERGY_CAP = 100;
 const ENERGY_PER_SECOND = 10;
+const GLOBAL_COOLDOWN_TICKS = ENERGY_PER_SECOND;
 const TRIALS = 1000;
 const HACK_AND_SLASH_CRIT_BONUS = 5;
 const HACK_AND_SLASH_PROC_CHANCE = 0.05;
@@ -60,36 +79,53 @@ function hackAndSlashEffects({
   };
 }
 
-function nextStrike(energy, avoided) {
-  const remaining = energy - (avoided ? SINISTER_STRIKE.avoidedCost : SINISTER_STRIKE.energyCost);
+function nextCast(energy, { cost, points }, actions) {
+  const remaining = energy - cost;
   // One time step is the time needed to regenerate one Energy.
-  const delay = Math.max(
-    SINISTER_STRIKE.globalCooldown * ENERGY_PER_SECOND,
-    SINISTER_STRIKE.energyCost - remaining
-  );
+  const delay = Math.max(GLOBAL_COOLDOWN_TICKS, actions[points].energyCost - remaining);
   return { delay, energy: Math.min(ENERGY_CAP, remaining + delay) };
 }
 
-function expectedStrikes(end, avoidChance) {
-  // Each state is a possible next cast time and its Energy before the cast.
+function rotationActions(finisherPoints, specialTable) {
+  const avoid = avoidChance(specialTable);
+  return Array.from({ length: finisherPoints + 1 }, (_, points) => {
+    const isFinisher = finisherPoints > 0 && points === finisherPoints;
+    const { energyCost, avoidedCost } = isFinisher ? EVISCERATE : SINISTER_STRIKE;
+    const avoided = { cost: avoidedCost, points };
+    const landed = { cost: energyCost, points: isFinisher ? 0 : Math.min(points + 1, finisherPoints) };
+    const ruthlessness = isFinisher ? { cost: energyCost, points: 1 } : undefined;
+    const outcomes = [[avoided, avoid], [landed, (1 - avoid) * (isFinisher ? 1 - RUTHLESSNESS_CHANCE : 1)]];
+    if (ruthlessness) outcomes.push([ruthlessness, (1 - avoid) * RUTHLESSNESS_CHANCE]);
+    return { isFinisher, energyCost, avoided, landed, ruthlessness, outcomes };
+  });
+}
+
+function expectedCasts(end, actions) {
+  // Encode Energy and combo points for each possible next cast time.
+  const pointStates = actions.length;
   const scheduled = Array.from({ length: end + 1 }, () => new Map());
-  scheduled[0].set(ENERGY_CAP, 1);
-  const outcomes = [[false, 1 - avoidChance], [true, avoidChance]];
-  let expected = 0;
+  scheduled[0].set(ENERGY_CAP * pointStates, 1);
+  let strikes = 0;
+  let finishers = 0;
 
   for (const [time, states] of scheduled.entries()) {
-    for (const [energy, probability] of states) {
-      expected += probability;
-      for (const [avoided, chance] of outcomes) {
+    for (const [state, probability] of states) {
+      const points = state % pointStates;
+      const energy = Math.floor(state / pointStates);
+      const action = actions[points];
+      if (action.isFinisher) finishers += probability;
+      else strikes += probability;
+      for (const [outcome, chance] of action.outcomes) {
         if (chance === 0) continue;
-        const next = nextStrike(energy, avoided);
+        const next = nextCast(energy, outcome, actions);
         const destination = scheduled[time + next.delay];
         if (!destination) continue;
-        destination.set(next.energy, (destination.get(next.energy) ?? 0) + probability * chance);
+        const key = next.energy * pointStates + outcome.points;
+        destination.set(key, (destination.get(key) ?? 0) + probability * chance);
       }
     }
   }
-  return expected;
+  return { strikes, finishers };
 }
 
 function attackTable({ hit, crit, expertise, position }, isSwing, critBonus = 0) {
@@ -163,11 +199,18 @@ function summarizeDps(samples) {
 export function estimateDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand,
-    offHandDamagePercent = 50,
+    offHandDamagePercent = 50, eviscerateRank, evisceratePoints = 5,
   } = settings;
   const strike = SINISTER_STRIKE_RANKS.find(({ rank }) => rank === strikeRank);
   if (!strike || strike.level > level) {
     throw new RangeError("Select a Sinister Strike rank available at your level.");
+  }
+  const eviscerate = EVISCERATE_RANKS.find(({ rank }) => rank === eviscerateRank);
+  if (eviscerateRank && (!eviscerate || eviscerate.level > level)) {
+    throw new RangeError("Select an Eviscerate rank available at your level.");
+  }
+  if (eviscerate && (!Number.isInteger(evisceratePoints) || evisceratePoints < 1 || evisceratePoints > 5)) {
+    throw new RangeError("Set Eviscerate to spend 1 to 5 combo points.");
   }
   const mainPoison = getPoisonRank(mainHand.poisonRank, level);
   const offPoison = getPoisonRank(offHand.poisonRank, level);
@@ -179,8 +222,10 @@ export function estimateDamage(settings) {
   const damageAfterArmour = 1 - armourReduction;
   const mainSwingTable = attackTable(settings, true, effects.mainCrit);
   const offSwingTable = attackTable(settings, true, effects.offCrit);
-  const strikeTable = attackTable(settings, false, effects.mainCrit);
+  const specialTable = attackTable(settings, false, effects.mainCrit);
   const fightEnd = Math.floor(duration * ENERGY_PER_SECOND + 1e-9);
+  const actions = rotationActions(eviscerate ? evisceratePoints : 0, specialTable);
+  const casts = expectedCasts(fightEnd, actions);
 
   const mainSwing = {
     name: "Main-hand swings",
@@ -201,13 +246,26 @@ export function estimateDamage(settings) {
   const sinisterStrike = {
     name: `Sinister Strike ${strike.rank}`,
     range: rawRange(mainHand, apDps * normalizedSpeed,
-      strike.bonusDamage, SINISTER_STRIKE.aggressionMultiplier),
-    attempts: expectedStrikes(fightEnd, avoidChance(strikeTable)),
-    outcomes: strikeTable,
+      strike.bonusDamage, AGGRESSION_MULTIPLIER),
+    attempts: casts.strikes,
+    outcomes: specialTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
+  if (eviscerate) {
+    const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE.attackPowerPerPoint;
+    sources.push({
+      type: "finisher",
+      name: `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
+      range: rawRange(eviscerate, damagePerPoint * evisceratePoints, 0,
+        AGGRESSION_MULTIPLIER * EVISCERATE.coupDeGraceMultiplier),
+      attempts: casts.finishers,
+      outcomes: specialTable,
+      procChance: effects.mainProc,
+      coating: mainPoison?.rank,
+    });
+  }
   const extraAttempts = sources.reduce(
     (sum, attack) => sum + attack.attempts * (1 - avoidChance(attack.outcomes)) * attack.procChance,
     0
@@ -254,6 +312,7 @@ export function estimateDamage(settings) {
     expectedDps: attacks.reduce((sum, attack) => sum + attack.expectedDps, 0),
     fightEnd,
     damageAfterArmour,
+    actions,
   };
 }
 
@@ -266,7 +325,7 @@ function seededRandom(seed) {
 }
 
 export function simulate(settings, seed = 29) {
-  const { attacks, fightEnd, effectiveArmour, armourReduction, expectedDps } = estimateDamage(settings);
+  const { attacks, actions, fightEnd, effectiveArmour, armourReduction, expectedDps } = estimateDamage(settings);
   const random = seededRandom(seed);
   // Poison rolls use their own stream so enabling a coating preserves physical rolls.
   const poisons = {
@@ -274,6 +333,7 @@ export function simulate(settings, seed = 29) {
     byRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
   };
   const [mainAttack, offAttack, strikeAttack] = attacks;
+  const finisherAttack = attacks.find((attack) => attack.type === "finisher");
   const extraSwing = attacks.find((attack) => attack.type === "extraSwing");
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
@@ -288,11 +348,19 @@ export function simulate(settings, seed = 29) {
     }
     let time = 0;
     let energy = ENERGY_CAP;
+    let points = 0;
     while (time <= fightEnd) {
-      const landed = recordAttack(strikeAttack, random, damageBySource, extraSwing, poisons);
-      const next = nextStrike(energy, !landed);
+      const action = actions[points];
+      const attack = action.isFinisher ? finisherAttack : strikeAttack;
+      const landed = recordAttack(attack, random, damageBySource, extraSwing, poisons);
+      let outcome = landed ? action.landed : action.avoided;
+      if (landed && action.ruthlessness && random() < RUTHLESSNESS_CHANCE) {
+        outcome = action.ruthlessness;
+      }
+      const next = nextCast(energy, outcome, actions);
       time += next.delay;
       energy = next.energy;
+      points = outcome.points;
     }
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
