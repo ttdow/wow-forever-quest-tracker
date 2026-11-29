@@ -1,6 +1,7 @@
 import {
-  estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS,
-} from "./simulator.js?v=10";
+  effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe,
+  ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS,
+} from "./simulator.js?v=11";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -11,6 +12,7 @@ const comparisonForm = document.getElementById("sim-compare");
 const comparisonResults = document.getElementById("sim-compare-results");
 const comparisonError = document.getElementById("sim-compare-error");
 const expandedAttacks = new Set();
+const talentEntries = Object.entries(ROGUE_TALENTS);
 const formatDamage = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatDpsChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -32,7 +34,7 @@ function syncRanks() {
     }
   }
   fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
-  fields.flashOfSteelPoints.disabled = !fields.shankRank.value;
+  fields.flashOfSteel.disabled = !fields.shankRank.value;
 }
 
 function validateDamageRanges() {
@@ -51,13 +53,33 @@ function showOption(field, visible) {
 }
 
 function syncHackAndSlash() {
-  const active = fields.hackAndSlash.checked;
+  const active = Number(fields.hackAndSlashRank.value) > 0;
   const mainHasMace = fields.mainHandType.value === "mace";
   const offType = fields.offHandType.value;
   const offMaceOption = active && !mainHasMace && offType === "mace";
   showOption(fields.offHandExtraAttacks, active && isSwordOrAxe(offType));
   showOption(fields.offHandMaceArmour, offMaceOption);
   showOption(fields.maceArmourIgnored, active && (mainHasMace || (offMaceOption && fields.offHandMaceArmour.checked)));
+}
+
+function mountTalentRanks() {
+  for (const [key, { name, tree, maxRank, defaultRank }] of talentEntries) {
+    const label = document.createElement("label");
+    const select = document.createElement("select");
+    select.name = key;
+    for (let rank = 0; rank <= maxRank; rank++) {
+      const selected = rank === defaultRank;
+      select.add(new Option(`${rank}/${maxRank}`, rank, selected, selected));
+    }
+    label.append(name, select);
+    document.getElementById(`sim-${tree}-talents`).append(label);
+  }
+}
+
+function syncSheetTalents() {
+  for (const [key, { sheetStat }] of talentEntries) {
+    if (sheetStat) fields.namedItem(key).disabled = !fields.statsBeforeTalents.checked;
+  }
 }
 
 function readWeapon(hand) {
@@ -149,7 +171,9 @@ function attackRows(attack) {
   return [row, detail];
 }
 
-function formatSheetStats({ attackPower, hit, crit }) {
+function formatSheetStats(settings) {
+  const { attackPower } = settings;
+  const { hit, crit } = effectiveMeleeStats(settings);
   return `${formatDamage.format(attackPower)} AP · ${formatProbability.format(hit / 100)} hit · ${formatProbability.format(crit / 100)} base crit`;
 }
 
@@ -228,7 +252,8 @@ function render() {
     eviscerateRank: fields.eviscerateRank.value,
     evisceratePoints: Number(fields.evisceratePoints.value),
     shankRank: fields.shankRank.value,
-    flashOfSteelPoints: Number(fields.flashOfSteelPoints.value),
+    talents: Object.fromEntries(talentEntries.map(([key]) => [key, Number(fields.namedItem(key).value)])),
+    statsBeforeTalents: fields.statsBeforeTalents.checked,
     attackPower: fields.attackPower.valueAsNumber,
     crit: fields.crit.valueAsNumber,
     hit: fields.hit.valueAsNumber,
@@ -238,11 +263,10 @@ function render() {
     duration: fields.duration.valueAsNumber,
     mainHand: readWeapon("mainHand"),
     offHand: readWeapon("offHand"),
-    hackAndSlash: fields.hackAndSlash.checked,
     offHandExtraAttacks: !fields.offHandExtraAttacks.disabled && fields.offHandExtraAttacks.checked,
     offHandMaceArmour: !fields.offHandMaceArmour.disabled && fields.offHandMaceArmour.checked,
     maceArmourIgnored: fields.maceArmourIgnored.disabled ? 0 : fields.maceArmourIgnored.valueAsNumber,
-    offHandDamagePercent: fields.offHandDamagePercent.valueAsNumber,
+    offHandDamagePercent: fields.offHandDamagePercent.value === "" ? undefined : fields.offHandDamagePercent.valueAsNumber,
   };
   const result = simulate(settings);
   document.getElementById("sim-summary").textContent = `${formatDps.format(result.expectedDps)} expected DPS`;
@@ -293,7 +317,9 @@ async function loadPreset() {
     for (const option of field.options) option.defaultSelected = option.value === type;
     field.value = type;
   }
+  mountTalentRanks();
   syncHackAndSlash();
+  syncSheetTalents();
 
   const defaultRank = SINISTER_STRIKE_RANKS.findLast(({ level }) => level <= Number(fields.level.defaultValue));
   for (const { rank, level, bonusDamage } of SINISTER_STRIKE_RANKS) {
@@ -326,7 +352,8 @@ async function loadPreset() {
   fields.level.addEventListener("input", syncRanks);
   fields.eviscerateRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
-  for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlash, fields.offHandMaceArmour]) {
+  fields.statsBeforeTalents.addEventListener("change", syncSheetTalents);
+  for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlashRank, fields.offHandMaceArmour]) {
     field.addEventListener("change", syncHackAndSlash);
   }
   form.addEventListener("submit", (event) => {
@@ -340,6 +367,7 @@ async function loadPreset() {
     requestAnimationFrame(() => {
       syncRanks();
       syncHackAndSlash();
+      syncSheetTalents();
       validateDamageRanges();
       render();
     });

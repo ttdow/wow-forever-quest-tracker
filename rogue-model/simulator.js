@@ -35,55 +35,82 @@ export const INSTANT_POISON_RANKS = [
   { rank: "VI", level: 60, minDamage: 76, maxDamage: 100 },
 ];
 
+export const ROGUE_TALENTS = {
+  coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
+  efficientStrikes: { name: "Efficient Strikes", tree: "combat", maxRank: 2, defaultRank: 2 },
+  precision: { name: "Precision", tree: "combat", maxRank: 3, defaultRank: 3, sheetStat: true },
+  aggression: { name: "Aggression", tree: "combat", maxRank: 3, defaultRank: 3 },
+  flawlessExecution: { name: "Flawless Execution", tree: "combat", maxRank: 1, defaultRank: 1 },
+  weaponExpertise: { name: "Weapon Expertise", tree: "combat", maxRank: 2, defaultRank: 1, sheetStat: true },
+  dualWieldSpecialization: { name: "Dual Wield Specialization", tree: "combat", maxRank: 2, defaultRank: 2 },
+  hackAndSlashRank: { name: "Hack and Slash", tree: "combat", maxRank: 5, defaultRank: 5 },
+  flashOfSteel: { name: "Flash of Steel", tree: "combat", maxRank: 5, defaultRank: 5 },
+  malice: { name: "Malice", tree: "assassination", maxRank: 5, defaultRank: 0, sheetStat: true },
+  ruthlessness: { name: "Ruthlessness", tree: "assassination", maxRank: 3, defaultRank: 2 },
+  lethality: { name: "Lethality", tree: "assassination", maxRank: 2, defaultRank: 0 },
+  vilePoisons: { name: "Vile Poisons", tree: "assassination", maxRank: 5, defaultRank: 0 },
+  improvedPoisons: { name: "Improved Poisons", tree: "assassination", maxRank: 5, defaultRank: 0 },
+};
+
 const INSTANT_POISON_PROC_CHANCE = 0.20;
 const INSTANT_POISON_AP_COEFFICIENT = 0.01;
-const INSTANT_POISON_OUTCOMES = [
-  { name: "No proc", probability: 1 - INSTANT_POISON_PROC_CHANCE, multiplier: 0 },
-  { name: "Poison proc", probability: INSTANT_POISON_PROC_CHANCE, multiplier: 1 },
-];
-
-const SINISTER_STRIKE = {
-  energyCost: 40,
-  avoidedCost: 8,
-};
-const EVISCERATE = {
-  energyCost: 20,
-  avoidedCost: 4,
-  attackPowerPerPoint: 0.03,
-  coupDeGraceMultiplier: 1.20,
-};
+const EFFICIENT_STRIKES_DISCOUNT = [0, 3, 5];
+const COUP_DE_GRACE_MULTIPLIER = [1, 1.07, 1.13, 1.20];
+const EVISCERATE_AP_PER_POINT = 0.03;
 const SHANK_ENERGY_COST = 5;
 const SHANK_WEAPON_MULTIPLIER = 0.50;
-const AGGRESSION_MULTIPLIER = 1.15;
-const RUTHLESSNESS_CHANCE = 0.40;
 const ENERGY_CAP = 100;
 const ENERGY_PER_SECOND = 10;
 const GLOBAL_COOLDOWN_TICKS = ENERGY_PER_SECOND;
 const TRIALS = 1000;
-const HACK_AND_SLASH_CRIT_BONUS = 5;
-const HACK_AND_SLASH_PROC_CHANCE = 0.05;
 const expectedCastCache = new Map();
+
+function getTalentRanks(settings) {
+  const selected = {
+    dualWieldSpecialization: 0,
+    flashOfSteel: settings.flashOfSteelPoints,
+    ...settings.talents,
+  };
+  return Object.fromEntries(Object.entries(ROGUE_TALENTS).map(([key, { name, maxRank, defaultRank }]) => {
+    const rank = selected[key] ?? defaultRank;
+    if (!Number.isInteger(rank) || rank < 0 || rank > maxRank) {
+      throw new RangeError(`Set ${name} to 0–${maxRank} talent points.`);
+    }
+    return [key, rank];
+  }));
+}
+
+export function effectiveMeleeStats(settings, talents = settings.talents) {
+  const { hit, crit, expertise } = settings;
+  if (!settings.statsBeforeTalents) return { hit, crit, expertise };
+  return {
+    hit: Math.min(100, hit + (talents?.precision ?? ROGUE_TALENTS.precision.defaultRank)),
+    crit: Math.min(100, crit + (talents?.malice ?? ROGUE_TALENTS.malice.defaultRank)),
+    expertise: Math.min(100, expertise + (talents?.weaponExpertise ?? ROGUE_TALENTS.weaponExpertise.defaultRank)),
+  };
+}
 
 export function isSwordOrAxe(type) {
   return type === "sword" || type === "axe";
 }
 
-function weaponCritBonus(type) {
-  return type === "dagger" || type === "fist" ? HACK_AND_SLASH_CRIT_BONUS : 0;
+function weaponCritBonus(type, rank) {
+  return type === "dagger" || type === "fist" ? rank : 0;
 }
 
 function hackAndSlashEffects({
   mainHand, offHand, hackAndSlash = true, offHandExtraAttacks = false,
   offHandMaceArmour = false, maceArmourIgnored = 15,
-}) {
+}, talentRank) {
+  const rank = hackAndSlash ? talentRank : 0;
+  const procChance = rank / 100;
   return {
-    mainCrit: hackAndSlash ? weaponCritBonus(mainHand.type) : 0,
-    offCrit: hackAndSlash ? weaponCritBonus(offHand.type) : 0,
-    mainProc: hackAndSlash && isSwordOrAxe(mainHand.type) ? HACK_AND_SLASH_PROC_CHANCE : 0,
-    offProc: hackAndSlash && offHandExtraAttacks && isSwordOrAxe(offHand.type)
-      ? HACK_AND_SLASH_PROC_CHANCE : 0,
-    armourIgnored: hackAndSlash && (mainHand.type === "mace" || (offHandMaceArmour && offHand.type === "mace"))
-      ? maceArmourIgnored : 0,
+    mainCrit: weaponCritBonus(mainHand.type, rank),
+    offCrit: weaponCritBonus(offHand.type, rank),
+    mainProc: isSwordOrAxe(mainHand.type) ? procChance : 0,
+    offProc: offHandExtraAttacks && isSwordOrAxe(offHand.type) ? procChance : 0,
+    armourIgnored: mainHand.type === "mace" || (offHandMaceArmour && offHand.type === "mace")
+      ? maceArmourIgnored * (rank / ROGUE_TALENTS.hackAndSlashRank.maxRank) : 0,
   };
 }
 
@@ -104,17 +131,22 @@ function nextCast(energy, points, cooldown, action, outcome, { actions, shank })
   };
 }
 
-function rotationActions(finisherPoints, specialTable) {
+function rotationActions(finisherPoints, specialTable, { efficientStrikes, flawlessExecution, ruthlessness }) {
   const avoid = avoidChance(specialTable);
+  const strikeCost = 45 - EFFICIENT_STRIKES_DISCOUNT[efficientStrikes];
+  const finisherCost = 35 - 15 * flawlessExecution;
+  const ruthlessnessChance = ruthlessness / 5;
   return Array.from({ length: finisherPoints + 1 }, (_, points) => {
     const isFinisher = finisherPoints > 0 && points === finisherPoints;
-    const { energyCost, avoidedCost } = isFinisher ? EVISCERATE : SINISTER_STRIKE;
-    const avoided = { cost: avoidedCost, points };
+    const energyCost = isFinisher ? finisherCost : strikeCost;
+    // Round the retained 20% up to a whole Energy for the cast schedule.
+    const avoided = { cost: Math.ceil(energyCost / 5), points };
     const landed = { cost: energyCost, points: isFinisher ? 0 : Math.min(points + 1, finisherPoints) };
-    const ruthlessness = isFinisher ? { cost: energyCost, points: 1 } : undefined;
-    const outcomes = [[avoided, avoid], [landed, (1 - avoid) * (isFinisher ? 1 - RUTHLESSNESS_CHANCE : 1)]];
-    if (ruthlessness) outcomes.push([ruthlessness, (1 - avoid) * RUTHLESSNESS_CHANCE]);
-    return { type: isFinisher ? "finisher" : "strike", energyCost, avoided, landed, ruthlessness, outcomes };
+    const returnChance = isFinisher ? ruthlessnessChance : 0;
+    const comboPointReturn = returnChance > 0 ? { cost: energyCost, points: 1 } : undefined;
+    const outcomes = [[avoided, avoid], [landed, (1 - avoid) * (1 - returnChance)]];
+    if (comboPointReturn) outcomes.push([comboPointReturn, (1 - avoid) * returnChance]);
+    return { type: isFinisher ? "finisher" : "strike", energyCost, avoided, landed, comboPointReturn, returnChance, outcomes };
   });
 }
 
@@ -199,7 +231,7 @@ function expectedCasts(end, rotation) {
   return casts;
 }
 
-function attackTable({ hit, crit, expertise, position }, isSwing, critBonus = 0, canMiss = true) {
+function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true } = {}) {
   // Equal-level NPC estimates with both weapon skills capped.
   const miss = canMiss ? Math.max(0, (isSwing ? 24 : 5) - hit) : 0;
   const dodge = Math.max(0, 5 - expertise);
@@ -270,9 +302,10 @@ function summarizeDps(samples) {
 export function estimateDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand,
-    offHandDamagePercent = 50, eviscerateRank, evisceratePoints = 5,
-    shankRank, flashOfSteelPoints = 5,
+    eviscerateRank, evisceratePoints = 5, shankRank,
   } = settings;
+  const talents = getTalentRanks(settings);
+  const offHandDamagePercent = settings.offHandDamagePercent ?? 50 * (1 + 0.25 * talents.dualWieldSpecialization);
   const strike = SINISTER_STRIKE_RANKS.find(({ rank }) => rank === strikeRank);
   if (!strike || strike.level > level) {
     throw new RangeError("Select a Sinister Strike rank available at your level.");
@@ -288,25 +321,27 @@ export function estimateDamage(settings) {
   if (shankRank && (!shank || shank.level > level)) {
     throw new RangeError("Select a Shank rank available at your level.");
   }
-  if (shank && (!Number.isInteger(flashOfSteelPoints) || flashOfSteelPoints < 0 || flashOfSteelPoints > 5)) {
-    throw new RangeError("Set Flash of Steel to 0 to 5 talent points.");
-  }
   const mainPoison = getPoisonRank(mainHand.poisonRank, level);
   const offPoison = getPoisonRank(offHand.poisonRank, level);
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const apDps = attackPower / 14;
-  const effects = hackAndSlashEffects(settings);
+  const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
   const effectiveArmour = armour * (1 - effects.armourIgnored / 100);
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
-  const mainSwingTable = attackTable(settings, true, effects.mainCrit);
-  const offSwingTable = attackTable(settings, true, effects.offCrit);
-  const specialTable = attackTable(settings, false, effects.mainCrit);
-  const shankTable = shank ? attackTable(settings, false, effects.offCrit, false) : undefined;
+  const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position };
+  const mainSwingTable = attackTable(combatStats, true, { critBonus: effects.mainCrit });
+  const offSwingTable = attackTable(combatStats, true, { critBonus: effects.offCrit });
+  const specialTable = attackTable(combatStats, false, { critBonus: effects.mainCrit });
+  const strikeTable = talents.lethality > 0 ? specialTable.map((outcome) =>
+    outcome.name === "Critical hit" ? { ...outcome, multiplier: 2 + 0.10 * talents.lethality } : outcome
+  ) : specialTable;
+  const shankTable = shank ? attackTable(combatStats, false, { critBonus: effects.offCrit, canMiss: false }) : undefined;
+  const aggressionMultiplier = 1 + 0.05 * talents.aggression;
   const fightEnd = Math.floor(duration * ENERGY_PER_SECOND + 1e-9);
   const rotation = {
-    actions: rotationActions(eviscerate ? evisceratePoints : 0, specialTable),
-    shank: shank ? shankAction(shank, flashOfSteelPoints, shankTable) : undefined,
+    actions: rotationActions(eviscerate ? evisceratePoints : 0, specialTable, talents),
+    shank: shank ? shankAction(shank, talents.flashOfSteel, shankTable) : undefined,
   };
   const casts = expectedCasts(fightEnd, rotation);
 
@@ -329,20 +364,20 @@ export function estimateDamage(settings) {
   const sinisterStrike = {
     name: `Sinister Strike ${strike.rank}`,
     range: rawRange(mainHand, apDps * normalizedSpeed,
-      strike.bonusDamage, AGGRESSION_MULTIPLIER),
+      strike.bonusDamage, aggressionMultiplier),
     attempts: casts.strike,
-    outcomes: specialTable,
+    outcomes: strikeTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
-    const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE.attackPowerPerPoint;
+    const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE_AP_PER_POINT;
     sources.push({
       type: "finisher",
       name: `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
       range: rawRange(eviscerate, damagePerPoint * evisceratePoints, 0,
-        AGGRESSION_MULTIPLIER * EVISCERATE.coupDeGraceMultiplier),
+        aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace]),
       attempts: casts.finisher,
       outcomes: specialTable,
       procChance: effects.mainProc,
@@ -368,6 +403,12 @@ export function estimateDamage(settings) {
       ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings", attempts: extraAttempts, procChance: 0,
     });
   }
+  const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
+  const poisonDamageMultiplier = 1 + 0.04 * talents.vilePoisons;
+  const poisonOutcomes = [
+    { name: "No proc", probability: 1 - poisonChance, multiplier: 0 },
+    { name: "Poison proc", probability: poisonChance, multiplier: 1 },
+  ];
   for (const poison of new Set([mainPoison, offPoison].filter(Boolean))) {
     const eligibleHits = sources.reduce((sum, attack) => sum + (attack.coating === poison.rank
       ? attack.attempts * (1 - avoidChance(attack.outcomes)) : 0), 0);
@@ -375,9 +416,9 @@ export function estimateDamage(settings) {
       type: "poison",
       poisonRank: poison.rank,
       name: `Instant Poison ${poison.rank}`,
-      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT),
+      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
       attempts: eligibleHits,
-      outcomes: INSTANT_POISON_OUTCOMES,
+      outcomes: poisonOutcomes,
       procChance: 0,
       damageMultiplier: 1,
     });
@@ -452,8 +493,8 @@ export function simulate(settings, seed = 29) {
       const attack = abilityAttacks[action.type];
       const landed = recordAttack(attack, random, damageBySource, extraSwing, poisons);
       let outcome = landed ? action.landed : action.avoided;
-      if (landed && action.ruthlessness && random() < RUTHLESSNESS_CHANCE) {
-        outcome = action.ruthlessness;
+      if (landed && action.comboPointReturn && random() < action.returnChance) {
+        outcome = action.comboPointReturn;
       }
       const next = nextCast(energy, points, cooldown, action, outcome, rotation);
       time += next.delay;

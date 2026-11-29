@@ -15,6 +15,11 @@
 .sim-weapon-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; }
 .sim-full-width { grid-column: 1 / -1; }
 .sim-talent { display: grid; gap: 10px; }
+.sim-rogue-talents > summary { cursor: pointer; font-weight: 650; }
+.sim-talent-groups { display: grid; gap: 10px; margin-top: 12px; }
+.sim-talent-groups .sim-weapon + .sim-weapon { margin-top: 0; }
+.sim-talent-help { margin: -4px 0 2px; font-size: 12px; }
+.sim-talent-ranks { margin-top: 0; align-items: end; }
 .sim-option { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
 .sim-option input[type="checkbox"] { flex-shrink: 0; }
 .sim-armour-option { display: grid; gap: 5px; max-width: 13rem; }

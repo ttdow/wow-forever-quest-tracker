@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=5">
-  <script type="module" src="./page.js?v=10"></script>
+  <link rel="stylesheet" href="./simulator.css?v=6">
+  <script type="module" src="./page.js?v=11"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -38,16 +38,6 @@
             </select>
           </label>
           <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
-          <label>Flash of Steel points
-            <select name="flashOfSteelPoints" disabled>
-              <option value="0">0</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5" selected>5</option>
-            </select>
-          </label>
           <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
           <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.1" required></label>
           <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.1" required></label>
@@ -94,29 +84,43 @@
             <label>Min. damage<input name="offHandMin" type="number" min="0" max="10000" step="1" required></label>
             <label>Max. damage<input name="offHandMax" type="number" min="0" max="10000" step="1" required></label>
             <label>Speed (s)<input name="offHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
-            <label class="sim-full-width">Off-hand damage (% of full damage)
-              <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" value="75" required>
-            </label>
             <label class="sim-full-width">Off-hand Instant Poison
               <select name="offHandPoisonRank"><option value="" selected>None</option></select>
             </label>
           </div>
         </fieldset>
-        <fieldset class="sim-weapon sim-talent">
-          <legend>Hack and Slash</legend>
-          <label class="sim-option"><input name="hackAndSlash" type="checkbox" checked>Apply weapon bonuses</label>
-          <label class="sim-option" hidden>
-            <input name="offHandExtraAttacks" type="checkbox" disabled>
-            Allow off-hand swords or axes to trigger extra main-hand swings (unverified)
-          </label>
-          <label class="sim-option" hidden>
-            <input name="offHandMaceArmour" type="checkbox" disabled>
-            Allow an off-hand mace alone to reduce armour for both hands (unverified)
-          </label>
-          <label class="sim-armour-option" hidden>Armour ignored (%)
-            <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" value="15" required disabled>
-          </label>
-        </fieldset>
+        <details class="sim-weapon sim-rogue-talents">
+          <summary>Rogue talents</summary>
+          <div class="sim-talent-groups">
+            <label class="sim-option">
+              <input name="statsBeforeTalents" type="checkbox">
+              Add Precision, Malice and Weapon Expertise to my entered stats
+            </label>
+            <p class="sim-muted sim-talent-help">Use this when your hit, crit and expertise values exclude talent bonuses.</p>
+            <fieldset class="sim-weapon sim-talent">
+              <legend>Combat</legend>
+              <div class="sim-fields sim-talent-ranks" id="sim-combat-talents"></div>
+              <label class="sim-armour-option">Off-hand damage override (%)
+                <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
+              </label>
+              <label class="sim-option" hidden>
+                <input name="offHandExtraAttacks" type="checkbox" disabled>
+                Allow off-hand swords or axes to trigger extra main-hand swings (unverified)
+              </label>
+              <label class="sim-option" hidden>
+                <input name="offHandMaceArmour" type="checkbox" disabled>
+                Allow an off-hand mace alone to reduce armour for both hands (unverified)
+              </label>
+              <label class="sim-armour-option" hidden>Mace armour ignored at 5/5 (%)
+                <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" value="15" required disabled>
+              </label>
+            </fieldset>
+            <fieldset class="sim-weapon">
+              <legend>Assassination</legend>
+              <div class="sim-fields sim-talent-ranks" id="sim-assassination-talents"></div>
+            </fieldset>
+          </div>
+        </details>
         <div class="sim-actions">
           <button type="submit">Run simulation</button>
           <button type="reset">Reset preset</button>
@@ -178,16 +182,16 @@
     </div>
     <details class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
-      <p>Assumes max weapon skill, 3/3 Aggression, and 2/2 Efficient Strikes. Enter your sheet AP, hit, and expertise, and your crit before the weapon-specific Hack and Slash bonus. The default 0 armour is a reference target.</p>
-      <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 40 Energy, awards one point on a hit, and refunds 32 Energy on a miss, dodge, or parry. First swings occur after one weapon interval.</p>
-      <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Eviscerate costs 20 Energy with Flawless Execution and shares the one-second global cooldown. The model refunds 16 Energy and keeps the combo points on a miss, dodge, or parry. Ruthlessness (2/3) gives a 40% chance to return one point on a successful finisher.</p>
-      <p>Eviscerate uses its rank and combo-point damage with 3/3 Aggression and 3/3 Coup de Grace applied multiplicatively. The 3% AP per combo point and the main-hand attack table and proc rules for Eviscerate are estimates.</p>
+      <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments. The default 0 armour is a reference target.</p>
+      <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
+      <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
+      <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
       <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
       <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
-      <p>Hack and Slash adds 5 percentage points of crit to attacks from daggers and fist weapons. Sinister Strike uses the main hand’s bonus. Landed sword and axe attacks have a 5% chance to grant a main-hand swing in the model. Extra swings use the normal main-hand hit table and leave the regular swing timer in place. Each eligible hit rolls independently, and extra swings do not trigger another extra swing.</p>
-      <p>A main-hand mace reduces target armour for both hands and Sinister Strike. Use 15% for the talent tooltip or about 9% to reproduce the measured effect on Saltwater Snapjaws. The switches for an off-hand mace or off-hand sword or axe let you test the unverified cases. Off-hand swings default to 75% damage for 2/2 Dual Wield Specialization.</p>
-      <p>Instant Poison rolls at 20% on landed swings from each coated weapon, including Hack and Slash extra swings. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
+      <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
+      <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
+      <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
