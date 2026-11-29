@@ -1,2019 +1,2520 @@
 {
   "profession": "Cooking",
-  "updated": "2026-11-16",
-  "scope": "Fish and shellfish recipes",
+  "clientBuild": "1.60.1.71139",
   "recipes": [
     {
-      "id": "7751",
+      "spellId": 1229737,
+      "itemId": 279981,
+      "name": "Basic Campfire Kit",
+      "skill": {"learn": 1, "orange": null, "yellow": 1, "green": 3, "grey": 5},
+      "ingredients": [{"itemId": 4470, "name": "Simple Wood", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "automatic"}],
+      "effect": "Builds a campfire with room for 3 camp features.",
+      "yield": 1,
+      "effectDetails": ["5 min cooldown", "Sit or craft nearby for 1 min to gain camp benefits."],
+      "tools": ["Flint and Tinder"],
+      "campCraft": true
+    },
+    {
+      "spellId": 7751,
+      "itemId": 6290,
       "name": "Brilliant Smallfish",
-      "itemId": "6290",
-      "itemName": "Brilliant Smallfish",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 1,
-      "ingredients": [
-        {
-          "itemId": "6291",
-          "name": "Raw Brilliant Smallfish",
-          "quantity": 1
-        }
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [{"itemId": 6291, "name": "Raw Brilliant Smallfish", "quantity": 1}],
+      "patterns": [{"itemId": 6325, "name": "Recipe: Brilliant Smallfish"}],
+      "sources": [
+        {"type": "vendor", "name": "Catherine Leland", "location": "Stormwind (55.0, 69.6) (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Sewa Mistrunner", "location": "Thunder Bluff (55.8, 47.6) (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Lizbeth Cromwell", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Gretta Ganter", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Dun Morogh (Alliance)"},
+        {"type": "vendor", "name": "Tharynn Bouden", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Elwynn Forest (Alliance)"},
+        {"type": "vendor", "name": "Khara Deepwater", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Loch Modan (Alliance)"},
+        {"type": "vendor", "name": "Harn Longcast", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Mulgore (Horde)"},
+        {"type": "vendor", "name": "Nyoma", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Martine Tramblay", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Tirisfal Glades (Horde)"},
+        {"type": "vendor", "name": "Nyalah Brightfire", "path": "https://www.wowhead.com/forever/item=6325#sold-by", "location": "Zephras Isle"}
       ],
-      "station": "Cooking Fire",
       "effect": "+2 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6325",
-            "name": "Recipe: Brilliant Smallfish"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7751",
-        "https://nether.wowhead.com/forever/tooltip/item/6290",
-        "https://nether.wowhead.com/forever/tooltip/item/6325"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
     },
     {
-      "id": "7752",
+      "spellId": 2538,
+      "itemId": 2679,
+      "name": "Charred Wolf Meat",
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [{"itemId": 2672, "name": "Stringy Wolf Meat", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "automatic"}],
+      "effect": "Restores 59 health over 18 sec.",
+      "yield": 1,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15935,
+      "itemId": 12224,
+      "name": "Crispy Bat Wing",
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [
+        {"itemId": 12223, "name": "Meaty Bat Wing", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12226, "name": "Recipe: Crispy Bat Wing"}],
+      "sources": [{"type": "vendor", "name": "Abigail Shiel", "path": "https://www.wowhead.com/forever/item=12226#sold-by", "location": "Tirisfal Glades (Horde)"}],
+      "effect": "+1 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 21143,
+      "itemId": 17197,
+      "name": "Gingerbread Cookie",
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [
+        {"itemId": 6889, "name": "Small Egg", "quantity": 1},
+        {"itemId": 17194, "name": "Holiday Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 17200, "name": "Recipe: Gingerbread Cookie"}],
+      "sources": [
+        {"type": "vendor", "name": "Wulmort Jinglepocket", "path": "https://www.wowhead.com/forever/item=17200#sold-by", "location": "Ironforge (Alliance)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Penney Copperpinch", "path": "https://www.wowhead.com/forever/item=17200#sold-by", "location": "Orgrimmar (Horde)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Khole Jinglepocket", "path": "https://www.wowhead.com/forever/item=17200#sold-by", "location": "Stormwind City (Alliance)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Seersa Copperpinch", "path": "https://www.wowhead.com/forever/item=17200#sold-by", "location": "Thunder Bluff (Horde)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Nardstrum Copperpinch", "path": "https://www.wowhead.com/forever/item=17200#sold-by", "location": "Undercity (Horde)", "requirements": "Feast of Winter Veil"}
+      ],
+      "effect": "+2 Stamina and Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 8604,
+      "itemId": 6888,
+      "name": "Herb Baked Egg",
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [
+        {"itemId": 6889, "name": "Small Egg", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "automatic"}],
+      "effect": "+1 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2540,
+      "itemId": 2681,
+      "name": "Roasted Boar Meat",
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [{"itemId": 769, "name": "Chunk of Boar Meat", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "automatic"}],
+      "effect": "+1 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 7752,
+      "itemId": 787,
       "name": "Slitherskin Mackerel",
-      "itemId": "787",
-      "itemName": "Slitherskin Mackerel",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 1,
-      "ingredients": [
-        {
-          "itemId": "6303",
-          "name": "Raw Slitherskin Mackerel",
-          "quantity": 1
-        }
+      "skill": {"learn": 1, "orange": 1, "yellow": 45, "green": 65, "grey": 85},
+      "ingredients": [{"itemId": 6303, "name": "Raw Slitherskin Mackerel", "quantity": 1}],
+      "patterns": [{"itemId": 6326, "name": "Recipe: Slitherskin Mackerel"}],
+      "sources": [
+        {"type": "vendor", "name": "Tansy Puddlefizz", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Ironforge (Alliance)"},
+        {"type": "vendor", "name": "Zansoa", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Durotar (Horde)"},
+        {"type": "vendor", "name": "Nessa Shadowsong", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Martine Tramblay", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Tirisfal Glades (Horde)"},
+        {"type": "vendor", "name": "Kriggon Talsone", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Westfall (Alliance)"},
+        {"type": "vendor", "name": "Nyalah Brightfire", "path": "https://www.wowhead.com/forever/item=6326#sold-by", "location": "Zephras Isle"}
       ],
-      "station": "Cooking Fire",
       "effect": "+6 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 234,
-        "seconds": 21
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6326",
-            "name": "Recipe: Slitherskin Mackerel"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7752",
-        "https://nether.wowhead.com/forever/tooltip/item/787",
-        "https://nether.wowhead.com/forever/tooltip/item/6326"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "station": "Cooking Fire"
     },
     {
-      "id": "1270635",
+      "spellId": 6412,
+      "itemId": 5472,
+      "name": "Kaldorei Spider Kabob",
+      "skill": {"learn": 10, "orange": 10, "yellow": 50, "green": 70, "grey": 90},
+      "ingredients": [{"itemId": 5465, "name": "Small Spider Leg", "quantity": 1}],
+      "patterns": [{"itemId": 5482, "name": "Recipe: Kaldorei Spider Kabob"}],
+      "sources": [{"type": "quest", "name": "Recipe of the Kaldorei", "location": "Teldrassil (Alliance)", "path": "https://www.wowhead.com/forever/quest=4161"}],
+      "effect": "+1 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2539,
+      "itemId": 2680,
+      "name": "Spiced Wolf Meat",
+      "skill": {"learn": 10, "orange": 10, "yellow": 50, "green": 70, "grey": 90, "orangeSource": "classic"},
+      "ingredients": [
+        {"itemId": 2672, "name": "Stringy Wolf Meat", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+1 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6413,
+      "itemId": 5473,
+      "name": "Scorpid Surprise",
+      "skill": {"learn": 20, "orange": 20, "yellow": 60, "green": 80, "grey": 100},
+      "ingredients": [{"itemId": 5466, "name": "Scorpid Stinger", "quantity": 1}],
+      "patterns": [{"itemId": 5483, "name": "Recipe: Scorpid Surprise"}],
+      "sources": [
+        {"type": "vendor", "name": "Grimtak", "path": "https://www.wowhead.com/forever/item=5483#sold-by", "location": "Durotar (Horde)"},
+        {"type": "vendor", "name": "Naluk", "path": "https://www.wowhead.com/forever/item=5483#sold-by", "location": "Riverglades"}
+      ],
+      "effect": "Restores 283 health over 21 sec.",
+      "yield": 1,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2795,
+      "itemId": 2888,
+      "name": "Beer Basted Boar Ribs",
+      "skill": {"learn": 25, "orange": 25, "yellow": 60, "green": 80, "grey": 100},
+      "ingredients": [
+        {"itemId": 2886, "name": "Crag Boar Rib", "quantity": 1},
+        {"itemId": 2894, "name": "Rhapsody Malt", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2889, "name": "Recipe: Beer Basted Boar Ribs"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2889#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Beer Basted Boar Ribs", "path": "https://www.wowhead.com/forever/item=2889#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+1 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249957,
+      "itemId": 249865,
+      "name": "Peace Tea",
+      "skill": {"learn": 25, "orange": 25, "yellow": 30, "green": 37, "grey": 45},
+      "ingredients": [
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1},
+        {"itemId": 2447, "name": "Peacebloom", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249879, "name": "Recipe: Peace Tea"}],
+      "sources": [
+        {"type": "drop", "name": "Frostmane Seer", "path": "https://www.wowhead.com/forever/item=249879#dropped-by", "location": "Dun Morogh"},
+        {"type": "drop", "name": "Windfury Harpy", "path": "https://www.wowhead.com/forever/item=249879#dropped-by", "location": "Mulgore"}
+      ],
+      "effect": "+2 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 151.2 mana over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1270633,
+      "itemId": 263509,
+      "name": "Skywall Souffle",
+      "skill": {"learn": 25, "orange": 25, "yellow": 30, "green": 37, "grey": 45},
+      "ingredients": [
+        {"itemId": 6889, "name": "Small Egg", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 263511, "name": "Recipe: Skywall Souffle"}],
+      "sources": [{"type": "quest", "name": "Restocking the Larders", "location": "Zephras Isle", "path": "https://www.wowhead.com/forever/quest=92553"}],
+      "effect": "+1 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250156,
+      "itemId": 250079,
+      "name": "Tasty Raptor Bites",
+      "skill": {"learn": 25, "orange": 25, "yellow": 35, "green": 55, "grey": 75},
+      "ingredients": [
+        {"itemId": 3685, "name": "Raptor Egg", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250187, "name": "Recipe: Tasty Raptor Bites"}],
+      "sources": [
+        {"type": "drop", "name": "Sunscale Screecher", "location": "The Barrens", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "drop", "name": "Mottled Raptor", "location": "Wetlands", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}
+      ],
+      "effect": "+1 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249963,
+      "itemId": 249871,
+      "name": "Venomous Smoothie",
+      "skill": {"learn": 25, "orange": 25, "yellow": 30, "green": 37, "grey": 45},
+      "ingredients": [
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1},
+        {"itemId": 1475, "name": "Small Venom Sac", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249885, "name": "Recipe: Venomous Smoothie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"}
+      ],
+      "effect": "+1 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 151.2 mana over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 21144,
+      "itemId": 17198,
+      "name": "Egg Nog",
+      "skill": {"learn": 35, "orange": 35, "yellow": 75, "green": 95, "grey": 115},
+      "ingredients": [
+        {"itemId": 6889, "name": "Small Egg", "quantity": 1},
+        {"itemId": 1179, "name": "Ice Cold Milk", "quantity": 1},
+        {"itemId": 17196, "name": "Holiday Spirits", "quantity": 1},
+        {"itemId": 17194, "name": "Holiday Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 17201, "name": "Recipe: Egg Nog"}],
+      "sources": [
+        {"type": "vendor", "name": "Wulmort Jinglepocket", "path": "https://www.wowhead.com/forever/item=17201#sold-by", "location": "Ironforge (Alliance)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Penney Copperpinch", "path": "https://www.wowhead.com/forever/item=17201#sold-by", "location": "Orgrimmar (Horde)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Khole Jinglepocket", "path": "https://www.wowhead.com/forever/item=17201#sold-by", "location": "Stormwind City (Alliance)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Seersa Copperpinch", "path": "https://www.wowhead.com/forever/item=17201#sold-by", "location": "Thunder Bluff (Horde)", "requirements": "Feast of Winter Veil"},
+        {"type": "vendor", "name": "Nardstrum Copperpinch", "path": "https://www.wowhead.com/forever/item=17201#sold-by", "location": "Undercity (Horde)", "requirements": "Feast of Winter Veil"}
+      ],
+      "effect": "+2 Stamina and Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["Restores 59 health over 18 sec.", "Alcoholic drink"],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1270635,
+      "itemId": 263512,
       "name": "Pincer Bites",
-      "itemId": "263512",
-      "itemName": "Pincer Bites",
-      "yieldCount": 1,
-      "requiredLevel": 5,
-      "cookingSkill": 35,
+      "skill": {"learn": 35, "orange": 35, "yellow": 40, "green": 47, "grey": 55},
       "ingredients": [
-        {
-          "itemId": "2675",
-          "name": "Crawler Claw",
-          "quantity": 1
-        },
-        {
-          "itemId": "10284",
-          "name": "Simple Flour",
-          "quantity": 1
-        }
+        {"itemId": 2675, "name": "Crawler Claw", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
       ],
-      "station": "Cooking Fire",
+      "patterns": [{"itemId": 263513, "name": "Recipe: Pincer Bites"}],
+      "sources": [{"type": "quest", "name": "Crab Season", "location": "Zephras Isle", "path": "https://www.wowhead.com/forever/quest=93317"}],
       "effect": "+1 Intellect · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Quest reward",
-        "items": [
-          {
-            "itemId": "263513",
-            "name": "Recipe: Pincer Bites"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1270635",
-        "https://nether.wowhead.com/forever/tooltip/item/263512",
-        "https://nether.wowhead.com/forever/tooltip/item/263513"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
     },
     {
-      "id": "6499",
+      "spellId": 6414,
+      "itemId": 5474,
+      "name": "Roasted Kodo Meat",
+      "skill": {"learn": 35, "orange": 35, "yellow": 75, "green": 95, "grey": 115},
+      "ingredients": [
+        {"itemId": 5467, "name": "Kodo Meat", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 5484, "name": "Recipe: Roasted Kodo Meat"}],
+      "sources": [{"type": "vendor", "name": "Wunna Darkmane", "path": "https://www.wowhead.com/forever/item=5484#sold-by", "location": "Mulgore (Horde)"}],
+      "effect": "+1 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 8607,
+      "itemId": 6890,
+      "name": "Smoked Bear Meat",
+      "skill": {"learn": 40, "orange": 40, "yellow": 80, "green": 100, "grey": 120},
+      "ingredients": [{"itemId": 3173, "name": "Bear Meat", "quantity": 1}],
+      "patterns": [{"itemId": 6892, "name": "Recipe: Smoked Bear Meat"}],
+      "sources": [
+        {"type": "vendor", "name": "Drac Roughcut", "path": "https://www.wowhead.com/forever/item=6892#sold-by", "location": "Loch Modan (Alliance)"},
+        {"type": "vendor", "name": "Andrew Hilbert", "path": "https://www.wowhead.com/forever/item=6892#sold-by", "location": "Silverpine Forest (Horde)"}
+      ],
+      "effect": "+1 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6499,
+      "itemId": 5525,
       "name": "Boiled Clams",
-      "itemId": "5525",
-      "itemName": "Boiled Clams",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 50,
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130, "orangeSource": "classic"},
       "ingredients": [
-        {
-          "itemId": "5503",
-          "name": "Clam Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "159",
-          "name": "Refreshing Spring Water",
-          "quantity": 1
-        }
+        {"itemId": 5503, "name": "Clam Meat", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
       ],
-      "station": "Cooking Fire",
-      "effect": "59 health over 18 sec",
-      "extraEffects": [],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Trainer",
-        "items": []
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/6499",
-        "https://nether.wowhead.com/forever/tooltip/item/5525"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "classic"
-      }
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+1 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
     },
     {
-      "id": "7754",
+      "spellId": 2541,
+      "itemId": 2684,
+      "name": "Coyote Steak",
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130, "orangeSource": "classic"},
+      "ingredients": [{"itemId": 2673, "name": "Coyote Meat", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+3 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6415,
+      "itemId": 5476,
+      "name": "Fillet of Frenzy",
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
+      "ingredients": [
+        {"itemId": 5468, "name": "Soft Frenzy Flesh", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 5485, "name": "Recipe: Fillet of Frenzy"}],
+      "sources": [{"type": "vendor", "name": "Laird", "path": "https://www.wowhead.com/forever/item=5485#sold-by", "location": "Darkshore (Alliance)"}],
+      "effect": "+5 Fishing Skill · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2542,
+      "itemId": 724,
+      "name": "Goretusk Liver Pie",
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
+      "ingredients": [
+        {"itemId": 723, "name": "Goretusk Liver", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2697, "name": "Recipe: Goretusk Liver Pie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2697#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Goretusk Liver Pie", "path": "https://www.wowhead.com/forever/item=2697#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+3 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 7754,
+      "itemId": 6316,
       "name": "Loch Frenzy Delight",
-      "itemId": "6316",
-      "itemName": "Loch Frenzy Delight",
-      "yieldCount": 1,
-      "requiredLevel": 5,
-      "cookingSkill": 50,
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
       "ingredients": [
-        {
-          "itemId": "6317",
-          "name": "Raw Loch Frenzy",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
+        {"itemId": 6317, "name": "Raw Loch Frenzy", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
       ],
-      "station": "Cooking Fire",
+      "patterns": [{"itemId": 6329, "name": "Recipe: Loch Frenzy Delight"}],
+      "sources": [{"type": "vendor", "name": "Khara Deepwater", "path": "https://www.wowhead.com/forever/item=6329#sold-by", "location": "Loch Modan (Alliance)"}],
       "effect": "+3 Fishing Skill · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6329",
-            "name": "Recipe: Loch Frenzy Delight"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7754",
-        "https://nether.wowhead.com/forever/tooltip/item/6316",
-        "https://nether.wowhead.com/forever/tooltip/item/6329"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
     },
     {
-      "id": "7753",
+      "spellId": 7753,
+      "itemId": 4592,
       "name": "Longjaw Mud Snapper",
-      "itemId": "4592",
-      "itemName": "Longjaw Mud Snapper",
-      "yieldCount": 1,
-      "requiredLevel": 5,
-      "cookingSkill": 50,
-      "ingredients": [
-        {
-          "itemId": "6289",
-          "name": "Raw Longjaw Mud Snapper",
-          "quantity": 1
-        }
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
+      "ingredients": [{"itemId": 6289, "name": "Raw Longjaw Mud Snapper", "quantity": 1}],
+      "patterns": [{"itemId": 6328, "name": "Recipe: Longjaw Mud Snapper"}],
+      "sources": [
+        {"type": "vendor", "name": "Tharynn Bouden", "location": "Goldshire, Elwynn Forest (41.8, 67.0) (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Naal Mistrunner", "location": "Thunder Bluff (51.0, 52.8) (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Tansy Puddlefizz", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Ironforge (Alliance)"},
+        {"type": "vendor", "name": "Lizbeth Cromwell", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Khara Deepwater", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Loch Modan (Alliance)"},
+        {"type": "vendor", "name": "Harn Longcast", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Mulgore (Horde)"},
+        {"type": "vendor", "name": "Killian Sanatha", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Silverpine Forest (Horde)"},
+        {"type": "vendor", "name": "Nyoma", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Nyalah Brightfire", "path": "https://www.wowhead.com/forever/item=6328#sold-by", "location": "Zephras Isle"}
       ],
-      "station": "Cooking Fire",
       "effect": "+10 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 531,
-        "seconds": 24
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6328",
-            "name": "Recipe: Longjaw Mud Snapper"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7753",
-        "https://nether.wowhead.com/forever/tooltip/item/4592",
-        "https://nether.wowhead.com/forever/tooltip/item/6328"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
     },
     {
-      "id": "7827",
+      "spellId": 7827,
+      "itemId": 5095,
       "name": "Rainbow Fin Albacore",
-      "itemId": "5095",
-      "itemName": "Rainbow Fin Albacore",
-      "yieldCount": 1,
-      "requiredLevel": 5,
-      "cookingSkill": 50,
-      "ingredients": [
-        {
-          "itemId": "6361",
-          "name": "Raw Rainbow Fin Albacore",
-          "quantity": 1
-        }
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
+      "ingredients": [{"itemId": 6361, "name": "Raw Rainbow Fin Albacore", "quantity": 1}],
+      "patterns": [{"itemId": 6368, "name": "Recipe: Rainbow Fin Albacore"}],
+      "sources": [
+        {"type": "vendor", "name": "Catherine Leland", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "vendor", "name": "Shankys", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Orgrimmar (Horde)"},
+        {"type": "vendor", "name": "Ronald Burch", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Heldan Galesong", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Darkshore (Alliance)"},
+        {"type": "vendor", "name": "Zansoa", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Durotar (Horde)"},
+        {"type": "vendor", "name": "Killian Sanatha", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Silverpine Forest (Horde)"},
+        {"type": "vendor", "name": "Nessa Shadowsong", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Kriggon Talsone", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Westfall (Alliance)"},
+        {"type": "vendor", "name": "Stuart Fleming", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Wetlands (Alliance)"},
+        {"type": "vendor", "name": "Gritta Chumwater", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Kilxx", "path": "https://www.wowhead.com/forever/item=6368#sold-by", "location": "The Barrens"}
       ],
-      "station": "Cooking Fire",
       "effect": "+1 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6368",
-            "name": "Recipe: Rainbow Fin Albacore"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7827",
-        "https://nether.wowhead.com/forever/tooltip/item/5095",
-        "https://nether.wowhead.com/forever/tooltip/item/6368"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "2544",
-      "name": "Crab Cake",
-      "itemId": "2683",
-      "itemName": "Crab Cake",
-      "yieldCount": 1,
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
       "requiredLevel": 5,
-      "cookingSkill": 75,
-      "ingredients": [
-        {
-          "itemId": "2674",
-          "name": "Crawler Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+3 Intellect · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 234,
-        "seconds": 21
-      },
-      "acquisition": {
-        "kind": "Trainer",
-        "items": []
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/2544",
-        "https://nether.wowhead.com/forever/tooltip/item/2683"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "classic"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "25704",
-      "name": "Smoked Sagefish",
-      "itemId": "21072",
-      "itemName": "Smoked Sagefish",
-      "yieldCount": 1,
-      "requiredLevel": 10,
-      "cookingSkill": 80,
+      "spellId": 6416,
+      "itemId": 5477,
+      "name": "Strider Stew",
+      "skill": {"learn": 50, "orange": 50, "yellow": 90, "green": 110, "grey": 130},
       "ingredients": [
-        {
-          "itemId": "21071",
-          "name": "Raw Sagefish",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
+        {"itemId": 5469, "name": "Strider Meat", "quantity": 1},
+        {"itemId": 4536, "name": "Shiny Red Apple", "quantity": 1}
       ],
-      "station": "Cooking Fire",
-      "effect": "+4 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 234,
-        "seconds": 21
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "21099",
-            "name": "Recipe: Smoked Sagefish"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
+      "patterns": [{"itemId": 5486, "name": "Recipe: Strider Stew"}],
       "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/25704",
-        "https://nether.wowhead.com/forever/tooltip/item/21072",
-        "https://nether.wowhead.com/forever/tooltip/item/21099"
+        {"type": "vendor", "name": "Tari'qa", "path": "https://www.wowhead.com/forever/item=5486#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "quest", "name": "Easy Strider Living", "path": "https://www.wowhead.com/forever/item=5486#reward-from-q", "location": "Alliance", "evidence": "classic"}
       ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "2545",
-      "name": "Cooked Crab Claw",
-      "itemId": "2682",
-      "itemName": "Cooked Crab Claw",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 85,
-      "ingredients": [
-        {
-          "itemId": "2675",
-          "name": "Crawler Claw",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
       "effect": "+1 Intellect · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 59,
-        "seconds": 18
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "2698",
-            "name": "Recipe: Cooked Crab Claw"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/2545",
-        "https://nether.wowhead.com/forever/tooltip/item/2682",
-        "https://nether.wowhead.com/forever/tooltip/item/2698"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
     },
     {
-      "id": "8238",
-      "name": "Savory Deviate Delight",
-      "itemId": "6657",
-      "itemName": "Savory Deviate Delight",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 85,
+      "spellId": 3371,
+      "itemId": 3220,
+      "name": "Blood Sausage",
+      "skill": {"learn": 60, "orange": 60, "yellow": 100, "green": 120, "grey": 140},
       "ingredients": [
-        {
-          "itemId": "6522",
-          "name": "Deviate Fish",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
+        {"itemId": 3173, "name": "Bear Meat", "quantity": 1},
+        {"itemId": 3172, "name": "Boar Intestines", "quantity": 1},
+        {"itemId": 3174, "name": "Spider Ichor", "quantity": 1}
       ],
-      "station": "Cooking Fire",
-      "effect": "Random transformation",
-      "extraEffects": [],
-      "restoration": null,
-      "acquisition": {
-        "kind": "Dropped recipe",
-        "items": [
-          {
-            "itemId": "6661",
-            "name": "Recipe: Savory Deviate Delight"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
+      "patterns": [{"itemId": 3679, "name": "Recipe: Blood Sausage"}],
       "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/8238",
-        "https://nether.wowhead.com/forever/tooltip/item/6657",
-        "https://nether.wowhead.com/forever/tooltip/item/6661"
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3679#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Thelsamar Blood Sausages", "path": "https://www.wowhead.com/forever/item=3679#reward-from-q", "location": "Alliance", "evidence": "classic"}
       ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "classic",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1252566",
-      "name": "Savory Whimsyfin Delight",
-      "itemId": "251525",
-      "itemName": "Savory Whimsyfin Delight",
-      "yieldCount": 1,
-      "requiredLevel": 0,
-      "cookingSkill": 85,
-      "ingredients": [
-        {
-          "itemId": "251524",
-          "name": "Whimsyfin",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "Random transformation",
-      "extraEffects": [],
-      "restoration": null,
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "251526",
-            "name": "Recipe: Savory Whimsyfin Delight"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [
-        "Transformation supported by the published Whimsyfin community guide; item tooltip only says Eat me"
-      ],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1252566",
-        "https://nether.wowhead.com/forever/tooltip/item/251525",
-        "https://nether.wowhead.com/forever/tooltip/item/251526",
-        "https://foreverchanges.pro/savory-whimsyfin-delight"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "community",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "6501",
-      "name": "Clam Chowder",
-      "itemId": "5526",
-      "itemName": "Clam Chowder",
-      "yieldCount": 1,
+      "effect": "+3 Strength · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
       "requiredLevel": 5,
-      "cookingSkill": 90,
-      "ingredients": [
-        {
-          "itemId": "5503",
-          "name": "Clam Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "1179",
-          "name": "Ice Cold Milk",
-          "quantity": 1
-        },
-        {
-          "itemId": "2678",
-          "name": "Mild Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "234 health over 21 sec",
-      "extraEffects": [],
-      "restoration": {
-        "health": 234,
-        "seconds": 21
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "5528",
-            "name": "Recipe: Clam Chowder"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/6501",
-        "https://nether.wowhead.com/forever/tooltip/item/5526",
-        "https://nether.wowhead.com/forever/tooltip/item/5528"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "7755",
+      "spellId": 9513,
+      "itemId": 7676,
+      "name": "Thistle Tea",
+      "skill": {"learn": 60, "orange": 60, "yellow": 100, "green": 120, "grey": 140},
+      "ingredients": [
+        {"itemId": 2452, "name": "Swiftthistle", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
+      ],
+      "patterns": [
+        {"itemId": 7678, "name": "Recipe: Thistle Tea"},
+        {"itemId": 18160, "name": "Recipe: Thistle Tea"}
+      ],
+      "sources": [
+        {"type": "quest", "name": "Klaven’s Tower", "location": "Westfall (Alliance Rogue)", "path": "https://www.wowhead.com/forever/quest=2359", "patternId": 7678},
+        {"type": "quest", "name": "Mission: Possible But Not Probable", "location": "The Barrens (Horde Rogue)", "path": "https://www.wowhead.com/forever/quest=2478", "patternId": 7678},
+        {"type": "vendor", "name": "Smudge Thunderwood", "location": "Ravenholdt Manor, Alterac Mountains", "path": "https://www.wowhead.com/forever/npc=6779", "requirements": "Rogue recipe vendor", "patternId": 18160}
+      ],
+      "effect": "Instantly restores 100 Energy.",
+      "yield": 1,
+      "effectDetails": ["Usable by Rogues and Druids", "5 min cooldown"],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250157,
+      "itemId": 250080,
+      "name": "Breakfast Omelette",
+      "skill": {"learn": 75, "orange": 75, "yellow": 80, "green": 87, "grey": 95},
+      "ingredients": [
+        {"itemId": 6889, "name": "Small Egg", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250188, "name": "Recipe: Breakfast Omelette"}],
+      "sources": [{"type": "drop", "name": "Dire Condor", "path": "https://www.wowhead.com/forever/item=250188#dropped-by", "location": "Redridge Mountains"}],
+      "effect": "+3 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2544,
+      "itemId": 2683,
+      "name": "Crab Cake",
+      "skill": {"learn": 75, "orange": 75, "yellow": 115, "green": 135, "grey": 155, "orangeSource": "classic"},
+      "ingredients": [
+        {"itemId": 2674, "name": "Crawler Meat", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+3 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250154,
+      "itemId": 250077,
+      "name": "Twice-Spiced Raptor Slice",
+      "skill": {"learn": 75, "orange": 75, "yellow": 115, "green": 132, "grey": 150},
+      "ingredients": [
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 250185, "name": "Recipe: Twice-Spiced Raptor Slice"}],
+      "sources": [
+        {"type": "quest", "name": "Changing Tastes", "location": "Orgrimmar (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "drop", "name": "Young Stranglethorn Raptor", "path": "https://www.wowhead.com/forever/item=250185#dropped-by", "location": "Stranglethorn Vale"}
+      ],
+      "effect": "+3 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2543,
+      "itemId": 733,
+      "name": "Westfall Stew",
+      "skill": {"learn": 75, "orange": 75, "yellow": 115, "green": 135, "grey": 155},
+      "ingredients": [
+        {"itemId": 729, "name": "Stringy Vulture Meat", "quantity": 1},
+        {"itemId": 730, "name": "Murloc Eye", "quantity": 1},
+        {"itemId": 731, "name": "Goretusk Snout", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 728, "name": "Recipe: Westfall Stew"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=728#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Westfall Stew", "path": "https://www.wowhead.com/forever/item=728#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+15% movement speed while in Westfall · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3370,
+      "itemId": 3662,
+      "name": "Crocolisk Steak",
+      "skill": {"learn": 80, "orange": 80, "yellow": 120, "green": 140, "grey": 160},
+      "ingredients": [
+        {"itemId": 2924, "name": "Crocolisk Meat", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3678, "name": "Recipe: Crocolisk Steak"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3678#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Crocolisk Hunting", "path": "https://www.wowhead.com/forever/item=3678#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+3 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2546,
+      "itemId": 2687,
+      "name": "Dry Pork Ribs",
+      "skill": {"learn": 80, "orange": 80, "yellow": 120, "green": 140, "grey": 160, "orangeSource": "classic"},
+      "ingredients": [
+        {"itemId": 2677, "name": "Boar Ribs", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+3 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 25704,
+      "itemId": 21072,
+      "name": "Smoked Sagefish",
+      "skill": {"learn": 80, "orange": 80, "yellow": 120, "green": 140, "grey": 160},
+      "ingredients": [
+        {"itemId": 21071, "name": "Raw Sagefish", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 21099, "name": "Recipe: Smoked Sagefish"}],
+      "sources": [
+        {"type": "vendor", "name": "Fyldan", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Darnassus (Alliance)"},
+        {"type": "vendor", "name": "Xen'to", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Orgrimmar (Horde)"},
+        {"type": "vendor", "name": "Emrul Riknussun", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Ironforge (Alliance)"},
+        {"type": "vendor", "name": "Erika Tate", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "vendor", "name": "Naal Mistrunner", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Thunder Bluff (Horde)"},
+        {"type": "vendor", "name": "Ronald Burch", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Wulan", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Derak Nightfall", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Hillsbrad Foothills (Horde)"},
+        {"type": "vendor", "name": "Micha Yance", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Hillsbrad Foothills (Alliance)"},
+        {"type": "vendor", "name": "Gloria Femmel", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Redridge Mountains (Alliance)"},
+        {"type": "vendor", "name": "Nyoma", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Aza'bek", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "vendor", "name": "Tarban Hearthgrain", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "vendor", "name": "Otho Moji'ko", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "The Hinterlands (Horde)"},
+        {"type": "vendor", "name": "Derek Odds", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Alterac Mountains"},
+        {"type": "vendor", "name": "Paige", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Alterac Mountains"},
+        {"type": "vendor", "name": "Kalsey Sanden", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Redridge Mountains"},
+        {"type": "vendor", "name": "Fimbo Greasemitz", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Miranda Turner", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Stranglethorn Vale"},
+        {"type": "vendor", "name": "Qujo", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "The Hinterlands"},
+        {"type": "vendor", "name": "Reagent Bot", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Western Plaguelands"},
+        {"type": "vendor", "name": "Repair Bot", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Western Plaguelands"},
+        {"type": "vendor", "name": "Nyalah Brightfire", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Zephras Isle"},
+        {"type": "vendor", "name": "Zerril Softbreeze", "path": "https://www.wowhead.com/forever/item=21099#sold-by", "location": "Zephras Isle"}
+      ],
+      "effect": "+4 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 10,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2545,
+      "itemId": 2682,
+      "name": "Cooked Crab Claw",
+      "skill": {"learn": 85, "orange": 85, "yellow": 125, "green": 145, "grey": 165},
+      "ingredients": [
+        {"itemId": 2675, "name": "Crawler Claw", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2698, "name": "Recipe: Cooked Crab Claw"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2698#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "drop", "name": "Jai'vhanel", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"},
+        {"type": "drop", "name": "Lord Sinslayer", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"},
+        {"type": "drop", "name": "Reef Frenzy", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Silverpine Forest"},
+        {"type": "drop", "name": "Defias Raider", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Westfall"},
+        {"type": "drop", "name": "Pygmy Tide Crawler", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"},
+        {"type": "drop", "name": "Blackwood Pathfinder", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"},
+        {"type": "drop", "name": "Encrusted Tide Crawler", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"},
+        {"type": "drop", "name": "Blackwood Ursa", "path": "https://www.wowhead.com/forever/item=2698#dropped-by", "location": "Darkshore"}
+      ],
+      "effect": "+1 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 59 health over 18 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 8238,
+      "itemId": 6657,
+      "name": "Savory Deviate Delight",
+      "skill": {"learn": 85, "orange": 85, "yellow": 125, "green": 145, "grey": 165},
+      "ingredients": [
+        {"itemId": 6522, "name": "Deviate Fish", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 6661, "name": "Recipe: Savory Deviate Delight"}],
+      "sources": [
+        {"type": "drop", "name": "Kolkar Stormseer", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Zhevra Charger", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Kolkar Pack Runner", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Witchwing Harpy", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Venture Co. Peon", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Venture Co. Overseer", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Razormane Raider", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"},
+        {"type": "drop", "name": "Southsea Cannoneer", "path": "https://www.wowhead.com/forever/item=6661#dropped-by", "location": "The Barrens"}
+      ],
+      "effect": "Random transformation",
+      "yield": 1,
+      "effectDetails": ["10 sec cooldown"],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1252566,
+      "itemId": 251525,
+      "name": "Savory Whimsyfin Delight",
+      "skill": {"learn": 85, "orange": 85, "yellow": 125, "green": 145, "grey": 165},
+      "ingredients": [
+        {"itemId": 251524, "name": "Whimsyfin", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 251526, "name": "Recipe: Savory Whimsyfin Delight"}],
+      "sources": [
+        {"type": "drop", "name": "Greater Tarantula", "path": "https://www.wowhead.com/forever/item=251526#dropped-by", "location": "Redridge Mountains"},
+        {"type": "drop", "name": "Blackrock Grunt", "path": "https://www.wowhead.com/forever/item=251526#dropped-by", "location": "Redridge Mountains"}
+      ],
+      "effect": "Random transformation",
+      "yield": 1,
+      "effectDetails": ["10 sec cooldown"],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6501,
+      "itemId": 5526,
+      "name": "Clam Chowder",
+      "skill": {"learn": 90, "orange": 90, "yellow": 130, "green": 150, "grey": 170},
+      "ingredients": [
+        {"itemId": 5503, "name": "Clam Meat", "quantity": 1},
+        {"itemId": 1179, "name": "Ice Cold Milk", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 5528, "name": "Recipe: Clam Chowder"}],
+      "sources": [
+        {"type": "vendor", "name": "Heldan Galesong", "path": "https://www.wowhead.com/forever/item=5528#sold-by", "location": "Darkshore (Alliance)"},
+        {"type": "vendor", "name": "Kriggon Talsone", "path": "https://www.wowhead.com/forever/item=5528#sold-by", "location": "Westfall (Alliance)"}
+      ],
+      "effect": "+3 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6417,
+      "itemId": 5478,
+      "name": "Dig Rat Stew",
+      "skill": {"learn": 90, "orange": 90, "yellow": 130, "green": 150, "grey": 170},
+      "ingredients": [{"itemId": 5051, "name": "Dig Rat", "quantity": 1}],
+      "patterns": [{"itemId": 5487, "name": "Recipe: Dig Rat Stew"}],
+      "sources": [{"type": "quest", "name": "Dig Rat Stew", "path": "https://www.wowhead.com/forever/item=5487#reward-from-q", "location": "Horde", "evidence": "classic"}],
+      "effect": "Restores 531 health over 24 sec.",
+      "yield": 2,
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1283400,
+      "itemId": 279961,
+      "name": "Journeyman Campfire Kit",
+      "skill": {"learn": 90, "orange": 90, "yellow": 95, "green": 95, "grey": 95},
+      "ingredients": [{"itemId": 11291, "name": "Star Wood", "quantity": 1}],
+      "patterns": [{"itemId": 273087, "name": "Blueprint: Journeyman Campfire"}],
+      "sources": [
+        {"type": "drop", "name": "Lord Serpentis", "path": "https://www.wowhead.com/forever/item=273087#dropped-by", "location": "Wailing Caverns"},
+        {"type": "vendor", "name": "See vendor listings", "path": "https://www.wowhead.com/forever/item=273087#sold-by"}
+      ],
+      "effect": "Builds a campfire with room for 5 camp features.",
+      "yield": 1,
+      "effectDetails": ["5 min cooldown", "Sit or craft nearby for 1 min to gain camp benefits."],
+      "tools": ["Flint and Tinder"],
+      "campCraft": true
+    },
+    {
+      "spellId": 3372,
+      "itemId": 3663,
+      "name": "Murloc Fin Soup",
+      "skill": {"learn": 90, "orange": 90, "yellow": 130, "green": 150, "grey": 170},
+      "ingredients": [
+        {"itemId": 1468, "name": "Murloc Fin", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3680, "name": "Recipe: Murloc Fin Soup"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3680#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Selling Fish", "path": "https://www.wowhead.com/forever/item=3680#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+3 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 7755,
+      "itemId": 4593,
       "name": "Bristle Whisker Catfish",
-      "itemId": "4593",
-      "itemName": "Bristle Whisker Catfish",
-      "yieldCount": 1,
-      "requiredLevel": 15,
-      "cookingSkill": 100,
-      "ingredients": [
-        {
-          "itemId": "6308",
-          "name": "Raw Bristle Whisker Catfish",
-          "quantity": 1
-        }
+      "skill": {"learn": 100, "orange": 100, "yellow": 140, "green": 160, "grey": 180},
+      "ingredients": [{"itemId": 6308, "name": "Raw Bristle Whisker Catfish", "quantity": 1}],
+      "patterns": [{"itemId": 6330, "name": "Recipe: Bristle Whisker Catfish"}],
+      "sources": [
+        {"type": "vendor", "name": "Catherine Leland", "location": "Stormwind (55.0, 69.6) (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Naal Mistrunner", "location": "Thunder Bluff (51.0, 52.8) (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Sewa Mistrunner", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "Thunder Bluff (Horde)"},
+        {"type": "vendor", "name": "Ronald Burch", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Derak Nightfall", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "Hillsbrad Foothills (Horde)"},
+        {"type": "vendor", "name": "Lindea Rabonne", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "Hillsbrad Foothills (Alliance)"},
+        {"type": "vendor", "name": "Gritta Chumwater", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Kilxx", "path": "https://www.wowhead.com/forever/item=6330#sold-by", "location": "The Barrens"}
       ],
-      "station": "Cooking Fire",
       "effect": "+8 Fishing Skill · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 531,
-        "seconds": 24
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6330",
-            "name": "Recipe: Bristle Whisker Catfish"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7755",
-        "https://nether.wowhead.com/forever/tooltip/item/4593",
-        "https://nether.wowhead.com/forever/tooltip/item/6330"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "6500",
-      "name": "Goblin Deviled Clams",
-      "itemId": "5527",
-      "itemName": "Goblin Deviled Clams",
-      "yieldCount": 1,
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
       "requiredLevel": 15,
-      "cookingSkill": 125,
-      "ingredients": [
-        {
-          "itemId": "5504",
-          "name": "Tangy Clam Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+6 Stamina and Spirit · 15 min",
-      "extraEffects": [],
-      "restoration": {
-        "health": 531,
-        "seconds": 24
-      },
-      "acquisition": {
-        "kind": "Trainer",
-        "items": []
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/6500",
-        "https://nether.wowhead.com/forever/tooltip/item/5527"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "classic"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "7213",
-      "name": "Giant Clam Scorcho",
-      "itemId": "6038",
-      "itemName": "Giant Clam Scorcho",
-      "yieldCount": 1,
+      "spellId": 6418,
+      "itemId": 5479,
+      "name": "Crispy Lizard Tail",
+      "skill": {"learn": 100, "orange": 100, "yellow": 140, "green": 160, "grey": 180},
+      "ingredients": [
+        {"itemId": 5470, "name": "Thunder Lizard Tail", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 5488, "name": "Recipe: Crispy Lizard Tail"}],
+      "sources": [{"type": "vendor", "name": "Tari'qa", "path": "https://www.wowhead.com/forever/item=5488#sold-by", "location": "The Barrens (Horde)"}],
+      "effect": "+3 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2547,
+      "itemId": 1082,
+      "name": "Redridge Goulash",
+      "skill": {"learn": 100, "orange": 100, "yellow": 135, "green": 155, "grey": 175},
+      "ingredients": [
+        {"itemId": 1081, "name": "Crisp Spider Meat", "quantity": 1},
+        {"itemId": 1080, "name": "Tough Condor Meat", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2699, "name": "Recipe: Redridge Goulash"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2699#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Redridge Goulash", "path": "https://www.wowhead.com/forever/item=2699#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+3 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249958,
+      "itemId": 249866,
+      "name": "Royal Tea",
+      "skill": {"learn": 100, "orange": 100, "yellow": 105, "green": 115, "grey": 125},
+      "ingredients": [
+        {"itemId": 1179, "name": "Ice Cold Milk", "quantity": 1},
+        {"itemId": 785, "name": "Mageroyal", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249880, "name": "Recipe: Royal Tea"}],
+      "sources": [{"type": "drop", "name": "Windshear Geomancer", "path": "https://www.wowhead.com/forever/item=249880#dropped-by", "location": "Stonetalon Mountains"}],
+      "effect": "+7 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 436.8 mana over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2549,
+      "itemId": 1017,
+      "name": "Seasoned Wolf Kabob",
+      "skill": {"learn": 100, "orange": 100, "yellow": 140, "green": 160, "grey": 180},
+      "ingredients": [
+        {"itemId": 1015, "name": "Lean Wolf Flank", "quantity": 2},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2701, "name": "Recipe: Seasoned Wolf Kabob"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2701#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Seasoned Wolf Kabobs", "path": "https://www.wowhead.com/forever/item=2701#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+5 Agility · 15 min",
+      "yield": 3,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249964,
+      "itemId": 249872,
+      "name": "Slimy Smoothie",
+      "skill": {"learn": 100, "orange": 100, "yellow": 105, "green": 112, "grey": 120},
+      "ingredients": [
+        {"itemId": 1179, "name": "Ice Cold Milk", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 2},
+        {"itemId": 3174, "name": "Spider Ichor", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249886, "name": "Recipe: Slimy Smoothie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"}
+      ],
+      "effect": "+3 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 436.8 mana over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3397,
+      "itemId": 3726,
+      "name": "Big Bear Steak",
+      "skill": {"learn": 110, "orange": 110, "yellow": 150, "green": 170, "grey": 190},
+      "ingredients": [
+        {"itemId": 3730, "name": "Big Bear Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3734, "name": "Recipe: Big Bear Steak"}],
+      "sources": [
+        {"type": "vendor", "name": "Ulthaan", "path": "https://www.wowhead.com/forever/item=3734#sold-by", "location": "Ashenvale (Alliance)"},
+        {"type": "vendor", "name": "Super-Seller 680", "path": "https://www.wowhead.com/forever/item=3734#sold-by", "location": "Desolace"},
+        {"type": "quest", "name": "The Rescue", "path": "https://www.wowhead.com/forever/item=3734#reward-from-q", "location": "Horde", "evidence": "classic"}
+      ],
+      "effect": "+3 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3377,
+      "itemId": 3666,
+      "name": "Gooey Spider Cake",
+      "skill": {"learn": 110, "orange": 110, "yellow": 150, "green": 170, "grey": 190},
+      "ingredients": [
+        {"itemId": 2251, "name": "Gooey Spider Leg", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3683, "name": "Recipe: Gooey Spider Cake"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3683#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Dusky Crab Cakes", "path": "https://www.wowhead.com/forever/item=3683#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+5 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6419,
+      "itemId": 5480,
+      "name": "Lean Venison",
+      "skill": {"learn": 110, "orange": 110, "yellow": 150, "green": 170, "grey": 190},
+      "ingredients": [
+        {"itemId": 5471, "name": "Stag Meat", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 5489, "name": "Recipe: Lean Venison"}],
+      "sources": [
+        {"type": "vendor", "name": "Ulthaan", "path": "https://www.wowhead.com/forever/item=5489#sold-by", "location": "Ashenvale (Alliance)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=5489#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+5 Strength · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 2548,
+      "itemId": 2685,
+      "name": "Succulent Pork Ribs",
+      "skill": {"learn": 110, "orange": 110, "yellow": 130, "green": 150, "grey": 170},
+      "ingredients": [
+        {"itemId": 2677, "name": "Boar Ribs", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 2700, "name": "Recipe: Succulent Pork Ribs"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=2700#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "drop", "name": "Chok'sul", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Shanda the Spinner", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Lord Condar", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Mo'grosh Brute", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Snarlflare", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Redridge Mountains"},
+        {"type": "drop", "name": "Loch Crocolisk", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Mountain Buzzard", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"},
+        {"type": "drop", "name": "Mountain Boar", "path": "https://www.wowhead.com/forever/item=2700#dropped-by", "location": "Loch Modan"}
+      ],
+      "effect": "+5 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3373,
+      "itemId": 3664,
+      "name": "Crocolisk Gumbo",
+      "skill": {"learn": 120, "orange": 120, "yellow": 160, "green": 180, "grey": 200},
+      "ingredients": [
+        {"itemId": 3667, "name": "Tender Crocolisk Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3681, "name": "Recipe: Crocolisk Gumbo"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3681#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "quest", "name": "Apprentice's Duties", "path": "https://www.wowhead.com/forever/item=3681#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+5 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 6500,
+      "itemId": 5527,
+      "name": "Goblin Deviled Clams",
+      "skill": {"learn": 125, "orange": 125, "yellow": 165, "green": 185, "grey": 205, "orangeSource": "classic"},
+      "ingredients": [
+        {"itemId": 5504, "name": "Tangy Clam Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+5 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3398,
+      "itemId": 3727,
+      "name": "Hot Lion Chops",
+      "skill": {"learn": 125, "orange": 125, "yellow": 175, "green": 195, "grey": 215},
+      "ingredients": [
+        {"itemId": 3731, "name": "Lion Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3735, "name": "Recipe: Hot Lion Chops"}],
+      "sources": [
+        {"type": "vendor", "name": "Zargh", "path": "https://www.wowhead.com/forever/item=3735#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=3735#sold-by", "location": "Desolace"},
+        {"type": "quest", "name": "Elixir of Pain", "path": "https://www.wowhead.com/forever/item=3735#reward-from-q", "location": "Horde", "evidence": "classic"}
+      ],
+      "effect": "+5 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15853,
+      "itemId": 12209,
+      "name": "Lean Wolf Steak",
+      "skill": {"learn": 125, "orange": 125, "yellow": 165, "green": 185, "grey": 205},
+      "ingredients": [
+        {"itemId": 1015, "name": "Lean Wolf Flank", "quantity": 1},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12227, "name": "Recipe: Lean Wolf Steak"}],
+      "sources": [{"type": "vendor", "name": "Super-Seller 680", "path": "https://www.wowhead.com/forever/item=12227#sold-by", "location": "Desolace"}],
+      "effect": "+5 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249965,
+      "itemId": 249873,
+      "name": "Mrrggl Smrrthle",
+      "skill": {"learn": 125, "orange": 125, "yellow": 135, "green": 140, "grey": 145},
+      "ingredients": [
+        {"itemId": 1205, "name": "Melon Juice", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 2},
+        {"itemId": 1468, "name": "Murloc Fin", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249887, "name": "Recipe: Mrrggl Smrrthle"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "30 Merchant’s Favor"}
+      ],
+      "effect": "+5 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 835.2 mana over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249959,
+      "itemId": 249867,
+      "name": "Root Tea",
+      "skill": {"learn": 125, "orange": 125, "yellow": 155, "green": 170, "grey": 185},
+      "ingredients": [
+        {"itemId": 1205, "name": "Melon Juice", "quantity": 1},
+        {"itemId": 3357, "name": "Liferoot", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249881, "name": "Recipe: Root Tea"}],
+      "sources": [{"type": "drop", "name": "Torn Fin Oracle", "path": "https://www.wowhead.com/forever/item=249881#dropped-by", "location": "Hillsbrad Foothills"}],
+      "effect": "+11 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 835.2 mana over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3376,
+      "itemId": 3665,
+      "name": "Curiously Tasty Omelet",
+      "skill": {"learn": 130, "orange": 130, "yellow": 170, "green": 190, "grey": 210},
+      "ingredients": [
+        {"itemId": 3685, "name": "Raptor Egg", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3682, "name": "Recipe: Curiously Tasty Omelet"}],
+      "sources": [
+        {"type": "vendor", "name": "Kendor Kabonka", "path": "https://www.wowhead.com/forever/item=3682#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "vendor", "name": "Keena", "path": "https://www.wowhead.com/forever/item=3682#sold-by", "location": "Arathi Highlands (Horde)"},
+        {"type": "vendor", "name": "Nerrist", "path": "https://www.wowhead.com/forever/item=3682#sold-by", "location": "Stranglethorn Vale (Horde)"},
+        {"type": "quest", "name": "Ormer's Revenge", "path": "https://www.wowhead.com/forever/item=3682#reward-from-q", "location": "Alliance", "evidence": "classic"}
+      ],
+      "effect": "+5 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1262978,
+      "itemId": 279957,
+      "name": "Cookie's Feast",
+      "skill": {"learn": 140, "orange": 140, "yellow": 145, "green": 145, "grey": 145},
+      "ingredients": [
+        {"itemId": 12037, "name": "Mystery Meat", "quantity": 2},
+        {"itemId": 12204, "name": "Heavy Kodo Meat", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 273102, "name": "Blueprint: Cookie's Feast"}],
+      "sources": [
+        {"type": "drop", "name": "Cookie", "path": "https://www.wowhead.com/forever/item=273102#dropped-by", "location": "The Deadmines"},
+        {"type": "vendor", "name": "See vendor listings", "path": "https://www.wowhead.com/forever/item=273102#sold-by"}
+      ],
+      "effect": "Serves Stamina-boosting food to players at camp.",
+      "yield": 1,
+      "effectDetails": ["Place near a Cooking Fire · shared 1 hr camp-feature cooldown"],
+      "campCraft": true
+    },
+    {
+      "spellId": 24418,
+      "itemId": 20074,
+      "name": "Heavy Crocolisk Stew",
+      "skill": {"learn": 150, "orange": 150, "yellow": 160, "green": 180, "grey": 200},
+      "ingredients": [
+        {"itemId": 3667, "name": "Tender Crocolisk Meat", "quantity": 2},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 20075, "name": "Recipe: Heavy Crocolisk Stew"}],
+      "sources": [{"type": "vendor", "name": "Ogg'marr", "path": "https://www.wowhead.com/forever/item=20075#sold-by", "location": "Dustwallow Marsh (Horde)"}],
+      "effect": "+10 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
       "requiredLevel": 25,
-      "cookingSkill": 175,
-      "ingredients": [
-        {
-          "itemId": "4655",
-          "name": "Giant Clam Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+10 Stamina · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 841,
-        "seconds": 27
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6039",
-            "name": "Recipe: Giant Clam Scorcho"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7213",
-        "https://nether.wowhead.com/forever/tooltip/item/6038",
-        "https://nether.wowhead.com/forever/tooltip/item/6039"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "20916",
-      "name": "Mithril Headed Trout",
-      "itemId": "8364",
-      "itemName": "Mithril Head Trout",
-      "yieldCount": 1,
+      "spellId": 3399,
+      "itemId": 3728,
+      "name": "Tasty Lion Steak",
+      "skill": {"learn": 150, "orange": 150, "yellow": 190, "green": 210, "grey": 230},
+      "ingredients": [
+        {"itemId": 3731, "name": "Lion Meat", "quantity": 2},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3736, "name": "Recipe: Tasty Lion Steak"}],
+      "sources": [{"type": "quest", "name": "Costly Menace", "path": "https://www.wowhead.com/forever/item=3736#reward-from-q", "location": "Alliance", "evidence": "classic"}],
+      "effect": "+10 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
       "requiredLevel": 25,
-      "cookingSkill": 175,
-      "ingredients": [
-        {
-          "itemId": "8365",
-          "name": "Raw Mithril Head Trout",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+20 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 841,
-        "seconds": 27
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "17062",
-            "name": "Recipe: Mithril Head Trout"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/20916",
-        "https://nether.wowhead.com/forever/tooltip/item/8364",
-        "https://nether.wowhead.com/forever/tooltip/item/17062"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "7828",
-      "name": "Rockscale Cod",
-      "itemId": "4594",
-      "itemName": "Rockscale Cod",
-      "yieldCount": 1,
-      "requiredLevel": 25,
-      "cookingSkill": 175,
+      "spellId": 4094,
+      "itemId": 4457,
+      "name": "Barbecued Buzzard Wing",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
       "ingredients": [
-        {
-          "itemId": "6362",
-          "name": "Raw Rockscale Cod",
-          "quantity": 1
-        }
+        {"itemId": 3404, "name": "Buzzard Wing", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
       ],
-      "station": "Cooking Fire",
-      "effect": "+12 Fishing Skill · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 841,
-        "seconds": 27
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "6369",
-            "name": "Recipe: Rockscale Cod"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
+      "patterns": [{"itemId": 4609, "name": "Recipe: Barbecued Buzzard Wing"}],
       "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/7828",
-        "https://nether.wowhead.com/forever/tooltip/item/4594",
-        "https://nether.wowhead.com/forever/tooltip/item/6369"
+        {"type": "quest", "name": "Barbecued Buzzard Wings", "location": "Badlands", "path": "https://www.wowhead.com/forever/quest=703"},
+        {"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"},
+        {"type": "vendor", "name": "Narj Deepslice", "path": "https://www.wowhead.com/forever/item=4609#sold-by", "location": "Arathi Highlands (Alliance)"},
+        {"type": "vendor", "name": "Super-Seller 680", "path": "https://www.wowhead.com/forever/item=4609#sold-by", "location": "Desolace"}
       ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "25954",
-      "name": "Sagefish Delight",
-      "itemId": "21217",
-      "itemName": "Sagefish Delight",
-      "yieldCount": 1,
-      "requiredLevel": 30,
-      "cookingSkill": 175,
-      "ingredients": [
-        {
-          "itemId": "21153",
-          "name": "Raw Greater Sagefish",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+7 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 531,
-        "seconds": 24
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "21219",
-            "name": "Recipe: Sagefish Delight"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/25954",
-        "https://nether.wowhead.com/forever/tooltip/item/21217",
-        "https://nether.wowhead.com/forever/tooltip/item/21219"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1295805",
-      "name": "Briny Seafood Stew",
-      "itemId": "274971",
-      "itemName": "Briny Seafood Stew",
-      "yieldCount": 1,
-      "requiredLevel": 25,
-      "cookingSkill": 200,
-      "ingredients": [
-        {
-          "itemId": "730",
-          "name": "Murloc Eye",
-          "quantity": 2
-        },
-        {
-          "itemId": "12206",
-          "name": "Tender Crab Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+14 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 841,
-        "seconds": 27
-      },
-      "acquisition": {
-        "kind": "Quest reward",
-        "items": [
-          {
-            "itemId": "274972",
-            "name": "Recipe: Briny Seafood Stew"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1295805",
-        "https://nether.wowhead.com/forever/tooltip/item/274971",
-        "https://nether.wowhead.com/forever/tooltip/item/274972"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "18239",
-      "name": "Cooked Glossy Mightfish",
-      "itemId": "13927",
-      "itemName": "Cooked Glossy Mightfish",
-      "yieldCount": 1,
-      "requiredLevel": 35,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "13754",
-          "name": "Raw Glossy Mightfish",
-          "quantity": 1
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+30 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13940",
-            "name": "Recipe: Cooked Glossy Mightfish"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18239",
-        "https://nether.wowhead.com/forever/tooltip/item/13927",
-        "https://nether.wowhead.com/forever/tooltip/item/13940"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "18241",
-      "name": "Filet of Redgill",
-      "itemId": "13930",
-      "itemName": "Filet of Redgill",
-      "yieldCount": 1,
-      "requiredLevel": 35,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "13758",
-          "name": "Raw Redgill",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+18 Fishing Skill · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13941",
-            "name": "Recipe: Filet of Redgill"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18241",
-        "https://nether.wowhead.com/forever/tooltip/item/13930",
-        "https://nether.wowhead.com/forever/tooltip/item/13941"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1319313",
-      "name": "Plated Armorfish",
-      "itemId": "286152",
-      "itemName": "Plated Armorfish",
-      "yieldCount": 1,
-      "requiredLevel": 35,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "13890",
-          "name": "Raw Plated Armorfish",
-          "quantity": 1
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+150 Armor · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "286153",
-            "name": "Recipe: Plated Armorfish"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1319313",
-        "https://nether.wowhead.com/forever/tooltip/item/286152",
-        "https://nether.wowhead.com/forever/tooltip/item/286153"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "15915",
-      "name": "Spiced Chili Crab",
-      "itemId": "12216",
-      "itemName": "Spiced Chili Crab",
-      "yieldCount": 1,
-      "requiredLevel": 25,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "12206",
-          "name": "Tender Crab Meat",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 2
-        }
-      ],
-      "station": "Cooking Fire",
       "effect": "+10 Intellect · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 841,
-        "seconds": 27
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "16111",
-            "name": "Recipe: Spiced Chili Crab"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/15915",
-        "https://nether.wowhead.com/forever/tooltip/item/12216",
-        "https://nether.wowhead.com/forever/tooltip/item/16111"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
     },
     {
-      "id": "18238",
-      "name": "Spotted Yellowtail",
-      "itemId": "6887",
-      "itemName": "Spotted Yellowtail",
-      "yieldCount": 1,
+      "spellId": 1250151,
+      "itemId": 250074,
+      "name": "Bear Brisket",
+      "skill": {"learn": 175, "orange": 175, "yellow": 200, "green": 210, "grey": 220},
+      "ingredients": [
+        {"itemId": 3730, "name": "Big Bear Meat", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250182, "name": "Recipe: Bear Brisket"}],
+      "sources": [{"type": "drop", "name": "Ashenvale Bear", "path": "https://www.wowhead.com/forever/item=250182#dropped-by", "location": "Ashenvale"}],
+      "effect": "+10 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15863,
+      "itemId": 12213,
+      "name": "Carrion Surprise",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 12037, "name": "Mystery Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12232, "name": "Recipe: Carrion Surprise"}],
+      "sources": [
+        {"type": "vendor", "name": "Kireena", "path": "https://www.wowhead.com/forever/item=12232#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Ogg'marr", "path": "https://www.wowhead.com/forever/item=12232#sold-by", "location": "Dustwallow Marsh (Horde)"},
+        {"type": "vendor", "name": "Banalash", "path": "https://www.wowhead.com/forever/item=12232#sold-by", "location": "Swamp of Sorrows (Horde)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=12232#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+3 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 234 health over 21 sec."],
+      "requiredLevel": 5,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 7213,
+      "itemId": 6038,
+      "name": "Giant Clam Scorcho",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 4655, "name": "Giant Clam Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 6039, "name": "Recipe: Giant Clam Scorcho"}],
+      "sources": [{"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=6039#sold-by", "location": "Stranglethorn Vale"}],
+      "effect": "+10 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250155,
+      "itemId": 250078,
+      "name": "Giant Scrambled Eggs",
+      "skill": {"learn": 175, "orange": 175, "yellow": 195, "green": 207, "grey": 220},
+      "ingredients": [
+        {"itemId": 12207, "name": "Giant Egg", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250186, "name": "Recipe: Giant Scrambled Eggs"}],
+      "sources": [{"type": "drop", "name": "Lost One Cook", "path": "https://www.wowhead.com/forever/item=250186#dropped-by", "location": "Swamp of Sorrows"}],
+      "effect": "+10 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15856,
+      "itemId": 13851,
+      "name": "Hot Wolf Ribs",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 12203, "name": "Red Wolf Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12229, "name": "Recipe: Hot Wolf Ribs"}],
+      "sources": [
+        {"type": "vendor", "name": "Vivianna", "path": "https://www.wowhead.com/forever/item=12229#sold-by", "location": "Feralas (Alliance)"},
+        {"type": "vendor", "name": "Sheendra Tallgrass", "path": "https://www.wowhead.com/forever/item=12229#sold-by", "location": "Feralas (Horde)"},
+        {"type": "vendor", "name": "Super-Seller 680", "path": "https://www.wowhead.com/forever/item=12229#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+10 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15861,
+      "itemId": 12212,
+      "name": "Jungle Stew",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 12202, "name": "Tiger Meat", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1},
+        {"itemId": 4536, "name": "Shiny Red Apple", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 12231, "name": "Recipe: Jungle Stew"}],
+      "sources": [
+        {"type": "vendor", "name": "Corporal Bluth", "path": "https://www.wowhead.com/forever/item=12231#sold-by", "location": "Stranglethorn Vale (Alliance)"},
+        {"type": "vendor", "name": "Nerrist", "path": "https://www.wowhead.com/forever/item=12231#sold-by", "location": "Stranglethorn Vale (Horde)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=12231#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+15 Agility · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
       "requiredLevel": 35,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "4603",
-          "name": "Raw Spotted Yellowtail",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+22 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13939",
-            "name": "Recipe: Spotted Yellowtail"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18238",
-        "https://nether.wowhead.com/forever/tooltip/item/6887",
-        "https://nether.wowhead.com/forever/tooltip/item/13939"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "20626",
-      "name": "Undermine Clam Chowder",
-      "itemId": "16766",
-      "itemName": "Undermine Clam Chowder",
-      "yieldCount": 2,
+      "spellId": 20916,
+      "itemId": 8364,
+      "name": "Mithril Headed Trout",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [{"itemId": 8365, "name": "Raw Mithril Head Trout", "quantity": 1}],
+      "patterns": [{"itemId": 17062, "name": "Recipe: Mithril Head Trout"}],
+      "sources": [
+        {"type": "vendor", "name": "Tansy Puddlefizz", "location": "Ironforge (47.8, 6.6) (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Shankys", "location": "Orgrimmar (70.0, 30.6) (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Lizbeth Cromwell", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Wik'Tar", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Ashenvale (Horde)"},
+        {"type": "vendor", "name": "Heldan Galesong", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Darkshore (Alliance)"},
+        {"type": "vendor", "name": "Wulan", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Lindea Rabonne", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Hillsbrad Foothills (Alliance)"},
+        {"type": "vendor", "name": "Stuart Fleming", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Wetlands (Alliance)"},
+        {"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=17062#sold-by", "location": "Stranglethorn Vale"}
+      ],
+      "effect": "+20 Attack Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15865,
+      "itemId": 12214,
+      "name": "Mystery Stew",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 12037, "name": "Mystery Meat", "quantity": 1},
+        {"itemId": 2596, "name": "Skin of Dwarven Stout", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12233, "name": "Recipe: Mystery Stew"}],
+      "sources": [
+        {"type": "vendor", "name": "Janet Hommers", "path": "https://www.wowhead.com/forever/item=12233#sold-by", "location": "Desolace (Alliance)"},
+        {"type": "vendor", "name": "Helenia Olden", "path": "https://www.wowhead.com/forever/item=12233#sold-by", "location": "Dustwallow Marsh (Alliance)"},
+        {"type": "vendor", "name": "Super-Seller 680", "path": "https://www.wowhead.com/forever/item=12233#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+5 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15855,
+      "itemId": 12210,
+      "name": "Roast Raptor",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12228, "name": "Recipe: Roast Raptor"}],
+      "sources": [
+        {"type": "vendor", "name": "Hammon Karwn", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Arathi Highlands (Alliance)"},
+        {"type": "vendor", "name": "Keena", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Arathi Highlands (Horde)"},
+        {"type": "vendor", "name": "Helenia Olden", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Dustwallow Marsh (Alliance)"},
+        {"type": "vendor", "name": "Ogg'marr", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Dustwallow Marsh (Horde)"},
+        {"type": "vendor", "name": "Corporal Bluth", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Stranglethorn Vale (Alliance)"},
+        {"type": "vendor", "name": "Nerrist", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Stranglethorn Vale (Horde)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=12228#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+5 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 7828,
+      "itemId": 4594,
+      "name": "Rockscale Cod",
+      "skill": {"learn": 175, "orange": 175, "yellow": 190, "green": 210, "grey": 230},
+      "ingredients": [{"itemId": 6362, "name": "Raw Rockscale Cod", "quantity": 1}],
+      "patterns": [{"itemId": 6369, "name": "Recipe: Rockscale Cod"}],
+      "sources": [
+        {"type": "vendor", "name": "Tansy Puddlefizz", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Ironforge (Alliance)"},
+        {"type": "vendor", "name": "Shankys", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Orgrimmar (Horde)"},
+        {"type": "vendor", "name": "Lizbeth Cromwell", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Wik'Tar", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Ashenvale (Horde)"},
+        {"type": "vendor", "name": "Heldan Galesong", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Darkshore (Alliance)"},
+        {"type": "vendor", "name": "Wulan", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Lindea Rabonne", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Hillsbrad Foothills (Alliance)"},
+        {"type": "vendor", "name": "Stuart Fleming", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Wetlands (Alliance)"},
+        {"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=6369#sold-by", "location": "Stranglethorn Vale"}
+      ],
+      "effect": "+12 Fishing Skill · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 25954,
+      "itemId": 21217,
+      "name": "Sagefish Delight",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 21153, "name": "Raw Greater Sagefish", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 21219, "name": "Recipe: Sagefish Delight"}],
+      "sources": [
+        {"type": "vendor", "name": "Fyldan", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Darnassus (Alliance)"},
+        {"type": "vendor", "name": "Xen'to", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Orgrimmar (Horde)"},
+        {"type": "vendor", "name": "Emrul Riknussun", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Ironforge (Alliance)"},
+        {"type": "vendor", "name": "Erika Tate", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Stormwind City (Alliance)"},
+        {"type": "vendor", "name": "Naal Mistrunner", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Thunder Bluff (Horde)"},
+        {"type": "vendor", "name": "Ronald Burch", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Undercity (Horde)"},
+        {"type": "vendor", "name": "Wulan", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Derak Nightfall", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Hillsbrad Foothills (Horde)"},
+        {"type": "vendor", "name": "Micha Yance", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Hillsbrad Foothills (Alliance)"},
+        {"type": "vendor", "name": "Gloria Femmel", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Redridge Mountains (Alliance)"},
+        {"type": "vendor", "name": "Nyoma", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Teldrassil (Alliance)"},
+        {"type": "vendor", "name": "Aza'bek", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "vendor", "name": "Tarban Hearthgrain", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "The Barrens (Horde)"},
+        {"type": "vendor", "name": "Otho Moji'ko", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "The Hinterlands (Horde)"},
+        {"type": "vendor", "name": "Derek Odds", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Alterac Mountains"},
+        {"type": "vendor", "name": "Paige", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Alterac Mountains"},
+        {"type": "vendor", "name": "Kalsey Sanden", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Redridge Mountains"},
+        {"type": "vendor", "name": "Fimbo Greasemitz", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Miranda Turner", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Stranglethorn Vale"},
+        {"type": "vendor", "name": "Qujo", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "The Hinterlands"},
+        {"type": "vendor", "name": "Reagent Bot", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Western Plaguelands"},
+        {"type": "vendor", "name": "Repair Bot", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Western Plaguelands"},
+        {"type": "vendor", "name": "Nyalah Brightfire", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Zephras Isle"},
+        {"type": "vendor", "name": "Zerril Softbreeze", "path": "https://www.wowhead.com/forever/item=21219#sold-by", "location": "Zephras Isle"}
+      ],
+      "effect": "+7 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 30,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 3400,
+      "itemId": 3729,
+      "name": "Soothing Turtle Bisque",
+      "skill": {"learn": 175, "orange": 175, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 3712, "name": "Turtle Meat", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 3737, "name": "Recipe: Soothing Turtle Bisque"}],
+      "sources": [
+        {"type": "quest", "name": "Soothing Turtle Bisque", "path": "https://www.wowhead.com/forever/item=3737#reward-from-q", "location": "Alliance", "evidence": "classic"},
+        {"type": "quest", "name": "Soothing Turtle Bisque", "path": "https://www.wowhead.com/forever/item=3737#reward-from-q", "location": "Horde", "evidence": "classic"}
+      ],
+      "effect": "+5 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 531 health over 24 sec."],
+      "requiredLevel": 15,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249966,
+      "itemId": 249874,
+      "name": "Calcified Smoothie",
+      "skill": {"learn": 180, "orange": 180, "yellow": 185, "green": 190, "grey": 195},
+      "ingredients": [
+        {"itemId": 1708, "name": "Sweet Nectar", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 3},
+        {"itemId": 5637, "name": "Large Fang", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249888, "name": "Recipe: Calcified Smoothie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "60 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "60 Merchant’s Favor"}
+      ],
+      "effect": "+10 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1344.6 mana over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250150,
+      "itemId": 250073,
+      "name": "Raging Raptor Ribs",
+      "skill": {"learn": 180, "orange": 180, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250181, "name": "Recipe: Raging Raptor Ribs"}],
+      "sources": [{"type": "drop", "name": "Venomhide Ravasaur", "path": "https://www.wowhead.com/forever/item=250181#dropped-by", "location": "Un’Goro Crater"}],
+      "effect": "+10 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249960,
+      "itemId": 249868,
+      "name": "Triage Tea",
+      "skill": {"learn": 180, "orange": 180, "yellow": 195, "green": 215, "grey": 235},
+      "ingredients": [
+        {"itemId": 1708, "name": "Sweet Nectar", "quantity": 1},
+        {"itemId": 3818, "name": "Fadeleaf", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249882, "name": "Recipe: Triage Tea"}],
+      "sources": [{"type": "drop", "name": "Woodpaw Mystic", "path": "https://www.wowhead.com/forever/item=249882#dropped-by", "location": "Feralas"}],
+      "effect": "+22 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1344.6 mana over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1295834,
+      "itemId": 274976,
+      "name": "Plain Ol' Paletusk",
+      "skill": {"learn": 185, "orange": 185, "yellow": 200, "green": 215, "grey": 230},
+      "ingredients": [
+        {"itemId": 769, "name": "Chunk of Boar Meat", "quantity": 2},
+        {"itemId": 2678, "name": "Mild Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 274977, "name": "Recipe: Plain Ol' Paletusk"}],
+      "sources": [
+        {"type": "vendor", "name": "Martha Wellsworth", "location": "Riverglades", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "quest", "name": "See quest rewards", "path": "https://www.wowhead.com/forever/item=274977#reward-from-q"}
+      ],
+      "effect": "+10 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1295805,
+      "itemId": 274971,
+      "name": "Briny Seafood Stew",
+      "skill": {"learn": 200, "orange": 200, "yellow": 220, "green": 230, "grey": 240},
+      "ingredients": [
+        {"itemId": 730, "name": "Murloc Eye", "quantity": 2},
+        {"itemId": 12206, "name": "Tender Crab Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 274972, "name": "Recipe: Briny Seafood Stew"}],
+      "sources": [
+        {"type": "quest", "name": "A Taste of the Sea", "location": "Riverglades", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"},
+        {"type": "vendor", "name": "Fimbo Greasemitz", "location": "Riverglades", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}
+      ],
+      "effect": "+14 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15906,
+      "itemId": 12217,
+      "name": "Dragonbreath Chili",
+      "skill": {"learn": 200, "orange": 200, "yellow": 240, "green": 260, "grey": 280},
+      "ingredients": [
+        {"itemId": 12037, "name": "Mystery Meat", "quantity": 1},
+        {"itemId": 4402, "name": "Small Flame Sac", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12239, "name": "Recipe: Dragonbreath Chili"}],
+      "sources": [
+        {"type": "drop", "name": "Searing Hatchling", "path": "https://www.wowhead.com/forever/item=12239#dropped-by", "location": "Dustwallow Marsh"},
+        {"type": "vendor", "name": "Helenia Olden", "path": "https://www.wowhead.com/forever/item=12239#sold-by", "location": "Dustwallow Marsh (Alliance)"},
+        {"type": "vendor", "name": "Ogg'marr", "path": "https://www.wowhead.com/forever/item=12239#sold-by", "location": "Dustwallow Marsh (Horde)"}
+      ],
+      "effect": "Melee strikes can trigger a flame attack for 10 min.",
+      "yield": 1,
+      "effectDetails": ["5% proc chance · 10 sec between procs"],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1291341,
+      "itemId": 279974,
+      "name": "Expert Campfire Kit",
+      "skill": {"learn": 200, "orange": 200, "yellow": 205, "green": 205, "grey": 205},
+      "ingredients": [{"itemId": 272941, "name": "Thick Logs", "quantity": 1}],
+      "patterns": [{"itemId": 273101, "name": "Blueprint: Expert Campfire"}],
+      "sources": [{"type": "drop", "name": "Slavecrusher Grox", "path": "https://www.wowhead.com/forever/item=273101#dropped-by", "location": "Krol’dok Stronghold"}],
+      "effect": "Builds a campfire with room for 10 camp features.",
+      "yield": 1,
+      "effectDetails": ["Cooking 220 to place · 5 min cooldown", "Sit or craft nearby for 1 min to gain camp benefits."],
+      "tools": ["Flint and Tinder"],
+      "campCraft": true
+    },
+    {
+      "spellId": 15910,
+      "itemId": 12215,
+      "name": "Heavy Kodo Stew",
+      "skill": {"learn": 200, "orange": 200, "yellow": 240, "green": 260, "grey": 280},
+      "ingredients": [
+        {"itemId": 12204, "name": "Heavy Kodo Meat", "quantity": 2},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 12240, "name": "Recipe: Heavy Kodo Stew"}],
+      "sources": [
+        {"type": "vendor", "name": "Janet Hommers", "path": "https://www.wowhead.com/forever/item=12240#sold-by", "location": "Desolace (Alliance)"},
+        {"type": "vendor", "name": "Kireena", "path": "https://www.wowhead.com/forever/item=12240#sold-by", "location": "Desolace (Horde)"},
+        {"type": "vendor", "name": "Vendor-Tron 1000", "path": "https://www.wowhead.com/forever/item=12240#sold-by", "location": "Desolace"}
+      ],
+      "effect": "+10 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1249967,
+      "itemId": 249875,
+      "name": "Spicy Smoothie",
+      "skill": {"learn": 200, "orange": 200, "yellow": 215, "green": 220, "grey": 225},
+      "ingredients": [
+        {"itemId": 1645, "name": "Moonberry Juice", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 3},
+        {"itemId": 4402, "name": "Small Flame Sac", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249889, "name": "Recipe: Spicy Smoothie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "60 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "60 Merchant’s Favor"}
+      ],
+      "effect": "+15 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1915 mana over 30 sec."],
       "requiredLevel": 35,
-      "cookingSkill": 225,
-      "ingredients": [
-        {
-          "itemId": "7974",
-          "name": "Zesty Clam Meat",
-          "quantity": 2
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        },
-        {
-          "itemId": "1179",
-          "name": "Ice Cold Milk",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "1338 health over 30 sec",
-      "extraEffects": [],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "16767",
-            "name": "Recipe: Undermine Clam Chowder"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/20626",
-        "https://nether.wowhead.com/forever/tooltip/item/16766",
-        "https://nether.wowhead.com/forever/tooltip/item/16767"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "18240",
-      "name": "Grilled Squid",
-      "itemId": "13928",
-      "itemName": "Grilled Squid",
-      "yieldCount": 1,
+      "spellId": 21175,
+      "itemId": 17222,
+      "name": "Spider Sausage",
+      "skill": {"learn": 200, "orange": 200, "yellow": 240, "green": 260, "grey": 280, "orangeSource": "classic"},
+      "ingredients": [{"itemId": 12205, "name": "White Spider Meat", "quantity": 2}],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Cooking trainer", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever", "evidence": "classic"}],
+      "effect": "+15 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
       "requiredLevel": 35,
-      "cookingSkill": 240,
-      "ingredients": [
-        {
-          "itemId": "13755",
-          "name": "Raw Winter Squid",
-          "quantity": 1
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+1% Critical Strike chance · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13942",
-            "name": "Recipe: Grilled Squid"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18240",
-        "https://nether.wowhead.com/forever/tooltip/item/13928",
-        "https://nether.wowhead.com/forever/tooltip/item/13942"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "18242",
-      "name": "Hot Smoked Bass",
-      "itemId": "13929",
-      "itemName": "Hot Smoked Bass",
-      "yieldCount": 1,
+      "spellId": 1249961,
+      "itemId": 249869,
+      "name": "Sunny Tea",
+      "skill": {"learn": 200, "orange": 200, "yellow": 220, "green": 235, "grey": 250},
+      "ingredients": [
+        {"itemId": 1645, "name": "Moonberry Juice", "quantity": 1},
+        {"itemId": 8838, "name": "Sungrass", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249883, "name": "Recipe: Sunny Tea"}],
+      "sources": [{"type": "drop", "name": "Marsh Oracle", "path": "https://www.wowhead.com/forever/item=249883#dropped-by", "location": "Swamp of Sorrows"}],
+      "effect": "+33 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1915 mana over 30 sec."],
       "requiredLevel": 35,
-      "cookingSkill": 240,
-      "ingredients": [
-        {
-          "itemId": "13756",
-          "name": "Raw Summer Bass",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 2
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+1% Critical Strike chance · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13943",
-            "name": "Recipe: Hot Smoked Bass"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18242",
-        "https://nether.wowhead.com/forever/tooltip/item/13929",
-        "https://nether.wowhead.com/forever/tooltip/item/13943"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "18243",
-      "name": "Nightfin Soup",
-      "itemId": "13931",
-      "itemName": "Nightfin Soup",
-      "yieldCount": 1,
+      "spellId": 18239,
+      "itemId": 13927,
+      "name": "Cooked Glossy Mightfish",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [
+        {"itemId": 13754, "name": "Raw Glossy Mightfish", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13940, "name": "Recipe: Cooked Glossy Mightfish"}],
+      "sources": [{"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=13940#sold-by", "location": "Stranglethorn Vale"}],
+      "effect": "+30 Attack Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
       "requiredLevel": 35,
-      "cookingSkill": 250,
-      "ingredients": [
-        {
-          "itemId": "13759",
-          "name": "Raw Nightfin Snapper",
-          "quantity": 1
-        },
-        {
-          "itemId": "159",
-          "name": "Refreshing Spring Water",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+22 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13945",
-            "name": "Recipe: Nightfin Soup"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18243",
-        "https://nether.wowhead.com/forever/tooltip/item/13931",
-        "https://nether.wowhead.com/forever/tooltip/item/13945"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
+      "station": "Cooking Fire"
     },
     {
-      "id": "18244",
-      "name": "Poached Sunscale Salmon",
-      "itemId": "13932",
-      "itemName": "Poached Sunscale Salmon",
-      "yieldCount": 1,
-      "requiredLevel": 35,
-      "cookingSkill": 250,
-      "ingredients": [
-        {
-          "itemId": "13760",
-          "name": "Raw Sunscale Salmon",
-          "quantity": 1
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+40 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13946",
-            "name": "Recipe: Poached Sunscale Salmon"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18244",
-        "https://nether.wowhead.com/forever/tooltip/item/13932",
-        "https://nether.wowhead.com/forever/tooltip/item/13946"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "18247",
-      "name": "Baked Salmon",
-      "itemId": "13935",
-      "itemName": "Baked Salmon",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": 275,
-      "ingredients": [
-        {
-          "itemId": "13889",
-          "name": "Raw Whitescale Salmon",
-          "quantity": 1
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+28 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13949",
-            "name": "Recipe: Baked Salmon"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18247",
-        "https://nether.wowhead.com/forever/tooltip/item/13935",
-        "https://nether.wowhead.com/forever/tooltip/item/13949"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1250158",
-      "name": "Clam Linguine",
-      "itemId": "250081",
-      "itemName": "Clam Linguine",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": 275,
-      "ingredients": [
-        {
-          "itemId": "7974",
-          "name": "Zesty Clam Meat",
-          "quantity": 3
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 4
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "2065 health over 30 sec",
-      "extraEffects": [],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "250189",
-            "name": "Recipe: Clam Linguine"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1250158",
-        "https://nether.wowhead.com/forever/tooltip/item/250081",
-        "https://nether.wowhead.com/forever/tooltip/item/250189"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "18245",
-      "name": "Lobster Stew",
-      "itemId": "13933",
-      "itemName": "Lobster Stew",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": 275,
-      "ingredients": [
-        {
-          "itemId": "13888",
-          "name": "Darkclaw Lobster",
-          "quantity": 1
-        },
-        {
-          "itemId": "159",
-          "name": "Refreshing Spring Water",
-          "quantity": 1
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+28 Spell Damage · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13947",
-            "name": "Recipe: Lobster Stew"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18245",
-        "https://nether.wowhead.com/forever/tooltip/item/13933",
-        "https://nether.wowhead.com/forever/tooltip/item/13947"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "18246",
-      "name": "Mightfish Steak",
-      "itemId": "13934",
-      "itemName": "Mightfish Steak",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": 275,
-      "ingredients": [
-        {
-          "itemId": "13893",
-          "name": "Large Raw Mightfish",
-          "quantity": 1
-        },
-        {
-          "itemId": "2692",
-          "name": "Hot Spices",
-          "quantity": 1
-        },
-        {
-          "itemId": "3713",
-          "name": "Soothing Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Iron Oven",
-      "effect": "+40 Attack Power · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
-      ],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Vendor recipe",
-        "items": [
-          {
-            "itemId": "13948",
-            "name": "Recipe: Mightfish Steak"
-          }
-        ]
-      },
-      "availability": "recorded",
-      "notes": [],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/18246",
-        "https://nether.wowhead.com/forever/tooltip/item/13934",
-        "https://nether.wowhead.com/forever/tooltip/item/13948"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1225763",
-      "name": "Grand Lobster Banquet",
-      "itemId": "238642",
-      "itemName": "Grand Lobster Banquet",
-      "yieldCount": 1,
-      "requiredLevel": 55,
-      "cookingSkill": 280,
-      "ingredients": [
-        {
-          "itemId": "13888",
-          "name": "Darkclaw Lobster",
-          "quantity": 12
-        },
-        {
-          "itemId": "3712",
-          "name": "Turtle Meat",
-          "quantity": 4
-        },
-        {
-          "itemId": "3404",
-          "name": "Buzzard Wing",
-          "quantity": 3
-        },
-        {
-          "itemId": "239017",
-          "name": "Exquisite Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+20 Attack Power, 23 Spell Damage, 44 Healing Power, and 10 Stamina · 45 min",
-      "extraEffects": [
-        "Feast · serves 40 · lasts 3 min"
-      ],
-      "restoration": {
-        "health": 2452,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "238650",
-            "name": "Recipe: Grand Lobster Banquet"
-          }
-        ]
-      },
-      "availability": "unverified",
-      "notes": [
-        "Season of Discovery client reference; recipe tooltip explicitly warns it may not be available in Forever"
-      ],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1225763",
-        "https://nether.wowhead.com/forever/tooltip/item/238642",
-        "https://nether.wowhead.com/forever/tooltip/item/238650"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1225762",
-      "name": "Specklefin Feast",
-      "itemId": "238641",
-      "itemName": "Specklefin Feast",
-      "yieldCount": 1,
-      "requiredLevel": 55,
-      "cookingSkill": 280,
-      "ingredients": [
-        {
-          "itemId": "4603",
-          "name": "Raw Spotted Yellowtail",
-          "quantity": 12
-        },
-        {
-          "itemId": "12184",
-          "name": "Raptor Flesh",
-          "quantity": 4
-        },
-        {
-          "itemId": "6362",
-          "name": "Raw Rockscale Cod",
-          "quantity": 3
-        },
-        {
-          "itemId": "239017",
-          "name": "Exquisite Spices",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+20 Attack Power, 23 Spell Damage, 44 Healing Power, and 10 Stamina · 45 min",
-      "extraEffects": [
-        "Feast · serves 40 · lasts 3 min"
-      ],
-      "restoration": {
-        "health": 2452,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "238649",
-            "name": "Recipe: Specklefin Feast"
-          }
-        ]
-      },
-      "availability": "unverified",
-      "notes": [
-        "Season of Discovery client reference; recipe tooltip explicitly warns it may not be available in Forever"
-      ],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1225762",
-        "https://nether.wowhead.com/forever/tooltip/item/238641",
-        "https://nether.wowhead.com/forever/tooltip/item/238649"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "470359",
-      "name": "Darkclaw Bisque",
-      "itemId": "232436",
-      "itemName": "Darkclaw Bisque",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": 300,
-      "ingredients": [
-        {
-          "itemId": "13888",
-          "name": "Darkclaw Lobster",
-          "quantity": 1
-        },
-        {
-          "itemId": "227813",
-          "name": "Drinkable Stratholme Holy Water",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+12 Spell Damage · 10 min",
-      "extraEffects": [],
-      "restoration": {
-        "health": 2065,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "232437",
-            "name": "Recipe: Darkclaw Bisque"
-          }
-        ]
-      },
-      "availability": "unverified",
-      "notes": [
-        "Legacy client recipe; no acquisition or in-game availability record established"
-      ],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/470359",
-        "https://nether.wowhead.com/forever/tooltip/item/232436",
-        "https://nether.wowhead.com/forever/tooltip/item/232437"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "470370",
-      "name": "Smoked Redgill",
-      "itemId": "232438",
-      "itemName": "Smoked Redgill",
-      "yieldCount": 1,
-      "requiredLevel": 35,
-      "cookingSkill": 300,
-      "ingredients": [
-        {
-          "itemId": "13758",
-          "name": "Raw Redgill",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
-      "effect": "+22 Healing · 10 min",
-      "extraEffects": [],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Recipe",
-        "items": [
-          {
-            "itemId": "232443",
-            "name": "Recipe: Smoked Redgill"
-          }
-        ]
-      },
-      "availability": "unverified",
-      "notes": [
-        "Legacy client recipe; no acquisition or in-game availability record established"
-      ],
-      "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/470370",
-        "https://nether.wowhead.com/forever/tooltip/item/232438",
-        "https://nether.wowhead.com/forever/tooltip/item/232443"
-      ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "wowhead"
-      }
-    },
-    {
-      "id": "1247741",
-      "name": "Spinefin Halibut",
-      "itemId": "8957",
-      "itemName": "Spinefin Halibut",
-      "yieldCount": 1,
-      "requiredLevel": 45,
-      "cookingSkill": null,
-      "ingredients": [
-        {
-          "itemId": "8959",
-          "name": "Raw Spinefin Halibut",
-          "quantity": 1
-        }
-      ],
-      "station": "Cooking Fire",
+      "spellId": 18241,
+      "itemId": 13930,
+      "name": "Filet of Redgill",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [{"itemId": 13758, "name": "Raw Redgill", "quantity": 1}],
+      "patterns": [{"itemId": 13941, "name": "Recipe: Filet of Redgill"}],
+      "sources": [{"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=13941#sold-by", "location": "Stranglethorn Vale"}],
       "effect": "+18 Fishing Skill · 15 min",
-      "extraEffects": [
-        "+5% kill XP"
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15933,
+      "itemId": 12218,
+      "name": "Monster Omelet",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [
+        {"itemId": 12207, "name": "Giant Egg", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 2}
       ],
-      "restoration": {
-        "health": 1338,
-        "seconds": 30
-      },
-      "acquisition": {
-        "kind": "Unverified",
-        "items": []
-      },
-      "availability": "unverified",
-      "notes": [
-        "Cooking skill and learning source unrecorded; a recipe does not establish a fishing location for the raw ingredient"
-      ],
+      "patterns": [{"itemId": 16110, "name": "Recipe: Monster Omelet"}],
       "sources": [
-        "https://foreverdb.net/data/professions/cooking.json",
-        "https://nether.wowhead.com/forever/tooltip/spell/1247741",
-        "https://nether.wowhead.com/forever/tooltip/item/8957"
+        {"type": "vendor", "name": "Malygen", "path": "https://www.wowhead.com/forever/item=16110#sold-by", "location": "Felwood (Alliance)"},
+        {"type": "vendor", "name": "Bale", "path": "https://www.wowhead.com/forever/item=16110#sold-by", "location": "Felwood (Horde)"},
+        {"type": "vendor", "name": "Himmik", "path": "https://www.wowhead.com/forever/item=16110#sold-by", "location": "Winterspring"}
       ],
-      "evidence": {
-        "recipe": "client",
-        "ingredients": "wowhead",
-        "effect": "wowhead",
-        "skill": "unverified"
-      }
+      "effect": "+15 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1319313,
+      "itemId": 286152,
+      "name": "Plated Armorfish",
+      "skill": {"learn": 225, "orange": 225, "yellow": 245, "green": 250, "grey": 255},
+      "ingredients": [
+        {"itemId": 13890, "name": "Raw Plated Armorfish", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 286153, "name": "Recipe: Plated Armorfish"}],
+      "sources": [{"type": "object", "name": "Recipe: Raw Plated Armorfish", "location": "Deadwind Pass", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}],
+      "effect": "+150 Armor · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250153,
+      "itemId": 250076,
+      "name": "Raptor Rouladen",
+      "skill": {"learn": 225, "orange": 225, "yellow": 230, "green": 237, "grey": 245},
+      "ingredients": [
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250184, "name": "Recipe: Raptor Rouladen"}],
+      "sources": [{"type": "drop", "name": "Bloodfen Lashtail", "path": "https://www.wowhead.com/forever/item=250184#dropped-by", "location": "Dustwallow Marsh"}],
+      "effect": "+15 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250142,
+      "itemId": 250065,
+      "name": "Savory Stag Sliders",
+      "skill": {"learn": 225, "orange": 225, "yellow": 230, "green": 237, "grey": 245},
+      "ingredients": [
+        {"itemId": 5471, "name": "Stag Meat", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250173, "name": "Recipe: Savory Stag Sliders"}],
+      "sources": [{"type": "vendor", "name": "Qia", "location": "Everlook, Winterspring", "path": "https://www.wowhead.com/forever/npc=11189"}],
+      "effect": "+15 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 15915,
+      "itemId": 12216,
+      "name": "Spiced Chili Crab",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [
+        {"itemId": 12206, "name": "Tender Crab Meat", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 16111, "name": "Recipe: Spiced Chili Crab"}],
+      "sources": [
+        {"type": "vendor", "name": "Kriggon Talsone", "path": "https://www.wowhead.com/forever/item=16111#sold-by", "location": "Westfall (Alliance)"},
+        {"type": "vendor", "name": "Uthok", "path": "https://www.wowhead.com/forever/item=16111#sold-by", "location": "Stranglethorn Vale (Horde)"},
+        {"type": "vendor", "name": "Banalash", "path": "https://www.wowhead.com/forever/item=16111#sold-by", "location": "Swamp of Sorrows (Horde)"}
+      ],
+      "effect": "+10 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 841 health over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 18238,
+      "itemId": 6887,
+      "name": "Spotted Yellowtail",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [{"itemId": 4603, "name": "Raw Spotted Yellowtail", "quantity": 1}],
+      "patterns": [{"itemId": 13939, "name": "Recipe: Spotted Yellowtail"}],
+      "sources": [{"type": "vendor", "name": "Gikkix", "location": "Steamwheedle Port, Tanaris (66.6, 22.0)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}],
+      "effect": "+22 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 22480,
+      "itemId": 18045,
+      "name": "Tender Wolf Steak",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [
+        {"itemId": 12208, "name": "Tender Wolf Meat", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 18046, "name": "Recipe: Tender Wolf Steak"}],
+      "sources": [
+        {"type": "vendor", "name": "Truk Wildbeard", "path": "https://www.wowhead.com/forever/item=18046#sold-by", "location": "The Hinterlands (Alliance)"},
+        {"type": "vendor", "name": "Innkeeper Zizplink", "path": "https://www.wowhead.com/forever/item=18046#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Dirge Quikcleave", "path": "https://www.wowhead.com/forever/item=18046#sold-by", "location": "Tanaris"},
+        {"type": "vendor", "name": "Innkeeper Fizzgrimble", "path": "https://www.wowhead.com/forever/item=18046#sold-by", "location": "Tanaris"}
+      ],
+      "effect": "+15 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 20626,
+      "itemId": 16766,
+      "name": "Undermine Clam Chowder",
+      "skill": {"learn": 225, "orange": 225, "yellow": 265, "green": 285, "grey": 305},
+      "ingredients": [
+        {"itemId": 7974, "name": "Zesty Clam Meat", "quantity": 2},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1},
+        {"itemId": 1179, "name": "Ice Cold Milk", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 16767, "name": "Recipe: Undermine Clam Chowder"}],
+      "sources": [
+        {"type": "vendor", "name": "Grizzek", "path": "https://www.wowhead.com/forever/item=16767#sold-by", "location": "Riverglades"},
+        {"type": "vendor", "name": "Jabbey", "path": "https://www.wowhead.com/forever/item=16767#sold-by", "location": "Tanaris", "requirements": "Limited stock"}
+      ],
+      "effect": "+15 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 18240,
+      "itemId": 13928,
+      "name": "Grilled Squid",
+      "skill": {"learn": 240, "orange": 240, "yellow": 280, "green": 300, "grey": 320},
+      "ingredients": [
+        {"itemId": 13755, "name": "Raw Winter Squid", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13942, "name": "Recipe: Grilled Squid"}],
+      "sources": [{"type": "vendor", "name": "Gikkix", "path": "https://www.wowhead.com/forever/item=13942#sold-by", "location": "Tanaris"}],
+      "effect": "+1% Critical Strike chance · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 18242,
+      "itemId": 13929,
+      "name": "Hot Smoked Bass",
+      "skill": {"learn": 240, "orange": 240, "yellow": 280, "green": 300, "grey": 320},
+      "ingredients": [
+        {"itemId": 13756, "name": "Raw Summer Bass", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 13943, "name": "Recipe: Hot Smoked Bass"}],
+      "sources": [{"type": "vendor", "name": "Kelsey Yance", "path": "https://www.wowhead.com/forever/item=13943#sold-by", "location": "Stranglethorn Vale"}],
+      "effect": "+1% Critical Strike chance · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1225759,
+      "itemId": 238638,
+      "name": "Filet o' Flank",
+      "skill": {"learn": 250, "orange": 250, "yellow": 260, "green": 270, "grey": 280},
+      "ingredients": [
+        {"itemId": 12203, "name": "Red Wolf Meat", "quantity": 2},
+        {"itemId": 239016, "name": "Holy Salts", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 238646, "name": "Recipe: Filet o' Flank"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+25 Agility and 10 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["Restores 2452 health over 30 sec."],
+      "requiredLevel": 55,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · Season of Discovery recipe"
+    },
+    {
+      "spellId": 18243,
+      "itemId": 13931,
+      "name": "Nightfin Soup",
+      "skill": {"learn": 250, "orange": 250, "yellow": 290, "green": 310, "grey": 330},
+      "ingredients": [
+        {"itemId": 13759, "name": "Raw Nightfin Snapper", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13945, "name": "Recipe: Nightfin Soup"}],
+      "sources": [{"type": "vendor", "name": "Gikkix", "path": "https://www.wowhead.com/forever/item=13945#sold-by", "location": "Tanaris"}],
+      "effect": "+22 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 18244,
+      "itemId": 13932,
+      "name": "Poached Sunscale Salmon",
+      "skill": {"learn": 250, "orange": 250, "yellow": 290, "green": 310, "grey": 330},
+      "ingredients": [{"itemId": 13760, "name": "Raw Sunscale Salmon", "quantity": 1}],
+      "patterns": [{"itemId": 13946, "name": "Recipe: Poached Sunscale Salmon"}],
+      "sources": [{"type": "vendor", "name": "Gikkix", "path": "https://www.wowhead.com/forever/item=13946#sold-by", "location": "Tanaris"}],
+      "effect": "+40 Attack Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1225758,
+      "itemId": 238637,
+      "name": "Prowler Steak",
+      "skill": {"learn": 250, "orange": 250, "yellow": 260, "green": 270, "grey": 280},
+      "ingredients": [
+        {"itemId": 12202, "name": "Tiger Meat", "quantity": 2},
+        {"itemId": 239016, "name": "Holy Salts", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 238645, "name": "Recipe: Prowler Steak"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+25 Strength and 10 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["Restores 2452 health over 30 sec."],
+      "requiredLevel": 55,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · Season of Discovery recipe"
+    },
+    {
+      "spellId": 1249962,
+      "itemId": 249870,
+      "name": "Sage's Tea",
+      "skill": {"learn": 250, "orange": 250, "yellow": 260, "green": 275, "grey": 290},
+      "ingredients": [
+        {"itemId": 8766, "name": "Morning Glory Dew", "quantity": 1},
+        {"itemId": 13465, "name": "Mountain Silversage", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 249884, "name": "Recipe: Sage's Tea"}],
+      "sources": [{"type": "drop", "name": "Deadwind Ogre Mage", "path": "https://www.wowhead.com/forever/item=249884#dropped-by", "location": "Deadwind Pass"}],
+      "effect": "+44 Healing Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2821 mana over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1225760,
+      "itemId": 238639,
+      "name": "Sunrise Omelette",
+      "skill": {"learn": 250, "orange": 250, "yellow": 260, "green": 270, "grey": 280},
+      "ingredients": [
+        {"itemId": 12207, "name": "Giant Egg", "quantity": 2},
+        {"itemId": 239016, "name": "Holy Salts", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 238647, "name": "Recipe: Sunrise Omelette"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+25 Spell Damage, 55 Healing Power, and 10 Stamina · 15 min",
+      "yield": 2,
+      "effectDetails": ["Restores 2452 health over 30 sec."],
+      "requiredLevel": 55,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · Season of Discovery recipe"
+    },
+    {
+      "spellId": 1249968,
+      "itemId": 249876,
+      "name": "Wicked Smoothie",
+      "skill": {"learn": 250, "orange": 250, "yellow": 255, "green": 262, "grey": 270},
+      "ingredients": [
+        {"itemId": 8766, "name": "Morning Glory Dew", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 4},
+        {"itemId": 8146, "name": "Wicked Claw", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 249890, "name": "Recipe: Wicked Smoothie"}],
+      "sources": [
+        {"type": "vendor", "name": "Kalsey Sanden", "location": "Three Corners, Redridge Mountains (Alliance)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "90 Merchant’s Favor"},
+        {"type": "vendor", "name": "Aza’bek", "location": "The Barrens (Horde)", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling", "requirements": "90 Merchant’s Favor"}
+      ],
+      "effect": "+20 Spirit · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2821 mana over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 18247,
+      "itemId": 13935,
+      "name": "Baked Salmon",
+      "skill": {"learn": 275, "orange": 275, "yellow": 315, "green": 335, "grey": 355},
+      "ingredients": [
+        {"itemId": 13889, "name": "Raw Whitescale Salmon", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13949, "name": "Recipe: Baked Salmon"}],
+      "sources": [
+        {"type": "vendor", "name": "Vivianna", "path": "https://www.wowhead.com/forever/item=13949#sold-by", "location": "Feralas (Alliance)"},
+        {"type": "vendor", "name": "Sheendra Tallgrass", "path": "https://www.wowhead.com/forever/item=13949#sold-by", "location": "Feralas (Horde)"}
+      ],
+      "effect": "+28 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250144,
+      "itemId": 250067,
+      "name": "Bat Hachee",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 12223, "name": "Meaty Bat Wing", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 250175, "name": "Recipe: Bat Hachee"}],
+      "sources": [{"type": "drop", "name": "Monstrous Plaguebat", "path": "https://www.wowhead.com/forever/item=250175#dropped-by", "location": "Eastern Plaguelands"}],
+      "effect": "+20 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250147,
+      "itemId": 250070,
+      "name": "Bear Bruscitti",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 3730, "name": "Big Bear Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250178, "name": "Recipe: Bear Bruscitti"}],
+      "sources": [{"type": "drop", "name": "Rabid Shardtooth", "path": "https://www.wowhead.com/forever/item=250178#dropped-by", "location": "Winterspring"}],
+      "effect": "+20 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250158,
+      "itemId": 250081,
+      "name": "Clam Linguine",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 7974, "name": "Zesty Clam Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250189, "name": "Recipe: Clam Linguine"}],
+      "sources": [{"type": "drop", "name": "Spitelash Enchantress", "path": "https://www.wowhead.com/forever/item=250189#dropped-by", "location": "Azshara"}],
+      "effect": "+20 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250146,
+      "itemId": 250069,
+      "name": "Flank au Poivre",
+      "skill": {"learn": 275, "orange": 275, "yellow": 285, "green": 300, "grey": 315},
+      "ingredients": [
+        {"itemId": 12203, "name": "Red Wolf Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250177, "name": "Recipe: Flank au Poivre"}],
+      "sources": [{"type": "drop", "name": "Ghostfang Alpha", "path": "https://www.wowhead.com/forever/item=250177#dropped-by", "location": "Mount Hyjal"}],
+      "effect": "+20 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 18245,
+      "itemId": 13933,
+      "name": "Lobster Stew",
+      "skill": {"learn": 275, "orange": 275, "yellow": 315, "green": 335, "grey": 355},
+      "ingredients": [
+        {"itemId": 13888, "name": "Darkclaw Lobster", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13947, "name": "Recipe: Lobster Stew"}],
+      "sources": [
+        {"type": "vendor", "name": "Vivianna", "path": "https://www.wowhead.com/forever/item=13947#sold-by", "location": "Feralas (Alliance)"},
+        {"type": "vendor", "name": "Sheendra Tallgrass", "path": "https://www.wowhead.com/forever/item=13947#sold-by", "location": "Feralas (Horde)"}
+      ],
+      "effect": "+28 Spell Damage · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 18246,
+      "itemId": 13934,
+      "name": "Mightfish Steak",
+      "skill": {"learn": 275, "orange": 275, "yellow": 315, "green": 335, "grey": 355},
+      "ingredients": [
+        {"itemId": 13893, "name": "Large Raw Mightfish", "quantity": 1},
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 13948, "name": "Recipe: Mightfish Steak"}],
+      "sources": [
+        {"type": "vendor", "name": "Vivianna", "path": "https://www.wowhead.com/forever/item=13948#sold-by", "location": "Feralas (Alliance)"},
+        {"type": "vendor", "name": "Sheendra Tallgrass", "path": "https://www.wowhead.com/forever/item=13948#sold-by", "location": "Feralas (Horde)"}
+      ],
+      "effect": "+40 Attack Power · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250152,
+      "itemId": 250075,
+      "name": "Prehistoric Pulled Raptor",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250183, "name": "Recipe: Prehistoric Pulled Raptor"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+20 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 22761,
+      "itemId": 18254,
+      "name": "Runn Tum Tuber Surprise",
+      "skill": {"learn": 275, "orange": 275, "yellow": 315, "green": 335, "grey": 355},
+      "ingredients": [
+        {"itemId": 18255, "name": "Runn Tum Tuber", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 18267, "name": "Recipe: Runn Tum Tuber Surprise"}],
+      "sources": [{"type": "drop", "name": "Pusillin", "path": "https://www.wowhead.com/forever/item=18267#dropped-by", "location": "Dire Maul East"}],
+      "effect": "+15 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1250145,
+      "itemId": 250068,
+      "name": "Savory Turtle Stew",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 3712, "name": "Turtle Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250176, "name": "Recipe: Savory Turtle Stew"}],
+      "sources": [{"type": "drop", "name": "Child of Tortolla", "path": "https://www.wowhead.com/forever/item=250176#dropped-by", "location": "Mount Hyjal"}],
+      "effect": "+20 Stamina · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250143,
+      "itemId": 250066,
+      "name": "Soaring Pamplona",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 3404, "name": "Buzzard Wing", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 3}
+      ],
+      "patterns": [{"itemId": 250174, "name": "Recipe: Soaring Pamplona"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+20 Intellect · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250148,
+      "itemId": 250071,
+      "name": "Steaming Stag Steak",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 5471, "name": "Stag Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 250179, "name": "Recipe: Steaming Stag Steak"}],
+      "sources": [{"type": "quest", "name": "Now We're Cooking", "location": "Mount Hyjal", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}],
+      "effect": "+20 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1294014,
+      "itemId": 267341,
+      "name": "Sweetpaw Jam",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 282, "grey": 285},
+      "ingredients": [
+        {"itemId": 249796, "name": "Hyjal Berries", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 274415, "name": "Recipe: Sweetpaw Jam"}],
+      "sources": [{"type": "vendor", "name": "Dala Fairmaw", "location": "Mount Hyjal", "path": "https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling"}],
+      "effect": "+15% movement speed while in Hyjal · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 55,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1250149,
+      "itemId": 250072,
+      "name": "Swiftstrike Steak",
+      "skill": {"learn": 275, "orange": 275, "yellow": 280, "green": 295, "grey": 310},
+      "ingredients": [
+        {"itemId": 12202, "name": "Tiger Meat", "quantity": 3},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 2}
+      ],
+      "patterns": [{"itemId": 250180, "name": "Recipe: Swiftstrike Steak"}],
+      "sources": [{"type": "drop", "name": "Frostsaber Pride Watcher", "path": "https://www.wowhead.com/forever/item=250180#dropped-by", "location": "Winterspring"}],
+      "effect": "+20 Agility · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 1225763,
+      "itemId": 238642,
+      "name": "Grand Lobster Banquet",
+      "skill": {"learn": 280, "orange": 280, "yellow": 290, "green": 300, "grey": 310},
+      "ingredients": [
+        {"itemId": 13888, "name": "Darkclaw Lobster", "quantity": 12},
+        {"itemId": 3712, "name": "Turtle Meat", "quantity": 4},
+        {"itemId": 3404, "name": "Buzzard Wing", "quantity": 3},
+        {"itemId": 239017, "name": "Exquisite Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 238650, "name": "Recipe: Grand Lobster Banquet"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+20 Attack Power, 23 Spell Damage, 44 Healing Power, and 10 Stamina · 45 min",
+      "yield": 1,
+      "effectDetails": ["Restores 2452 health over 30 sec.", "Serves up to 40 players over 3 min · 5 min cooldown"],
+      "requiredLevel": 55,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · Season of Discovery recipe"
+    },
+    {
+      "spellId": 1225762,
+      "itemId": 238641,
+      "name": "Specklefin Feast",
+      "skill": {"learn": 280, "orange": 280, "yellow": 290, "green": 300, "grey": 310},
+      "ingredients": [
+        {"itemId": 4603, "name": "Raw Spotted Yellowtail", "quantity": 12},
+        {"itemId": 12184, "name": "Raptor Flesh", "quantity": 4},
+        {"itemId": 6362, "name": "Raw Rockscale Cod", "quantity": 3},
+        {"itemId": 239017, "name": "Exquisite Spices", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 238649, "name": "Recipe: Specklefin Feast"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+20 Attack Power, 23 Spell Damage, 44 Healing Power, and 10 Stamina · 45 min",
+      "yield": 1,
+      "effectDetails": ["Restores 2452 health over 30 sec.", "Serves up to 40 players over 3 min · 5 min cooldown"],
+      "requiredLevel": 55,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · Season of Discovery recipe"
+    },
+    {
+      "spellId": 24801,
+      "itemId": 20452,
+      "name": "Smoked Desert Dumplings",
+      "skill": {"learn": 285, "orange": null, "yellow": 325, "green": 345, "grey": 365},
+      "ingredients": [
+        {"itemId": 20424, "name": "Sandworm Meat", "quantity": 1},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "quest", "name": "Sharing the Knowledge", "location": "Cenarion Hold, Silithus", "path": "https://www.wowhead.com/forever/quest=8313", "requirements": "Requires Desert Recipe"}],
+      "effect": "+20 Strength · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven"
+    },
+    {
+      "spellId": 470359,
+      "itemId": 232436,
+      "name": "Darkclaw Bisque",
+      "skill": {"learn": 300, "orange": 300, "yellow": 325, "green": 345, "grey": 365},
+      "ingredients": [
+        {"itemId": 13888, "name": "Darkclaw Lobster", "quantity": 1},
+        {"itemId": 227813, "name": "Drinkable Stratholme Holy Water", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 232437, "name": "Recipe: Darkclaw Bisque"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+12 Spell Damage · 10 min",
+      "yield": 1,
+      "effectDetails": ["Restores 2065 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · legacy client record"
+    },
+    {
+      "spellId": 25659,
+      "itemId": 21023,
+      "name": "Dirge's Kickin' Chimaerok Chops",
+      "skill": {"learn": 300, "orange": 300, "yellow": 325, "green": 345, "grey": 365},
+      "ingredients": [
+        {"itemId": 2692, "name": "Hot Spices", "quantity": 1},
+        {"itemId": 9061, "name": "Goblin Rocket Fuel", "quantity": 1},
+        {"itemId": 8150, "name": "Deeprock Salt", "quantity": 1},
+        {"itemId": 21024, "name": "Chimaerok Tenderloin", "quantity": 1}
+      ],
+      "patterns": [{"itemId": 21025, "name": "Recipe: Dirge's Kickin' Chimaerok Chops"}],
+      "sources": [{"type": "quest", "name": "Dirge’s Kickin’ Chimaerok Chops", "location": "Gadgetzan, Tanaris", "path": "https://www.wowhead.com/forever/quest=8586", "requirements": "Scepter of the Shifting Sands quest chain; Forever availability unverified", "evidence": "classic"}],
+      "effect": "+25 Stamina · 15 min",
+      "yield": 5,
+      "effectDetails": ["Restores 2452 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Iron Oven",
+      "availability": "Availability unverified · Scepter quest reward in Classic"
+    },
+    {
+      "spellId": 1263067,
+      "itemId": 279982,
+      "name": "Iron Oven",
+      "skill": {"learn": 300, "orange": null, "yellow": 300, "green": 300, "grey": 300},
+      "ingredients": [
+        {"itemId": 10284, "name": "Simple Flour", "quantity": 10},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 5},
+        {"itemId": 3713, "name": "Soothing Spices", "quantity": 4}
+      ],
+      "patterns": [{"itemId": 273115, "name": "Blueprint: Iron Oven"}],
+      "sources": [{"type": "drop", "name": "Quartermaster Zigris", "path": "https://www.wowhead.com/forever/item=273115#dropped-by", "location": "Lower Blackrock Spire"}],
+      "effect": "Provides the station required by advanced Cooking recipes.",
+      "yield": 1,
+      "effectDetails": ["Place near a Cooking Fire · shared 1 hr camp-feature cooldown"],
+      "campCraft": true
+    },
+    {
+      "spellId": 470370,
+      "itemId": 232438,
+      "name": "Smoked Redgill",
+      "skill": {"learn": 300, "orange": 300, "yellow": 325, "green": 345, "grey": 365},
+      "ingredients": [{"itemId": 13758, "name": "Raw Redgill", "quantity": 1}],
+      "patterns": [{"itemId": 232443, "name": "Recipe: Smoked Redgill"}],
+      "sources": [{"type": "unknown"}],
+      "effect": "+22 Healing Power · 10 min",
+      "yield": 1,
+      "effectDetails": ["Restores 1338 health over 30 sec."],
+      "requiredLevel": 35,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified · legacy client record"
+    },
+    {
+      "spellId": 1270632,
+      "itemId": 263507,
+      "name": "Critter Cookie",
+      "skill": {"learn": null, "orange": null, "yellow": 80, "green": 82, "grey": 85},
+      "ingredients": [{"itemId": 10284, "name": "Simple Flour", "quantity": 5}],
+      "patterns": [],
+      "sources": [{"type": "unknown"}],
+      "effect": "Effect unverified",
+      "yield": 1,
+      "station": "Cooking Fire",
+      "hiddenProduct": true,
+      "availability": "Availability unverified · hidden client record"
+    },
+    {
+      "spellId": 1247741,
+      "itemId": 8957,
+      "name": "Spinefin Halibut",
+      "skill": {"learn": null, "orange": null, "yellow": 210, "green": 215, "grey": 220},
+      "ingredients": [{"itemId": 8959, "name": "Raw Spinefin Halibut", "quantity": 1}],
+      "patterns": [],
+      "sources": [{"type": "unknown"}],
+      "effect": "+18 Fishing Skill · 15 min",
+      "yield": 1,
+      "effectDetails": ["+5% kill XP", "Restores 1338 health over 30 sec."],
+      "requiredLevel": 45,
+      "station": "Cooking Fire",
+      "availability": "Availability unverified"
+    },
+    {
+      "spellId": 13028,
+      "itemId": 10841,
+      "name": "Goldthorn Tea",
+      "skill": {"learn": null, "orange": null, "yellow": 215, "green": 235, "grey": 255},
+      "ingredients": [
+        {"itemId": 3821, "name": "Goldthorn", "quantity": 1},
+        {"itemId": 159, "name": "Refreshing Spring Water", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "trainer", "name": "Henry Stern", "location": "Razorfen Downs", "path": "https://www.wowhead.com/forever/spell=13029", "evidence": "classic"}],
+      "effect": "+15 Herbalism skill · 15 min",
+      "yield": 4,
+      "effectDetails": ["+5% kill XP", "Restores 1344.6 mana over 27 sec."],
+      "requiredLevel": 25,
+      "station": "Cooking Fire"
+    },
+    {
+      "spellId": 1255241,
+      "itemId": 252683,
+      "name": "Cleansing Stew",
+      "skill": {"learn": null, "orange": null, "yellow": null, "green": null, "grey": null},
+      "ingredients": [
+        {"itemId": 252948, "name": "Cleansed Felbloom", "quantity": 1},
+        {"itemId": 5471, "name": "Stag Meat", "quantity": 1},
+        {"itemId": 12207, "name": "Giant Egg", "quantity": 1}
+      ],
+      "patterns": [],
+      "sources": [{"type": "unknown"}],
+      "effect": "Effect unverified",
+      "yield": 1,
+      "station": "Iron Oven",
+      "hiddenProduct": true,
+      "availability": "Availability unverified · hidden client record"
     }
   ]
 }

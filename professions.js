@@ -199,9 +199,8 @@ globalThis.ProfessionGuide = Object.freeze({
   prepareFishingLinks: load,
   hasFishingItem: itemId => Boolean(state.data?.fish.some(fish => fish.itemId === itemId)),
   filterItem: (profession, itemId) => {
-    if (!/^\d+$/.test(itemId || '')) return;
     if (profession === 'Cooking') return globalThis.CookingGuide.filterItem(itemId);
-    if (profession !== 'Fishing') return;
+    if (profession !== 'Fishing' || !/^\d+$/.test(itemId || '')) return;
     state.itemId = itemId; state.view = 'fish';
     $('#fishing-search').value = state.data?.fish.find(fish => fish.itemId === itemId)?.name || itemId;
   },

@@ -7,6 +7,7 @@ const bindingLabels = new Map([
   ['bop', ['BoP', 'Binds when picked up']],
   ['unbound', ['Unbound', 'Unbound']],
 ]);
+const normalizeSearch = text => text.toLowerCase().replaceAll('’', "'");
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -87,12 +88,15 @@ function createRecipeGuide(profession, slug, progress) {
   const empty = $('empty');
   const error = $('error');
   const saveError = $('save-error');
+  const cooking = profession === 'Cooking';
+  const stationFilter = $('station');
   const sourceLabels = {
     automatic: `Learned with Apprentice ${profession}`,
     trainer: 'Trainer',
     vendor: 'Vendor',
     drop: 'Drop',
     quest: 'Quest',
+    object: 'World object',
     unknown: 'Source unverified',
   };
   let entries;
@@ -101,8 +105,10 @@ function createRecipeGuide(profession, slug, progress) {
   let sortedAt = null;
   let knownRecipes = new Set();
   let progressReady = false;
+  let ingredientFilter = '';
+  let ingredientLinks = new Map();
 
-  function recipeRow(recipe) {
+  function recipeRow(recipe, linksByItem) {
     const row = element('tr');
     const id = String(recipe.spellId);
     row.dataset.recipeId = id;
@@ -114,7 +120,8 @@ function createRecipeGuide(profession, slug, progress) {
     checkbox.dataset.knownRecipe = id;
     known.append(checkbox, element('span', 'sr-only', `Known recipe: ${recipe.name}`));
     const description = element('div');
-    const recipeLink = reference(recipe.name, `spell/${recipe.spellId}`);
+    const recipePath = cooking && !recipe.hiddenProduct ? `item=${recipe.itemId}` : `spell=${recipe.spellId}`;
+    const recipeLink = reference(recipe.name, cooking ? `https://www.wowhead.com/forever/${recipePath}` : `spell/${recipe.spellId}`);
     recipeLink.className = 'recipe-link';
     description.append(recipeLink);
     if (recipe.yield > 1) description.append(` ×${recipe.yield}`);
@@ -127,14 +134,19 @@ function createRecipeGuide(profession, slug, progress) {
       description.append(link);
     } else if (Object.hasOwn(recipe, 'binding')) {
       description.append(detail('Binding unverified'));
-    } else {
+    } else if (!cooking) {
       const link = reference('Crafted item', `item/${recipe.itemId}`);
       link.className = 'recipe-detail';
       link.setAttribute('aria-label', `Crafted item: ${recipe.name}`);
       description.append(link);
     }
-    if (recipe.station) description.append(detail(`Requires ${recipe.station}`));
-    if (recipe.availability) description.append(detail(recipe.availability));
+    if (recipe.requiredLevel) description.append(detail(`Character level ${recipe.requiredLevel}`));
+    if (recipe.station && recipe.station !== 'Cooking Fire') description.append(detail(`Requires ${recipe.station}`));
+    if (recipe.availability) {
+      const availability = detail(recipe.availability);
+      availability.classList.add('recipe-availability');
+      description.append(availability);
+    }
     heading.append(known, description);
     name.append(heading);
 
@@ -142,10 +154,17 @@ function createRecipeGuide(profession, slug, progress) {
     const materials = element('ul');
     for (const ingredient of recipe.ingredients) {
       const line = element('li');
-      line.append(`${ingredient.quantity} × `, reference(ingredient.name, `item/${ingredient.itemId}`));
+      const link = reference(ingredient.name, cooking
+        ? `https://www.wowhead.com/forever/item=${ingredient.itemId}` : `item/${ingredient.itemId}`);
+      if (cooking) {
+        if (!linksByItem.has(ingredient.itemId)) linksByItem.set(ingredient.itemId, []);
+        linksByItem.get(ingredient.itemId).push(link);
+      }
+      line.append(`${ingredient.quantity} × `, link);
       materials.append(line);
     }
     ingredients.append(materials);
+    for (const tool of recipe.tools ?? []) ingredients.append(detail(`Tool required · ${tool}`));
 
     const skill = cell('Skill colors');
     const thresholds = element('dl', 'recipe-colors');
@@ -165,6 +184,8 @@ function createRecipeGuide(profession, slug, progress) {
       skill.append(detail(`Learn at ${recipe.skill.learn}${classicSkill ? ' (Classic reference)' : ''}`));
     } else if (classicSkill) {
       skill.append(detail('Learning skill uses a Classic trainer reference'));
+    } else if (cooking && recipe.skill.learn === null) {
+      skill.append(detail('Learning skill unverified'));
     }
     const currentColor = detail('');
     currentColor.hidden = true;
@@ -173,14 +194,22 @@ function createRecipeGuide(profession, slug, progress) {
     const acquisition = cell('Learn from');
     for (const pattern of recipe.patterns) {
       const line = element('div', 'recipe-pattern');
-      line.append(reference(pattern.name, `item/${pattern.itemId}`));
+      line.append(reference(pattern.name, cooking
+        ? `https://www.wowhead.com/forever/item=${pattern.itemId}` : `item/${pattern.itemId}`));
       if (recipe.patterns.length > 1) {
         appendSources(line, recipe.sources.filter(source => source.patternId === pattern.itemId), sourceLabels);
       }
       acquisition.append(line);
     }
     appendSources(acquisition, recipe.patterns.length > 1 ? recipe.sources.filter(source => !source.patternId) : recipe.sources, sourceLabels);
-    row.append(name, ingredients, skill, acquisition);
+    row.append(name, ingredients, skill);
+    if (cooking) {
+      const effect = cell('Effect');
+      effect.textContent = recipe.effect;
+      for (const text of recipe.effectDetails ?? []) effect.append(detail(text));
+      row.append(effect);
+    }
+    row.append(acquisition);
     return { row, checkbox, currentColor };
   }
 
@@ -193,26 +222,29 @@ function createRecipeGuide(profession, slug, progress) {
       if (data?.profession !== profession || !Array.isArray(data.recipes) || !data.recipes.length) {
         throw new Error(`Invalid ${profession} data`);
       }
+      const linksByItem = new Map();
       const recipes = data.recipes.map(recipe => ({
         recipe,
-        ...recipeRow(recipe),
-        terms: [
-          recipe.name, recipe.spellId, recipe.itemId, recipe.station, recipe.availability,
+        ...recipeRow(recipe, linksByItem),
+        terms: normalizeSearch([
+          recipe.name, recipe.spellId, recipe.itemId, recipe.station, recipe.availability, recipe.effect,
+          ...(recipe.effectDetails ?? []), ...(recipe.tools ?? []),
           ...(bindingLabels.get(recipe.binding) ?? (Object.hasOwn(recipe, 'binding') ? ['binding unverified'] : [])),
           ...recipe.ingredients.flatMap(item => [item.name, item.itemId]),
           ...recipe.patterns.flatMap(item => [item.name, item.itemId]),
           ...recipe.sources.flatMap(source => [sourceLabels[source.type], source.name, source.location, source.requirements]),
-        ].filter(Boolean).join(' ').toLowerCase(),
+        ].filter(Boolean).join(' ')),
       }));
       rows.replaceChildren(...recipes.map(entry => entry.row));
       entries = recipes;
+      ingredientLinks = linksByItem;
     })().finally(() => { pending = null; });
     await pending;
   }
 
   function render() {
     if (panel.hidden || !entries) return;
-    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = normalizeSearch(search.value.trim()).split(/\s+/).filter(Boolean);
     const collection = progressReady ? collectionFilter.value : '';
     const currentSkill = skillFilter.valueAsNumber;
     const hasSkill = Number.isFinite(currentSkill);
@@ -232,6 +264,7 @@ function createRecipeGuide(profession, slug, progress) {
     rangeError.textContent = rangeMessage;
     rangeError.hidden = !rangeMessage;
     const source = sourceFilter.value;
+    const station = stationFilter?.value;
     const sortAt = colorMode === 'sort' && !skillMessage ? currentSkill : null;
     const reorder = sortAt !== sortedAt;
     const groups = reorder && sortAt !== null ? new Map(skillColorOrder.map(color => [color, []])) : null;
@@ -245,6 +278,8 @@ function createRecipeGuide(profession, slug, progress) {
       const matchesSkill = colorMode ? colorMode === 'sort' || color === colorMode
         : !hasSkill || (learn !== null && learn <= currentSkill);
       const show = !skillMessage && !rangeMessage && matchesSkill &&
+        (!ingredientFilter || recipe.ingredients.some(ingredient => String(ingredient.itemId) === ingredientFilter)) &&
+        (!station || (station === 'camp' ? recipe.campCraft : recipe.station === station)) &&
         (!Number.isFinite(minLearn) || (learn !== null && learn >= minLearn)) &&
         (!Number.isFinite(maxGrey) || (grey !== null && grey <= maxGrey)) &&
         (!source || recipe.sources.some(location => location.type === source)) &&
@@ -314,9 +349,26 @@ function createRecipeGuide(profession, slug, progress) {
     empty.hidden = true;
     readProgress();
     if (!entries) count.textContent = `Loading ${profession}…`;
+    const loading = load();
+    if (cooking) {
+      Promise.all([loading, globalThis.ProfessionGuide.prepareFishingLinks()]).then(() => {
+        for (const [itemId, links] of ingredientLinks) {
+          if (!globalThis.ProfessionGuide.hasFishingItem(String(itemId))) continue;
+          for (const link of links) {
+            link.href = `#${new URLSearchParams({ profession: 'Fishing', item: itemId })}`;
+            link.removeAttribute('target');
+            link.removeAttribute('rel');
+            link.title = 'Show Fishing catch locations';
+          }
+        }
+      }).catch(() => {});
+    }
     try {
-      await load();
-      if (request === version) render();
+      await loading;
+      if (request === version) {
+        if (ingredientFilter) applyIngredientName();
+        render();
+      }
     } catch {
       if (request !== version) return;
       error.hidden = false;
@@ -324,13 +376,18 @@ function createRecipeGuide(profession, slug, progress) {
     }
   }
 
-  search.addEventListener('input', render);
+  function applyIngredientName() {
+    search.value = ingredientLinks.get(Number(ingredientFilter))?.[0].textContent ?? ingredientFilter;
+  }
+
+  search.addEventListener('input', () => { ingredientFilter = ''; render(); });
   collectionFilter.addEventListener('change', render);
   skillFilter.addEventListener('input', render);
   colorFilter.addEventListener('change', render);
   rangeMin.addEventListener('input', render);
   rangeMax.addEventListener('input', render);
   sourceFilter.addEventListener('change', render);
+  stationFilter?.addEventListener('change', render);
   $('retry').addEventListener('click', show);
   window.addEventListener('storage', event => {
     if (panel.hidden || (event.key !== progress.key && event.key !== null)) return;
@@ -340,9 +397,28 @@ function createRecipeGuide(profession, slug, progress) {
   return Object.freeze({
     show,
     hide: () => { ++version; panel.hidden = true; },
+    ...(cooking && {
+      prepareLinks: load,
+      hasRecipesFor: itemId => ingredientLinks.has(Number(itemId)),
+      filterItem: itemId => {
+        if (!itemId) {
+          if (ingredientFilter) {
+            ingredientFilter = '';
+            search.value = '';
+          }
+          return;
+        }
+        ingredientFilter = itemId;
+        for (const filter of [skillFilter, colorFilter, rangeMin, rangeMax, collectionFilter, sourceFilter, stationFilter]) {
+          filter.value = '';
+        }
+        applyIngredientName();
+      },
+    }),
   });
 }
 
 globalThis.LeatherworkingGuide = createRecipeGuide('Leatherworking', 'leatherworking', globalThis.LeatherworkingProgress);
 globalThis.FirstAidGuide = createRecipeGuide('First Aid', 'first-aid', globalThis.FirstAidProgress);
+globalThis.CookingGuide = createRecipeGuide('Cooking', 'cooking', globalThis.CookingProgress);
 })();

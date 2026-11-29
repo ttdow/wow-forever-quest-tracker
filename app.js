@@ -136,7 +136,8 @@ function selectProfession(profession, updateHistory = true, itemId = null) {
   navigation.open = null;
   const params = new URLSearchParams({ profession });
   const item = typeof itemId === 'string' && /^\d+$/.test(itemId) ? itemId : null;
-  if (item) { params.set('item', item); globalThis.ProfessionGuide.filterItem(profession, item); }
+  if (item) params.set('item', item);
+  globalThis.ProfessionGuide.filterItem(profession, item);
   const route = `#${params}`;
   if (updateHistory && location.hash !== route) history.pushState({ section: 'professions', profession, itemId: item }, '', route);
   else history.replaceState({ section: 'professions', profession, itemId: item }, '', location.href);
@@ -183,7 +184,7 @@ function restoreHistoryView() {
   state.section = history.state?.section === 'professions' && globalThis.ProfessionGuide?.hasProfession(history.state?.profession) ? 'professions' : 'quests';
   if (state.section === 'professions') {
     state.profession = history.state.profession;
-    if (history.state.itemId) globalThis.ProfessionGuide.filterItem(state.profession, history.state.itemId);
+    globalThis.ProfessionGuide.filterItem(state.profession, history.state.itemId);
   }
   const zone = history.state?.zone;
   if (isDungeon(zone) || hasMap(zone) || state.quests.some(quest => quest.zone === zone)) state.zone = zone;

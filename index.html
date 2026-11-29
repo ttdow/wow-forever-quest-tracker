@@ -8,15 +8,14 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=66">
-  <script src="./progress.js?v=61" defer></script>
+  <link rel="stylesheet" href="./style.css?v=67">
+  <script src="./progress.js?v=62" defer></script>
   <script src="./drops.js?v=81" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=81" defer></script>
-  <script src="./cooking.js?v=58" defer></script>
-  <script src="./recipe-guide.js?v=2" defer></script>
-  <script src="./professions.js?v=60" defer></script>
-  <script src="./app.js?v=84" defer></script>
+  <script src="./recipe-guide.js?v=3" defer></script>
+  <script src="./professions.js?v=61" defer></script>
+  <script src="./app.js?v=85" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -122,19 +121,78 @@
     </section>
     <section id="cooking-panel" class="quest-panel" aria-label="Cooking" hidden>
       <div class="toolbar">
-        <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="cooking-search" type="search" placeholder="Search recipes, ingredients, effects…" aria-label="Search Cooking"></div>
-        <div class="filters"><label class="sr-only" for="cooking-skill">Your Cooking skill</label><input id="cooking-skill" type="number" min="1" max="300" step="1" placeholder="Cooking skill (all)"></div>
+        <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="cooking-search" type="search" placeholder="Search recipes, ingredients, effects, or sources…" aria-label="Search Cooking recipes, ingredients, effects, or sources"></div>
+        <div class="filters recipe-filters">
+          <label class="sr-only" for="cooking-collection">Recipe collection</label>
+          <select id="cooking-collection">
+            <option value="">All recipes</option>
+            <option value="known">Known recipes</option>
+            <option value="needed">Needed recipes</option>
+          </select>
+          <label class="sr-only" for="cooking-skill">Your Cooking skill</label>
+          <input id="cooking-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your Cooking skill" aria-describedby="cooking-skill-error">
+          <label class="sr-only" for="cooking-skill-color">Skill-up colour at your Cooking skill</label>
+          <select id="cooking-skill-color" aria-describedby="cooking-skill-error">
+            <option value="">Any skill-up colour</option>
+            <option value="sort">Sort by skill-up colour</option>
+            <optgroup label="Show only this colour">
+              <option value="red">Red (skill too low)</option>
+              <option value="orange">Orange</option>
+              <option value="yellow">Yellow</option>
+              <option value="green">Green</option>
+              <option value="grey">Grey</option>
+            </optgroup>
+          </select>
+          <label class="sr-only" for="cooking-source">Acquisition method</label>
+          <select id="cooking-source">
+            <option value="">All sources</option>
+            <option value="automatic">Learned automatically</option>
+            <option value="trainer">Trainer</option>
+            <option value="vendor">Vendor</option>
+            <option value="drop">Drop</option>
+            <option value="quest">Quest</option>
+            <option value="object">World object</option>
+            <option value="unknown">Unknown method</option>
+          </select>
+          <label class="sr-only" for="cooking-station">Cooking station or camp craft</label>
+          <select id="cooking-station">
+            <option value="">All crafts</option>
+            <option value="Cooking Fire">Cooking Fire recipes</option>
+            <option value="Iron Oven">Iron Oven recipes</option>
+            <option value="camp">Camp crafts</option>
+          </select>
+          <p id="cooking-skill-error" class="recipe-skill-error" role="status" hidden></p>
+        </div>
+        <div class="recipe-range" role="group" aria-label="Recipe skill range">
+          <label for="cooking-range-min">Minimum learn skill
+            <input id="cooking-range-min" type="number" min="1" step="1" placeholder="Any">
+          </label>
+          <label for="cooking-range-max">Maximum grey skill
+            <input id="cooking-range-max" type="number" min="1" step="1" placeholder="Any">
+          </label>
+          <p id="cooking-range-error" role="status" hidden></p>
+        </div>
       </div>
+      <details class="recipe-note cooking-training">
+        <summary>Cooking trainers and rank unlocks</summary>
+        <ul>
+          <li><strong>Apprentice and Journeyman.</strong> Visit a <a href="https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling#where-to-learn-cooking-in-forever" target="_blank" rel="noopener noreferrer">Cooking trainer</a> for Apprentice (cap 75). Train Journeyman at Cooking 50 and character level 10 to raise the cap to 150.</li>
+          <li><strong>Expert (cap 225).</strong> At Cooking 125, use the <a href="https://www.wowhead.com/forever/item=16072" target="_blank" rel="noopener noreferrer">Expert Cookbook</a>. Shandrina sells it in Ashenvale (49.6, 67.0). Wulan sells it to Horde players in Shadowprey Village, Desolace (26.2, 69.8).</li>
+          <li><strong>Artisan (cap 300).</strong> At character level 35 and Cooking 225, complete <a href="https://www.wowhead.com/forever/quest=6610" target="_blank" rel="noopener noreferrer">Clamlette Surprise</a> for Dirge Quikcleave in Gadgetzan, Tanaris (52.6, 28.0). Bring 12 Giant Eggs, 10 Zesty Clam Meat and 20 Alterac Swiss.</li>
+        </ul>
+      </details>
+      <p class="recipe-note">Enter your skill to sort or filter by colour. Red means your skill is below the learning requirement. A dash means the threshold is unknown. Green is estimated from yellow and grey. Equal thresholds skip the earlier colour.</p>
       <div id="cooking-error" class="error" role="alert" hidden><span>Could not load Cooking.</span><button id="cooking-retry" type="button">Retry</button></div>
+      <p id="cooking-save-error" class="error recipe-save-error" role="alert" hidden></p>
       <div class="table-wrap">
-        <table class="cooking-table">
-          <caption class="sr-only">Fish and shellfish Cooking recipes, ingredients, effects, and learning sources</caption>
-          <colgroup><col class="col-cooking-name"><col class="col-cooking-skill"><col class="col-cooking-ingredients"><col class="col-cooking-effect"><col class="col-cooking-learn"></colgroup>
-          <thead><tr><th scope="col">Recipe</th><th scope="col">Cooking</th><th scope="col">Ingredients</th><th scope="col">Food effect</th><th scope="col">Learn from</th></tr></thead>
+        <table class="recipe-table cooking-table">
+          <caption class="sr-only">Cooking recipes, ingredients, skill thresholds, effects, and learning sources</caption>
+          <colgroup><col class="col-recipe-name"><col class="col-cooking-ingredients"><col class="col-recipe-skill"><col class="col-cooking-effect"><col></colgroup>
+          <thead><tr><th scope="col">Recipe</th><th scope="col">Ingredients per craft</th><th scope="col">Skill colors</th><th scope="col">Effect</th><th scope="col">Learn from</th></tr></thead>
           <tbody id="cooking-rows"></tbody>
         </table>
       </div>
-      <p id="cooking-empty" class="empty" role="status" hidden>No recipes match your search.</p>
+      <p id="cooking-empty" class="empty" role="status" hidden>No recipes match your filters.</p>
       <footer class="panel-footer"><span id="cooking-result-count" aria-live="polite"></span><a href="./research/cooking/README.md" target="_blank" rel="noopener noreferrer">Sources</a></footer>
     </section>
     <section id="leatherworking-panel" class="quest-panel" aria-label="Leatherworking" hidden>
