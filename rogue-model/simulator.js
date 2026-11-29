@@ -9,6 +9,22 @@ export const SINISTER_STRIKE_RANKS = [
   { rank: "VIII", level: 54, bonusDamage: 68 },
 ];
 
+export const INSTANT_POISON_RANKS = [
+  { rank: "I", level: 20, minDamage: 13, maxDamage: 17 },
+  { rank: "II", level: 28, minDamage: 20, maxDamage: 26 },
+  { rank: "III", level: 36, minDamage: 29, maxDamage: 37 },
+  { rank: "IV", level: 44, minDamage: 45, maxDamage: 57 },
+  { rank: "V", level: 52, minDamage: 62, maxDamage: 80 },
+  { rank: "VI", level: 60, minDamage: 76, maxDamage: 100 },
+];
+
+const INSTANT_POISON_PROC_CHANCE = 0.20;
+const INSTANT_POISON_AP_COEFFICIENT = 0.01;
+const INSTANT_POISON_OUTCOMES = [
+  { name: "No proc", probability: 1 - INSTANT_POISON_PROC_CHANCE, multiplier: 0 },
+  { name: "Poison proc", probability: INSTANT_POISON_PROC_CHANCE, multiplier: 1 },
+];
+
 const SINISTER_STRIKE = {
   energyCost: 40,
   avoidedCost: 8,
@@ -104,6 +120,15 @@ function rawRange(weapon, apDamage, bonus = 0, multiplier = 1) {
   );
 }
 
+function getPoisonRank(rank, level) {
+  if (!rank) return undefined;
+  const poison = INSTANT_POISON_RANKS.find((entry) => entry.rank === rank);
+  if (!poison || poison.level > level) {
+    throw new RangeError("Select an Instant Poison rank available at your level.");
+  }
+  return poison;
+}
+
 function rollOutcome(outcomes, roll) {
   for (const outcome of outcomes) {
     if (roll < outcome.probability) return outcome;
@@ -112,13 +137,16 @@ function rollOutcome(outcomes, roll) {
   return outcomes.at(-1);
 }
 
-function recordAttack(attack, random, damageBySource, extraSwing) {
+function recordAttack(attack, random, damageBySource, extraSwing, poisons) {
   const outcome = rollOutcome(attack.outcomes, random());
   const damage = (attack.min + random() * (attack.max - attack.min)) * outcome.multiplier;
   damageBySource[attack.index] += damage;
   const landed = outcome.multiplier > 0;
+  if (landed && attack.coating) {
+    recordAttack(poisons.byRank.get(attack.coating), poisons.random, damageBySource);
+  }
   if (extraSwing && attack.procChance && landed && random() < attack.procChance) {
-    recordAttack(extraSwing, random, damageBySource);
+    recordAttack(extraSwing, random, damageBySource, undefined, poisons);
   }
   return landed;
 }
@@ -141,6 +169,8 @@ export function estimateDamage(settings) {
   if (!strike || strike.level > level) {
     throw new RangeError("Select a Sinister Strike rank available at your level.");
   }
+  const mainPoison = getPoisonRank(mainHand.poisonRank, level);
+  const offPoison = getPoisonRank(offHand.poisonRank, level);
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const apDps = attackPower / 14;
   const effects = hackAndSlashEffects(settings);
@@ -158,6 +188,7 @@ export function estimateDamage(settings) {
     attempts: Math.floor(duration / mainHand.speed + 1e-9),
     outcomes: mainSwingTable,
     procChance: effects.mainProc,
+    coating: mainPoison?.rank,
   };
   const offSwing = {
     name: "Off-hand swings",
@@ -165,6 +196,7 @@ export function estimateDamage(settings) {
     attempts: Math.floor(duration / offHand.speed + 1e-9),
     outcomes: offSwingTable,
     procChance: effects.offProc,
+    coating: offPoison?.rank,
   };
   const sinisterStrike = {
     name: `Sinister Strike ${strike.rank}`,
@@ -173,6 +205,7 @@ export function estimateDamage(settings) {
     attempts: expectedStrikes(fightEnd, avoidChance(strikeTable)),
     outcomes: strikeTable,
     procChance: effects.mainProc,
+    coating: mainPoison?.rank,
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   const extraAttempts = sources.reduce(
@@ -180,16 +213,38 @@ export function estimateDamage(settings) {
     0
   );
   if (extraAttempts > 0) {
-    sources.push({ ...mainSwing, name: "Hack and Slash extra swings", attempts: extraAttempts, procChance: 0 });
+    sources.push({
+      ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings", attempts: extraAttempts, procChance: 0,
+    });
   }
-  const attacks = sources.map(({ name, range: [min, max], attempts, outcomes, procChance }, index) => {
+  for (const poison of new Set([mainPoison, offPoison].filter(Boolean))) {
+    const eligibleHits = sources.reduce((sum, attack) => sum + (attack.coating === poison.rank
+      ? attack.attempts * (1 - avoidChance(attack.outcomes)) : 0), 0);
+    sources.push({
+      type: "poison",
+      poisonRank: poison.rank,
+      name: `Instant Poison ${poison.rank}`,
+      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT),
+      attempts: eligibleHits,
+      outcomes: INSTANT_POISON_OUTCOMES,
+      procChance: 0,
+      damageMultiplier: 1,
+    });
+  }
+  const attacks = sources.map(({
+    name, range: [min, max], attempts, outcomes, procChance, type, coating, poisonRank,
+    damageMultiplier = damageAfterArmour,
+  }, index) => {
     const averageMultiplier = outcomes.reduce(
       (sum, outcome) => sum + outcome.probability * outcome.multiplier, 0
     );
-    const meanDamagePerAttempt = (min + max) / 2 * averageMultiplier * damageAfterArmour;
+    const meanDamagePerAttempt = (min + max) / 2 * averageMultiplier * damageMultiplier;
     const meanDamagePerLandedHit = meanDamagePerAttempt / (1 - avoidChance(outcomes));
     const expectedDps = meanDamagePerAttempt * attempts / duration;
-    return { index, name, min, max, attempts, outcomes, procChance, expectedDps, meanDamagePerLandedHit };
+    return {
+      index, name, min, max, attempts, outcomes, procChance, expectedDps, meanDamagePerLandedHit,
+      type, coating, poisonRank, damageMultiplier,
+    };
   });
 
   return {
@@ -202,15 +257,24 @@ export function estimateDamage(settings) {
   };
 }
 
-export function simulate(settings, seed = 29) {
-  const { attacks, fightEnd, damageAfterArmour, ...estimate } = estimateDamage(settings);
-  // Repeatable trials let changes to stats be compared without a different random seed.
+function seededRandom(seed) {
   let state = seed >>> 0;
-  const random = () => {
+  return () => {
     state = (Math.imul(1664525, state) + 1013904223) >>> 0;
     return state / 4294967296;
   };
-  const [mainAttack, offAttack, strikeAttack, extraSwing] = attacks;
+}
+
+export function simulate(settings, seed = 29) {
+  const { attacks, fightEnd, effectiveArmour, armourReduction, expectedDps } = estimateDamage(settings);
+  const random = seededRandom(seed);
+  // Poison rolls use their own stream so enabling a coating preserves physical rolls.
+  const poisons = {
+    random: seededRandom(seed ^ 0x9e3779b9),
+    byRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
+  };
+  const [mainAttack, offAttack, strikeAttack] = attacks;
+  const extraSwing = attacks.find((attack) => attack.type === "extraSwing");
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
@@ -219,20 +283,20 @@ export function simulate(settings, seed = 29) {
     damageBySource.fill(0);
     for (const attack of swingAttacks) {
       for (let attempt = 0; attempt < attack.attempts; attempt++) {
-        recordAttack(attack, random, damageBySource, extraSwing);
+        recordAttack(attack, random, damageBySource, extraSwing, poisons);
       }
     }
     let time = 0;
     let energy = ENERGY_CAP;
     while (time <= fightEnd) {
-      const landed = recordAttack(strikeAttack, random, damageBySource, extraSwing);
+      const landed = recordAttack(strikeAttack, random, damageBySource, extraSwing, poisons);
       const next = nextStrike(energy, !landed);
       time += next.delay;
       energy = next.energy;
     }
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
-      const dps = damage * damageAfterArmour / settings.duration;
+      const dps = damage * attacks[index].damageMultiplier / settings.duration;
       sourceDps[index].push(dps);
       totalDps += dps;
     }
@@ -241,7 +305,9 @@ export function simulate(settings, seed = 29) {
   const totalStats = summarizeDps(trialDps);
   trialDps.sort((a, b) => a - b);
   return {
-    ...estimate,
+    effectiveArmour,
+    armourReduction,
+    expectedDps,
     attacks: attacks.map((attack, index) => ({ ...attack, ...summarizeDps(sourceDps[index]) })),
     ...totalStats,
     lowDps: trialDps[Math.floor(TRIALS * 0.05)],

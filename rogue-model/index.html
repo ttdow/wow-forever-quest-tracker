@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=5">
-  <script type="module" src="./page.js?v=7"></script>
+  <script type="module" src="./page.js?v=8"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -16,7 +16,7 @@
     <header class="sim-heading">
       <p class="eyebrow">WOW: FOREVER</p>
       <h1>Rogue damage simulator</h1>
-      <p>Compare dual-wield weapons and Sinister Strike ranks against a single target of your level.</p>
+      <p>Compare dual-wield weapons, Sinister Strike ranks, and Instant Poison against a single target of your level.</p>
     </header>
     <noscript>Enable JavaScript to run the simulator.</noscript>
     <p id="sim-error" role="alert" hidden>Could not load the Rogue preset. Reload the page to try again.</p>
@@ -52,6 +52,9 @@
             <label>Min. damage<input name="mainHandMin" type="number" min="0" max="10000" step="1" required></label>
             <label>Max. damage<input name="mainHandMax" type="number" min="0" max="10000" step="1" required></label>
             <label>Speed (s)<input name="mainHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
+            <label class="sim-full-width">Main-hand Instant Poison
+              <select name="mainHandPoisonRank"><option value="" selected>None</option></select>
+            </label>
           </div>
         </fieldset>
         <fieldset class="sim-weapon" aria-describedby="sim-weapon-help">
@@ -72,6 +75,9 @@
             <label>Speed (s)<input name="offHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
             <label class="sim-full-width">Off-hand damage (% of full damage)
               <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" value="75" required>
+            </label>
+            <label class="sim-full-width">Off-hand Instant Poison
+              <select name="offHandPoisonRank"><option value="" selected>None</option></select>
             </label>
           </div>
         </fieldset>
@@ -112,7 +118,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand any attack for simulated DPS statistics and its chances per attempt. Raw hit ranges are for normal hits before armour.</p>
+        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison attempts count eligible hits.</p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Gear stat comparison</h2>
           <p class="sim-muted sim-compare-help">Enter what the new item adds or removes compared with the equipped item. The baseline uses your last simulation.</p>
@@ -156,7 +162,8 @@
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Hack and Slash adds 5 percentage points of crit to attacks from daggers and fist weapons. Sinister Strike uses the main hand’s bonus. Landed sword and axe attacks have a 5% chance to grant a main-hand swing in the model. Extra swings use the normal main-hand hit table and leave the regular swing timer in place. Each eligible hit rolls independently, and extra swings do not trigger another extra swing.</p>
       <p>A main-hand mace reduces target armour for both hands and Sinister Strike. Use 15% for the talent tooltip or about 9% to reproduce the measured effect on Saltwater Snapjaws. The switches for an off-hand mace or off-hand sword or axe let you test the unverified cases. Off-hand swings default to 75% damage for 2/2 Dual Wield Specialization.</p>
-      <p>This test covers weapon swings, Sinister Strike, and Hack and Slash. Item procs such as Thrash Blade, poisons, Poised, Shank, finishers, buffs, and target death are outside its scope. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
+      <p>Instant Poison rolls at 20% on landed swings from each coated weapon, including Hack and Slash extra swings. Sinister Strike uses the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
+      <p>Item procs such as Thrash Blade, Poised, Shank, finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
 </body>

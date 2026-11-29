@@ -1,4 +1,6 @@
-import { estimateDamage, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS } from "./simulator.js?v=7";
+import {
+  estimateDamage, INSTANT_POISON_RANKS, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS,
+} from "./simulator.js?v=8";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -18,12 +20,14 @@ let comparisonBaseline;
 function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
-  const selected = fields.strikeRank.selectedOptions[0];
-  for (const [index, option] of Array.from(fields.strikeRank.options).entries()) {
-    option.disabled = SINISTER_STRIKE_RANKS[index].level > level;
-  }
-  if (!selected || selected.disabled) {
-    fields.strikeRank.value = SINISTER_STRIKE_RANKS.findLast((rank) => rank.level <= level).rank;
+  for (const field of [fields.strikeRank, fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
+    const options = Array.from(field.options);
+    for (const option of options) {
+      option.disabled = Number(option.dataset.level ?? 0) > level;
+    }
+    if (!field.selectedOptions[0] || field.selectedOptions[0].disabled) {
+      field.value = options.findLast((option) => !option.disabled).value;
+    }
   }
 }
 
@@ -58,6 +62,7 @@ function readWeapon(hand) {
     minDamage: fields.namedItem(`${hand}Min`).valueAsNumber,
     maxDamage: fields.namedItem(`${hand}Max`).valueAsNumber,
     speed: fields.namedItem(`${hand}Speed`).valueAsNumber,
+    poisonRank: fields.namedItem(`${hand}PoisonRank`).value,
   };
 }
 
@@ -79,7 +84,9 @@ function dpsMetrics({ meanDps, dpsStandardDeviation }) {
 }
 
 function attackRows(attack) {
-  const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes } = attack;
+  const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
+  const isPoison = type === "poison";
+  const expansionKey = isPoison ? name : index;
   const row = document.createElement("tr");
   const heading = document.createElement("th");
   heading.scope = "row";
@@ -102,13 +109,17 @@ function attackRows(attack) {
   const stats = document.createElement("dl");
   stats.className = "sim-metrics";
   stats.append(...dpsMetrics(attack), metric({
-    label: "Mean damage per landed hit",
+    label: isPoison ? "Mean damage per proc" : "Mean damage per landed hit",
     value: formatDps.format(meanDamagePerLandedHit),
   }));
+  if (isPoison) {
+    const procChance = outcomes.find((outcome) => outcome.name === "Poison proc").probability;
+    stats.append(metric({ label: "Expected procs per fight", value: formatDamage.format(attempts * procChance) }));
+  }
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = "Attack chances per attempt";
+  outcomeLabel.textContent = isPoison ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
   chances.append(...outcomes.map(({ name, probability }) =>
@@ -121,13 +132,13 @@ function attackRows(attack) {
     detail.hidden = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
   }
-  showDetail(expandedAttacks.has(index));
+  showDetail(expandedAttacks.has(expansionKey));
   toggle.addEventListener("click", () => {
     if (detail.hidden) {
-      expandedAttacks.add(index);
+      expandedAttacks.add(expansionKey);
       showDetail(true);
     } else {
-      expandedAttacks.delete(index);
+      expandedAttacks.delete(expansionKey);
       showDetail(false);
     }
   });
@@ -279,7 +290,16 @@ async function loadPreset() {
   const defaultRank = SINISTER_STRIKE_RANKS.findLast(({ level }) => level <= Number(fields.level.defaultValue));
   for (const { rank, level, bonusDamage } of SINISTER_STRIKE_RANKS) {
     const selected = rank === defaultRank.rank;
-    fields.strikeRank.add(new Option(`${rank} · +${bonusDamage} (Lv ${level})`, rank, selected, selected));
+    const option = new Option(`${rank} · +${bonusDamage} (Lv ${level})`, rank, selected, selected);
+    option.dataset.level = level;
+    fields.strikeRank.add(option);
+  }
+  for (const field of [fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
+    for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
+      const option = new Option(`${rank} · ${minDamage}–${maxDamage} (Lv ${level})`, rank);
+      option.dataset.level = level;
+      field.add(option);
+    }
   }
   syncRanks();
   document.getElementById("sim-preset-note").textContent =
