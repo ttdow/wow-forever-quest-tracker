@@ -1,6 +1,6 @@
 import {
-  estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS,
-} from "./simulator.js?v=9";
+  estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS,
+} from "./simulator.js?v=10";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -20,7 +20,9 @@ let comparisonBaseline;
 function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
-  for (const field of [fields.strikeRank, fields.eviscerateRank, fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
+  for (const field of [
+    fields.strikeRank, fields.eviscerateRank, fields.shankRank, fields.mainHandPoisonRank, fields.offHandPoisonRank,
+  ]) {
     const options = Array.from(field.options);
     for (const option of options) {
       option.disabled = Number(option.dataset.level ?? 0) > level;
@@ -30,6 +32,7 @@ function syncRanks() {
     }
   }
   fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
+  fields.flashOfSteelPoints.disabled = !fields.shankRank.value;
 }
 
 function validateDamageRanges() {
@@ -224,6 +227,8 @@ function render() {
     strikeRank: fields.strikeRank.value,
     eviscerateRank: fields.eviscerateRank.value,
     evisceratePoints: Number(fields.evisceratePoints.value),
+    shankRank: fields.shankRank.value,
+    flashOfSteelPoints: Number(fields.flashOfSteelPoints.value),
     attackPower: fields.attackPower.valueAsNumber,
     crit: fields.crit.valueAsNumber,
     hit: fields.hit.valueAsNumber,
@@ -302,6 +307,11 @@ async function loadPreset() {
     option.dataset.level = level;
     fields.eviscerateRank.add(option);
   }
+  for (const { rank, level } of SHANK_RANKS) {
+    const option = new Option(`${rank} (Lv ${level})`, rank);
+    option.dataset.level = level;
+    fields.shankRank.add(option);
+  }
   for (const field of [fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
     for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
       const option = new Option(`${rank} · ${minDamage}–${maxDamage} (Lv ${level})`, rank);
@@ -315,6 +325,7 @@ async function loadPreset() {
   form.addEventListener("input", validateDamageRanges);
   fields.level.addEventListener("input", syncRanks);
   fields.eviscerateRank.addEventListener("change", syncRanks);
+  fields.shankRank.addEventListener("change", syncRanks);
   for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlash, fields.offHandMaceArmour]) {
     field.addEventListener("change", syncHackAndSlash);
   }

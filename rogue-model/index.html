@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=5">
-  <script type="module" src="./page.js?v=9"></script>
+  <script type="module" src="./page.js?v=10"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -30,6 +30,17 @@
           <label>Eviscerate rank<select name="eviscerateRank"><option value="" selected>None</option></select></label>
           <label>Combo points to Eviscerate
             <select name="evisceratePoints" disabled>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+            </select>
+          </label>
+          <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
+          <label>Flash of Steel points
+            <select name="flashOfSteelPoints" disabled>
+              <option value="0">0</option>
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -171,11 +182,13 @@
       <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 40 Energy, awards one point on a hit, and refunds 32 Energy on a miss, dodge, or parry. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Eviscerate costs 20 Energy with Flawless Execution and shares the one-second global cooldown. The model refunds 16 Energy and keeps the combo points on a miss, dodge, or parry. Ruthlessness (2/3) gives a 40% chance to return one point on a successful finisher.</p>
       <p>Eviscerate uses its rank and combo-point damage with 3/3 Aggression and 3/3 Coup de Grace applied multiplicatively. The 3% AP per combo point and the main-hand attack table and proc rules for Eviscerate are estimates.</p>
+      <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
+      <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Hack and Slash adds 5 percentage points of crit to attacks from daggers and fist weapons. Sinister Strike uses the main hand’s bonus. Landed sword and axe attacks have a 5% chance to grant a main-hand swing in the model. Extra swings use the normal main-hand hit table and leave the regular swing timer in place. Each eligible hit rolls independently, and extra swings do not trigger another extra swing.</p>
       <p>A main-hand mace reduces target armour for both hands and Sinister Strike. Use 15% for the talent tooltip or about 9% to reproduce the measured effect on Saltwater Snapjaws. The switches for an off-hand mace or off-hand sword or axe let you test the unverified cases. Off-hand swings default to 75% damage for 2/2 Dual Wield Specialization.</p>
       <p>Instant Poison rolls at 20% on landed swings from each coated weapon, including Hack and Slash extra swings. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
-      <p>Item procs such as Thrash Blade, Poised, Shank, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
+      <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
 </body>
