@@ -33,6 +33,8 @@ The first auto-attacks occur after one weapon interval. Attacks exactly at the s
 
 Expandable rows show the sample mean and standard deviation of DPS per fight, including zero contributions in trials without damage from that source. Extra swing damage is counted on the Hack and Slash row. The attack chances use the model’s table per attempt. Mean damage per landed hit accounts for armour, crits, and glancing blows.
 
+Gear comparison uses the same expected damage calculation as the main simulation. Signed gear changes apply to the last simulated build. One Agility adds one AP and an estimated crit contribution. The editable default of 25 Agility per percentage point of crit is an approximation for a late-level Rogue. Use a measured conversion for the selected level where available. The value of one additional percentage point of hit is evaluated at baseline. Its AP equivalent uses the marginal DPS of one AP with the same weapons, talents, and target. In this model, special misses reach zero at 5% hit and dual-wield white misses reach zero at 24% hit.
+
 ## Character inputs
 
 `character.json` records the latest user-supplied level, weapons, sheet stats and talents. The user confirmed that the remaining five talent points are utility and requested maximum weapon skill. Instant Poison Rank 1 is the available poison; application to both weapons is an assumption.

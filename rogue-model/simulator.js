@@ -132,7 +132,7 @@ function summarizeDps(samples) {
   };
 }
 
-export function simulate(settings, seed = 29) {
+export function estimateDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand,
     offHandDamagePercent = 50,
@@ -192,6 +192,18 @@ export function simulate(settings, seed = 29) {
     return { index, name, min, max, attempts, outcomes, procChance, expectedDps, meanDamagePerLandedHit };
   });
 
+  return {
+    attacks,
+    effectiveArmour,
+    armourReduction,
+    expectedDps: attacks.reduce((sum, attack) => sum + attack.expectedDps, 0),
+    fightEnd,
+    damageAfterArmour,
+  };
+}
+
+export function simulate(settings, seed = 29) {
+  const { attacks, fightEnd, damageAfterArmour, ...estimate } = estimateDamage(settings);
   // Repeatable trials let changes to stats be compared without a different random seed.
   let state = seed >>> 0;
   const random = () => {
@@ -220,7 +232,7 @@ export function simulate(settings, seed = 29) {
     }
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
-      const dps = damage * damageAfterArmour / duration;
+      const dps = damage * damageAfterArmour / settings.duration;
       sourceDps[index].push(dps);
       totalDps += dps;
     }
@@ -229,11 +241,9 @@ export function simulate(settings, seed = 29) {
   const totalStats = summarizeDps(trialDps);
   trialDps.sort((a, b) => a - b);
   return {
+    ...estimate,
     attacks: attacks.map((attack, index) => ({ ...attack, ...summarizeDps(sourceDps[index]) })),
-    effectiveArmour,
-    armourReduction,
     ...totalStats,
-    expectedDps: attacks.reduce((sum, attack) => sum + attack.expectedDps, 0),
     lowDps: trialDps[Math.floor(TRIALS * 0.05)],
     highDps: trialDps[Math.ceil(TRIALS * 0.95) - 1],
     trials: TRIALS,

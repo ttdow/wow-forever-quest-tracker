@@ -1,14 +1,19 @@
-import { isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS } from "./simulator.js?v=6";
+import { estimateDamage, isSwordOrAxe, simulate, SINISTER_STRIKE_RANKS } from "./simulator.js?v=7";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
 const results = document.getElementById("sim-results");
 const breakdown = document.getElementById("sim-breakdown");
 const totalStats = document.getElementById("sim-total-stats");
+const comparisonForm = document.getElementById("sim-compare");
+const comparisonResults = document.getElementById("sim-compare-results");
+const comparisonError = document.getElementById("sim-compare-error");
 const expandedAttacks = new Set();
 const formatDamage = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatDpsChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatProbability = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
+let comparisonBaseline;
 
 function syncRanks() {
   if (!fields.level.validity.valid) return;
@@ -129,6 +134,78 @@ function attackRows(attack) {
   return [row, detail];
 }
 
+function formatSheetStats({ attackPower, hit, crit }) {
+  return `${formatDamage.format(attackPower)} AP · ${formatProbability.format(hit / 100)} hit · ${formatProbability.format(crit / 100)} base crit`;
+}
+
+function setComparisonError(message) {
+  comparisonError.textContent = message;
+  comparisonError.hidden = !message;
+  comparisonResults.hidden = Boolean(message);
+}
+
+function renderComparison() {
+  if (!comparisonBaseline) return;
+  if (!comparisonForm.checkValidity()) {
+    setComparisonError("Enter valid numbers for the gear changes and Agility conversion.");
+    return;
+  }
+
+  const { settings, result: baseline } = comparisonBaseline;
+  const inputs = comparisonForm.elements;
+  const agility = inputs.agilityChange.valueAsNumber;
+  const candidate = {
+    ...settings,
+    hit: settings.hit + inputs.hitChange.valueAsNumber,
+    crit: settings.crit + inputs.critChange.valueAsNumber + agility / inputs.agilityPerCrit.valueAsNumber,
+    attackPower: settings.attackPower + inputs.apChange.valueAsNumber + agility,
+  };
+  if (candidate.hit < 0 || candidate.hit > 100 || candidate.crit < 0 || candidate.crit > 100
+      || candidate.attackPower < 0 || candidate.attackPower > 10000) {
+    setComparisonError("After the swap, hit and crit must be between 0% and 100% and AP between 0 and 10,000.");
+    return;
+  }
+
+  const result = estimateDamage(candidate);
+  const difference = result.expectedDps - baseline.expectedDps;
+  document.getElementById("sim-compare-summary").textContent =
+    `${formatDps.format(result.expectedDps)} DPS with swap (${formatDpsChange.format(difference)} DPS)`;
+  document.getElementById("sim-compare-stats").textContent = `With swap: ${formatSheetStats(candidate)}`;
+
+  const missRate = (source) => formatProbability.format(source.outcomes.find(({ name }) => name === "Miss").probability);
+  document.getElementById("sim-compare-misses").replaceChildren(
+    ...[[0, "Auto-attack miss"], [2, "Sinister Strike miss"]].map(([index, label]) => metric({
+      label,
+      value: `${missRate(baseline.attacks[index])} → ${missRate(result.attacks[index])}`,
+    }))
+  );
+  const rows = result.attacks.map((attack, index) => {
+    const before = baseline.attacks[index].expectedDps;
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = attack.name;
+    row.append(heading);
+    row.insertCell().textContent = formatDps.format(before);
+    row.insertCell().textContent = formatDps.format(attack.expectedDps);
+    row.insertCell().textContent = formatDpsChange.format(attack.expectedDps - before);
+    return row;
+  });
+  document.getElementById("sim-compare-breakdown").replaceChildren(...rows);
+  setComparisonError("");
+}
+
+function compareAgainst(settings, result) {
+  comparisonBaseline = { settings, result };
+  document.getElementById("sim-compare-baseline").textContent = `Baseline: ${formatSheetStats(settings)}`;
+  const hitDps = estimateDamage({ ...settings, hit: Math.min(100, settings.hit + 1) }).expectedDps - result.expectedDps;
+  const apDps = estimateDamage({ ...settings, attackPower: settings.attackPower + 1 }).expectedDps - result.expectedDps;
+  const equivalent = apDps > 0 ? ` · about ${formatDamage.format(hitDps / apDps)} AP` : "";
+  document.getElementById("sim-hit-value").textContent =
+    `At baseline, +1 percentage point of hit is worth ${formatDpsChange.format(hitDps)} DPS${equivalent}.`;
+  renderComparison();
+}
+
 function render() {
   const settings = {
     level: fields.level.valueAsNumber,
@@ -161,6 +238,7 @@ function render() {
     `Level ${settings.level} target · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}`;
   totalStats.replaceChildren(...dpsMetrics(result));
   breakdown.replaceChildren(...result.attacks.flatMap(attackRows));
+  compareAgainst(settings, result);
   results.hidden = false;
 }
 
@@ -233,4 +311,10 @@ async function loadPreset() {
 loadPreset().catch((error) => {
   document.getElementById("sim-error").hidden = false;
   console.error(error);
+});
+
+comparisonForm.addEventListener("input", renderComparison);
+comparisonForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderComparison();
 });
