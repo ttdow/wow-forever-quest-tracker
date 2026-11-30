@@ -1,6 +1,6 @@
 # Mount Hyjal map
 
-Open **Zones → Mount Hyjal → Map**. The map links **146 quests** at local pickups, objectives, and turn-ins. The four entries without pins take place in Winterspring or Moonglade. The Elderwild, Barkskin Burrow, Dae’gun, Shrine of Aviana, and summit hub pins list the individual reference coordinates of nearby NPCs. Fenwick’s pin links the destination for Rocket Gnomes, whose pickup remains unverified. [Open map](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Mount+Hyjal&view=map) · [Quest coverage](../mount-hyjal/README.md)
+Open **Zones → Mount Hyjal → Map**. The map links **144 quests** at local pickups, objectives, and turn-ins. The four entries without pins take place in Winterspring or Moonglade. The Elderwild, Barkskin Burrow, Dae’gun, Shrine of Aviana, and summit hub pins list the individual reference coordinates of nearby NPCs. Fenwick’s pin links the destination for Rocket Gnomes, whose pickup remains unverified. [Open map](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Mount+Hyjal&view=map) · [Quest coverage](../mount-hyjal/README.md)
 
 ## Rares, treasure, and travel
 

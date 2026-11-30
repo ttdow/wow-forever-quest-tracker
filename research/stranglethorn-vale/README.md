@@ -1,6 +1,6 @@
 # Stranglethorn Vale
 
-Researched November 16, 2026. **154 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
+Researched November 16, 2026. **147 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
 
 ## Coverage
 
@@ -19,7 +19,7 @@ Included groups cover the hunting masteries, Rebel Camp, Booty Bay and Bloodsail
 
 Newer Forever quests include the Cook in the Cage/Returning to Port chain, Anything of Value, Zimmix's rescue chain, Twice Misplaced Trust, Noise Complaints, Reduce, Reuse, Reconcile, Lost Shipping Crate, the mystical-note item starts, In Demand, and Talk of the Town. The starter scan finds the three-step **We've Been Robbed! (95325) → The Big Payback (95326) → All's Well That Ends Well (95327)**, omitted by the main zone index. The middle step starts at **Venture Co. Ledger, 42.7, 18.5**; the other two start with Caravaneer Ruzzgot in Booty Bay. The earlier Get the Goods remains an external Riverglades reference.
 
-Other additions include Galvan's six Blacksmithing quests, Booty Bay delivery/handoff quests, four Rogue talisman upgrades, Fishing Extravaganza hand-ins, and Flipfin's three Tip the Scales exchanges. Their published quest level **0** remains explicitly unconfirmed; it is not replaced with an invented level. Show Me the Money! (83934) is corroborated by the current [Wowhead Forever tooltip](https://nether.wowhead.com/forever/tooltip/quest/83934) and primary observations, despite its missing public quest page. Level 60/minimum 55 and shared access retain community-reference provenance.
+Other additions include Booty Bay delivery and handoff quests, four Rogue talisman upgrades, Fishing Extravaganza hand-ins, and Flipfin's three Tip the Scales exchanges. Their published quest level **0** remains explicitly unconfirmed; it is not replaced with an invented level. Show Me the Money! (83934) is corroborated by the current [Wowhead Forever tooltip](https://nether.wowhead.com/forever/tooltip/quest/83934) and primary observations, despite its missing public quest page. Level 60/minimum 55 and shared access retain community-reference provenance.
 
 **State Secrets (96379)** is not added: a current tooltip establishes its name and Document Box requirement, and player traces identify Rix Xizzix in Booty Bay as a starter, but no reliable level or faction/class eligibility was established. Winter's Presents and New Year Celebrations are not included merely because a multi-location Wonderform Operator has a Stranglethorn spawn: their current pickup/delivery records concern Stormwind/Ironforge. The original review identified two local Lunar Festival elders, which are excluded from the current checklist.
 

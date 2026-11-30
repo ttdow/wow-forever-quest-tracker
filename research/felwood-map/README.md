@@ -1,6 +1,6 @@
 # Felwood map
 
-Open **Zones → Felwood → Map** for 79 searchable entries that link all 79 tracked quests. Quest links open the corresponding tracker row. A quest that starts outside Felwood can appear at its local objective or turn-in. Emerald Sanctuary, Timbermaw Hold, Talonbranch Glade, and the Shadow Hold equipment room use shared pins for nearby entries. Their popups give each entry’s original coordinates. [Map data](../../data/maps/felwood.json) · [Quest coverage](../felwood/README.md)
+Open **Zones → Felwood → Map** for 79 searchable entries that link all 72 tracked quests. Quest links open the corresponding tracker row. A quest that starts outside Felwood can appear at its local objective or turn-in. Emerald Sanctuary, Timbermaw Hold, Talonbranch Glade, and the Shadow Hold equipment room use shared pins for nearby entries. Their popups give each entry’s original coordinates. [Map data](../../data/maps/felwood.json) · [Quest coverage](../felwood/README.md)
 
 ## Vendors
 

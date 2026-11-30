@@ -1,12 +1,12 @@
 # Felwood
 
-Researched November 16, 2026. **79 Alliance/shared quest entries** are tracked under **Zones**. The maintained data is [quests.json](../../data/quests.json). Sources include the current public quest pages, both zone indexes, Questie's generated records and player traces at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`, and the read-only CMaNGOS Classic snapshot released November 13, 2026. Current pages report build **1.60.1.70938**.
+Researched November 16, 2026. **72 Alliance/shared quest entries** are tracked under **Zones**. The maintained data is [quests.json](../../data/quests.json). Sources include the current public quest pages, both zone indexes, Questie's generated records and player traces at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`, and the read-only CMaNGOS Classic snapshot released November 13, 2026. Current pages report build **1.60.1.70938**.
 
-The [Felwood map](../felwood-map/README.md) links all 79 quests from local givers, turn-ins, and objective locations.
+The [Felwood map](../felwood-map/README.md) links all 72 quests from local givers, turn-ins, and objective locations.
 
 ## Coverage
 
-All **95 entries** in the [current ForeverChanges Felwood index](https://foreverchanges.pro/quests/felwood) are accounted for:
+The original review accounted for all **95 entries** in the [ForeverChanges Felwood index](https://foreverchanges.pro/quests/felwood).
 
 | Decision | Entries |
 | --- | ---: |
@@ -17,7 +17,7 @@ All **95 entries** in the [current ForeverChanges Felwood index](https://forever
 
 The [secondary ForeverDB index](https://foreverdb.net/quests/felwood) has 47 entries, all present in the larger index. Additional scans check every generated Felwood zone assignment, NPC/object quest starters in Felwood, and quest objectives mentioning Felwood, Jaedenar, or Deadwood. The original [ledger](sources.json) accounts for **125 candidates**: 80 included, 23 Horde-only, 17 restricted to other classes, two Winterspring-only tasks, two incidental geographic mentions, and one older unassigned variant.
 
-The seven included entries beyond the index are:
+Six additional quests from the original review appear in the current checklist.
 
 | ID | Quest | Felwood relevance |
 | --- | --- | --- |
@@ -34,19 +34,16 @@ The newer Forever quests are **A Sampling of Putrescence (86577)**, **Stag Lord'
 
 ## First-time and repeatable salves
 
-The Alliance salve quests are distinct first-time and repeatable records, not obsolete duplicate names:
+The checklist includes the first-time and repeatable Alliance salve quests for Hunting and Skinning.
 
 | Route | First turn-in | Repeatable |
 | --- | --- | --- |
 | Hunting | 5882 | 4103 |
-| Mining | 5883 | 4104 |
-| Gathering / Herbalism | 5884 | 4105 |
 | Skinning | 5885 | 4106 |
-| Disenchanting | 5886 | 4107 |
 
 The current pages and primary Classic creature relations identify **Arathandris Silversky** as the Alliance giver. The older Questie merged baseline incorrectly assigns some first-time Alliance IDs to Maybess/Horde and routes the repeatable steps directly from Cleansing Felwood. That baseline is not allowed to override the stronger references.
 
-The Classic primary quest table establishes **Cleansing Felwood (4101) → the applicable first-time turn-in → its matching repeatable hand-in**. Each material route is parallel, not a five-quest mandatory sequence. Mining, Herbalism, Skinning, and Enchanting requirements are retained. The current objective requirements verify six Corrupted Soul Shards, four Tainted Vitriol, four Fel Creep, five Patches of Tainted Skin, or one Lesser Nether Essence respectively, each for two Plant Salves.
+The Classic primary quest table establishes **Cleansing Felwood (4101) → the applicable first-time turn-in → its matching repeatable hand-in**. Hunting takes six Corrupted Soul Shards for two Plant Salves. Skinning takes five Patches of Tainted Skin for the same reward.
 
 The Horde Cleansing Felwood (4102), repeatable salves (4108–4112), and first-time salves (5887–5891) are excluded. Friendly shared NPCs such as Islen Waterseer are not excluded merely because they stand in Horde territory: **Cleansed Water Returns to Felwood (5159)** explicitly supports both factions and shows its actual Barrens pickup.
 
@@ -58,9 +55,9 @@ The selected **Timbermaw Ally (8460)** is offered by Grazle and requires six of 
 
 ## Prerequisites, locations, and evidence
 
-The checklist has **33 prerequisite links**, with reverse links derived automatically by the app. Classic prerequisites retain Classic-reference provenance. The chains cover Eridan/Xavaric/Arei, Greta's Jaedenar route, Arko'narin/Trey, Timbermaw, Donova's cauldron, Linken, and the salve routes. Unknown prerequisites on new Forever quests remain unguessed. External earlier quests such as A Gnome's Assistance, Winterfall Firewater, and The Final Piece link to their quest guides.
+The checklist has **27 prerequisite links**, with reverse links derived automatically by the app. Classic prerequisites retain Classic-reference provenance. The chains cover Eridan/Xavaric/Arei, Greta's Jaedenar route, Arko'narin/Trey, Timbermaw, Donova's cauldron, Linken, and the salve routes. Unknown prerequisites on new Forever quests remain unguessed. External earlier quests such as A Gnome's Assistance, Winterfall Firewater, and The Final Piece link to their quest guides.
 
-The primary Classic table also establishes the Brokering of Peace (8484) prerequisite **The Root of All Evil (8481)**, omitted by the older Questie baseline. **Friendly Timbermaw** requirements for Runecloth/Sacred Cloth and **Exalted Timbermaw** requirements for The Root of All Evil/Brokering of Peace appear in the objective text as actionable restrictions, with Classic provenance. Sacred Cloth also requires **Tailoring 290**.
+The primary Classic table also establishes the Brokering of Peace (8484) prerequisite **The Root of All Evil (8481)**, omitted by the older Questie baseline. **Friendly Timbermaw** requirements for Runecloth and **Exalted Timbermaw** requirements for The Root of All Evil/Brokering of Peace appear in the objective text as actionable restrictions, with Classic provenance.
 
 **Stag Lord's Bauble** starts at **Statue of Malorne (661778)**. The Alliance page omits its pickup, but player quest/object traces independently record both the quest starter and **42.04, 47.35** in Felwood. The displayed 42.0, 47.4 is a rounded community position. The bauble is provided by the object quest; it is not mislabeled as an item drop or assigned its Talonbranch Glade turn-in coordinates.
 

@@ -1,6 +1,6 @@
 # Blackrock Depths
 
-Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **64 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 57 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
+Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **62 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 57 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
 
 ## Quest coverage
 
@@ -8,7 +8,7 @@ The [43-entry current index](https://foreverchanges.pro/quests/blackrock-depths)
 
 - **Alliance Onyxia attunement:** Dragonkin Menace, the six True Masters steps, Windsor, Abandoned Hope, the item-started note, A Shred of Hope, Jail Break!, and the Stormwind continuation. The Dragon's Eye and Drakefire Amulet reuse their existing Winterspring records and completion IDs.
 - **Royal rescue:** the two Smoldering Ruins steps, Kharan's prison/conversation steps, the Ironforge return, Emperor kill, and Moira's hand-in. **The Royal Rescue (4003) and The Princess Saved? (4004)** are Horde variants despite broad public-page labels: the primary race mask is Horde and their route begins with Thrall. They are excluded. The Alliance route requires sparing Moira.
-- **Keys, access, and professions:** both Dark Iron Legacy steps, Attunement to the Core (7848), Spectral Chalice/Smelt Dark Iron, five repeatable Thorium Brotherhood material hand-ins, and A Binding Contract. Franclorn is outside the instance and must be addressed while dead/in ghost form. The Spectral Chalice requires Mining 230.
+- The list has both Dark Iron Legacy steps, Attunement to the Core (7848), and five repeatable Thorium Brotherhood reputation hand-ins. Speak to Franclorn while in ghost form outside the instance.
 - **Boss and bar tasks:** Incendius and the Pyron introduction; Bael'Gar; Hurley, Ribbly, the Love Potion, Rocknot's door event, Heart of the Mountain, and the Good Stuff.
 - **Summoned encounters:** The Challenge and its explicit Dungeon Set 2 preparation chain, plus Three Kings of Flame. These are available to a Rogue but require progression/summoning conditions; their presence does not mean the summoned arena party appears on an ordinary run.
 - **Current Forever delivery:** In Demand - Blackrock Legal Records (96075), started by Pix Xizzix in Booty Bay. Its current tooltip and primary offer/completion traces corroborate the BRD/Blackrock Spire objectives and Alliance restriction despite the public quest page returning 404.

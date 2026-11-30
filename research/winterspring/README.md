@@ -1,6 +1,6 @@
 # Winterspring
 
-Reviewed November 23, 2026. **Zones → Winterspring (55–60)** has 93 Alliance and shared quest entries. The suggested range is based on the Forever client’s area levels. Cross-zone introductions can be available earlier. [Area levels](https://forever-codex.com/map/winterspring/) · [Quest data](../../data/quests.json)
+Reviewed November 23, 2026. **Zones → Winterspring (55–60)** has 85 Alliance and shared quest entries. The suggested range is based on the Forever client’s area levels. Cross-zone introductions can be available earlier. [Area levels](https://forever-codex.com/map/winterspring/) · [Quest data](../../data/quests.json)
 
 The published ledger includes 144 candidates drawn from several sources, including the 59-entry ForeverChanges and 72-entry Legacy of Warcraft indexes. Fifty entries from ForeverChanges are included. The broader checklist pulls in local pickups, objectives, and steps that connect to Winterspring, even when a source assigns them to another zone. [Coverage ledger](sources.json) · [ForeverChanges](https://foreverchanges.pro/quests/winterspring) · [Legacy of Warcraft](https://legacyofwarcraft.com/db/forever/quests/winterspring.html)
 

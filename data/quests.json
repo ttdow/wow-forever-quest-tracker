@@ -825,21 +825,6 @@
     "previousQuests": []
   },
   {
-    "id": "97938",
-    "zone": "Teldrassil",
-    "level": 6,
-    "name": "Camping 101: Alchemy",
-    "stage": "",
-    "giver": "Lyreena Duskblade",
-    "coordinates": "57.6, 56.6",
-    "area": "Dolanaar outskirts",
-    "objective": "Speak to Cyndra Kindwhisper in Dolanaar",
-    "areaConfidence": "High",
-    "notes": "Profession-specific quest; not necessarily available to every character",
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "96634",
     "zone": "Teldrassil",
     "level": 6,
@@ -879,21 +864,6 @@
     "coordinates": "57.6, 56.6",
     "area": "Dolanaar outskirts",
     "objective": "Speak to Astaia in Darnassus",
-    "areaConfidence": "High",
-    "notes": "Profession-specific quest; not necessarily available to every character",
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "97944",
-    "zone": "Teldrassil",
-    "level": 6,
-    "name": "Camping 101: Herbalism",
-    "stage": "",
-    "giver": "Lyreena Duskblade",
-    "coordinates": "57.6, 56.6",
-    "area": "Dolanaar outskirts",
-    "objective": "Speak to Malorne Bladeleaf in Dolanaar",
     "areaConfidence": "High",
     "notes": "Profession-specific quest; not necessarily available to every character",
     "prerequisites": [],
@@ -16756,235 +16726,6 @@
     "previousQuests": []
   },
   {
-    "id": "2760",
-    "zone": "Stranglethorn Vale",
-    "level": 40,
-    "name": "The Mithril Order",
-    "stage": "Blacksmithing 210",
-    "giver": "McGavan",
-    "coordinates": "28.9, 75.4",
-    "area": "Booty Bay (Stranglethorn Vale)",
-    "objective": "Speak with Galvan the Ancient in Stranglethorn Vale.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2760/the-mithril-order",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "2761",
-    "zone": "Stranglethorn Vale",
-    "level": 45,
-    "name": "Smelt On, Smelt Off",
-    "stage": "Blacksmithing 210",
-    "giver": "Galvan the Ancient",
-    "coordinates": "50.6, 20.5",
-    "area": "Stranglethorn Vale",
-    "objective": "Bring forty Mithril Bars and forty Iron Bars to Galvan the Ancient in Stranglethorn.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2761/smelt-on-smelt-off",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "2760",
-        "name": "The Mithril Order",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "2762",
-    "zone": "Stranglethorn Vale",
-    "level": 45,
-    "name": "The Great Silver Deceiver",
-    "stage": "Blacksmithing 210",
-    "giver": "Galvan the Ancient",
-    "coordinates": "50.6, 20.5",
-    "area": "Stranglethorn Vale",
-    "objective": "Bring forty Mithril Bars and five Truesilver Bars to Galvan the Ancient in Stranglethorn.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2762/the-great-silver-deceiver",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "2760",
-        "name": "The Mithril Order",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "2763",
-    "zone": "Stranglethorn Vale",
-    "level": 45,
-    "name": "The Art of the Imbue",
-    "stage": "Blacksmithing 210",
-    "giver": "Galvan the Ancient",
-    "coordinates": "50.6, 20.5",
-    "area": "Stranglethorn Vale",
-    "objective": "Bring forty Mithril Bars and four Citrines to Galvan the Ancient in Stranglethorn.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2763/the-art-of-the-imbue",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "2760",
-        "name": "The Mithril Order",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "2764",
-    "zone": "Stranglethorn Vale",
-    "level": 45,
-    "name": "Galvan's Finest Pupil",
-    "stage": "Blacksmithing 210",
-    "giver": "Galvan the Ancient",
-    "coordinates": "50.6, 20.5",
-    "area": "Stranglethorn Vale",
-    "objective": "Speak with Trenton Lighthammer in Gadgetzan.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2764/galvans-finest-pupil",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "2761",
-        "name": "Smelt On, Smelt Off",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "2765",
-    "zone": "Stranglethorn Vale",
-    "level": 45,
-    "name": "Expert Blacksmith!",
-    "stage": "Blacksmithing 210",
-    "giver": "Galvan the Ancient",
-    "coordinates": "50.6, 20.5",
-    "area": "Stranglethorn Vale",
-    "objective": "Claim your reward from Galvan the Ancient!",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Requires Blacksmithing 210",
-    "sources": [
-      "https://foreverchanges.pro/quest/2765/expert-blacksmith",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "2761",
-        "name": "Smelt On, Smelt Off",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      },
-      {
-        "id": "2762",
-        "name": "The Great Silver Deceiver",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      },
-      {
-        "id": "2763",
-        "name": "The Art of the Imbue",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "2864",
     "zone": "Stranglethorn Vale",
     "level": 45,
@@ -17112,35 +16853,6 @@
         ]
       }
     ],
-    "previousQuests": []
-  },
-  {
-    "id": "3647",
-    "zone": "Stranglethorn Vale",
-    "level": 47,
-    "name": "Membership Card Renewal",
-    "stage": "Engineering 200",
-    "repeatable": true,
-    "giver": "Oglethorpe Obnoticus",
-    "coordinates": "28.4, 76.4",
-    "area": "Booty Bay (Stranglethorn Vale)",
-    "objective": "Renew your Gnomish Engineer membership with Oglethorpe Obnoticus; requires Engineering 200.",
-    "areaConfidence": "High",
-    "notes": "Alliance; No class restriction recorded; Minimum level 30; Requires Engineering 200; Repeatable",
-    "sources": [
-      "https://foreverchanges.pro/quest/3647/membership-card-renewal",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "quest": "foreverchanges",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "classic",
-      "giver": "foreverchanges",
-      "pickupLocation": "foreverchanges",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [],
     "previousQuests": []
   },
   {
@@ -19394,82 +19106,6 @@
     "previousQuests": []
   },
   {
-    "id": "4104",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Mining",
-    "stage": "Repeatable · Mining 1",
-    "repeatable": true,
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 4 Tainted Vitriol to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Mining 1; Repeatable",
-    "sources": [
-      "https://foreverchanges.pro/quest/4104/salve-via-mining",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "5883",
-        "name": "Salve via Mining",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "4105",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Gathering",
-    "stage": "Repeatable · Herbalism 1",
-    "repeatable": true,
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 4 Fel Creep to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Herbalism 1; Repeatable",
-    "sources": [
-      "https://foreverchanges.pro/quest/4105/salve-via-gathering",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "5884",
-        "name": "Salve via Gathering",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "4106",
     "zone": "Felwood",
     "level": 55,
@@ -19499,44 +19135,6 @@
       {
         "id": "5885",
         "name": "Salve via Skinning",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "4107",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Disenchanting",
-    "stage": "Repeatable · Enchanting 1",
-    "repeatable": true,
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 1 Lesser Nether Essence to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Enchanting 1; Repeatable",
-    "sources": [
-      "https://foreverchanges.pro/quest/4107/salve-via-disenchanting",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "5886",
-        "name": "Salve via Disenchanting",
         "evidence": "classic",
         "sources": [
           "https://github.com/cmangos/classic-db/releases/tag/latest"
@@ -20945,80 +20543,6 @@
     "previousQuests": []
   },
   {
-    "id": "5883",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Mining",
-    "stage": "First turn-in · Mining 1",
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 4 Tainted Vitriol to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Mining 1; First-time Alliance hand-in; the older Questie baseline has conflicting Horde starter/faction fields; current page and Classic primary relations agree on Arathandris",
-    "sources": [
-      "https://foreverchanges.pro/quest/5883/salve-via-mining",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "4101",
-        "name": "Cleansing Felwood",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "5884",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Gathering",
-    "stage": "First turn-in · Herbalism 1",
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 4 Fel Creep to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Herbalism 1; First-time Alliance hand-in; the older Questie baseline has conflicting Horde starter/faction fields; current page and Classic primary relations agree on Arathandris",
-    "sources": [
-      "https://foreverchanges.pro/quest/5884/salve-via-gathering",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "4101",
-        "name": "Cleansing Felwood",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "5885",
     "zone": "Felwood",
     "level": 55,
@@ -21056,43 +20580,6 @@
     "previousQuests": []
   },
   {
-    "id": "5886",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Salve via Disenchanting",
-    "stage": "First turn-in · Enchanting 1",
-    "giver": "Arathandris Silversky",
-    "coordinates": "54.1, 86.8",
-    "area": "Felwood",
-    "objective": "Bring 1 Lesser Nether Essence to Arathandris Silversky for 2 Cenarion Plant Salves.",
-    "areaConfidence": "Approximate",
-    "notes": "Alliance; No class restriction recorded; Minimum level 48; Requires Enchanting 1; First-time Alliance hand-in; the older Questie baseline has conflicting Horde starter/faction fields; current page and Classic primary relations agree on Arathandris",
-    "sources": [
-      "https://foreverchanges.pro/quest/5886/salve-via-disenchanting",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [
-      {
-        "id": "4101",
-        "name": "Cleansing Felwood",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "6031",
     "zone": "Felwood",
     "level": 55,
@@ -21106,34 +20593,6 @@
     "notes": "Both factions; No class restriction recorded; Minimum level 50; Reputation requirement is a Classic reference",
     "sources": [
       "https://foreverchanges.pro/quest/6031/runecloth",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "classic",
-      "minimumLevel": "classic",
-      "objective": "classic",
-      "giver": "classic",
-      "pickupLocation": "classic",
-      "faction": "foreverchanges"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "6032",
-    "zone": "Felwood",
-    "level": 55,
-    "name": "Sacred Cloth",
-    "stage": "Tailoring 290",
-    "giver": "Meilosh",
-    "coordinates": "65.7, 2.8",
-    "area": "Timbermaw Hold (Felwood)",
-    "objective": "Bring 2 Mooncloth to Meilosh in Timbermaw Hold. Requires Friendly with Timbermaw Hold.",
-    "areaConfidence": "Approximate",
-    "notes": "Both factions; No class restriction recorded; Minimum level 50; Reputation requirement is a Classic reference; Requires Tailoring 290",
-    "sources": [
-      "https://foreverchanges.pro/quest/6032/sacred-cloth",
       "https://github.com/cmangos/classic-db/releases/tag/latest"
     ],
     "evidence": {
@@ -37133,137 +36592,6 @@
     "previousQuests": []
   },
   {
-    "id": "5103",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Hot Fiery Death",
-    "giver": "Human Remains",
-    "area": "Lower Blackrock Spire, Firebrand lava passage",
-    "coordinates": "",
-    "stage": "Blacksmithing 275 · Everlook handoff",
-    "objective": "With Blacksmithing 275, search the Human Remains by the lava below the Firebrand orc camp. Collect the Unfired Plate Gauntlets and visit Malyfous in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "No fixed outdoor pickup",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5103/hot-fiery-death",
-      "https://questing.wiki/wow-forever/quests/5103/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://mygameacademia.com/forever/dungeon/lower-blackrock-spire"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5124",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Fiery Plate Gauntlets",
-    "giver": "Malyfous Darkhammer",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.0, 38.8",
-    "stage": "Malyfous’s Catalogue",
-    "objective": "Bring Malyfous the Unfired Plate Gauntlets, 6 Enchanted Thorium Bars, 2 Essences of Fire, and 4 Star Rubies.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5124/fiery-plate-gauntlets",
-      "https://legacyofwarcraft.com/db/forever/quest/5124.html",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [
-      {
-        "id": "5103",
-        "name": "Hot Fiery Death",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "5126",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Lorax's Tale",
-    "giver": "Lorax",
-    "area": "Darkwhisper Gorge approach, Winterspring",
-    "coordinates": "63.8, 73.8",
-    "stage": "Lorax · Introduction",
-    "objective": "Listen to Lorax’s story at the edge of Darkwhisper Gorge.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5126/loraxs-tale",
-      "https://legacyofwarcraft.com/db/forever/quest/5126.html",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5127",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "The Demon Forge",
-    "giver": "Lorax",
-    "area": "Darkwhisper Gorge approach, Winterspring",
-    "coordinates": "63.8, 73.8",
-    "stage": "Lorax · Upper Blackrock Spire",
-    "objective": "Defeat Goraluk Anvilcrack. Use Lorax’s pike on his body and collect the Unforged Runic Breastplate, then return both to Lorax.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5127/the-demon-forge",
-      "https://questing.wiki/wow-forever/quests/5127/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [
-      {
-        "id": "5126",
-        "name": "Lorax's Tale",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "5160",
     "zone": "Winterspring",
     "level": 60,
@@ -37385,92 +36713,6 @@
       "https://wowalmanac.com/en/reputations/reputation-wintersaber-trainers/",
       "https://legacyofwarcraft.com/db/forever/quest/5201.html",
       "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5305",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Sweet Serenity",
-    "giver": "Lilith the Lithe",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.1",
-    "stage": "Blacksmithing · Hammersmith",
-    "objective": "Kill the Crimson Hammersmith in Stratholme and return his apron to Lilith in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5305/sweet-serenity",
-      "https://questing.wiki/wow-forever/quests/5305/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://nether.wowhead.com/forever/tooltip/item/12827"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5306",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Snakestone of the Shadow Huntress",
-    "giver": "Kilram",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.1",
-    "stage": "Blacksmithing · Hammersmith",
-    "objective": "Defeat Shadow Hunter Vosh’gajin in Lower Blackrock Spire and return her Snakestone to Kilram in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5306/snakestone-of-the-shadow-huntress",
-      "https://questing.wiki/wow-forever/quests/5306/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5307",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "Corruption",
-    "giver": "Seril Scourgebane",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.2",
-    "stage": "Blacksmithing · Swordsmith",
-    "objective": "Defeat the Black Guard Swordsmith in Stratholme and return the Insignia of the Black Guard to Seril in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5307/corruption",
-      "https://questing.wiki/wow-forever/quests/5307/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://nether.wowhead.com/forever/tooltip/item/12830"
     ],
     "evidence": {
       "identity": "forever",
@@ -37644,45 +36886,6 @@
       {
         "id": "8481",
         "name": "The Root of All Evil",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8798",
-    "zone": "Winterspring",
-    "level": 60,
-    "name": "A Yeti of Your Own",
-    "giver": "Umi Rumplesnicker",
-    "area": "Everlook, Winterspring",
-    "coordinates": "60.9, 37.6",
-    "stage": "Engineering",
-    "objective": "With Engineering, speak with Umi after finishing the Mechanical Yeti chain to learn to craft a Tranquil Mechanical Yeti.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "Approximate",
-    "notes": "Quest records confirm an Engineering requirement. References disagree on the skill needed to receive the quest.",
-    "sources": [
-      "https://foreverchanges.pro/quest/8798/a-yeti-of-your-own",
-      "https://legacyofwarcraft.com/db/forever/quest/8798.html",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://questing.wiki/wow-forever/quests/8798/",
-      "https://www.wowhead.com/forever/spell=26011/tranquil-mechanical-yeti"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [
-      {
-        "id": "5163",
-        "name": "Are We There, Yeti?",
         "evidence": "classic",
         "sources": [
           "https://github.com/cmangos/classic-db/releases/tag/latest"
@@ -39161,36 +38364,6 @@
     "previousQuests": []
   },
   {
-    "id": "91564",
-    "zone": "Mount Hyjal",
-    "name": "Itching for a Fixing",
-    "level": 57,
-    "minimumLevel": 54,
-    "giver": "Hnaz Blunderflame",
-    "area": "Elderwild, Mount Hyjal",
-    "coordinates": "15.6, 50.0",
-    "stage": "Engineering",
-    "objective": "Bring Hnaz 2 Mithril Casings and a Mechanical Repair Kit for the Mount Hyjal transporter schematic.",
-    "faction": "Alliance",
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://pullcall.com/forever/db/quest/91564-itching-for-a-fixing",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverQuestTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "level": "forever",
-      "objective": "forever",
-      "giver": "questie",
-      "availability": "forever-records"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "91697",
     "zone": "Mount Hyjal",
     "name": "Meet the Elders",
@@ -39407,36 +38580,6 @@
         ]
       }
     ],
-    "previousQuests": []
-  },
-  {
-    "id": "92189",
-    "zone": "Mount Hyjal",
-    "name": "Back to the Grind",
-    "level": 57,
-    "minimumLevel": 54,
-    "giver": "Trigg Ironhand",
-    "area": "Elderwild, Mount Hyjal",
-    "coordinates": "15.8, 50.7",
-    "stage": "Blacksmithing",
-    "objective": "Turn in 2 Dense Sharpening Stones and 2 Dense Grinding Stones to Trigg Ironhand at Elderwild.",
-    "faction": "Alliance",
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://pullcall.com/forever/db/quest/92189-back-to-the-grind",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverQuestTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "level": "forever",
-      "objective": "forever",
-      "giver": "questie",
-      "availability": "forever-records"
-    },
-    "prerequisites": [],
     "previousQuests": []
   },
   {
@@ -44064,35 +43207,6 @@
     ]
   },
   {
-    "id": "4083",
-    "zone": "Blackrock Depths",
-    "level": 55,
-    "name": "The Spectral Chalice",
-    "stage": "Mining: Smelt Dark Iron",
-    "giver": "Spectral Chalice",
-    "coordinates": "",
-    "area": "The Seven / Summoners' Tomb (Blackrock Depths)",
-    "objective": "With Mining 230, give the Spectral Chalice 2 Star Rubies, 20 Gold Bars, and 10 Truesilver Bars, then speak with Gloom'rel to learn Smelt Dark Iron.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 40; Mining 230 required; speak with Gloom'rel before starting The Seven encounter",
-    "sources": [
-      "https://foreverchanges.pro/quest/4083/the-spectral-chalice",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "foreverchanges",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "4123",
     "zone": "Blackrock Depths",
     "level": 55,
@@ -45345,36 +44459,6 @@
       "level": "foreverchanges",
       "minimumLevel": "foreverchanges",
       "objective": "classic-primary-requirements",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "7604",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "A Binding Contract",
-    "stage": "",
-    "repeatable": true,
-    "giver": "Thorium Brotherhood Contract (item)",
-    "coordinates": "",
-    "area": "Blackrock Depths",
-    "objective": "Turn the Thorium Brotherhood Contract in to Lokhtos Darkbargainer if you would like to receive the plans for Sulfuron.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 60; Item-started; no fixed item-drop coordinate is asserted",
-    "sources": [
-      "https://foreverchanges.pro/quest/7604/a-binding-contract",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
       "giver": "foreverchanges",
       "pickupLocation": "classic-reference",
       "faction": "foreverchanges-and-classic"
@@ -49728,40 +48812,6 @@
     "previousQuests": []
   },
   {
-    "id": "715",
-    "zone": "Badlands",
-    "level": 37,
-    "name": "Liquid Stone",
-    "stage": "Requires Alchemy · min. level 35",
-    "giver": "Lucien Tosselwrench",
-    "coordinates": "25.8, 44.2",
-    "area": "Lotwil and Lucien's camp (Badlands)",
-    "objective": "Bring a Healing Potion and a Lesser Invisibility Potion to Lucien Tosselwrench in the Badlands.",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/715/liquid-stone",
-      "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "identity": "classic-reference",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "questie-baseline-and-current-page"
-    },
-    "prerequisites": [
-      {
-        "id": "714",
-        "name": "Gyro... What?",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "716",
     "zone": "Badlands",
     "level": 42,
@@ -50620,31 +49670,6 @@
     "previousQuests": []
   },
   {
-    "id": "1559",
-    "zone": "Badlands",
-    "level": 37,
-    "name": "Flash Bomb Recipe",
-    "stage": "Requires Engineering 1 · min. level 30",
-    "giver": "Rigglefuzz",
-    "coordinates": "42.4, 52.9",
-    "area": "Martek's camp (Badlands)",
-    "objective": "Speak with Rigglefuzz to receive Schematic: Flash Bomb. Requires Engineering.",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/1559/flash-bomb-recipe",
-      "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "identity": "classic-reference",
-      "objective": "current-quest-reward-and-profession-requirement",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "questie-baseline-and-current-page"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "2418",
     "zone": "Badlands",
     "level": 36,
@@ -50698,40 +49723,6 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "2501",
-    "zone": "Badlands",
-    "level": 44,
-    "name": "Badlands Reagent Run II",
-    "stage": "Elite · Requires Alchemy 210 · min. level 40",
-    "giver": "Ghak Healtouch",
-    "coordinates": "37.1, 49.4",
-    "area": "Thelsamar (Loch Modan)",
-    "objective": "Use the empty thaumaturgy vessels on scorched guardian dragons found in the Badlands. Once you have them filled, bring them to Ghak Healtouch in Thelsamar.",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/2501/badlands-reagent-run-ii",
-      "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
-    ],
-    "evidence": {
-      "identity": "classic-reference",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "questie-baseline-and-current-page"
-    },
-    "prerequisites": [
-      {
-        "id": "2500",
-        "name": "Badlands Reagent Run",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
     "previousQuests": []
   },
   {
@@ -53234,63 +52225,6 @@
     "previousQuests": []
   },
   {
-    "id": "5103",
-    "zone": "Lower Blackrock Spire",
-    "level": 60,
-    "name": "Hot Fiery Death",
-    "giver": "Human Remains",
-    "area": "Lower Blackrock Spire, Firebrand lava passage",
-    "coordinates": "",
-    "stage": "Blacksmithing 275 · Everlook handoff",
-    "objective": "With Blacksmithing 275, search the Human Remains by the lava below the Firebrand orc camp. Collect the Unfired Plate Gauntlets and visit Malyfous in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "No fixed outdoor pickup",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5103/hot-fiery-death",
-      "https://questing.wiki/wow-forever/quests/5103/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://mygameacademia.com/forever/dungeon/lower-blackrock-spire"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "5306",
-    "zone": "Lower Blackrock Spire",
-    "level": 60,
-    "name": "Snakestone of the Shadow Huntress",
-    "giver": "Kilram",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.1",
-    "stage": "Blacksmithing · Hammersmith",
-    "objective": "Defeat Shadow Hunter Vosh’gajin in Lower Blackrock Spire and return her Snakestone to Kilram in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5306/snakestone-of-the-shadow-huntress",
-      "https://questing.wiki/wow-forever/quests/5306/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "8949",
     "zone": "Lower Blackrock Spire",
     "level": 60,
@@ -54578,35 +53512,6 @@
     "zone": "Stratholme Live"
   },
   {
-    "id": "5305",
-    "zone": "Stratholme Live",
-    "level": 60,
-    "name": "Sweet Serenity",
-    "giver": "Lilith the Lithe",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.1",
-    "stage": "Blacksmithing · Hammersmith",
-    "objective": "Open the Blacksmithing Plans in the Scarlet Bastion to summon the Crimson Hammersmith. Defeat him and bring his apron to Lilith the Lithe in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5305/sweet-serenity",
-      "https://questing.wiki/wow-forever/quests/5305/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://nether.wowhead.com/forever/tooltip/item/12827"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
-  },
-  {
     "id": "5846",
     "level": 58,
     "name": "Of Love and Family",
@@ -54960,35 +53865,6 @@
     ],
     "previousQuests": [],
     "zone": "Stratholme Undead"
-  },
-  {
-    "id": "5307",
-    "zone": "Stratholme Undead",
-    "level": 60,
-    "name": "Corruption",
-    "giver": "Seril Scourgebane",
-    "area": "Everlook, Winterspring",
-    "coordinates": "61.3, 37.2",
-    "stage": "Blacksmithing · Swordsmith",
-    "objective": "Open the Blacksmithing Plans outside Baroness Anastari’s ziggurat to summon the Black Guard Swordsmith. Defeat him and bring his insignia to Seril Scourgebane in Everlook.",
-    "faction": "Both",
-    "minimumLevel": 50,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5307/corruption",
-      "https://questing.wiki/wow-forever/quests/5307/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://nether.wowhead.com/forever/tooltip/item/12830"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [],
-    "previousQuests": []
   },
   {
     "id": "5462",
@@ -56250,43 +55126,6 @@
         "evidence": "forever-reference",
         "sources": [
           "https://foreverchanges.pro/quest/5089/general-drakkisaths-command"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "5127",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "The Demon Forge",
-    "giver": "Lorax",
-    "area": "Darkwhisper Gorge approach, Winterspring",
-    "coordinates": "63.8, 73.8",
-    "stage": "Lorax · Upper Blackrock Spire",
-    "objective": "Defeat Goraluk Anvilcrack. Use Lorax’s pike on his body and collect the Unforged Runic Breastplate, then return both to Lorax.",
-    "faction": "Both",
-    "minimumLevel": 55,
-    "areaConfidence": "Approximate",
-    "notes": "",
-    "sources": [
-      "https://foreverchanges.pro/quest/5127/the-demon-forge",
-      "https://questing.wiki/wow-forever/quests/5127/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
-    ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "forever"
-    },
-    "prerequisites": [
-      {
-        "id": "5126",
-        "name": "Lorax's Tale",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/tag/latest"
         ]
       }
     ],
