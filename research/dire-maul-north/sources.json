@@ -1,0 +1,574 @@
+{
+  "reviewedOn": "2026-11-29",
+  "clientBuild": "1.60.1.71139",
+  "instanceId": 429,
+  "suggestedLevels": [
+    56,
+    60
+  ],
+  "sources": [
+    "https://foreverchanges.pro/dungeons/dire-maul-north",
+    "https://foreverdb.net/dungeon/429-dire-maul",
+    "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+    "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-north/",
+    "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql",
+    "https://patchvaultapp.com/forever/dungeons/dire-maul-north/"
+  ],
+  "coverage": {
+    "quests": 18,
+    "repeatables": 6,
+    "sharedIds": [
+      "7703",
+      "7498",
+      "96076",
+      "7482",
+      "7483",
+      "7484",
+      "7485",
+      "98685",
+      "8948",
+      "8949",
+      "8950",
+      "9015"
+    ],
+    "equipment": 50,
+    "lootCards": {
+      "Mol'dar, Fengus & Slip'kik": 8,
+      "Mol'dar & Slip'kik": 5,
+      "Stomper Kreeg": 1,
+      "Captain Kromcrush": 4,
+      "Cho'Rush the Observer": 4,
+      "King Gordok": 8,
+      "Gordok Tribute Chest": 20
+    },
+    "rogueUsable": 28,
+    "seen": 19
+  },
+  "questCandidates": [
+    {
+      "id": 1193,
+      "name": "A Broken Trap",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 1318,
+      "name": "Unfinished Gordok Business",
+      "decision": "exclude",
+      "reason": "Older duplicate has no corroborated quest pickup. Use 7703."
+    },
+    {
+      "id": 5518,
+      "name": "The Gordok Ogre Suit",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 5519,
+      "name": "The Gordok Ogre Suit",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 5525,
+      "name": "Free Knot!",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 5528,
+      "name": "The Gordok Taste Test",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7429,
+      "name": "Free Knot!",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7441,
+      "name": "Pusillin and the Elder Azj'Tordin",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7461,
+      "name": "The Madness Within",
+      "decision": "exclude",
+      "reason": "West pylon, demon, and prince objectives"
+    },
+    {
+      "id": 7462,
+      "name": "The Treasure of the Shen'dralar",
+      "decision": "exclude",
+      "reason": "West reward after The Madness Within"
+    },
+    {
+      "id": 7463,
+      "name": "Arcane Refreshment",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7481,
+      "name": "Elven Legends",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7482,
+      "name": "Elven Legends",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7483,
+      "name": "Libram of Rapidity",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7484,
+      "name": "Libram of Focus",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7485,
+      "name": "Libram of Protection",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7488,
+      "name": "Lethtendris's Web",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7489,
+      "name": "Lethtendris's Web",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7492,
+      "name": "Camp Mojache",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7494,
+      "name": "Feathermoon Stronghold",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7498,
+      "name": "Garona: A Study on Stealth and Treachery",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7499,
+      "name": "Codex of Defense",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7500,
+      "name": "The Arcanist's Cookbook",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7501,
+      "name": "The Light and How To Swing It",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7502,
+      "name": "Harnessing Shadows",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7503,
+      "name": "The Greatest Race of Hunters",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7504,
+      "name": "Holy Bologna: What the Light Won't Tell You",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7505,
+      "name": "Frost Shock and You",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7506,
+      "name": "The Emerald Dream...",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7507,
+      "name": "Nostro's Compendium",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7508,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7509,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7581,
+      "name": "The Prison's Bindings",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7703,
+      "name": "Unfinished Gordok Business",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 7877,
+      "name": "The Treasure of the Shen'dralar",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 8926,
+      "name": "Just Compensation",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8929,
+      "name": "In Search of Anthion",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8948,
+      "name": "Anthion's Old Friend",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 8949,
+      "name": "Falrin's Vendetta",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 8950,
+      "name": "The Instigator's Enchantment",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 8951,
+      "name": "Anthion's Parting Words",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8967,
+      "name": "The Left Piece of Lord Valthalak's Amulet",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8990,
+      "name": "The Right Piece of Lord Valthalak's Amulet",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 9015,
+      "name": "The Challenge",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 9030,
+      "name": "Anthion's Parting Words",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 27118,
+      "name": "A Broken Trap",
+      "decision": "exclude",
+      "reason": "Later-version trap record"
+    },
+    {
+      "id": 84548,
+      "name": "Garona: A Study on Stealth and Treachery",
+      "decision": "exclude",
+      "reason": "Same-named Rogue API record has no corroborated starter or quest offer. Use the supported book quest ID 7498."
+    },
+    {
+      "id": 84549,
+      "name": "The Arcanist's Cookbook",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84550,
+      "name": "Codex of Defense",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84551,
+      "name": "The Light and How To Swing It",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84555,
+      "name": "Nostro's Compendium",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84556,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 90627,
+      "name": "Crafty the Crafter",
+      "decision": "exclude",
+      "reason": "Hunter-only North quest"
+    },
+    {
+      "id": 96076,
+      "name": "In Demand - Ancient Elven Curiosities",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 97269,
+      "name": "The Darkened Glaive",
+      "decision": "exclude",
+      "reason": "API text gives no objective, pickup, or verified progression from The Broken Glaive."
+    },
+    {
+      "id": 98685,
+      "name": "Libram of Binding",
+      "decision": "include",
+      "reason": "North pickup, objective, or Athenaeum handoff accessible from North"
+    },
+    {
+      "id": 98830,
+      "name": "The Broken Glaive",
+      "decision": "exclude",
+      "reason": "West prince corpse and Ancient hand-in"
+    }
+  ],
+  "equipmentSources": {
+    "18494": [
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18493": [
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18496": [
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18497": [
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18498": [
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18450": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18458": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18459": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18451": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18462": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18463": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18464": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18460": [
+      "Guard Fengus",
+      "Guard Mol'dar",
+      "Guard Slip'kik"
+    ],
+    "18503": [
+      "Captain Kromcrush"
+    ],
+    "18505": [
+      "Captain Kromcrush"
+    ],
+    "18507": [
+      "Captain Kromcrush"
+    ],
+    "18502": [
+      "Captain Kromcrush"
+    ],
+    "18526": [
+      "King Gordok"
+    ],
+    "18525": [
+      "King Gordok"
+    ],
+    "18527": [
+      "King Gordok"
+    ],
+    "18524": [
+      "King Gordok"
+    ],
+    "18521": [
+      "King Gordok"
+    ],
+    "18522": [
+      "King Gordok"
+    ],
+    "18523": [
+      "King Gordok"
+    ],
+    "18520": [
+      "King Gordok"
+    ],
+    "18425": [
+      "Stomper Kreeg"
+    ],
+    "18490": [
+      "Cho'Rush the Observer"
+    ],
+    "18483": [
+      "Cho'Rush the Observer"
+    ],
+    "18485": [
+      "Cho'Rush the Observer"
+    ],
+    "18484": [
+      "Cho'Rush the Observer"
+    ],
+    "18538": [
+      "Gordok Tribute Chest"
+    ],
+    "18528": [
+      "Gordok Tribute Chest"
+    ],
+    "18495": [
+      "Gordok Tribute Chest"
+    ],
+    "18532": [
+      "Gordok Tribute Chest"
+    ],
+    "18530": [
+      "Gordok Tribute Chest"
+    ],
+    "18533": [
+      "Gordok Tribute Chest"
+    ],
+    "18529": [
+      "Gordok Tribute Chest"
+    ],
+    "18500": [
+      "Gordok Tribute Chest"
+    ],
+    "18537": [
+      "Gordok Tribute Chest"
+    ],
+    "18499": [
+      "Gordok Tribute Chest"
+    ],
+    "18531": [
+      "Gordok Tribute Chest"
+    ],
+    "18534": [
+      "Gordok Tribute Chest"
+    ],
+    "18479": [
+      "Gordok Tribute Chest"
+    ],
+    "18480": [
+      "Gordok Tribute Chest"
+    ],
+    "18478": [
+      "Gordok Tribute Chest"
+    ],
+    "18475": [
+      "Gordok Tribute Chest"
+    ],
+    "18477": [
+      "Gordok Tribute Chest"
+    ],
+    "18476": [
+      "Gordok Tribute Chest"
+    ],
+    "18482": [
+      "Gordok Tribute Chest"
+    ],
+    "18481": [
+      "Gordok Tribute Chest"
+    ]
+  },
+  "tributeObject": 179564,
+  "tributeLootReferenceIds": [
+    35033,
+    35034,
+    35035,
+    35036,
+    35037,
+    35038
+  ]
+}
