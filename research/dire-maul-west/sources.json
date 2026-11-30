@@ -1,0 +1,396 @@
+{
+  "reviewedOn": "2026-11-29",
+  "clientBuild": "1.60.1.71139",
+  "instanceId": 429,
+  "suggestedLevels": [
+    56,
+    60
+  ],
+  "attRevision": "3b5a8ce4def64a4277b670c3f62c5954f679b325",
+  "questieRevision": "3d6ad7a607cb17a693858dca58f9e08303402aec",
+  "sources": [
+    "https://foreverchanges.pro/dungeons/dire-maul-west",
+    "https://foreverchanges.pro/quests/dire-maul",
+    "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/",
+    "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "https://foreverdb.net/dungeon/429-dire-maul",
+    "https://patchvaultapp.com/forever/dungeons/dire-maul-west/",
+    "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+    "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+  ],
+  "counts": {
+    "quests": 15,
+    "repeatable": 3,
+    "sharedIds": [
+      "7498",
+      "8948",
+      "8949",
+      "8950",
+      "9015",
+      "96076"
+    ],
+    "equipment": 40,
+    "sourceCards": 7,
+    "rogueUsable": 27,
+    "seen": 26
+  },
+  "questCandidates": [
+    {
+      "id": 1193,
+      "name": "A Broken Trap",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 1318,
+      "name": "Unfinished Gordok Business",
+      "decision": "exclude",
+      "reason": "Older duplicate has no corroborated quest pickup. Use 7703."
+    },
+    {
+      "id": 5518,
+      "name": "The Gordok Ogre Suit",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 5519,
+      "name": "The Gordok Ogre Suit",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 5525,
+      "name": "Free Knot!",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 5528,
+      "name": "The Gordok Taste Test",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7429,
+      "name": "Free Knot!",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7441,
+      "name": "Pusillin and the Elder Azj'Tordin",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7461,
+      "name": "The Madness Within",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7462,
+      "name": "The Treasure of the Shen'dralar",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7463,
+      "name": "Arcane Refreshment",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7481,
+      "name": "Elven Legends",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7482,
+      "name": "Elven Legends",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7483,
+      "name": "Libram of Rapidity",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7484,
+      "name": "Libram of Focus",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7485,
+      "name": "Libram of Protection",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7488,
+      "name": "Lethtendris's Web",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7489,
+      "name": "Lethtendris's Web",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7492,
+      "name": "Camp Mojache",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 7494,
+      "name": "Feathermoon Stronghold",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 7498,
+      "name": "Garona: A Study on Stealth and Treachery",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7499,
+      "name": "Codex of Defense",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7500,
+      "name": "The Arcanist's Cookbook",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7501,
+      "name": "The Light and How To Swing It",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7502,
+      "name": "Harnessing Shadows",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7503,
+      "name": "The Greatest Race of Hunters",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7504,
+      "name": "Holy Bologna: What the Light Won't Tell You",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7505,
+      "name": "Frost Shock and You",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7506,
+      "name": "The Emerald Dream...",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7507,
+      "name": "Nostro's Compendium",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7508,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7509,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7581,
+      "name": "The Prison's Bindings",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 7703,
+      "name": "Unfinished Gordok Business",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 7877,
+      "name": "The Treasure of the Shen'dralar",
+      "decision": "exclude",
+      "reason": "Horde route"
+    },
+    {
+      "id": 8926,
+      "name": "Just Compensation",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8929,
+      "name": "In Search of Anthion",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8948,
+      "name": "Anthion's Old Friend",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 8949,
+      "name": "Falrin's Vendetta",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 8950,
+      "name": "The Instigator's Enchantment",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 8951,
+      "name": "Anthion's Parting Words",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8967,
+      "name": "The Left Piece of Lord Valthalak's Amulet",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 8990,
+      "name": "The Right Piece of Lord Valthalak's Amulet",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 9015,
+      "name": "The Challenge",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 9030,
+      "name": "Anthion's Parting Words",
+      "decision": "exclude",
+      "reason": "Quest pickup and activity outside West"
+    },
+    {
+      "id": 84548,
+      "name": "Garona: A Study on Stealth and Treachery",
+      "decision": "exclude",
+      "reason": "Same-named Rogue API record has no corroborated starter or quest offer. Use the supported book quest ID 7498."
+    },
+    {
+      "id": 84549,
+      "name": "The Arcanist's Cookbook",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84550,
+      "name": "Codex of Defense",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84551,
+      "name": "The Light and How To Swing It",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84555,
+      "name": "Nostro's Compendium",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 84556,
+      "name": "The Forging of Quel'Serrar",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 90627,
+      "name": "Crafty the Crafter",
+      "decision": "exclude",
+      "reason": "Class other than Rogue"
+    },
+    {
+      "id": 96076,
+      "name": "In Demand - Ancient Elven Curiosities",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 97269,
+      "name": "The Darkened Glaive",
+      "decision": "exclude",
+      "reason": "API text gives no objective, pickup, or verified progression from The Broken Glaive."
+    },
+    {
+      "id": 98685,
+      "name": "Libram of Binding",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    },
+    {
+      "id": 98830,
+      "name": "The Broken Glaive",
+      "decision": "include",
+      "reason": "West pickup, objective, or immediate handoff"
+    }
+  ],
+  "excludedLoot": {
+    "trashEquipment": [
+      18337,
+      18338,
+      18339,
+      18340,
+      18343,
+      18344
+    ],
+    "nonEquipment": [
+      18336,
+      22309,
+      273120,
+      282712,
+      285949
+    ],
+    "seasonal": [
+      22206
+    ],
+    "notes": "The item tooltips assign all 40 equipment entries to the indicated encounter. The Prince’s Chest contains a quest item."
+  }
+}

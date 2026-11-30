@@ -53670,5 +53670,449 @@
     },
     "prerequisites": [],
     "previousQuests": []
+  },
+  {
+    "id": "7482",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Elven Legends",
+    "stage": "Athenaeum access",
+    "giver": "Scholar Runethorn",
+    "area": "Feathermoon Stronghold (Feralas)",
+    "coordinates": "31.2, 43.9",
+    "objective": "Find Kariel Winthalus’s remains in the Athenaeum. Report what you find to Scholar Runethorn at Feathermoon.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7482/elven-legends",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/",
+      "https://nether.wowhead.com/forever/tooltip/npc/14374"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "minimumLevel": 54,
+    "areaConfidence": "Approximate"
+  },
+  {
+    "id": "7461",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "The Madness Within",
+    "stage": "Capital Gardens",
+    "giver": "Shen’dralar Ancient",
+    "area": "Capital Gardens (Dire Maul West)",
+    "coordinates": "",
+    "objective": "Defeat the guardians of all five pylons to release Immol’thar. Kill Immol’thar and Prince Tortheldrin, then return to the Shen’dralar Ancient.",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/7461/the-madness-within",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "minimumLevel": 56
+  },
+  {
+    "id": "7462",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "The Treasure of the Shen'dralar",
+    "stage": "Athenaeum reward",
+    "giver": "Shen’dralar Ancient",
+    "area": "Capital Gardens (Dire Maul West)",
+    "coordinates": "",
+    "objective": "After The Madness Within, open the Treasure of the Shen’dralar in the Athenaeum to claim your reward.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7462/the-treasure-of-the-shendralar",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [
+      {
+        "id": "7461",
+        "name": "The Madness Within",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "minimumLevel": 56
+  },
+  {
+    "id": "7483",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Libram of Rapidity",
+    "stage": "Minimum level 54 · Repeatable",
+    "giver": "Lorekeeper Lydros",
+    "area": "Athenaeum (Dire Maul West)",
+    "coordinates": "",
+    "objective": "Bring a Libram of Rapidity, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 2 Blood of Heroes to Lorekeeper Lydros for an Arcanum of Rapidity.",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/7483/libram-of-rapidity",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [
+      {
+        "id": "7482",
+        "name": "Elven Legends",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+          "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "minimumLevel": 54,
+    "repeatable": true
+  },
+  {
+    "id": "7484",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Libram of Focus",
+    "stage": "Minimum level 54 · Repeatable",
+    "giver": "Lorekeeper Lydros",
+    "area": "Athenaeum (Dire Maul West)",
+    "coordinates": "",
+    "objective": "Bring a Libram of Focus, 1 Pristine Black Diamond, 4 Large Brilliant Shards, and 2 Skin of Shadow to Lorekeeper Lydros for an Arcanum of Focus.",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/7484/libram-of-focus",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [
+      {
+        "id": "7482",
+        "name": "Elven Legends",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+          "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "minimumLevel": 54,
+    "repeatable": true
+  },
+  {
+    "id": "7485",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Libram of Protection",
+    "stage": "Minimum level 54 · Repeatable",
+    "giver": "Lorekeeper Lydros",
+    "area": "Athenaeum (Dire Maul West)",
+    "coordinates": "",
+    "objective": "Bring a Libram of Protection, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 1 Frayed Abomination Stitching to Lorekeeper Lydros for an Arcanum of Protection.",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/7485/libram-of-protection",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [
+      {
+        "id": "7482",
+        "name": "Elven Legends",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+          "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "minimumLevel": 54,
+    "repeatable": true
+  },
+  {
+    "id": "7703",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Unfinished Gordok Business",
+    "stage": "North pickup · West objective",
+    "giver": "Captain Kromcrush",
+    "area": "Gordok Commons (Dire Maul North)",
+    "coordinates": "",
+    "objective": "After a tribute run, speak to Captain Kromcrush in Dire Maul North. Defeat Prince Tortheldrin in West, loot the Gauntlet of Gordok Might from the Prince’s Chest, and return it to Kromcrush.",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/7703/unfinished-gordok-business",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+      "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "minimumLevel": 56
+  },
+  {
+    "id": "98830",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "The Broken Glaive",
+    "stage": "After Prince Tortheldrin · Pickup inferred from quest text",
+    "giver": "Prince Tortheldrin’s corpse (quest text)",
+    "area": "Athenaeum (Dire Maul West)",
+    "coordinates": "",
+    "objective": "After defeating Prince Tortheldrin, recover his broken glaive and deliver it to the Shen’dralar Ancient in Dire Maul West.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98830",
+      "https://zephras.com/forever/enUS/quest/98830/",
+      "https://legacyofwarcraft.com/db/forever/quest/98830.html",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "minimumLevel": 52,
+    "notes": "The quest text and required item support the corpse or glaive as the pickup. The exact interaction has no recorded player offer in the inspected sources."
+  },
+  {
+    "id": "98685",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Libram of Binding",
+    "stage": "Athenaeum · Repeatability unverified",
+    "giver": "Lorekeeper Lydros",
+    "area": "Athenaeum (Dire Maul West)",
+    "coordinates": "",
+    "objective": "Bring a Libram of Binding, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 1 Arcane Crystal to Lorekeeper Lydros for an Arcanum of Binding.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98685",
+      "https://legacyofwarcraft.com/db/forever/quest/98685.html",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://patchvaultapp.com/forever/dungeons/dire-maul-west/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "The quest objective identifies Lydros. A player log records the book from Magister Kalendris, and the addon also lists Immol’thar. Minimum level, prerequisites, and repeatability are unverified."
+  },
+  {
+    "id": "7498",
+    "giver": "Garona: A Study on Stealth and Treachery",
+    "area": "Item start · Dire Maul",
+    "coordinates": "",
+    "zone": "Dire Maul West",
+    "name": "Garona: A Study on Stealth and Treachery",
+    "level": 60,
+    "stage": "Dire Maul class book · min. level 54 · Availability unverified · Classic reference",
+    "faction": "Both",
+    "objective": "Loot the class book in Dire Maul and take it to Lorekeeper Kildrath in the Athenaeum for the Royal Seal of Eldre’Thalas.",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=7498",
+      "https://www.wowhead.com/classic/quest=7498",
+      "https://github.com/cmangos/classic-db/releases/tag/latest",
+      "https://zephras.com/forever/enUS/quest/7498/"
+    ],
+    "evidence": {
+      "identity": "classic-reference",
+      "availability": "unverified",
+      "objective": "classic-reference"
+    },
+    "minimumLevel": 54,
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8948",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Anthion's Old Friend",
+    "stage": "Dungeon Set 2 / summoned encounter",
+    "giver": "Anthion Harmon",
+    "coordinates": "26.1, 11.3",
+    "area": "Eastern Plaguelands",
+    "objective": "Take the incomplete Banner of Provocation to Falrin Treeshaper at the library in Dire Maul.",
+    "areaConfidence": "Approximate",
+    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
+    "sources": [
+      "https://foreverchanges.pro/quest/8948/anthions-old-friend",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "8947",
+        "name": "Anthion's Strange Request",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8949",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "Falrin's Vendetta",
+    "stage": "Dungeon Set 2 / summoned encounter",
+    "giver": "Falrin Treeshaper",
+    "coordinates": "",
+    "area": "Dire Maul library",
+    "objective": "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper inside the Athenaeum in Dire Maul.",
+    "areaConfidence": "Approximate",
+    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
+    "sources": [
+      "https://foreverchanges.pro/quest/8949/falrins-vendetta",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "8948",
+        "name": "Anthion's Old Friend",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8950",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "The Instigator's Enchantment",
+    "stage": "Dungeon Set 2 / summoned encounter",
+    "giver": "Falrin Treeshaper",
+    "coordinates": "",
+    "area": "Dire Maul library",
+    "objective": "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards.",
+    "areaConfidence": "Approximate",
+    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
+    "sources": [
+      "https://foreverchanges.pro/quest/8950/the-instigators-enchantment",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "8949",
+        "name": "Falrin's Vendetta",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "9015",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "The Challenge",
+    "stage": "Dungeon Set 2 / summoned encounter",
+    "giver": "Falrin Treeshaper",
+    "coordinates": "",
+    "area": "Dire Maul library",
+    "objective": "Travel to the Ring of the Law in Blackrock Depths and place the Banner of Provocation in its center as you are sentenced by High Justice Grimstone.  Slay Theldren and his gladiators and return to Anthion Harmon in the Eastern Plaguelands with the first piece of Lord Valthalak's amulet.",
+    "areaConfidence": "Approximate",
+    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
+    "sources": [
+      "https://foreverchanges.pro/quest/9015/the-challenge",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "8950",
+        "name": "The Instigator's Enchantment",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96076",
+    "zone": "Dire Maul West",
+    "level": 60,
+    "name": "In Demand - Ancient Elven Curiosities",
+    "stage": "",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.5, 75.9",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Travel to Dire Maul to acquire a Felvine Seed from Alzzin the Wildshaper, an Ancient Memento from Prince Tortheldrin, and an Earthstone Diamond Pinky Ring from King Gordok, and bring them to Pix Xizzix in Booty Bay.",
+    "areaConfidence": "Approximate",
+    "notes": "Both factions; No class restriction recorded; Minimum level 60; Starter from player observations; pickup coordinates are community references",
+    "sources": [
+      "https://foreverchanges.pro/quest/96076/in-demand-ancient-elven-curiosities",
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverNpcTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+    ],
+    "evidence": {
+      "quest": "foreverchanges",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "community",
+      "pickupLocation": "community",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [],
+    "previousQuests": []
   }
 ]
