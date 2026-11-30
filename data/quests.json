@@ -36993,12 +36993,12 @@
     "id": "5047",
     "zone": "Winterspring",
     "level": 60,
-    "name": "Finkle Einhorn, At Your Service!",
-    "giver": "Finkle Einhorn",
+    "name": "Pip Quickwit, At Your Service!",
+    "giver": "Pip Quickwit",
     "area": "Upper Blackrock Spire, The Beast’s room",
     "coordinates": "",
     "stage": "Blackrock Spire · Everlook handoff",
-    "objective": "After The Beast is skinned in Upper Blackrock Spire, speak to Finkle. Take the Glowing Hunk of the Beast’s Flesh he gives you to Malyfous in Everlook.",
+    "objective": "After The Beast is skinned in Upper Blackrock Spire, speak to Pip Quickwit. Bring the Glowing Hunk of the Beast’s Flesh to Malyfous Darkhammer in Everlook.",
     "faction": "Both",
     "minimumLevel": 57,
     "areaConfidence": "No fixed outdoor pickup",
@@ -37007,7 +37007,10 @@
       "https://foreverchanges.pro/quest/5047/finkle-einhorn-at-your-service",
       "https://questing.wiki/wow-forever/quests/5047/",
       "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
-      "https://conquestcapped.com/guides/wow-forever/wow-forever-blackrock-spire-quests/"
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-blackrock-spire-quests/",
+      "https://nether.wowhead.com/forever/tooltip/quest/5047",
+      "https://nether.wowhead.com/forever/tooltip/npc/10776",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
     ],
     "evidence": {
       "identity": "forever",
@@ -55986,6 +55989,804 @@
         "sources": [
           "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
           "https://foreverchanges.pro/quest/8988/more-components-of-importance"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4734",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Egg Freezing",
+    "stage": "Dawn's Gambit · Upper Blackrock Spire",
+    "giver": "Tinkee Steamboil",
+    "coordinates": "65.2, 24",
+    "area": "Flame Crest, Burning Steppes",
+    "objective": "Use the Eggscilloscope Prototype on an egg in the Rookery of Upper Blackrock Spire. Return to Tinkee Steamboil.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4734/egg-freezing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4734"
+    ],
+    "prerequisites": [
+      {
+        "id": "4810",
+        "name": "Return to Tinkee",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://www.wowhead.com/forever/quest=4810"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4735",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Egg Collection",
+    "stage": "Dawn's Gambit · Upper Blackrock Spire",
+    "giver": "Tinkee Steamboil",
+    "coordinates": "65.2, 24",
+    "area": "Flame Crest, Burning Steppes",
+    "objective": "Use the Collectronic Module on eggs in the Upper Blackrock Spire Rookery. Bring 8 Collected Dragon Eggs and the module to Tinkee Steamboil.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4735/egg-collection",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4735"
+    ],
+    "prerequisites": [
+      {
+        "id": "4734",
+        "name": "Egg Freezing",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/4734/egg-freezing"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4742",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Seal of Ascension",
+    "stage": "Seal of Ascension · Gather the gemstones · min. level 57",
+    "giver": "Vaelan (Scarshield Infiltrator)",
+    "area": "Hidden ledge near the Lower Spire entrance",
+    "coordinates": "",
+    "objective": "Bring Vaelan an Unadorned Seal of Ascension and the gemstones from Highlord Omokk (Spirestone), War Master Voone (Smolderthorn), and Overlord Wyrmthalak (Bloodaxe).",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4742/seal-of-ascension",
+      "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "evidence": {
+      "quest": "current-index-and-classic-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "4743",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Seal of Ascension",
+    "stage": "Seal of Ascension · Forge the seal · min. level 57",
+    "giver": "Vaelan (Scarshield Infiltrator)",
+    "area": "Hidden ledge near the Lower Spire entrance",
+    "coordinates": "",
+    "objective": "Weaken Emberstrife in the Wyrmbog in Dustwallow Marsh. Place the Unforged Seal on the ground and use the Orb of Draconic Energy to make Emberstrife breathe on it. Return the Forged Seal to Vaelan.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4743/seal-of-ascension",
+      "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "evidence": {
+      "quest": "current-index-and-classic-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "4742",
+        "name": "Seal of Ascension",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4764",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Doomrigger's Clasp",
+    "stage": "Doomrigger’s Clasp",
+    "giver": "Mayara Brightwing",
+    "coordinates": "84.8, 69.1",
+    "area": "Morgan's Vigil, Burning Steppes",
+    "objective": "Loot Doomrigger’s Clasp from Doomrigger’s Coffer between the pillars in the Rookery. Bring it to Mayara Brightwing.",
+    "minimumLevel": 57,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4764/doomriggers-clasp",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4764",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
+      "https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/"
+    ],
+    "prerequisites": [
+      {
+        "id": "4766",
+        "name": "Mayara Brightwing",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/4766/mayara-brightwing"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4765",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Delivery to Ridgewell",
+    "stage": "Doomrigger’s Clasp",
+    "giver": "Mayara Brightwing",
+    "coordinates": "84.8, 69.1",
+    "area": "Morgan's Vigil, Burning Steppes",
+    "objective": "Bring Ridgewell’s Crate to Count Remington Ridgewell in Stormwind Keep.",
+    "minimumLevel": 57,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4765/delivery-to-ridgewell",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4765"
+    ],
+    "prerequisites": [
+      {
+        "id": "4764",
+        "name": "Doomrigger's Clasp",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/4764/doomriggers-clasp"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4766",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Mayara Brightwing",
+    "stage": "Doomrigger’s Clasp",
+    "giver": "Count Remington Ridgewell",
+    "coordinates": "76.9, 47.8",
+    "area": "Stormwind Keep, Stormwind",
+    "objective": "Speak with Mayara Brightwing at Morgan’s Vigil in the Burning Steppes.",
+    "minimumLevel": 57,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4766/mayara-brightwing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4766"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5047",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Pip Quickwit, At Your Service!",
+    "giver": "Pip Quickwit",
+    "area": "Upper Blackrock Spire, The Beast’s room",
+    "coordinates": "",
+    "stage": "Blackrock Spire · Everlook handoff",
+    "objective": "After The Beast is skinned in Upper Blackrock Spire, speak to Pip Quickwit. Bring the Glowing Hunk of the Beast’s Flesh to Malyfous Darkhammer in Everlook.",
+    "faction": "Both",
+    "minimumLevel": 57,
+    "areaConfidence": "No fixed outdoor pickup",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5047/finkle-einhorn-at-your-service",
+      "https://questing.wiki/wow-forever/quests/5047/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-blackrock-spire-quests/",
+      "https://nether.wowhead.com/forever/tooltip/quest/5047",
+      "https://nether.wowhead.com/forever/tooltip/npc/10776",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5102",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "General Drakkisath's Demise",
+    "stage": "Blackrock Spire commanders",
+    "giver": "Marshal Maxwell",
+    "coordinates": "84.7, 69.0",
+    "area": "Morgan's Vigil, Burning Steppes",
+    "objective": "Defeat General Drakkisath in Upper Blackrock Spire and report to Marshal Maxwell.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5102/general-drakkisaths-demise",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5102"
+    ],
+    "prerequisites": [
+      {
+        "id": "5089",
+        "name": "General Drakkisath's Command",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5089/general-drakkisaths-command"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5127",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "The Demon Forge",
+    "giver": "Lorax",
+    "area": "Darkwhisper Gorge approach, Winterspring",
+    "coordinates": "63.8, 73.8",
+    "stage": "Lorax · Upper Blackrock Spire",
+    "objective": "Defeat Goraluk Anvilcrack. Use Lorax’s pike on his body and collect the Unforged Runic Breastplate, then return both to Lorax.",
+    "faction": "Both",
+    "minimumLevel": 55,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5127/the-demon-forge",
+      "https://questing.wiki/wow-forever/quests/5127/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "5126",
+        "name": "Lorax's Tale",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5160",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "The Matron Protectorate",
+    "giver": "Awbee",
+    "area": "Upper Blackrock Spire",
+    "coordinates": "",
+    "stage": "Blue Dragonflight · Introduction",
+    "objective": "Bring Awbee’s Scale to Mazthoril in Winterspring. Stand on a cobalt rune with the scale to reach Haleh (54.5, 51.2).",
+    "faction": "Both",
+    "minimumLevel": 57,
+    "areaConfidence": "No fixed outdoor pickup",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5160/the-matron-protectorate",
+      "https://questing.wiki/wow-forever/quests/5160/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5164",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Catalogue of the Wayward",
+    "stage": "Chromatic armor",
+    "giver": "Jeziba",
+    "coordinates": "39.4, 66.8",
+    "area": "Ruins of Andorhal, Western Plaguelands",
+    "objective": "Read the Catalogue of the Wayward beside Jeziba in Andorhal.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5164"
+    ],
+    "prerequisites": [
+      {
+        "id": "5162",
+        "name": "Wrath of the Blue Flight",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5162/wrath-of-the-blue-flight"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5166",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Breastplate of the Chromatic Flight",
+    "stage": "Chromatic armor",
+    "giver": "Catalogue of the Wayward (object)",
+    "coordinates": "39.3, 66.6",
+    "area": "Ruins of Andorhal, Western Plaguelands",
+    "objective": "Bring Jeziba a Chromatic Carapace from Gyth, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 10 Frayed Abomination Stitchings.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5166/breastplate-of-the-chromatic-flight",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5166",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5164",
+        "name": "Catalogue of the Wayward",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5167",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Legplates of the Chromatic Defier",
+    "stage": "Chromatic armor",
+    "giver": "Catalogue of the Wayward (object)",
+    "coordinates": "39.3, 66.6",
+    "area": "Ruins of Andorhal, Western Plaguelands",
+    "objective": "Bring Jeziba a Chromatic Carapace from Gyth, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5167/legplates-of-the-chromatic-defier",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5167",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5164",
+        "name": "Catalogue of the Wayward",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6502",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Drakefire Amulet",
+    "giver": "Haleh",
+    "area": "Mazthoril, Winterspring",
+    "coordinates": "54.5, 51.2",
+    "stage": "Onyxia attunement · Final step",
+    "objective": "Defeat General Drakkisath in Upper Blackrock Spire and bring the Blood of the Black Dragon Champion to Haleh.",
+    "faction": "Alliance",
+    "minimumLevel": 50,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/6502/drakefire-amulet",
+      "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
+      "https://questing.wiki/wow-forever/quests/6502/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "6501",
+        "name": "The Dragon's Eye",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6821",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Eye of the Emberseer",
+    "stage": "Hydraxian Waterlords",
+    "giver": "Duke Hydraxis",
+    "coordinates": "79.3, 73.7",
+    "area": "Duke Hydraxis's island, Bay of Storms",
+    "objective": "Defeat Pyroguard Emberseer in Upper Blackrock Spire and deliver the Eye of the Emberseer to Duke Hydraxis.",
+    "areaConfidence": "Approximate",
+    "notes": "Minimum level 55 · Both factions · Requires both Poisoned Water and Stormers and Rumblers.",
+    "sources": [
+      "https://foreverchanges.pro/quest/6821/eye-of-the-emberseer"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "objective": "forever-records",
+      "giver": "forever-records",
+      "pickupLocation": "forever-records",
+      "faction": "forever-records"
+    },
+    "prerequisites": [
+      {
+        "id": "6804",
+        "name": "Poisoned Water",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e/data/Forever/foreverQuestDB.lua"
+        ]
+      },
+      {
+        "id": "6805",
+        "name": "Stormers and Rumblers",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7761",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Blackhand's Command",
+    "stage": "Blackwing Lair attunement",
+    "giver": "Blackhand’s Command (item)",
+    "coordinates": "34.9, 27.9",
+    "area": "Blackrock Mountain (Burning Steppes map)",
+    "objective": "Loot the letter from the Scarshield Quartermaster outside the instance. Defeat General Drakkisath and touch Drakkisath’s Brand behind him to attune to Blackwing Lair.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/7761/blackhands-command",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/7761",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
+      "https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8961",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Three Kings of Flame",
+    "stage": "Dungeon Set 2 / summoned encounter",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Burning Steppes",
+    "objective": "Gather the Incendicite of Incendius, the Ember of Emberseer and the Cinder of Cynders, along with a Hallowed Brazier, and return them to Bodley inside Blackrock Mountain.",
+    "areaConfidence": "Approximate",
+    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
+    "sources": [
+      "https://foreverchanges.pro/quest/8961/three-kings-of-flame",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8994",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Final Preparations",
+    "stage": "Dungeon Set 2",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "After returning the right piece of Lord Valthalak’s amulet, bring 40 Blackrock Bracers and a Flask of Supreme Power to Bodley.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8994/final-preparations",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8994",
+      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "8990",
+        "name": "The Right Piece of Lord Valthalak's Amulet",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/8990/the-right-piece-of-lord-valthalaks-amulet"
+        ]
+      },
+      {
+        "id": "8992",
+        "name": "The Right Piece of Lord Valthalak's Amulet",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/8992/the-right-piece-of-lord-valthalaks-amulet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8995",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Mea Culpa, Lord Valthalak",
+    "stage": "Dungeon Set 2 · Summoned encounter",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "Use the Brazier of Beckoning in The Beast’s room to summon Lord Valthalak. Defeat him, use the amulet on his corpse, and speak to his spirit.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8995/mea-culpa-lord-valthalak",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8995",
+      "https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8994",
+        "name": "Final Preparations",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/8994/final-preparations"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8996",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Return to Bodley",
+    "stage": "Dungeon Set 2",
+    "giver": "Spirit of Lord Valthalak",
+    "coordinates": "",
+    "area": "The Furnace, Upper Blackrock Spire",
+    "objective": "Take the Brazier of Beckoning to Bodley in Blackrock Mountain.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8996/return-to-bodley",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8996"
+    ],
+    "prerequisites": [
+      {
+        "id": "8995",
+        "name": "Mea Culpa, Lord Valthalak",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/8995/mea-culpa-lord-valthalak"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8997",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "Back to the Beginning",
+    "stage": "Dungeon Set 2",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "Speak with Deliana in the High Seat in Ironforge.",
+    "minimumLevel": 58,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "8996",
+        "name": "Return to Bodley",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/8996/return-to-bodley"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "9004",
+    "giver": "Deliana",
+    "area": "Ironforge",
+    "coordinates": "43.5, 52.6",
+    "zone": "Upper Blackrock Spire",
+    "name": "Saving the Best for Last",
+    "level": 60,
+    "stage": "Darkmantle gear · Rogue",
+    "faction": "Alliance",
+    "objective": "Exchange Shadowcraft Cap and Shadowcraft Tunic with Deliana for the final Darkmantle pieces.",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=9004",
+      "https://www.wowhead.com/classic/quest=9004",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "identity": "classic-reference",
+      "availability": "unverified",
+      "objective": "classic-reference"
+    },
+    "minimumLevel": 58,
+    "prerequisites": [
+      {
+        "id": "8997",
+        "name": "Back to the Beginning",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=9004",
+          "https://www.wowhead.com/classic/quest=9004"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "84377",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "End of the Dark Horde",
+    "stage": "Rend’s head · First hand-in",
+    "giver": "Head of Rend Blackhand (item)",
+    "coordinates": "",
+    "area": "Blackrock Stadium, Upper Blackrock Spire",
+    "objective": "Loot the Head of Rend Blackhand from Warchief Rend Blackhand and take it to Master Mathias Shaw in Stormwind.",
+    "minimumLevel": 60,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/84377",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
+      "https://nether.wowhead.com/forever/tooltip/item/227911"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96075",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "In Demand - Blackrock Legal Records",
+    "stage": "Cross-dungeon delivery",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.52, 75.86",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Recover Nefarian's Remit from General Drakkisath and the Overseer's License from Overlord Wyrmthalak in Blackrock Spire, plus the Bronzebeard Wedding Contract from Emperor Thaurissan in Blackrock Depths. Return all three to Pix Xizzix in Booty Bay.",
+    "areaConfidence": "High",
+    "notes": "Alliance; Minimum level 60; Quest identity/objective and starter are corroborated by current tooltip and primary player traces; The public quest page is unavailable",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=96075",
+      "https://nether.wowhead.com/forever/tooltip/quest/96075",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    ],
+    "evidence": {
+      "quest": "wowhead-and-questie-trace",
+      "level": "questie-generated",
+      "minimumLevel": "questie-generated",
+      "objective": "wowhead-and-questie-trace",
+      "giver": "questie-generated-and-trace",
+      "pickupLocation": "questie-npc-trace",
+      "faction": "questie-generated"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97883",
+    "zone": "Upper Blackrock Spire",
+    "level": 60,
+    "name": "End of the Dark Horde",
+    "stage": "Rend’s head · Second hand-in",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.4, 70.6",
+    "area": "SI:7, Old Town, Stormwind",
+    "objective": "Bring the Head of Rend Blackhand from Master Mathias Shaw to Major Mattingly in Stormwind.",
+    "minimumLevel": 60,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/97883",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
+      "https://nether.wowhead.com/forever/tooltip/npc/332"
+    ],
+    "prerequisites": [
+      {
+        "id": "84377",
+        "name": "End of the Dark Horde",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
         ]
       }
     ],
