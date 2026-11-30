@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=11"></script>
+  <script type="module" src="./page.js?v=12"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -35,6 +35,16 @@
               <option value="3">3</option>
               <option value="4">4</option>
               <option value="5" selected>5</option>
+            </select>
+          </label>
+          <label>Slice and Dice rank<select name="sliceAndDiceRank"><option value="" selected>None</option></select></label>
+          <label>Minimum combo points to Slice and Dice
+            <select name="sliceAndDicePoints" disabled>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
             </select>
           </label>
           <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
@@ -186,6 +196,7 @@
       <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
+      <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation saves points for Slice and Dice while the buff is down and can use Eviscerate while it is active. It preserves swing progress when haste changes and uses seeded rotation samples to estimate uptime and DPS.</p>
       <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
       <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>

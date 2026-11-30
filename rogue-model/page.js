@@ -1,7 +1,7 @@
 import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe,
-  ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS,
-} from "./simulator.js?v=11";
+  ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
+} from "./simulator.js?v=12";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -23,7 +23,8 @@ function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
   for (const field of [
-    fields.strikeRank, fields.eviscerateRank, fields.shankRank, fields.mainHandPoisonRank, fields.offHandPoisonRank,
+    fields.strikeRank, fields.eviscerateRank, fields.sliceAndDiceRank, fields.shankRank,
+    fields.mainHandPoisonRank, fields.offHandPoisonRank,
   ]) {
     const options = Array.from(field.options);
     for (const option of options) {
@@ -34,6 +35,8 @@ function syncRanks() {
     }
   }
   fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
+  fields.sliceAndDicePoints.disabled = !fields.sliceAndDiceRank.value;
+  fields.improvedSliceAndDice.disabled = !fields.sliceAndDiceRank.value;
   fields.flashOfSteel.disabled = !fields.shankRank.value;
 }
 
@@ -251,6 +254,8 @@ function render() {
     strikeRank: fields.strikeRank.value,
     eviscerateRank: fields.eviscerateRank.value,
     evisceratePoints: Number(fields.evisceratePoints.value),
+    sliceAndDiceRank: fields.sliceAndDiceRank.value,
+    sliceAndDicePoints: Number(fields.sliceAndDicePoints.value),
     shankRank: fields.shankRank.value,
     talents: Object.fromEntries(talentEntries.map(([key]) => [key, Number(fields.namedItem(key).value)])),
     statsBeforeTalents: fields.statsBeforeTalents.checked,
@@ -277,8 +282,11 @@ function render() {
   const effectiveArmour = result.effectiveArmour < settings.armour
     ? ` · ${formatDamage.format(result.effectiveArmour)} effective armour`
     : "";
+  const sliceAndDice = result.sliceAndDice
+    ? ` · Slice and Dice ${formatProbability.format(result.sliceAndDice.uptime)} uptime, ${formatDamage.format(result.sliceAndDice.casts)} average casts`
+    : "";
   document.getElementById("sim-scenario").textContent =
-    `Level ${settings.level} target · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}`;
+    `Level ${settings.level} target · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
   totalStats.replaceChildren(...dpsMetrics(result));
   breakdown.replaceChildren(...result.attacks.flatMap(attackRows));
   compareAgainst(settings, result);
@@ -328,15 +336,16 @@ async function loadPreset() {
     option.dataset.level = level;
     fields.strikeRank.add(option);
   }
-  for (const { rank, level } of EVISCERATE_RANKS) {
-    const option = new Option(`${rank} (Lv ${level})`, rank);
-    option.dataset.level = level;
-    fields.eviscerateRank.add(option);
-  }
-  for (const { rank, level } of SHANK_RANKS) {
-    const option = new Option(`${rank} (Lv ${level})`, rank);
-    option.dataset.level = level;
-    fields.shankRank.add(option);
+  for (const [field, ranks] of [
+    [fields.eviscerateRank, EVISCERATE_RANKS],
+    [fields.sliceAndDiceRank, SLICE_AND_DICE_RANKS],
+    [fields.shankRank, SHANK_RANKS],
+  ]) {
+    for (const { rank, level } of ranks) {
+      const option = new Option(`${rank} (Lv ${level})`, rank);
+      option.dataset.level = level;
+      field.add(option);
+    }
   }
   for (const field of [fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
     for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
@@ -351,6 +360,7 @@ async function loadPreset() {
   form.addEventListener("input", validateDamageRanges);
   fields.level.addEventListener("input", syncRanks);
   fields.eviscerateRank.addEventListener("change", syncRanks);
+  fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
   fields.statsBeforeTalents.addEventListener("change", syncSheetTalents);
   for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlashRank, fields.offHandMaceArmour]) {
