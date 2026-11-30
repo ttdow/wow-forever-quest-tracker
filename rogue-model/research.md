@@ -4,7 +4,7 @@ Initial research began November 11, 2026. The browser prototype estimates damage
 
 ## Browser prototype
 
-The default level is 53. The editable weapon and sheet stat defaults come from the saved level 29 snapshot below. The selected level determines rank availability and the level used by the armour formula. The target is assumed to be the same level. Enter each weapon's damage range and speed from its item tooltip. For Sinister Strike the prototype applies provisional Classic normalization of 1.7 seconds for a dagger and 2.4 seconds for other one-handed weapons.
+The simulator loads the level 59 preset from `character.json`. The selected level determines rank availability and the level used by the armour formula. The target is assumed to be the same level. Enter each weapon's damage range and speed from its item tooltip. For Sinister Strike the prototype applies provisional Classic normalization of 1.7 seconds for a dagger and 2.4 seconds for other one-handed weapons.
 
 | Sinister Strike rank | Required level | Bonus damage |
 | --- | ---: | ---: |
@@ -37,7 +37,7 @@ Eviscerate can use ranks I–IX. From zero combo points, each landed Sinister St
 
 Slice and Dice costs 25 Energy, shares the global cooldown, spends all combo points and can proc Ruthlessness. Rank I at level 10 grants 20% melee attack speed. Rank II at level 42 grants 30%. Base duration is 9, 12, 15, 18 or 21 seconds at 1–5 points. Improved Slice and Dice increases it by 15% per talent rank. The 13.05-second one-point and 17.40-second two-point durations in the Blackrock Depths log agree with 3/3. The encounter rotation refreshes in the final second if it can afford the buff. In the last three seconds it can Eviscerate below the selected cap if it forecasts enough time and Energy to rebuild and refresh without Ruthlessness. Shank gives way when its global cooldown threatens the refresh. The model assumes swing progress carries through haste changes. [Rank I](https://www.wowhead.com/forever/spell=5171/slice-and-dice) · [Rank II](https://www.wowhead.com/forever/spell=6774/slice-and-dice)
 
-The encounter settings start at the selected Energy cap, with 105 as the page preset based on the November 29 Blackrock Depths log. Blade Flurry gives 20% melee haste for 15 seconds, costs 25 Energy and has a two-minute cooldown. Its haste multiplies with Slice and Dice and the single-target encounter includes no cleave. Adrenaline Rush doubles Energy regeneration for 15 seconds on a five-minute cooldown. The cast spacing in the log supports a one-second shared global cooldown for these two spells. Elune’s Light adds 10 percentage points of melee and spell crit for 15 seconds on a three-minute cooldown. The log shows it within a global cooldown of several attacks. Instant Poison remains noncritical outside Elune’s Light in the model and its added crits deal 150% damage. [Blade Flurry](https://www.wowhead.com/forever/spell=13877/blade-flurry) · [Adrenaline Rush](https://www.wowhead.com/forever/spell=13750/adrenaline-rush) · [Elune’s Light](https://www.wowhead.com/forever/spell=1259799/elunes-light)
+The encounter starts at the selected Energy cap, with 110 in the level 59 preset. Blade Flurry gives 20% melee haste for 15 seconds, costs 25 Energy and has a two-minute cooldown. Its haste multiplies with Slice and Dice and the single-target encounter includes no cleave. Adrenaline Rush doubles Energy regeneration for 15 seconds on a five-minute cooldown. The cast spacing in the log supports a one-second shared global cooldown for these two spells. Elune’s Light adds 10 percentage points of melee and spell crit for 15 seconds on a three-minute cooldown. The log shows it within a global cooldown of several attacks. Instant Poison remains noncritical outside Elune’s Light in the model and its added crits deal 150% damage. [Blade Flurry](https://www.wowhead.com/forever/spell=13877/blade-flurry) · [Adrenaline Rush](https://www.wowhead.com/forever/spell=13750/adrenaline-rush) · [Elune’s Light](https://www.wowhead.com/forever/spell=1259799/elunes-light)
 
 Blade Flurry and Adrenaline Rush are used as soon as affordable and useful without interfering with the Slice and Dice refresh. Align mode can hold Elune’s Light for up to 15 seconds to overlap both buffs when possible, or one when the second is unavailable. The hold preserves the number of activations within the selected fight length. The schedule advances in tenths of a second and uses 4,096 seeded rotation samples for expected counts and uptimes. Elune’s Light affects only the attack rolls that occur while its buff is active. Raw Eviscerate damage ranges cover the combo-point amounts the rotation actually spends.
 
@@ -51,9 +51,9 @@ Gear comparison uses the same expected damage calculation as the main simulation
 
 ## Character inputs
 
-`character.json` records the latest user-supplied level, weapons, sheet stats and talents. The user confirmed that the remaining five talent points are utility and requested maximum weapon skill. Instant Poison Rank 1 is the available poison; application to both weapons is an assumption.
+`character.json` records the level 59 screenshot preset, with 650 AP, 10.4% crit before Hack and Slash, 5.7% hit, 3% expertise, and 110 maximum Energy. It selects Rank V Instant Poison on both weapons, Rank VIII Sinister Strike and Eviscerate, and Rank II Slice and Dice and Shank. The target has 1,000 armour and is attacked from behind for 180 seconds.
 
-Use 253 AP, 10.4% crit, 3.4% hit and 1.0% expertise directly. Do not add weapon attributes, Precision or Weapon Expertise a second time. Agility is descriptive when calculating this snapshot from sheet AP and crit; add only the marginal effects of Agility when testing an equipment change.
+The preset uses the sheet stats directly and includes 3/3 Ruthlessness from the rotation discussion. The original level 29 estimates below used 253 AP, 10.4% crit, 3.4% hit and 1.0% expertise.
 
 ## Sources read
 

@@ -65,13 +65,13 @@ function syncHackAndSlash() {
   showOption(fields.maceArmourIgnored, active && (mainHasMace || (offMaceOption && fields.offHandMaceArmour.checked)));
 }
 
-function mountTalentRanks() {
+function mountTalentRanks(savedTalents = {}) {
   for (const [key, { name, tree, maxRank, defaultRank }] of talentEntries) {
     const label = document.createElement("label");
     const select = document.createElement("select");
     select.name = key;
     for (let rank = 0; rank <= maxRank; rank++) {
-      const selected = rank === defaultRank;
+      const selected = rank === (savedTalents[key] ?? defaultRank);
       select.add(new Option(`${rank}/${maxRank}`, rank, selected, selected));
     }
     label.append(name, select);
@@ -321,11 +321,23 @@ function syncCooldownTiming() {
     || (!fields.bladeFlurry.checked && !fields.adrenalineRush.checked);
 }
 
+function setDefaultOption(field, value) {
+  const selected = String(value);
+  for (const option of field.options) option.defaultSelected = option.value === selected;
+  field.value = selected;
+}
+
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=2", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
+  const encounter = character.encounter ?? {};
+  const abilities = character.abilities ?? {};
   const defaults = {
+    level: character.level,
+    energyCap: character.energy_cap ?? 105,
+    armour: encounter.target_armour ?? 0,
+    duration: encounter.duration_seconds ?? 180,
     attackPower: character.attack_power,
     crit: character.melee_critical_strike_percent,
     hit: character.melee_hit_bonus_percent,
@@ -349,43 +361,49 @@ async function loadPreset() {
   for (const [field, weapon] of [
     [fields.mainHandType, character.main_hand], [fields.offHandType, character.off_hand],
   ]) {
-    const type = weaponTypes[weapon.type] ?? "oneHand";
-    for (const option of field.options) option.defaultSelected = option.value === type;
-    field.value = type;
+    setDefaultOption(field, weaponTypes[weapon.type] ?? "oneHand");
   }
-  mountTalentRanks();
+  setDefaultOption(fields.position, encounter.position ?? "front");
+  setDefaultOption(fields.evisceratePoints, abilities.eviscerate_points ?? 5);
+  setDefaultOption(fields.sliceAndDicePoints, abilities.slice_and_dice_points ?? 1);
+  mountTalentRanks(character.talents);
   syncHackAndSlash();
   syncSheetTalents();
 
-  const defaultRank = SINISTER_STRIKE_RANKS.findLast(({ level }) => level <= Number(fields.level.defaultValue));
+  const defaultRank = abilities.sinister_strike
+    ?? SINISTER_STRIKE_RANKS.findLast(({ level }) => level <= character.level).rank;
   for (const { rank, level, bonusDamage } of SINISTER_STRIKE_RANKS) {
-    const selected = rank === defaultRank.rank;
-    const option = new Option(`${rank} · +${bonusDamage} (Lv ${level})`, rank, selected, selected);
+    const option = new Option(`${rank} · +${bonusDamage} (Lv ${level})`, rank);
     option.dataset.level = level;
     fields.strikeRank.add(option);
   }
-  for (const [field, ranks] of [
-    [fields.eviscerateRank, EVISCERATE_RANKS],
-    [fields.sliceAndDiceRank, SLICE_AND_DICE_RANKS],
-    [fields.shankRank, SHANK_RANKS],
+  setDefaultOption(fields.strikeRank, defaultRank);
+  for (const [field, ranks, presetRank] of [
+    [fields.eviscerateRank, EVISCERATE_RANKS, abilities.eviscerate],
+    [fields.sliceAndDiceRank, SLICE_AND_DICE_RANKS, abilities.slice_and_dice],
+    [fields.shankRank, SHANK_RANKS, abilities.shank],
   ]) {
     for (const { rank, level } of ranks) {
       const option = new Option(`${rank} (Lv ${level})`, rank);
       option.dataset.level = level;
       field.add(option);
     }
+    setDefaultOption(field, presetRank ?? "");
   }
-  for (const field of [fields.mainHandPoisonRank, fields.offHandPoisonRank]) {
+  for (const [field, weapon] of [
+    [fields.mainHandPoisonRank, character.main_hand], [fields.offHandPoisonRank, character.off_hand],
+  ]) {
     for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
       const option = new Option(`${rank} · ${minDamage}–${maxDamage} (Lv ${level})`, rank);
       option.dataset.level = level;
       field.add(option);
     }
+    setDefaultOption(field, weapon.poison_rank ?? "");
   }
   syncRanks();
   syncCooldownTiming();
   document.getElementById("sim-preset-note").textContent =
-    `The sample weapons and sheet stats come from your saved level ${character.level} build. Replace them with your current gear and stats.`;
+    `Rogue preset · Level ${character.level}`;
   form.addEventListener("input", validateDamageRanges);
   fields.level.addEventListener("input", syncRanks);
   fields.eviscerateRank.addEventListener("change", syncRanks);

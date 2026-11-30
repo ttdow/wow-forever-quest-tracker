@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=13"></script>
+  <script type="module" src="./page.js?v=14"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -25,7 +25,7 @@
         <h2>Character and target</h2>
         <p id="sim-preset-note" class="sim-muted"></p>
         <div class="sim-fields">
-          <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" value="53" required></label>
+          <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" required></label>
           <label>Sinister Strike rank<select name="strikeRank" required></select></label>
           <label>Eviscerate rank<select name="eviscerateRank"><option value="" selected>None</option></select></label>
           <label>Combo points to Eviscerate
@@ -52,10 +52,10 @@
           <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.1" required></label>
           <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.1" required></label>
           <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.1" required></label>
-          <label>Target armour<input name="armour" type="number" min="0" max="20000" step="1" value="0" required></label>
+          <label>Target armour<input name="armour" type="number" min="0" max="20000" step="1" required></label>
           <label>Attack position<select name="position"><option value="front">In front</option><option value="behind">From behind</option></select></label>
-          <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="1" value="180" required></label>
-          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" value="105" required></label>
+          <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="1" required></label>
+          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
         </div>
         <p id="sim-weapon-help" class="sim-muted sim-weapon-help">Use base damage and speed from the item tooltip. Use total attack power from your character sheet.</p>
         <fieldset class="sim-weapon" aria-describedby="sim-weapon-help">
@@ -207,7 +207,7 @@
     </div>
     <details class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
-      <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments. The default 0 armour is a reference target.</p>
+      <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments.</p>
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
