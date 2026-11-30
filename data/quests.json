@@ -37509,7 +37509,7 @@
     "giver": "Lilith the Lithe",
     "area": "Everlook, Winterspring",
     "coordinates": "61.3, 37.1",
-    "stage": "Blacksmithing · Swordsmith",
+    "stage": "Blacksmithing · Hammersmith",
     "objective": "Kill the Crimson Hammersmith in Stratholme and return his apron to Lilith in Everlook.",
     "faction": "Both",
     "minimumLevel": 50,
@@ -37518,7 +37518,8 @@
     "sources": [
       "https://foreverchanges.pro/quest/5305/sweet-serenity",
       "https://questing.wiki/wow-forever/quests/5305/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://nether.wowhead.com/forever/tooltip/item/12827"
     ],
     "evidence": {
       "identity": "forever",
@@ -37565,7 +37566,7 @@
     "giver": "Seril Scourgebane",
     "area": "Everlook, Winterspring",
     "coordinates": "61.3, 37.2",
-    "stage": "Blacksmithing · Axesmith",
+    "stage": "Blacksmithing · Swordsmith",
     "objective": "Defeat the Black Guard Swordsmith in Stratholme and return the Insignia of the Black Guard to Seril in Everlook.",
     "faction": "Both",
     "minimumLevel": 50,
@@ -37574,7 +37575,8 @@
     "sources": [
       "https://foreverchanges.pro/quest/5307/corruption",
       "https://questing.wiki/wow-forever/quests/5307/",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://nether.wowhead.com/forever/tooltip/item/12830"
     ],
     "evidence": {
       "identity": "forever",
@@ -45624,7 +45626,17 @@
       "pickupLocation": "classic-reference",
       "faction": "foreverchanges-and-classic"
     },
-    "prerequisites": [],
+    "prerequisites": [
+      {
+        "id": "8929",
+        "name": "In Search of Anthion",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
+        ]
+      }
+    ],
     "previousQuests": []
   },
   {
@@ -54694,6 +54706,836 @@
       "https://nether.wowhead.com/forever/tooltip/quest/95790"
     ],
     "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5122",
+    "level": 60,
+    "name": "The Medallion of Faith",
+    "stage": "",
+    "giver": "Aurius",
+    "coordinates": "",
+    "area": "Alonsus Chapel, Stratholme Undead",
+    "objective": "Take the Medallion of Faith from Malor’s Strongbox in the Scarlet Bastion on the Live side. Give it to Aurius in Alonsus Chapel on the Undead side so he joins the fight against Rivendare.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5122",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5122/the-medallion-of-faith",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua",
+      "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true,
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5212",
+    "level": 60,
+    "name": "The Flesh Does Not Lie",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Collect 20 Plagued Flesh Samples from enemies in Stratholme and bring them to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5212",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5212/the-flesh-does-not-lie"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5214",
+    "level": 60,
+    "name": "The Great Ezra Grimm",
+    "stage": "",
+    "giver": "Smokey LaRue",
+    "coordinates": "70.9, 48.4",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Open the tobacco crate outside Ezra Grimm’s smoke shop in King's Square to summon him. Defeat him and bring Grimm’s Premium Tobacco to Smokey LaRue.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5214",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5214/the-great-fras-siabi",
+      "https://nether.wowhead.com/forever/tooltip/npc/11058"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5243",
+    "level": 60,
+    "name": "Houses of the Holy",
+    "stage": "",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Collect 5 Stratholme Holy Water from supply crates and bring them to Leonid Barthalomew the Revered.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5243",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5243/houses-of-the-holy"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5251",
+    "level": 60,
+    "name": "The Archivist",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Kill Archivist Galford and burn the Scarlet Archive inside the Scarlet Bastion.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5251",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5251/the-archivist"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5262",
+    "level": 60,
+    "name": "The Truth Comes Crashing Down",
+    "stage": "Argent Dawn",
+    "giver": "Head of Balnazzar (item)",
+    "coordinates": "",
+    "area": "The Crimson Throne, Stratholme Live",
+    "objective": "Loot Balnazzar’s head after completing The Archivist. Use it to start the quest and deliver it to Duke Nicholas Zverenhoff at Light's Hope Chapel.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5262",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5262/the-truth-comes-crashing-down",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5251",
+        "name": "The Archivist",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5251/the-archivist"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5281",
+    "level": 60,
+    "name": "The Restless Souls",
+    "stage": "Find Egan",
+    "giver": "Caretaker Alen",
+    "coordinates": "69.8, 53.6",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Find Egan at a cottage in Terrordale, Eastern Plaguelands (11.4, 26.6).",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5281",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5281/the-restless-souls"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5282",
+    "level": 60,
+    "name": "The Restless Souls",
+    "stage": "Free the souls",
+    "giver": "Egan",
+    "coordinates": "11.4, 26.6",
+    "area": "Terrordale, Eastern Plaguelands",
+    "objective": "Use Egan’s Blaster on Ghostly or Spectral Citizens until restless souls emerge. Use it again to free 15 souls and return to Egan.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5282",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5282/the-restless-souls"
+    ],
+    "prerequisites": [
+      {
+        "id": "5281",
+        "name": "The Restless Souls",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5281/the-restless-souls"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5305",
+    "zone": "Stratholme Live",
+    "level": 60,
+    "name": "Sweet Serenity",
+    "giver": "Lilith the Lithe",
+    "area": "Everlook, Winterspring",
+    "coordinates": "61.3, 37.1",
+    "stage": "Blacksmithing · Hammersmith",
+    "objective": "Open the Blacksmithing Plans in the Scarlet Bastion to summon the Crimson Hammersmith. Defeat him and bring his apron to Lilith the Lithe in Everlook.",
+    "faction": "Both",
+    "minimumLevel": 50,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5305/sweet-serenity",
+      "https://questing.wiki/wow-forever/quests/5305/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://nether.wowhead.com/forever/tooltip/item/12827"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5846",
+    "level": 58,
+    "name": "Of Love and Family",
+    "stage": "Find the artist",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River, Eastern Plaguelands",
+    "objective": "Speak to Artist Renfray on Caer Darrow in the Western Plaguelands about the missing painting.",
+    "minimumLevel": 52,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5846",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5846/of-love-and-family"
+    ],
+    "prerequisites": [
+      {
+        "id": "5845",
+        "name": "Of Lost Honor",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://nether.wowhead.com/forever/tooltip/quest/5845"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5848",
+    "level": 60,
+    "name": "Of Love and Family",
+    "stage": "Recover the painting",
+    "giver": "Artist Renfray",
+    "coordinates": "65.8, 75.4",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Take the painting from behind the Unfinished Painting near Archivist Galford in the Scarlet Bastion. Bring it to Tirion Fordring.",
+    "minimumLevel": 52,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5848",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5848/of-love-and-family",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5846",
+        "name": "Of Love and Family",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5846/of-love-and-family"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "8956",
+    "giver": "Anthion Harmon",
+    "area": "Outside Stratholme, Eastern Plaguelands",
+    "coordinates": "26.1, 11.3",
+    "zone": "Stratholme Live",
+    "name": "Anthion's Parting Words",
+    "level": 60,
+    "stage": "Darkmantle gear · Rogue",
+    "faction": "Alliance",
+    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=8956",
+      "https://www.wowhead.com/classic/quest=8956",
+      "https://github.com/cmangos/classic-db/releases/tag/latest",
+      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
+      "https://nether.wowhead.com/forever/tooltip/quest/8956"
+    ],
+    "evidence": {
+      "identity": "forever-record",
+      "availability": "unverified",
+      "objective": "forever-record"
+    },
+    "minimumLevel": 58,
+    "prerequisites": [
+      {
+        "id": "9015",
+        "name": "The Challenge",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=8956",
+          "https://www.wowhead.com/classic/quest=8956"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8968",
+    "level": 60,
+    "name": "The Left Piece of Lord Valthalak's Amulet",
+    "stage": "Dungeon Set 2 · Rogue and Hunter branch",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "Use the Brazier of Beckoning in Balnazzar’s room. Defeat Jarien and Sothos, then return to Bodley with the left piece of the amulet and the brazier.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8968",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/8968/the-left-piece-of-lord-valthalaks-amulet",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "8964",
+        "name": "Components of Importance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8964/components-of-importance"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Live"
+  },
+  {
+    "id": "5122",
+    "level": 60,
+    "name": "The Medallion of Faith",
+    "stage": "",
+    "giver": "Aurius",
+    "coordinates": "",
+    "area": "Alonsus Chapel, Stratholme Undead",
+    "objective": "Take the Medallion of Faith from Malor’s Strongbox in the Scarlet Bastion on the Live side. Give it to Aurius in Alonsus Chapel on the Undead side so he joins the fight against Rivendare.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5122",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5122/the-medallion-of-faith",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua",
+      "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true,
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5125",
+    "level": 60,
+    "name": "Aurius' Reckoning",
+    "stage": "",
+    "giver": "Aurius",
+    "coordinates": "",
+    "area": "Slaughter House, Stratholme Undead",
+    "objective": "Hand in the Medallion of Faith to Aurius during this run. Defeat Baron Rivendare and speak with Aurius in the Slaughter House.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5125",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5125/aurius-reckoning",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua",
+      "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5122",
+        "name": "The Medallion of Faith",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5122/the-medallion-of-faith"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5212",
+    "level": 60,
+    "name": "The Flesh Does Not Lie",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Collect 20 Plagued Flesh Samples from enemies in Stratholme and bring them to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5212",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5212/the-flesh-does-not-lie"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5213",
+    "level": 60,
+    "name": "The Active Agent",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Find the Scourge Data in a ziggurat after defeating its guard. Return it to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5213",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5213/the-active-agent"
+    ],
+    "prerequisites": [
+      {
+        "id": "5212",
+        "name": "The Flesh Does Not Lie",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5212/the-flesh-does-not-lie"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5243",
+    "level": 60,
+    "name": "Houses of the Holy",
+    "stage": "",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Collect 5 Stratholme Holy Water from supply crates and bring them to Leonid Barthalomew the Revered.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5243",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5243/houses-of-the-holy"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5263",
+    "level": 60,
+    "name": "Above and Beyond",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Kill Baron Rivendare and bring his head to Duke Nicholas Zverenhoff at Light’s Hope Chapel.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5263",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5263/above-and-beyond"
+    ],
+    "prerequisites": [
+      {
+        "id": "5262",
+        "name": "The Truth Comes Crashing Down",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5262/the-truth-comes-crashing-down"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5264",
+    "level": 60,
+    "name": "Lord Maxwell Tyrosus",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Speak with Lord Maxwell Tyrosus inside the church at Light's Hope Chapel.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5264",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5264/lord-maxwell-tyrosus"
+    ],
+    "prerequisites": [
+      {
+        "id": "5263",
+        "name": "Above and Beyond",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5263/above-and-beyond"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5265",
+    "level": 60,
+    "name": "The Argent Hold",
+    "stage": "Argent Dawn",
+    "giver": "Lord Maxwell Tyrosus",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Open the Argent Hold in the church and claim your reward.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5265",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5265/the-argent-hold"
+    ],
+    "prerequisites": [
+      {
+        "id": "5264",
+        "name": "Lord Maxwell Tyrosus",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5264/lord-maxwell-tyrosus"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5307",
+    "zone": "Stratholme Undead",
+    "level": 60,
+    "name": "Corruption",
+    "giver": "Seril Scourgebane",
+    "area": "Everlook, Winterspring",
+    "coordinates": "61.3, 37.2",
+    "stage": "Blacksmithing · Swordsmith",
+    "objective": "Open the Blacksmithing Plans outside Baroness Anastari’s ziggurat to summon the Black Guard Swordsmith. Defeat him and bring his insignia to Seril Scourgebane in Everlook.",
+    "faction": "Both",
+    "minimumLevel": 50,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5307/corruption",
+      "https://questing.wiki/wow-forever/quests/5307/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://nether.wowhead.com/forever/tooltip/item/12830"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5462",
+    "level": 60,
+    "name": "The Dying, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper · Bring the keepsake",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Bring the Keepsake of Remembrance to Leonid Barthalomew the Revered at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5462",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5462/the-dying-ras-frostwhisper"
+    ],
+    "prerequisites": [
+      {
+        "id": "5461",
+        "name": "The Human, Ras Frostwhisper",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://nether.wowhead.com/forever/tooltip/quest/5461"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5463",
+    "level": 60,
+    "name": "Menethil's Gift",
+    "stage": "Ras Frostwhisper · Place the keepsake",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Place the Keepsake of Remembrance on Menethil’s Gift in Baron Rivendare’s room.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5463",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5463/menethils-gift"
+    ],
+    "prerequisites": [
+      {
+        "id": "5462",
+        "name": "The Dying, Ras Frostwhisper",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5462/the-dying-ras-frostwhisper"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "5464",
+    "level": 60,
+    "name": "Menethil's Gift",
+    "stage": "Ras Frostwhisper · Return the keepsake",
+    "giver": "Menethil's Gift (object)",
+    "coordinates": "",
+    "area": "Slaughter House, Stratholme Undead",
+    "objective": "Take the Soulbound Keepsake from Menethil’s Gift to Leonid Barthalomew the Revered at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5464",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5464/menethils-gift"
+    ],
+    "prerequisites": [
+      {
+        "id": "5463",
+        "name": "Menethil's Gift",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5463/menethils-gift"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "8929",
+    "level": 60,
+    "name": "In Search of Anthion",
+    "stage": "Dungeon Set 2 · Alliance",
+    "giver": "Deliana",
+    "coordinates": "43.2, 52.6",
+    "area": "The High Seat, Ironforge",
+    "objective": "Use the Extra-Dimensional Ghost Revealer outside the Stratholme Main Gate and speak to Anthion Harmon.",
+    "minimumLevel": 58,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8929",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
+    ],
+    "prerequisites": [
+      {
+        "id": "8935",
+        "name": "Just Compensation",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8935/just-compensation"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "8945",
+    "level": 60,
+    "name": "Dead Man's Plea",
+    "stage": "Dungeon Set 2",
+    "giver": "Anthion Harmon",
+    "coordinates": "26.1, 11.3",
+    "area": "Outside the Main Gate, Eastern Plaguelands",
+    "objective": "Rescue Ysida Harmon by defeating Baron Rivendare within 45 minutes after the rescue timer begins. Speak to Ysida in the Slaughter House.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8945",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/8945/dead-mans-plea",
+      "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8929",
+        "name": "In Search of Anthion",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "8946",
+    "level": 60,
+    "name": "Proof of Life",
+    "stage": "Dungeon Set 2",
+    "giver": "Ysida Harmon",
+    "coordinates": "",
+    "area": "Slaughter House, Stratholme Undead",
+    "objective": "Bring Ysida’s Locket to Anthion Harmon outside the Stratholme Main Gate.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8946",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/8946/proof-of-life"
+    ],
+    "prerequisites": [
+      {
+        "id": "8945",
+        "name": "Dead Man's Plea",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8945/dead-mans-plea"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Stratholme Undead"
+  },
+  {
+    "id": "8956",
+    "giver": "Anthion Harmon",
+    "area": "Outside Stratholme, Eastern Plaguelands",
+    "coordinates": "26.1, 11.3",
+    "zone": "Stratholme Undead",
+    "name": "Anthion's Parting Words",
+    "level": 60,
+    "stage": "Darkmantle gear · Rogue",
+    "faction": "Alliance",
+    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=8956",
+      "https://www.wowhead.com/classic/quest=8956",
+      "https://github.com/cmangos/classic-db/releases/tag/latest",
+      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
+      "https://nether.wowhead.com/forever/tooltip/quest/8956"
+    ],
+    "evidence": {
+      "identity": "forever-record",
+      "availability": "unverified",
+      "objective": "forever-record"
+    },
+    "minimumLevel": 58,
+    "prerequisites": [
+      {
+        "id": "9015",
+        "name": "The Challenge",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=8956",
+          "https://www.wowhead.com/classic/quest=8956"
+        ]
+      }
+    ],
     "previousQuests": []
   }
 ]
