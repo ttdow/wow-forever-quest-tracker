@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "build": "1.60.1.70862",
   "instances": {
     "Deadmines": {
@@ -20053,6 +20053,879 @@
             "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
             "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql",
             "https://nether.wowhead.com/forever/tooltip/object/179564"
+          ]
+        }
+      ]
+    },
+    "The Shaper's Terrace": {
+      "id": 3001,
+      "build": "1.60.1.71139",
+      "source": "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+      "referenceName": "Method",
+      "items": [
+        {
+          "id": "280009",
+          "name": "Titanosaur Scale Pendant",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Neck",
+          "type": "Necklace",
+          "stats": [
+            "+10 Stamina",
+            "+8 Spirit",
+            "+4 to All Resistances"
+          ],
+          "rogueUsable": true,
+          "source": "Titanosaur",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280009",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280009",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280010",
+          "name": "Gargantuan Wristguards",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Wrist",
+          "type": "Plate",
+          "stats": [
+            "287 Armor",
+            "+11 Stamina",
+            "+5 Spirit",
+            "Equip: Improves your chance to hit by 0.8%.",
+            "Equip: +20 Attack Power."
+          ],
+          "rogueUsable": false,
+          "source": "Titanosaur",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280010",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280010",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280011",
+          "name": "Deeproar Cord",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "50 Armor",
+            "+12 Intellect",
+            "+14 Spirit",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Titanosaur",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280011",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280011",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280012",
+          "name": "Talon of Tor'Rel",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "One-Hand",
+          "type": "Sword",
+          "stats": [
+            "52 - 97 Damage",
+            "Speed 1.80",
+            "41.39 DPS",
+            "+5 Stamina",
+            "Equip: +2 Weapon Damage.",
+            "Equip: +16 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Ravasaur Hunters",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280012",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280012",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280013",
+          "name": "Frostfang Mail Vest",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Chest",
+          "type": "Mail",
+          "stats": [
+            "370 Armor",
+            "+17 Stamina",
+            "Restores +8 mana per 5 sec.",
+            "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Ravasaur Hunters",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280013",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280013",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280014",
+          "name": "Raptorscale Bulwark",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Off Hand",
+          "type": "Shield",
+          "stats": [
+            "2153 Armor",
+            "40 Block",
+            "+12 Strength",
+            "+10 Nature Resistance",
+            "Equip: Increases your chance to Parry an attack by 0.6%."
+          ],
+          "rogueUsable": false,
+          "source": "Ravasaur Hunters",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280014",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280014",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280018",
+          "name": "Hammer of Thundering Hooves",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Two-Hand",
+          "type": "Mace",
+          "stats": [
+            "142 - 214 Damage",
+            "Speed 3.30",
+            "53.94 DPS",
+            "+24 Strength",
+            "+17 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": false,
+          "source": "Thunderhoof",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280018",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280018",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280019",
+          "name": "Dinofrill Casque",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Head",
+          "type": "Mail",
+          "stats": [
+            "301 Armor",
+            "+17 Agility",
+            "+24 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": false,
+          "source": "Thunderhoof",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280019",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280019",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280020",
+          "name": "Deep Jungle Rifle",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Ranged",
+          "type": "Gun",
+          "stats": [
+            "70 - 130 Damage",
+            "Speed 3.10",
+            "32.26 DPS",
+            "+5 Stamina",
+            "Equip: Improves your chance to hit by 0.5%.",
+            "Equip: +14 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Thunderhoof",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280020",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280020",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280015",
+          "name": "Venomvessel Ring",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "+11 Stamina",
+            "+9 Spirit",
+            "Equip: Improves your chance to hit by 1.1%."
+          ],
+          "rogueUsable": true,
+          "source": "Venomridge",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280015",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280015",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280016",
+          "name": "Spiderchitin Wrap",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Chest",
+          "type": "Leather",
+          "stats": [
+            "176 Armor",
+            "+18 Strength",
+            "+24 Stamina",
+            "Equip: Increased Feral Combat +1."
+          ],
+          "rogueUsable": true,
+          "source": "Venomridge",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280016",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280016",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280017",
+          "name": "Octoclaw Chain Boots",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "255 Armor",
+            "+11 Agility",
+            "+16 Stamina",
+            "+14 Intellect"
+          ],
+          "rogueUsable": false,
+          "source": "Venomridge",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280017",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280017",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280045",
+          "name": "Regal Direhorn Drape",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Back",
+          "type": "Cloak",
+          "stats": [
+            "45 Armor",
+            "+11 Stamina",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
+            "Equip: +18 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Direhorn Matriarch",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280045",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280045",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280022",
+          "name": "Scaleguard Scimitar",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "One-Hand",
+          "type": "Sword",
+          "stats": [
+            "63 - 119 Damage",
+            "Speed 2.20",
+            "41.36 DPS",
+            "+8 Stamina",
+            "+12 Block Value",
+            "Equip: +14 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Direhorn Matriarch",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280022",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280022",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280021",
+          "name": "Tooth of the Matriarch",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "One-Hand",
+          "type": "Dagger",
+          "stats": [
+            "49 - 92 Damage",
+            "Speed 1.70",
+            "41.47 DPS",
+            "+10 Agility",
+            "+7 Nature Resistance",
+            "Equip: Improves your chance to get a critical strike by 0.5%."
+          ],
+          "rogueUsable": true,
+          "source": "Direhorn Matriarch",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280021",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280021",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280028",
+          "name": "Heartflame Gauntlets",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Hands",
+          "type": "Plate",
+          "stats": [
+            "410 Armor",
+            "+14 Intellect",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases damage done by Holy spells and effects by up to 18."
+          ],
+          "rogueUsable": false,
+          "source": "Cinder",
+          "sourceOrder": 6,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280028",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280028",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280029",
+          "name": "Cinderedge Crescent",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "One-Hand",
+          "type": "Axe",
+          "stats": [
+            "69 - 129 Damage",
+            "Speed 2.40",
+            "41.25 DPS",
+            "+10 Stamina",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: +14 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Cinder",
+          "sourceOrder": 6,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280029",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280029",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280026",
+          "name": "Albinofur Grips",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "231 Armor",
+            "+12 Agility",
+            "+18 Stamina",
+            "Equip: Increased Bows +1."
+          ],
+          "rogueUsable": false,
+          "source": "King Op",
+          "sourceOrder": 7,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280026",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280026",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://nether.wowhead.com/forever/tooltip/npc/261993"
+          ]
+        },
+        {
+          "id": "280027",
+          "name": "Crownroar Chestplate",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Chest",
+          "type": "Plate",
+          "stats": [
+            "657 Armor",
+            "+21 Spirit",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "King Op",
+          "sourceOrder": 7,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280027",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280027",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://nether.wowhead.com/forever/tooltip/npc/261993"
+          ]
+        },
+        {
+          "id": "280026",
+          "name": "Albinofur Grips",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "231 Armor",
+            "+12 Agility",
+            "+18 Stamina",
+            "Equip: Increased Bows +1."
+          ],
+          "rogueUsable": false,
+          "source": "Snowtalon",
+          "sourceOrder": 8,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280026",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280026",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280027",
+          "name": "Crownroar Chestplate",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Chest",
+          "type": "Plate",
+          "stats": [
+            "657 Armor",
+            "+21 Spirit",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Snowtalon",
+          "sourceOrder": 8,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280027",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280027",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280031",
+          "name": "Sparklance Wand",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Ranged",
+          "type": "Wand",
+          "stats": [
+            "76 - 142 Nature Damage",
+            "Speed 1.70",
+            "64.12 DPS",
+            "+4 Spirit",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: Increases damage done by Arcane spells and effects by up to 7."
+          ],
+          "rogueUsable": false,
+          "source": "Bolt",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280031",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280031",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280032",
+          "name": "Bolt's Charged Eyeball",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Trinket",
+          "type": "Trinket",
+          "stats": [
+            "Unique-Equipped",
+            "Equip: Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to Dinosaurs."
+          ],
+          "rogueUsable": true,
+          "source": "Bolt",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280032",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280032",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280026",
+          "name": "Albinofur Grips",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "231 Armor",
+            "+12 Agility",
+            "+18 Stamina",
+            "Equip: Increased Bows +1."
+          ],
+          "rogueUsable": false,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280026",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280026",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280027",
+          "name": "Crownroar Chestplate",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Chest",
+          "type": "Plate",
+          "stats": [
+            "657 Armor",
+            "+21 Spirit",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280027",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280027",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280028",
+          "name": "Heartflame Gauntlets",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Hands",
+          "type": "Plate",
+          "stats": [
+            "410 Armor",
+            "+14 Intellect",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases damage done by Holy spells and effects by up to 18."
+          ],
+          "rogueUsable": false,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280028",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280028",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280029",
+          "name": "Cinderedge Crescent",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "One-Hand",
+          "type": "Axe",
+          "stats": [
+            "69 - 129 Damage",
+            "Speed 2.40",
+            "41.25 DPS",
+            "+10 Stamina",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: +14 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280029",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280029",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280031",
+          "name": "Sparklance Wand",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Ranged",
+          "type": "Wand",
+          "stats": [
+            "76 - 142 Nature Damage",
+            "Speed 1.70",
+            "64.12 DPS",
+            "+4 Spirit",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: Increases damage done by Arcane spells and effects by up to 7."
+          ],
+          "rogueUsable": false,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280031",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280031",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280032",
+          "name": "Bolt's Charged Eyeball",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Trinket",
+          "type": "Trinket",
+          "stats": [
+            "Unique-Equipped",
+            "Equip: Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to Dinosaurs."
+          ],
+          "rogueUsable": true,
+          "source": "Vitrix",
+          "sourceOrder": 10,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280032",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280032",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280025",
+          "name": "Leggings of Curation",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "78 Armor",
+            "+19 Stamina",
+            "Restores +7 mana per 5 sec.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 22."
+          ],
+          "rogueUsable": true,
+          "source": "Nanaya",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280025",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280025",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280024",
+          "name": "Legplates of Reinforced Crystal",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Legs",
+          "type": "Plate",
+          "stats": [
+            "575 Armor",
+            "+18 Strength",
+            "+22 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": false,
+          "source": "Nanaya",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280024",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280024",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
+          ]
+        },
+        {
+          "id": "280023",
+          "name": "Nanaya's Control Spire",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "102 - 154 Damage",
+            "Speed 3.20",
+            "40.00 DPS",
+            "+19 Intellect",
+            "Restores +7 mana per 5 sec.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 72.",
+            "Equip: Your spells pierce 6 Magical Resistance."
+          ],
+          "rogueUsable": false,
+          "source": "Nanaya",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=280023",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/280023",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
+            "https://www.method.gg/wow-forever/dungeons/shapers-terrace",
+            "https://foreverchanges.pro/dungeons/shapers-terrace"
           ]
         }
       ]
