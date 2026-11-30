@@ -1,7 +1,7 @@
 import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=12";
+} from "./simulator.js?v=13";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -142,8 +142,11 @@ function attackRows(attack) {
     value: formatDps.format(meanDamagePerLandedHit),
   }));
   if (isPoison) {
-    const procChance = outcomes.find((outcome) => outcome.name === "Poison proc").probability;
+    const procChance = outcomes.reduce((sum, outcome) => sum + (outcome.multiplier > 0 ? outcome.probability : 0), 0);
     stats.append(metric({ label: "Expected procs per fight", value: formatDamage.format(attempts * procChance) }));
+  }
+  if (attack.averageComboPoints !== undefined) {
+    stats.append(metric({ label: "Mean combo points per cast", value: formatDamage.format(attack.averageComboPoints) }));
   }
 
   const outcomeLabel = document.createElement("p");
@@ -257,6 +260,13 @@ function render() {
     sliceAndDiceRank: fields.sliceAndDiceRank.value,
     sliceAndDicePoints: Number(fields.sliceAndDicePoints.value),
     shankRank: fields.shankRank.value,
+    energyCap: fields.energyCap.valueAsNumber,
+    cooldowns: {
+      bladeFlurry: fields.bladeFlurry.checked,
+      adrenalineRush: fields.adrenalineRush.checked,
+      elunesLight: fields.elunesLight.checked,
+    },
+    cooldownTiming: fields.cooldownTiming.disabled ? "immediate" : fields.cooldownTiming.value,
     talents: Object.fromEntries(talentEntries.map(([key]) => [key, Number(fields.namedItem(key).value)])),
     statsBeforeTalents: fields.statsBeforeTalents.checked,
     attackPower: fields.attackPower.valueAsNumber,
@@ -287,10 +297,28 @@ function render() {
     : "";
   document.getElementById("sim-scenario").textContent =
     `Level ${settings.level} target · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
+  const cooldownSummary = document.getElementById("sim-cooldown-summary");
+  cooldownSummary.hidden = !result.cooldownResults;
+  cooldownSummary.textContent = result.cooldownResults?.map(({ name, casts, uptime }) =>
+    `${name} · ${formatDamage.format(casts)} casts · ${formatProbability.format(uptime)} uptime`).join(" / ") ?? "";
+  const cooldownComparison = document.getElementById("sim-cooldown-comparison");
+  cooldownComparison.hidden = fields.cooldownTiming.disabled;
+  if (!cooldownComparison.hidden) {
+    const cooldownTiming = settings.cooldownTiming === "align" ? "immediate" : "align";
+    const alternative = estimateDamage({ ...settings, cooldownTiming });
+    const label = cooldownTiming === "align" ? "Align Elune’s Light" : "Use cooldowns immediately";
+    const difference = alternative.expectedDps - result.expectedDps;
+    cooldownComparison.textContent = `${label} · ${formatDps.format(alternative.expectedDps)} DPS (${formatDpsChange.format(difference)})`;
+  }
   totalStats.replaceChildren(...dpsMetrics(result));
   breakdown.replaceChildren(...result.attacks.flatMap(attackRows));
   compareAgainst(settings, result);
   results.hidden = false;
+}
+
+function syncCooldownTiming() {
+  fields.cooldownTiming.disabled = !fields.elunesLight.checked
+    || (!fields.bladeFlurry.checked && !fields.adrenalineRush.checked);
 }
 
 async function loadPreset() {
@@ -355,6 +383,7 @@ async function loadPreset() {
     }
   }
   syncRanks();
+  syncCooldownTiming();
   document.getElementById("sim-preset-note").textContent =
     `The sample weapons and sheet stats come from your saved level ${character.level} build. Replace them with your current gear and stats.`;
   form.addEventListener("input", validateDamageRanges);
@@ -362,6 +391,9 @@ async function loadPreset() {
   fields.eviscerateRank.addEventListener("change", syncRanks);
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
+  for (const field of [fields.bladeFlurry, fields.adrenalineRush, fields.elunesLight]) {
+    field.addEventListener("change", syncCooldownTiming);
+  }
   fields.statsBeforeTalents.addEventListener("change", syncSheetTalents);
   for (const field of [fields.mainHandType, fields.offHandType, fields.hackAndSlashRank, fields.offHandMaceArmour]) {
     field.addEventListener("change", syncHackAndSlash);
@@ -376,6 +408,7 @@ async function loadPreset() {
     // The browser applies form defaults after the reset event.
     requestAnimationFrame(() => {
       syncRanks();
+      syncCooldownTiming();
       syncHackAndSlash();
       syncSheetTalents();
       validateDamageRanges();

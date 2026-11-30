@@ -1,0 +1,156 @@
+const TICKS_PER_SECOND = 10;
+const GCD = 10;
+const REFRESH_WINDOW = 10;
+const FINISHER_WINDOW = 30;
+
+export const DAMAGE_COOLDOWNS = {
+  bladeFlurry: { name: "Blade Flurry", cooldown: 1200, duration: 150, cost: 25, haste: 0.20 },
+  adrenalineRush: { name: "Adrenaline Rush", cooldown: 3000, duration: 150, cost: 0 },
+  elunesLight: { name: "Elune's Light", cooldown: 1800, duration: 150, crit: 10 },
+};
+
+function forecastEnergy(energy, from, to, rushUntil, cap) {
+  return Math.min(cap, energy + to - from + Math.max(0, Math.min(to, rushUntil) - from));
+}
+
+function canEviscerate(state, encounter, finisherCost) {
+  if (state.sliceUntil > encounter.end) return true;
+  let energy = state.energy - finisherCost;
+  let castAt = state.time;
+  // Budget for the builders even if Ruthlessness fails after Eviscerate.
+  for (let step = 0; step <= encounter.slicePoints; step++) {
+    const cost = step < encounter.slicePoints ? encounter.builders[0].energyCost : encounter.rotation.slice.energyCost;
+    let next = castAt + GCD;
+    while (next < state.sliceUntil && forecastEnergy(energy, castAt, next, state.rushUntil, encounter.energyCap) < cost) {
+      next++;
+    }
+    if (next >= state.sliceUntil) return false;
+    energy = forecastEnergy(energy, castAt, next, state.rushUntil, encounter.energyCap) - cost;
+    castAt = next;
+  }
+  return true;
+}
+
+function chooseAction(state, encounter) {
+  const { rotation, selected, energyCap, end, finisherPoints } = encounter;
+  const { time, energy, points, sliceUntil, shankReady, next } = state;
+  const remaining = sliceUntil - time;
+  const slice = rotation.slice?.finishers[points];
+  const builder = encounter.builders[points];
+  const finisher = points > 0 ? encounter.finishers?.[points] : undefined;
+  if (finisher && time + GCD > end && energy >= finisher.energyCost) return finisher;
+  if (slice && remaining <= REFRESH_WINDOW && energy >= slice.energyCost) return slice;
+
+  const reserveGcd = rotation.slice && remaining > 0
+    && remaining <= GCD * (1 + Math.max(0, encounter.slicePoints - points));
+  const shank = rotation.shank;
+  const needsEnergyToRefresh = slice && remaining <= REFRESH_WINDOW
+    && forecastEnergy(energy, time, time + GCD, state.rushUntil, energyCap) < slice.energyCost;
+  if (shank && time >= shankReady && energy >= shank.energyCost
+      && energy <= energyCap - (shank.energyCost - shank.landed.cost)
+      && (!reserveGcd || needsEnergyToRefresh)) return shank;
+  if (slice && remaining <= REFRESH_WINDOW) return undefined;
+  if (!reserveGcd && selected.adrenalineRush && time >= next.adrenalineRush && energy <= energyCap - 20 && time < end) {
+    return DAMAGE_COOLDOWNS.adrenalineRush;
+  }
+  if (!reserveGcd && selected.bladeFlurry && time >= next.bladeFlurry
+      && energy >= DAMAGE_COOLDOWNS.bladeFlurry.cost && time < end) {
+    return DAMAGE_COOLDOWNS.bladeFlurry;
+  }
+  if (finisher && energy >= finisher.energyCost
+      && (points >= finisherPoints || (rotation.slice && remaining > 0 && remaining <= FINISHER_WINDOW))
+      && (!rotation.slice || canEviscerate(state, encounter, finisher.energyCost))) return finisher;
+  if ((slice && remaining <= FINISHER_WINDOW) || (points >= rotation.actions.length - 1 && points > 0)) return undefined;
+  return energy >= builder.energyCost ? builder : undefined;
+}
+
+function shouldUseElune(state, encounter) {
+  const { selected, timing, end } = encounter;
+  const { time, lightUntil, flurryUntil, rushUntil, next } = state;
+  if (!selected.elunesLight || time < next.elunesLight || time < lightUntil || time >= end) return false;
+  if (timing !== "align") return true;
+
+  const { cooldown, duration } = DAMAGE_COOLDOWNS.elunesLight;
+  const ready = next.elunesLight;
+  // Keep enough time for the same number of uses with positive buff time.
+  const lastStart = end - 1 - Math.floor((end - 1 - ready) / cooldown) * cooldown;
+  const deadline = Math.min(ready + duration, lastStart);
+  if (time >= deadline) return true;
+  const flurryActive = time < flurryUntil;
+  const rushActive = time < rushUntil;
+  if (flurryActive && rushActive) return true;
+  // Keep an active partner if the second cooldown cannot join its window.
+  if (flurryActive) return !selected.adrenalineRush || next.adrenalineRush > deadline || next.adrenalineRush >= flurryUntil;
+  if (rushActive) return !selected.bladeFlurry || next.bladeFlurry > deadline || next.bladeFlurry >= rushUntil;
+  const partnerReady = Math.min(selected.bladeFlurry ? next.bladeFlurry : Infinity,
+    selected.adrenalineRush ? next.adrenalineRush : Infinity);
+  return partnerReady > deadline;
+}
+
+export function runEncounter(encounter, random, attack) {
+  const { rotation, durationTicks, end, energyCap, speeds } = encounter;
+  const state = {
+    time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
+    flurryUntil: 0, rushUntil: 0, lightUntil: 0, sliceUntil: 0,
+    next: { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0 },
+  };
+  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
+  const uptime = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
+  const lightWindows = [];
+  let progress = 0;
+  let lightStart = 0;
+
+  for (let time = 0; time <= end; time++) {
+    state.time = time;
+    if (time > 0) state.energy = forecastEnergy(state.energy, time - 1, time, state.rushUntil, energyCap);
+    if (time > 0 && time === state.lightUntil) lightWindows.push([lightStart, progress]);
+    const action = time >= state.gcdUntil ? chooseAction(state, encounter) : undefined;
+    if (action === DAMAGE_COOLDOWNS.adrenalineRush) {
+      casts.adrenalineRush++;
+      state.next.adrenalineRush = time + action.cooldown;
+      state.rushUntil = time + action.duration;
+    }
+    if (action === DAMAGE_COOLDOWNS.bladeFlurry) {
+      casts.bladeFlurry++;
+      state.next.bladeFlurry = time + action.cooldown;
+      state.flurryUntil = time + action.duration;
+      state.energy -= action.cost;
+    }
+    if (shouldUseElune(state, encounter)) {
+      const elune = DAMAGE_COOLDOWNS.elunesLight;
+      casts.elunesLight++;
+      state.next.elunesLight = time + elune.cooldown;
+      state.lightUntil = time + elune.duration;
+      lightStart = progress;
+    }
+    if (action) state.gcdUntil = time + GCD;
+    if (action?.type) {
+      const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points);
+      let outcome = landed ? action.landed : action.avoided;
+      if (landed && action.comboPointReturn && random() < action.returnChance) outcome = action.comboPointReturn;
+      state.energy -= outcome.cost;
+      state.points = outcome.points ?? state.points;
+      if (action.type === "shank") state.shankReady = time + action.cooldown;
+      if (action.type === "slice") {
+        casts.slice++;
+        state.sliceUntil = time + action.duration;
+      }
+    }
+    const step = Math.max(0, Math.min(1, durationTicks - time));
+    const sliceStep = Math.min(step, Math.max(0, state.sliceUntil - time));
+    const flurry = time < state.flurryUntil;
+    uptime.slice += sliceStep;
+    if (flurry) uptime.bladeFlurry += step;
+    if (time < state.rushUntil) uptime.adrenalineRush += step;
+    if (time < state.lightUntil) uptime.elunesLight += step;
+    progress += (step + sliceStep * (rotation.slice?.haste ?? 0))
+      * (flurry ? 1 + DAMAGE_COOLDOWNS.bladeFlurry.haste : 1);
+  }
+  if (durationTicks < state.lightUntil) lightWindows.push([lightStart, progress]);
+  const swings = speeds.map((speed) => {
+    const count = (ticks) => Math.floor(ticks / (speed * TICKS_PER_SECOND) + 1e-9);
+    const buffed = lightWindows.reduce((sum, [start, stop]) => sum + count(stop) - count(start), 0);
+    return [count(progress) - buffed, buffed];
+  });
+  return { swings, casts, uptime };
+}

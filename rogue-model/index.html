@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=12"></script>
+  <script type="module" src="./page.js?v=13"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -55,6 +55,7 @@
           <label>Target armour<input name="armour" type="number" min="0" max="20000" step="1" value="0" required></label>
           <label>Attack position<select name="position"><option value="front">In front</option><option value="behind">From behind</option></select></label>
           <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="1" value="180" required></label>
+          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" value="105" required></label>
         </div>
         <p id="sim-weapon-help" class="sim-muted sim-weapon-help">Use base damage and speed from the item tooltip. Use total attack power from your character sheet.</p>
         <fieldset class="sim-weapon" aria-describedby="sim-weapon-help">
@@ -131,6 +132,18 @@
             </fieldset>
           </div>
         </details>
+        <fieldset class="sim-weapon sim-talent">
+          <legend>Damage cooldowns</legend>
+          <label class="sim-option"><input name="bladeFlurry" type="checkbox">Blade Flurry</label>
+          <label class="sim-option"><input name="adrenalineRush" type="checkbox">Adrenaline Rush</label>
+          <label class="sim-option"><input name="elunesLight" type="checkbox">Elune’s Light</label>
+          <label class="sim-armour-option">Cooldown timing
+            <select name="cooldownTiming" disabled>
+              <option value="immediate" selected>Use when ready</option>
+              <option value="align">Align Elune’s Light</option>
+            </select>
+          </label>
+        </fieldset>
         <div class="sim-actions">
           <button type="submit">Run simulation</button>
           <button type="reset">Reset preset</button>
@@ -142,6 +155,8 @@
           <div id="sim-summary" role="status"></div>
           <p id="sim-range" class="sim-muted"></p>
           <p id="sim-scenario" class="sim-muted"></p>
+          <p id="sim-cooldown-summary" class="sim-muted" hidden></p>
+          <p id="sim-cooldown-comparison" class="sim-muted" hidden></p>
           <details class="sim-total-details">
             <summary>Total DPS statistics</summary>
             <dl id="sim-total-stats" class="sim-metrics"></dl>
@@ -193,16 +208,18 @@
     <details class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
       <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments. The default 0 armour is a reference target.</p>
-      <p>Each fight starts at 100 Energy and zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
+      <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
-      <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation saves points for Slice and Dice while the buff is down and can use Eviscerate while it is active. It preserves swing progress when haste changes and uses seeded rotation samples to estimate uptime and DPS.</p>
+      <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation refreshes in the last second. With Eviscerate enabled, it can finish below the selected point target in the last three seconds of haste if there is enough time and Energy to rebuild and refresh without a Ruthlessness proc.</p>
       <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
       <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
+      <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
+      <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison models only Elune’s Light’s added crit chance, at 1.5× damage on a crit.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
-      <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and uses noncritical damage before Nature resistance.</p>
+      <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>

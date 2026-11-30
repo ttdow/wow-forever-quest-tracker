@@ -1,3 +1,5 @@
+import { DAMAGE_COOLDOWNS, runEncounter } from "./encounter.js?v=1";
+
 export const SINISTER_STRIKE_RANKS = [
   { rank: "I", level: 1, bonusDamage: 3 },
   { rank: "II", level: 6, bonusDamage: 6 },
@@ -72,7 +74,7 @@ const GLOBAL_COOLDOWN_TICKS = ENERGY_PER_SECOND;
 const TRIALS = 1000;
 const ROTATION_SAMPLES = 4096;
 const expectedCastCache = new Map();
-const sliceTimingCache = new Map();
+const encounterTimingCache = new Map();
 
 function getTalentRanks(settings) {
   const selected = {
@@ -123,19 +125,12 @@ function hackAndSlashEffects({
   };
 }
 
-function nextCast(energy, points, cooldown, action, outcome, rotation, sliceRemaining = 0) {
+function nextCast(energy, points, cooldown, action, outcome, { actions, shank }) {
   const remaining = energy - outcome.cost;
   const nextPoints = outcome.points ?? points;
-  const { shank } = rotation;
   const shankCooldown = action === shank ? shank.cooldown : cooldown;
-  const buffRemaining = action.duration ?? sliceRemaining;
   // One time step is the time needed to regenerate one Energy.
-  let regularDelay = Math.max(GLOBAL_COOLDOWN_TICKS,
-    regularAction(rotation, nextPoints, buffRemaining).energyCost - remaining);
-  if (buffRemaining > 0 && regularDelay >= buffRemaining) {
-    regularDelay = Math.max(GLOBAL_COOLDOWN_TICKS, Math.ceil(buffRemaining),
-      regularAction(rotation, nextPoints, 0).energyCost - remaining);
-  }
+  const regularDelay = Math.max(GLOBAL_COOLDOWN_TICKS, actions[nextPoints].energyCost - remaining);
   const shankDelay = Math.max(GLOBAL_COOLDOWN_TICKS, shankCooldown, SHANK_ENERGY_COST - remaining);
   const delay = shank && remaining + shankDelay <= shank.maxEnergy
     ? Math.min(regularDelay, shankDelay) : regularDelay;
@@ -144,8 +139,6 @@ function nextCast(energy, points, cooldown, action, outcome, rotation, sliceRema
     energy: Math.min(ENERGY_CAP, remaining + delay),
     points: nextPoints,
     cooldown: Math.max(0, shankCooldown - delay),
-    sliceRemaining: Math.max(0, buffRemaining - delay),
-    sliceTicks: Math.min(buffRemaining, delay),
   };
 }
 
@@ -174,6 +167,7 @@ function rotationActions(finisherPoints, pointCap, specialTable, { efficientStri
 function sliceAndDiceActions(rank, threshold, pointCap, specialTable, talents) {
   return {
     haste: rank.haste,
+    energyCost: SLICE_AND_DICE_ENERGY_COST,
     builders: rotationActions(0, pointCap, specialTable, talents),
     finishers: Array.from({ length: pointCap + 1 }, (_, points) => {
       if (points < threshold) return undefined;
@@ -192,6 +186,7 @@ function shankAction(rank, flashOfSteelPoints, table) {
   const landed = { cost: SHANK_ENERGY_COST - energyGain };
   return {
     type: "shank",
+    energyCost: SHANK_ENERGY_COST,
     cooldown: 10 * ENERGY_PER_SECOND - 4 * flashOfSteelPoints,
     maxEnergy: ENERGY_CAP - energyGain,
     avoided,
@@ -200,15 +195,9 @@ function shankAction(rank, flashOfSteelPoints, table) {
   };
 }
 
-function regularAction({ actions, slice }, points, sliceRemaining) {
-  if (slice && sliceRemaining === 0) return slice.finishers[points] ?? slice.builders[points];
-  return actions[points];
-}
-
-function selectAction(rotation, energy, points, cooldown, sliceRemaining = 0) {
-  const { shank } = rotation;
+function selectAction({ actions, shank }, energy, points, cooldown) {
   if (shank && cooldown === 0 && energy >= SHANK_ENERGY_COST && energy <= shank.maxEnergy) return shank;
-  return regularAction(rotation, points, sliceRemaining);
+  return actions[points];
 }
 
 function expectedCasts(end, rotation) {
@@ -317,16 +306,17 @@ function rollOutcome(outcomes, roll) {
   return outcomes.at(-1);
 }
 
-function recordAttack(attack, random, damageBySource, extraSwing, poisons) {
-  const outcome = rollOutcome(attack.outcomes, random());
-  const damage = (attack.min + random() * (attack.max - attack.min)) * outcome.multiplier;
+function recordAttack(attack, random, damageBySource, extraSwing, poisons, light = false, points = 0) {
+  const outcome = rollOutcome(light ? attack.lightOutcomes : attack.baseOutcomes, random());
+  const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
+  const damage = (min + random() * (max - min)) * outcome.multiplier;
   damageBySource[attack.index] += damage;
   const landed = outcome.multiplier > 0;
   if (landed && attack.coating) {
-    recordAttack(poisons.byRank.get(attack.coating), poisons.random, damageBySource);
+    recordAttack(poisons.byRank.get(attack.coating), poisons.random, damageBySource, undefined, undefined, light);
   }
   if (extraSwing && attack.procChance && landed && random() < attack.procChance) {
-    recordAttack(extraSwing, random, damageBySource, undefined, poisons);
+    recordAttack(extraSwing, random, damageBySource, undefined, poisons, light);
   }
   return landed;
 }
@@ -340,11 +330,80 @@ function summarizeDps(samples) {
   };
 }
 
+function attackCounts(counts, points = 0) {
+  return typeof counts === "number"
+    ? [{ count: counts, light: false, points }]
+    : counts.map((count, index) => ({ count, light: index === 1, points }));
+}
+
+function landedCounts(sources, chance) {
+  const counts = [0, 0];
+  for (const attack of sources) {
+    const eligibleChance = (1 - avoidChance(attack.outcomes)) * chance(attack);
+    for (const { count, light } of attack.variants) counts[Number(light)] += count * eligibleChance;
+  }
+  return counts;
+}
+
+function eluneOutcomes(outcomes, type) {
+  const bonus = DAMAGE_COOLDOWNS.elunesLight.crit / 100;
+  if (type === "poison") {
+    const [noProc, proc] = outcomes;
+    return [noProc, { ...proc, probability: proc.probability * (1 - bonus) },
+      { name: "Critical poison proc", probability: proc.probability * bonus, multiplier: 1.5 }];
+  }
+  const extraCrit = Math.min(bonus, outcomes.at(-1).probability);
+  return outcomes.map((outcome) => {
+    if (outcome.name === "Critical hit") return { ...outcome, probability: outcome.probability + extraCrit };
+    if (outcome.name === "Normal hit") return { ...outcome, probability: outcome.probability - extraCrit };
+    return outcome;
+  });
+}
+
+function summarizeAttack(source, index, duration, damageAfterArmour) {
+  const { name, range, variants, outcomes: baseOutcomes, procChance, type, coating, poisonRank, finisherRanges,
+    damageMultiplier = damageAfterArmour } = source;
+  const lightOutcomes = eluneOutcomes(baseOutcomes, type);
+  const attempts = variants.reduce((sum, { count }) => sum + count, 0);
+  // A zero-attempt row still shows the default damage range and outcomes.
+  const active = attempts > 0 ? variants.filter(({ count }) => count > 0) : attackCounts(1);
+  const mixedOutcomes = new Map();
+  let damage = 0;
+  let min = Infinity;
+  let max = -Infinity;
+  let totalPoints = 0;
+  for (const { count, light, points } of active) {
+    const [low, high] = (points > 0 ? finisherRanges?.[points] : undefined) ?? range;
+    min = Math.min(min, low);
+    max = Math.max(max, high);
+    totalPoints += count * points;
+    const outcomes = light ? lightOutcomes : baseOutcomes;
+    for (const outcome of outcomes) {
+      const { name, probability, multiplier } = outcome;
+      const previous = mixedOutcomes.get(name)?.probability ?? 0;
+      mixedOutcomes.set(name, { ...outcome, probability: previous + probability * count / (attempts || 1) });
+      damage += (low + high) / 2 * probability * multiplier * count * damageMultiplier;
+    }
+  }
+  const outcomes = [...mixedOutcomes.values()];
+  return {
+    index, name, min, max, attempts, outcomes, procChance, type, coating, poisonRank, damageMultiplier,
+    baseRange: range, baseOutcomes, lightOutcomes, finisherRanges,
+    averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
+    expectedDps: attempts > 0 ? damage / duration : 0,
+    meanDamagePerLandedHit: damage / (attempts || 1) / (1 - avoidChance(baseOutcomes)),
+  };
+}
+
 export function estimateDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand,
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
+    energyCap = ENERGY_CAP, cooldowns = {}, cooldownTiming = "immediate",
   } = settings;
+  if (!Number.isInteger(energyCap) || energyCap < 100 || energyCap > 200) {
+    throw new RangeError("Set maximum Energy to 100–200.");
+  }
   const talents = getTalentRanks(settings);
   const offHandDamagePercent = settings.offHandDamagePercent ?? 50 * (1 + 0.25 * talents.dualWieldSpecialization);
   const strike = SINISTER_STRIKE_RANKS.find(({ rank }) => rank === strikeRank);
@@ -395,16 +454,20 @@ export function estimateDamage(settings) {
     shank: shank ? shankAction(shank, talents.flashOfSteel, shankTable) : undefined,
     slice: slice ? sliceAndDiceActions(slice, sliceAndDicePoints, pointCap, specialTable, talents) : undefined,
   };
-  const timing = slice ? sampleSliceTiming(fightEnd, durationTicks, rotation) : undefined;
-  const casts = timing?.casts ?? expectedCasts(fightEnd, rotation);
-  const swingCount = (speed) => timing
-    ? timing.activeTicks.reduce((sum, ticks) => sum + swingAttempts(duration, speed, ticks, slice.haste), 0) / ROTATION_SAMPLES
-    : swingAttempts(duration, speed);
+  const encounter = slice || energyCap !== ENERGY_CAP || Object.keys(DAMAGE_COOLDOWNS).some((key) => cooldowns[key])
+    ? {
+      rotation, energyCap, durationTicks, end: fightEnd, speeds: [mainHand.speed, offHand.speed],
+      selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
+      builders: rotation.slice?.builders ?? rotationActions(0, pointCap, specialTable, talents),
+      finishers: eviscerate ? rotationActions(1, pointCap, specialTable, talents) : undefined,
+    } : undefined;
+  const timing = encounter ? sampleEncounter(encounter) : undefined;
+  const casts = timing?.counts ?? expectedCasts(fightEnd, rotation);
 
   const mainSwing = {
     name: "Main-hand swings",
     range: rawRange(mainHand, apDps * mainHand.speed),
-    attempts: swingCount(mainHand.speed),
+    variants: attackCounts(timing?.counts.main ?? swingAttempts(duration, mainHand.speed)),
     outcomes: mainSwingTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
@@ -412,7 +475,7 @@ export function estimateDamage(settings) {
   const offSwing = {
     name: "Off-hand swings",
     range: rawRange(offHand, apDps * offHand.speed, 0, offHandDamagePercent / 100),
-    attempts: swingCount(offHand.speed),
+    variants: attackCounts(timing?.counts.off ?? swingAttempts(duration, offHand.speed)),
     outcomes: offSwingTable,
     procChance: effects.offProc,
     coating: offPoison?.rank,
@@ -421,7 +484,7 @@ export function estimateDamage(settings) {
     name: `Sinister Strike ${strike.rank}`,
     range: rawRange(mainHand, apDps * normalizedSpeed,
       strike.bonusDamage, aggressionMultiplier),
-    attempts: casts.strike,
+    variants: attackCounts(casts.strike),
     outcomes: strikeTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
@@ -429,12 +492,17 @@ export function estimateDamage(settings) {
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
     const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE_AP_PER_POINT;
+    const finisherRanges = Array.from({ length: 6 }, (_, points) =>
+      rawRange(eviscerate, damagePerPoint * points, 0, aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace])
+    );
     sources.push({
       type: "finisher",
-      name: `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
-      range: rawRange(eviscerate, damagePerPoint * evisceratePoints, 0,
-        aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace]),
-      attempts: casts.finisher,
+      name: timing ? `Eviscerate ${eviscerate.rank}` : `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
+      range: finisherRanges[evisceratePoints],
+      finisherRanges,
+      variants: timing
+        ? finisherRanges.slice(1).flatMap((_, index) => attackCounts(casts[`finisher${index + 1}`], index + 1))
+        : attackCounts(casts.finisher, evisceratePoints),
       outcomes: specialTable,
       procChance: effects.mainProc,
       coating: mainPoison?.rank,
@@ -445,18 +513,16 @@ export function estimateDamage(settings) {
       type: "shank",
       name: `Shank ${shank.rank}`,
       range: rawRange(offHand, apDps * offHand.speed, 0, SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100),
-      attempts: casts.shank,
+      variants: attackCounts(casts.shank),
       outcomes: shankTable,
       procChance: 0,
     });
   }
-  const extraAttempts = sources.reduce(
-    (sum, attack) => sum + attack.attempts * (1 - avoidChance(attack.outcomes)) * attack.procChance,
-    0
-  );
-  if (extraAttempts > 0) {
+  const extraAttempts = landedCounts(sources, (attack) => attack.procChance);
+  if (extraAttempts.some((count) => count > 0)) {
     sources.push({
-      ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings", attempts: extraAttempts, procChance: 0,
+      ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings",
+      variants: attackCounts(extraAttempts), procChance: 0,
     });
   }
   const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
@@ -466,34 +532,19 @@ export function estimateDamage(settings) {
     { name: "Poison proc", probability: poisonChance, multiplier: 1 },
   ];
   for (const poison of new Set([mainPoison, offPoison].filter(Boolean))) {
-    const eligibleHits = sources.reduce((sum, attack) => sum + (attack.coating === poison.rank
-      ? attack.attempts * (1 - avoidChance(attack.outcomes)) : 0), 0);
+    const eligibleHits = landedCounts(sources, (attack) => Number(attack.coating === poison.rank));
     sources.push({
       type: "poison",
       poisonRank: poison.rank,
       name: `Instant Poison ${poison.rank}`,
       range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
-      attempts: eligibleHits,
+      variants: attackCounts(eligibleHits),
       outcomes: poisonOutcomes,
       procChance: 0,
       damageMultiplier: 1,
     });
   }
-  const attacks = sources.map(({
-    name, range: [min, max], attempts, outcomes, procChance, type, coating, poisonRank,
-    damageMultiplier = damageAfterArmour,
-  }, index) => {
-    const averageMultiplier = outcomes.reduce(
-      (sum, outcome) => sum + outcome.probability * outcome.multiplier, 0
-    );
-    const meanDamagePerAttempt = (min + max) / 2 * averageMultiplier * damageMultiplier;
-    const meanDamagePerLandedHit = meanDamagePerAttempt / (1 - avoidChance(outcomes));
-    const expectedDps = meanDamagePerAttempt * attempts / duration;
-    return {
-      index, name, min, max, attempts, outcomes, procChance, expectedDps, meanDamagePerLandedHit,
-      type, coating, poisonRank, damageMultiplier,
-    };
-  });
+  const attacks = sources.map((source, index) => summarizeAttack(source, index, duration, damageAfterArmour));
 
   return {
     attacks,
@@ -503,13 +554,16 @@ export function estimateDamage(settings) {
     fightEnd,
     damageAfterArmour,
     rotation,
-    ...(timing && { sliceAndDice: { uptime: timing.uptime, casts: casts.slice } }),
+    encounter,
+    ...(slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
+    ...(encounter && { cooldownResults: Object.entries(DAMAGE_COOLDOWNS)
+      .filter(([key]) => cooldowns[key])
+      .map(([key, { name }]) => ({ name, casts: timing.casts[key], uptime: timing.uptime[key] })) }),
   };
 }
 
-function swingAttempts(duration, speed, sliceTicks = 0, haste = 0) {
-  // Haste changes how quickly each swing progresses, including a swing already underway.
-  return Math.floor((duration + sliceTicks * haste / ENERGY_PER_SECOND) / speed + 1e-9);
+function swingAttempts(duration, speed) {
+  return Math.floor(duration / speed + 1e-9);
 }
 
 function seededRandom(seed) {
@@ -520,55 +574,67 @@ function seededRandom(seed) {
   };
 }
 
-function runRotation(rotation, fightEnd, durationTicks, random, cast) {
+function runRotation(rotation, fightEnd, random, cast) {
   let time = 0;
   let energy = ENERGY_CAP;
   let points = 0;
   let cooldown = 0;
-  let sliceRemaining = 0;
-  let activeTicks = 0;
   while (time <= fightEnd) {
-    const action = selectAction(rotation, energy, points, cooldown, sliceRemaining);
+    const action = selectAction(rotation, energy, points, cooldown);
     const landed = cast(action);
     let outcome = landed ? action.landed : action.avoided;
     if (landed && action.comboPointReturn && random() < action.returnChance) {
       outcome = action.comboPointReturn;
     }
-    const next = nextCast(energy, points, cooldown, action, outcome, rotation, sliceRemaining);
-    activeTicks += Math.min(next.sliceTicks, Math.max(0, durationTicks - time));
+    const next = nextCast(energy, points, cooldown, action, outcome, rotation);
     time += next.delay;
     energy = next.energy;
     points = next.points;
     cooldown = next.cooldown;
-    sliceRemaining = next.sliceRemaining;
   }
-  return activeTicks;
 }
 
-function sampleSliceTiming(fightEnd, durationTicks, rotation) {
+function sampleEncounter(encounter) {
   // Only avoidance and resources affect this schedule, so AP and crit swaps reuse it.
-  const key = JSON.stringify([durationTicks, rotation]);
-  if (sliceTimingCache.has(key)) return sliceTimingCache.get(key);
-  const casts = { strike: 0, finisher: 0, shank: 0, slice: 0 };
-  const activeTicks = new Float64Array(ROTATION_SAMPLES);
-  const cast = (action, random) => {
-    casts[action.type]++;
-    return action.type === "slice" || random() >= action.outcomes[0][1];
-  };
+  const key = JSON.stringify(encounter);
+  if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
+  const counts = { main: [0, 0], off: [0, 0], strike: [0, 0], shank: [0, 0] };
+  for (let points = 1; points <= 5; points++) counts[`finisher${points}`] = [0, 0];
+  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
+  const uptime = { ...casts };
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
-    activeTicks[trial] = runRotation(rotation, fightEnd, durationTicks, random, (action) => cast(action, random));
+    const result = runEncounter(encounter, random, (action, light, points) => {
+      const name = action.type === "finisher" ? `finisher${points}` : action.type;
+      counts[name][Number(light)]++;
+      return random() >= action.outcomes[0][1];
+    });
+    for (const buff of Object.keys(casts)) {
+      casts[buff] += result.casts[buff];
+      uptime[buff] += result.uptime[buff];
+    }
+    for (let light = 0; light <= 1; light++) {
+      counts.main[light] += result.swings[0][light];
+      counts.off[light] += result.swings[1][light];
+    }
   }
-  for (const type of Object.keys(casts)) casts[type] /= ROTATION_SAMPLES;
-  const uptime = activeTicks.reduce((sum, ticks) => sum + ticks, 0) / (ROTATION_SAMPLES * durationTicks);
-  const timing = { casts, uptime, activeTicks };
-  if (sliceTimingCache.size >= 12) sliceTimingCache.delete(sliceTimingCache.keys().next().value);
-  sliceTimingCache.set(key, timing);
+  for (const buff of Object.keys(casts)) {
+    casts[buff] /= ROTATION_SAMPLES;
+    uptime[buff] /= ROTATION_SAMPLES * encounter.durationTicks;
+  }
+  for (const pair of Object.values(counts)) {
+    pair[0] /= ROTATION_SAMPLES;
+    pair[1] /= ROTATION_SAMPLES;
+  }
+  const timing = { casts, uptime, counts };
+  if (encounterTimingCache.size >= 12) encounterTimingCache.delete(encounterTimingCache.keys().next().value);
+  encounterTimingCache.set(key, timing);
   return timing;
 }
 
 export function simulate(settings, seed = 29) {
-  const { attacks, rotation, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice } = estimateDamage(settings);
+  const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
+    cooldownResults } = estimateDamage(settings);
   const random = seededRandom(seed);
   // Poison rolls use their own stream so enabling a coating preserves physical rolls.
   const poisons = {
@@ -586,20 +652,20 @@ export function simulate(settings, seed = 29) {
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
   const trialDps = [];
-  const cast = (action) => action.type === "slice"
-    || recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, poisons);
-  const durationTicks = settings.duration * ENERGY_PER_SECOND;
+  const cast = (action, light, points) =>
+    recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, poisons, light, points);
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
-    const sliceTicks = rotation.slice ? runRotation(rotation, fightEnd, durationTicks, random, cast) : 0;
-    for (const attack of swingAttacks) {
-      const speed = attack === mainAttack ? settings.mainHand.speed : settings.offHand.speed;
-      const attempts = rotation.slice ? swingAttempts(settings.duration, speed, sliceTicks, rotation.slice.haste) : attack.attempts;
-      for (let attempt = 0; attempt < attempts; attempt++) {
-        recordAttack(attack, random, damageBySource, extraSwing, poisons);
+    const timeline = encounter ? runEncounter(encounter, random, cast) : undefined;
+    for (const [index, attack] of swingAttacks.entries()) {
+      const counts = timeline?.swings[index] ?? [attack.attempts, 0];
+      for (const [light, attempts] of counts.entries()) {
+        for (let attempt = 0; attempt < attempts; attempt++) {
+          recordAttack(attack, random, damageBySource, extraSwing, poisons, light === 1);
+        }
       }
     }
-    if (!rotation.slice) runRotation(rotation, fightEnd, durationTicks, random, cast);
+    if (!encounter) runRotation(rotation, fightEnd, random, cast);
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
       const dps = damage * attacks[index].damageMultiplier / settings.duration;
@@ -615,6 +681,7 @@ export function simulate(settings, seed = 29) {
     armourReduction,
     expectedDps,
     ...(sliceAndDice && { sliceAndDice }),
+    ...(cooldownResults?.length && { cooldownResults }),
     attacks: attacks.map((attack, index) => ({ ...attack, ...summarizeDps(sourceDps[index]) })),
     ...totalStats,
     lowDps: trialDps[Math.floor(TRIALS * 0.05)],
