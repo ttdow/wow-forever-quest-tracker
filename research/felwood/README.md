@@ -1,8 +1,8 @@
 # Felwood
 
-Researched November 16, 2026. **80 Alliance/shared quest entries** are added under **Zones**. The maintained data is [quests.json](../../data/quests.json). Sources include the current public quest pages, both zone indexes, Questie's generated records and player traces at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`, and the read-only CMaNGOS Classic snapshot released November 13, 2026. Current pages report build **1.60.1.70938**.
+Researched November 16, 2026. **79 Alliance/shared quest entries** are tracked under **Zones**. The maintained data is [quests.json](../../data/quests.json). Sources include the current public quest pages, both zone indexes, Questie's generated records and player traces at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`, and the read-only CMaNGOS Classic snapshot released November 13, 2026. Current pages report build **1.60.1.70938**.
 
-The [Felwood map](../felwood-map/README.md) links all 80 quests from local givers, turn-ins, and objective locations.
+The [Felwood map](../felwood-map/README.md) links all 79 quests from local givers, turn-ins, and objective locations.
 
 ## Coverage
 
@@ -15,7 +15,7 @@ All **95 entries** in the [current ForeverChanges Felwood index](https://forever
 | Entirely in Winterspring | 2 |
 | Older unassigned Timbermaw Ally record | 1 |
 
-The [secondary ForeverDB index](https://foreverdb.net/quests/felwood) has 47 entries, all present in the larger index. Additional scans check every generated Felwood zone assignment, NPC/object quest starters in Felwood, and quest objectives mentioning Felwood, Jaedenar, or Deadwood. The [ledger](sources.json) accounts for **125 candidates**: 80 included, 23 Horde-only, 17 restricted to other classes, two Winterspring-only tasks, two incidental geographic mentions, and one older unassigned variant.
+The [secondary ForeverDB index](https://foreverdb.net/quests/felwood) has 47 entries, all present in the larger index. Additional scans check every generated Felwood zone assignment, NPC/object quest starters in Felwood, and quest objectives mentioning Felwood, Jaedenar, or Deadwood. The original [ledger](sources.json) accounts for **125 candidates**: 80 included, 23 Horde-only, 17 restricted to other classes, two Winterspring-only tasks, two incidental geographic mentions, and one older unassigned variant.
 
 The seven included entries beyond the index are:
 
@@ -27,7 +27,6 @@ The seven included entries beyond the index are:
 | 5084 | Falling to Corruption | Donova Snowden sends the player from Winterspring to the Deadwood Cauldron in Felwood |
 | 5085 | Mystery Goo | Object-started follow-up at the cauldron, 60.2, 5.8 in Felwood |
 | 5128 | Words of the High Chief | Delivery from Winterspring to Kelek Skykeeper in Felwood |
-| 8723 | Nightwind the Elder | Local Lunar Festival elder, 37.6, 53.0 |
 
 **Winterfall Activity (8464)** and **Beads for Salfa (8469)** both start and take place in Winterspring, so they are not put in the Felwood list merely because the index categorizes them there. **Speak to Salfa (8465)** and **To Winterspring! (5249)** do start in Felwood and remain included as outgoing handoffs. Rabine Saturna's two introductions mention Felwood only as geography on the way to Moonglade; neither belongs in this list.
 
@@ -59,7 +58,7 @@ The selected **Timbermaw Ally (8460)** is offered by Grazle and requires six of 
 
 ## Prerequisites, locations, and evidence
 
-The 80 entries have **33 prerequisite links**, with reverse links derived automatically by the app. Classic prerequisites retain Classic-reference provenance. The chains cover Eridan/Xavaric/Arei, Greta's Jaedenar route, Arko'narin/Trey, Timbermaw, Donova's cauldron, Linken, and the salve routes. Unknown prerequisites on new Forever quests remain unguessed. External earlier quests such as A Gnome's Assistance, Winterfall Firewater, and The Final Piece link to their quest guides.
+The checklist has **33 prerequisite links**, with reverse links derived automatically by the app. Classic prerequisites retain Classic-reference provenance. The chains cover Eridan/Xavaric/Arei, Greta's Jaedenar route, Arko'narin/Trey, Timbermaw, Donova's cauldron, Linken, and the salve routes. Unknown prerequisites on new Forever quests remain unguessed. External earlier quests such as A Gnome's Assistance, Winterfall Firewater, and The Final Piece link to their quest guides.
 
 The primary Classic table also establishes the Brokering of Peace (8484) prerequisite **The Root of All Evil (8481)**, omitted by the older Questie baseline. **Friendly Timbermaw** requirements for Runecloth/Sacred Cloth and **Exalted Timbermaw** requirements for The Root of All Evil/Brokering of Peace appear in the objective text as actionable restrictions, with Classic provenance. Sacred Cloth also requires **Tailoring 290**.
 

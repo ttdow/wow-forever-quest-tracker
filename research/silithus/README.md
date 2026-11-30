@@ -1,12 +1,12 @@
 # Silithus
 
-Researched November 27, 2026. **106 Alliance/shared quests** under Zones, suggested levels **55–60**. The suggested band describes the ordinary leveling quests; introductions, seasonal quests, and raid tasks have their own requirements. Maintained data: [quests.json](../../data/quests.json).
+Researched November 27, 2026. **103 Alliance/shared quests** under Zones, suggested levels **55–60**. The suggested band describes the ordinary leveling quests. Introductions and raid tasks have their own requirements. Maintained data: [quests.json](../../data/quests.json).
 
 Sources: the [119-entry current index](https://foreverchanges.pro/quests/silithus), individual pages at build **1.60.1.71139**, the [57-entry secondary index](https://foreverdb.net/quests/silithus), the [124-entry API-derived index](https://legacyofwarcraft.com/db/forever/quests/silithus.html), and Questie's primary Forever baseline, generated records, authored corrections, and starter-location records at revision `0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba`. The public pages explicitly identify inherited Classic data; this is reference coverage rather than a claim that every raid/event quest is available in the current phase.
 
 ## Coverage
 
-The [166-candidate ledger](sources.json) draws on all three indexes, generated zone and objective matches, local NPC and object starters, and related introductions and hand-ins. The tracker includes **89 quests from the main index**. The published ledger contains:
+The [166-candidate ledger](sources.json) draws on all three indexes, generated zone and objective matches, local NPC and object starters, and related introductions and hand-ins. The original review included **89 quests from the main index**. The published ledger records the original decisions:
 
 | Decision | Candidates |
 | --- | ---: |
@@ -17,7 +17,7 @@ The [166-candidate ledger](sources.json) draws on all three indexes, generated z
 | Unassigned older Desert Survival Kits variant | 1 |
 | Unrelated Darnassus quest | 1 |
 
-The 17 entries outside the main index include Wasteland, A Reliquary of Purity, the Thunderfury chain, Alliance Taking Back Silithus, the Smoked Desert Dumplings Cooking chain, both outdoor Lunar Festival elders, the Rogue Veiled Shadows hand-ins, The Fall of Ossirian, Hunting for Ectoplasm, and Wild Fires in Kalimdor.
+The original review added 17 entries outside the main index, including Wasteland, A Reliquary of Purity, the Thunderfury chain, Alliance Taking Back Silithus, the Smoked Desert Dumplings Cooking chain, both outdoor Lunar Festival elders, the Rogue Veiled Shadows hand-ins, The Fall of Ossirian, Hunting for Ectoplasm, and Wild Fires in Kalimdor.
 
 The list includes the venom/supply-line chains, Southwind investigation, Twilight Lexicon/texts, Natalia/Crystal Calling chain, Abyssal summons and repeatables, Alliance Field Duty, all twelve Combat Task assignments, Tactical/Alliance Logistics tasks, Cenarion battlegear, Silithyst, Cooking 285, and supported local raid/event references. Item-started quests retain their actual item names and do not acquire invented fixed pickup coordinates.
 
@@ -34,7 +34,7 @@ There are **39 prerequisite references and two earlier/active-quest links**, bac
 - **Wasteland links to the Alliance Rabine Saturna introduction (6762)**; the Horde alternative is omitted. The Ectoplasmic Distiller links to its external guide.
 - Cooking 285, Cenarion Circle reputation, briefing items, raid access, and event windows are listed where supported. Repeatable records show the repeat icon in All quests and are excluded from completion totals.
 
-Thunderfury, Ahn'Qiraj raid hand-ins, Colossus researchers, and seasonal tasks have detail labels for their respective content phases or events. The existing stage field carries these visible conditions; the notes field retains additional research metadata.
+Thunderfury, Ahn'Qiraj raid hand-ins, and Colossus researchers have detail labels for their respective content phases or events. The existing stage field carries these visible conditions; the notes field retains additional research metadata.
 
 ## Locations and excluded records
 

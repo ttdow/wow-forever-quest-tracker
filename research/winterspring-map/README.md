@@ -1,6 +1,6 @@
 # Winterspring map
 
-Open **Zones → Winterspring → Map**, or use the [direct map link](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Winterspring&view=map). The existing **95-quest checklist is unchanged**. The map has **59 entries in 43 selectable markers**, linking **87 tracked quests** through local pickups, hand-ins, and supported objectives. [Quest coverage](../winterspring/README.md) · [Map data](../../data/maps/winterspring.json)
+Open **Zones → Winterspring → Map**, or use the [direct map link](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Winterspring&view=map). The **93-quest checklist** links to **57 entries in 42 selectable markers**. The map covers **85 tracked quests** through local pickups, hand-ins, and supported objectives. [Quest coverage](../winterspring/README.md) · [Map data](../../data/maps/winterspring.json)
 
 The unmodified Blizzard client background is stored locally at `assets/maps/winterspring.webp`, **1002 × 668**, from [ForeverDB](https://foreverdb.net/maps/1452). Winterspring is **UI map 1452 / area 618**. Pan, zoom, search, evidence filters, layer controls, coordinate copying, and quest navigation use the existing renderer.
 
