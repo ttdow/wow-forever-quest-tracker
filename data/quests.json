@@ -55537,5 +55537,785 @@
       }
     ],
     "previousQuests": []
+  },
+  {
+    "id": "4734",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Egg Freezing",
+    "stage": "Dawn's Gambit · Upper Blackrock Spire",
+    "giver": "Tinkee Steamboil",
+    "coordinates": "65.2, 24",
+    "area": "Flame Crest, Burning Steppes",
+    "objective": "Use the Eggscilloscope Prototype on an egg in the Rookery of Upper Blackrock Spire. Return to Tinkee Steamboil.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4734/egg-freezing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4734"
+    ],
+    "prerequisites": [
+      {
+        "id": "4810",
+        "name": "Return to Tinkee",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://www.wowhead.com/forever/quest=4810"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4735",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Egg Collection",
+    "stage": "Dawn's Gambit · Upper Blackrock Spire",
+    "giver": "Tinkee Steamboil",
+    "coordinates": "65.2, 24",
+    "area": "Flame Crest, Burning Steppes",
+    "objective": "Use the Collectronic Module on eggs in the Upper Blackrock Spire Rookery. Bring 8 Collected Dragon Eggs and the module to Tinkee Steamboil.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4735/egg-collection",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4735"
+    ],
+    "prerequisites": [
+      {
+        "id": "4734",
+        "name": "Egg Freezing",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/4734/egg-freezing"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4771",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Dawn's Gambit",
+    "stage": "Dawn's Gambit",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Bring Dawn’s Gambit into the Viewing Room in Scholomance and place it on the floor. Defeat Vectus and return to Betina Bigglezink.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4771/dawns-gambit",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4771"
+    ],
+    "prerequisites": [
+      {
+        "id": "5531",
+        "name": "Betina Bigglezink",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5531/betina-bigglezink"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5092",
+    "zone": "Scholomance",
+    "level": 52,
+    "name": "Clear the Way",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Kill 10 Skeletal Flayers and 10 Slavering Ghouls at Sorrow Hill, then report to Commander Ashlam Valorfist.",
+    "minimumLevel": 50,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5092/clear-the-way",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5097",
+    "zone": "Scholomance",
+    "level": 56,
+    "name": "All Along the Watchtowers",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Use the Beacon Torch in the doorways of the four watchtowers in Andorhal. Return the torch to Commander Ashlam Valorfist.",
+    "minimumLevel": 50,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5097/all-along-the-watchtowers",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5097"
+    ],
+    "prerequisites": [
+      {
+        "id": "5092",
+        "name": "Clear the Way",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5092/clear-the-way"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5343",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Barov Family Fortune",
+    "stage": "Barov family",
+    "giver": "Weldon Barov",
+    "coordinates": "43.5, 83.7",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Collect the deeds to Caer Darrow, Brill, Tarren Mill, and Southshore inside Scholomance. Return all four to Weldon Barov.",
+    "minimumLevel": 52,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5343/barov-family-fortune",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5343"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5344",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Last Barov",
+    "stage": "Barov family",
+    "giver": "Weldon Barov",
+    "coordinates": "43.5, 83.7",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Defeat Alexi Barov at the Bulwark in Tirisfal Glades and return his head to Weldon Barov.",
+    "minimumLevel": 52,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5344/the-last-barov",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5344"
+    ],
+    "prerequisites": [
+      {
+        "id": "5343",
+        "name": "Barov Family Fortune",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5343/barov-family-fortune"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5382",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Doctor Theolen Krastinov, the Butcher",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Defeat Doctor Theolen Krastinov inside Scholomance and burn the remains of Eva and Lucien Sarkhoff in his room. Return to Eva outside.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5382/doctor-theolen-krastinov-the-butcher",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5382",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5384",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Kirtonos the Herald",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Use the Blood of Innocents at the Brazier of the Herald on the porch to summon Kirtonos. Defeat him and return to Eva Sarkhoff.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5384/kirtonos-the-herald",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5384",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5515",
+        "name": "Krastinov's Bag of Horrors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5515/krastinovs-bag-of-horrors"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5461",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Human, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Recover the Keepsake of Remembrance from Stromgarde Keep in the Arathi Highlands and bring it to Magistrate Marduke.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5461/the-human-ras-frostwhisper",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5461",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5384",
+        "name": "Kirtonos the Herald",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5384/kirtonos-the-herald"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5465",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Soulbound Keepsake",
+    "stage": "Ras Frostwhisper",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Take the Soulbound Keepsake from Light’s Hope Chapel back to Magistrate Marduke in Caer Darrow.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5465/soulbound-keepsake",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5465",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5464",
+        "name": "Menethil's Gift",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5464/menethils-gift"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5466",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Lich, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Use the Soulbound Keepsake on Ras Frostwhisper while he is alive. Defeat him after he becomes human and take his head to Magistrate Marduke.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5466/the-lich-ras-frostwhisper",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5466",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5465",
+        "name": "Soulbound Keepsake",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5465/soulbound-keepsake"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5505",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Key to Scholomance",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Speak to Alchemist Arbington to receive the Skeleton Key.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5505/the-key-to-scholomance",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5505",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5803",
+        "name": "Araj's Scarab",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5803/arajs-scarab"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5515",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Krastinov's Bag of Horrors",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow, Western Plaguelands",
+    "objective": "Defeat Jandice Barov, loot Krastinov’s Bag of Horrors, and bring it to Eva Sarkhoff.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5515/krastinovs-bag-of-horrors",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5515"
+    ],
+    "prerequisites": [
+      {
+        "id": "5382",
+        "name": "Doctor Theolen Krastinov, the Butcher",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5382/doctor-theolen-krastinov-the-butcher"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5522",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Leonid Barthalomew",
+    "stage": "Dawn's Gambit",
+    "giver": "Tinkee Steamboil",
+    "coordinates": "65.2, 24",
+    "area": "Flame Crest, Burning Steppes",
+    "objective": "Take Tinkee’s Frozen Eggs to Leonid Barthalomew the Revered at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5522/leonid-barthalomew",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5522"
+    ],
+    "prerequisites": [
+      {
+        "id": "4735",
+        "name": "Egg Collection",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/4735/egg-collection"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5529",
+    "zone": "Scholomance",
+    "level": 58,
+    "name": "Plagued Hatchlings",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Kill 20 Plagued Hatchlings in Scholomance and return to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5529/plagued-hatchlings",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5529"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5531",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Betina Bigglezink",
+    "stage": "Dawn's Gambit",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Take the Frozen Eggs from Leonid to Betina Bigglezink at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5531/betina-bigglezink",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5531"
+    ],
+    "prerequisites": [
+      {
+        "id": "5522",
+        "name": "Leonid Barthalomew",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5522/leonid-barthalomew"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5533",
+    "zone": "Scholomance",
+    "level": 55,
+    "name": "Scholomance",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Speak with Alchemist Arbington in Chillwind Camp.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5533/scholomance",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5533"
+    ],
+    "prerequisites": [
+      {
+        "id": "5097",
+        "name": "All Along the Watchtowers",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5097/all-along-the-watchtowers"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5537",
+    "zone": "Scholomance",
+    "level": 57,
+    "name": "Skeletal Fragments",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Collect 15 Skeletal Fragments from skeletons in the Western Plaguelands and bring them to Alchemist Arbington.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5537/skeletal-fragments",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5537"
+    ],
+    "prerequisites": [
+      {
+        "id": "5533",
+        "name": "Scholomance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5533/scholomance"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5538",
+    "zone": "Scholomance",
+    "level": 57,
+    "name": "Mold Rhymes With...",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Bring the Imbued Skeletal Fragments and 15 gold to Krinkle Goodsteel in Gadgetzan.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5538/mold-rhymes-with",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5538"
+    ],
+    "prerequisites": [
+      {
+        "id": "5537",
+        "name": "Skeletal Fragments",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5537/skeletal-fragments"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5582",
+    "zone": "Scholomance",
+    "level": 58,
+    "name": "Healthy Dragon Scale",
+    "stage": "",
+    "giver": "Healthy Dragon Scale (item)",
+    "coordinates": "",
+    "area": "Plagued Hatchlings, Scholomance",
+    "objective": "After completing Plagued Hatchlings, loot a Healthy Dragon Scale from a Plagued Hatchling and bring it to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5582/healthy-dragon-scale",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5582",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5529",
+        "name": "Plagued Hatchlings",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5529/plagued-hatchlings"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5801",
+    "zone": "Scholomance",
+    "level": 57,
+    "name": "Fire Plume Forged",
+    "stage": "Alliance Scholomance key · min. level 55 · Alliance",
+    "giver": "Krinkle Goodsteel",
+    "coordinates": "51.5, 28.8",
+    "area": "Gadgetzan (Tanaris)",
+    "objective": "Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake to forge the Unfinished Skeleton Key. Bring the Unfinished Skeleton Key to Alchemist Arbington at Chillwind Point, Western Plaguelands.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5801/fire-plume-forged",
+      "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "5538",
+        "name": "Mold Rhymes With...",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5803",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "Araj's Scarab",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Defeat Araj the Summoner in Andorhal and take the scarab from his phylactery. Return it to Alchemist Arbington.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5803/arajs-scarab",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5803"
+    ],
+    "prerequisites": [
+      {
+        "id": "5801",
+        "name": "Fire Plume Forged",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5801/fire-plume-forged"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8956",
+    "giver": "Anthion Harmon",
+    "area": "Outside Stratholme, Eastern Plaguelands",
+    "coordinates": "26.1, 11.3",
+    "zone": "Scholomance",
+    "name": "Anthion's Parting Words",
+    "level": 60,
+    "stage": "Darkmantle gear · Rogue",
+    "faction": "Alliance",
+    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=8956",
+      "https://www.wowhead.com/classic/quest=8956",
+      "https://github.com/cmangos/classic-db/releases/tag/latest",
+      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
+      "https://nether.wowhead.com/forever/tooltip/quest/8956"
+    ],
+    "evidence": {
+      "identity": "forever-record",
+      "availability": "unverified",
+      "objective": "forever-record"
+    },
+    "minimumLevel": 58,
+    "prerequisites": [
+      {
+        "id": "9015",
+        "name": "The Challenge",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=8956",
+          "https://www.wowhead.com/classic/quest=8956"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8969",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Left Piece of Lord Valthalak's Amulet",
+    "stage": "Dungeon Set 2 · Kormok branch",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok and return with the left piece of the amulet and the brazier.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8969/the-left-piece-of-lord-valthalaks-amulet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8969",
+      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8965",
+        "name": "Components of Importance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://www.wowhead.com/forever/quest=8965"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8992",
+    "zone": "Scholomance",
+    "level": 60,
+    "name": "The Right Piece of Lord Valthalak's Amulet",
+    "stage": "Dungeon Set 2 · Kormok branch",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok, recombine the amulet, and return it and the brazier to Bodley.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8992/the-right-piece-of-lord-valthalaks-amulet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8992",
+      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8988",
+        "name": "More Components of Importance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/8988/more-components-of-importance"
+        ]
+      }
+    ],
+    "previousQuests": []
   }
 ]

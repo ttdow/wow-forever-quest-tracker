@@ -24735,6 +24735,2916 @@
           ]
         }
       ]
+    },
+    "Scholomance": {
+      "id": 289,
+      "build": "1.60.1.71139",
+      "source": "https://foreverdb.net/dungeon/289-scholomance",
+      "referenceName": "ForeverDB",
+      "items": [
+        {
+          "id": "14024",
+          "name": "Frightalon",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "One-Hand",
+          "type": "Dagger",
+          "stats": [
+            "39 - 73 Damage",
+            "Speed 1.40",
+            "40.00 DPS",
+            "Equip: +20 Attack Power.",
+            "Chance on hit: Increase the duration of Fear effects applied to the target by 25% for 1 min."
+          ],
+          "rogueUsable": true,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14024",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14024",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13983",
+          "name": "Gravestone War Axe",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Two-Hand",
+          "type": "Axe",
+          "stats": [
+            "144 - 217 Damage",
+            "Speed 3.40",
+            "53.09 DPS",
+            "Chance on hit: Diseases target enemy for 42 Nature damage every 3 sec for 12 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13983",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13983",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13960",
+          "name": "Heart of the Fiend",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Neck",
+          "type": "Necklace",
+          "stats": [
+            "+10 Stamina",
+            "+10 Spirit",
+            "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13960",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13960",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "13955",
+          "name": "Stoneform Shoulders",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Shoulder",
+          "type": "Plate",
+          "stats": [
+            "478 Armor",
+            "+180 Armor",
+            "Equip: Increased Defense +7.",
+            "Equip: After entering combat, reduce the next instance of Physical damage taken within 20 sec by 60."
+          ],
+          "rogueUsable": false,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13955",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13955",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13969",
+          "name": "Loomguard Armbraces",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Wrist",
+          "type": "Mail",
+          "stats": [
+            "157 Armor",
+            "+6 Stamina",
+            "+7 Intellect",
+            "Restores +3 mana per 5 sec.",
+            "Equip: Increases healing done by up to 29 and damage done by up to 10 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13969",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13969",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13957",
+          "name": "Gargoyle Slashers",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "107 Armor",
+            "+10 Strength",
+            "+12 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: +18 Attack Power against Undead."
+          ],
+          "rogueUsable": true,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13957",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13957",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "13956",
+          "name": "Clutch of Andros",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "49 Armor",
+            "+10 Stamina",
+            "+19 Intellect",
+            "Equip: Improves your chance to hit by 1.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13956",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13956",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "16734",
+          "name": "Boots of Valor",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Feet",
+          "type": "Plate",
+          "stats": [
+            "424 Armor",
+            "+9 Strength",
+            "+5 Agility",
+            "+20 Stamina",
+            "Equip: Increased Defense +2.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +15 Strength.",
+            "4-piece set: When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee attack to heal for 88 to 132 and generate 10 Rage",
+            "6-piece set: Restores 15 health per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16734",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16734",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "13967",
+          "name": "Windreaver Greaves",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "247 Armor",
+            "+20 Agility",
+            "+4 Intellect",
+            "Equip: Improves your chance to hit by 1.0%."
+          ],
+          "rogueUsable": false,
+          "source": "Kirtonos the Herald (summoned)",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13967",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13967",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14541",
+          "name": "Barovian Family Sword",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Two-Hand",
+          "type": "Sword",
+          "stats": [
+            "87 - 132 Damage",
+            "Speed 2.10",
+            "52.14 DPS",
+            "Chance on hit: Deals 49 Shadow damage every 1 sec for 5 sec. All damage done is then transferred to the caster."
+          ],
+          "rogueUsable": false,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14541",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14541",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "22394",
+          "name": "Staff of Metanoia",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "66 - 99 Damage",
+            "Speed 2.10",
+            "39.29 DPS",
+            "+15 Stamina",
+            "+15 Intellect",
+            "+22 Spirit",
+            "Equip: Increases healing done by up to 135 and damage done by up to 45 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22394",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22394",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18689",
+          "name": "Phantasmal Cloak",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Back",
+          "type": "Cloak",
+          "stats": [
+            "44 Armor",
+            "+12 Strength",
+            "+11 Stamina",
+            "+70 Armor"
+          ],
+          "rogueUsable": true,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18689",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18689",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "16701",
+          "name": "Dreadmist Mantle",
+          "quality": 3,
+          "requiredLevel": 55,
+          "itemLevel": 60,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "64 Armor",
+            "+14 Stamina",
+            "+15 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 11.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to heal you for 270 to 330.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16701",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16701",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14548",
+          "name": "Royal Cap Spaulders",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Shoulder",
+          "type": "Mail",
+          "stats": [
+            "274 Armor",
+            "+15 Stamina",
+            "+13 Spirit",
+            "Equip: Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14548",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14548",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "14545",
+          "name": "Ghostloom Leggings",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "152 Armor",
+            "+10 Stamina",
+            "+18 Intellect",
+            "Restores +8 mana per 5 sec.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 15."
+          ],
+          "rogueUsable": true,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14545",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14545",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18690",
+          "name": "Wraithplate Leggings",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Legs",
+          "type": "Plate",
+          "stats": [
+            "566 Armor",
+            "+20 Stamina",
+            "+180 Armor",
+            "Equip: Increases your chance to Parry an attack by 1.2%."
+          ],
+          "rogueUsable": false,
+          "source": "Jandice Barov",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18690",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18690",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14531",
+          "name": "Frightskull Shaft",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Two-Hand",
+          "type": "Mace",
+          "stats": [
+            "137 - 206 Damage",
+            "Speed 3.40",
+            "50.44 DPS",
+            "Chance on hit: Deals 15 Shadow damage every 2 sec for 14 sec and lowers their attack power by 92 for 14 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14531",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14531",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14528",
+          "name": "Rattlecage Buckler",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Off Hand",
+          "type": "Shield",
+          "stats": [
+            "2121 Armor",
+            "39 Block",
+            "+7 Stamina",
+            "+12 Intellect",
+            "+7 Shadow Resistance",
+            "Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14528",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14528",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14539",
+          "name": "Bone Ring Helm",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Leather",
+          "stats": [
+            "141 Armor",
+            "+6 Strength",
+            "+5 Agility",
+            "+30 Stamina",
+            "+6 Intellect",
+            "Equip: Increased Defense +4."
+          ],
+          "rogueUsable": true,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14539",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14539",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "18686",
+          "name": "Bone Golem Shoulders",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Shoulder",
+          "type": "Mail",
+          "stats": [
+            "274 Armor",
+            "+19 Agility",
+            "+9 Stamina",
+            "+12 Intellect"
+          ],
+          "rogueUsable": false,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18686",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18686",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14538",
+          "name": "Deadwalker Mantle",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "66 Armor",
+            "+19 Stamina",
+            "+11 Intellect",
+            "Equip: Increases damage done by Shadow spells and effects by up to 17."
+          ],
+          "rogueUsable": true,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14538",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14538",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14537",
+          "name": "Corpselight Greaves",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Feet",
+          "type": "Plate",
+          "stats": [
+            "445 Armor",
+            "+20 Stamina",
+            "+10 Shadow Resistance",
+            "Equip: +14 Attack Power.",
+            "Equip: +18 Attack Power against Undead."
+          ],
+          "rogueUsable": false,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14537",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14537",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16711",
+          "name": "Shadowcraft Boots",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Feet",
+          "type": "Leather",
+          "stats": [
+            "115 Armor",
+            "+21 Agility",
+            "+9 Stamina",
+            "Equip: Improves your chance to hit by 0.3%.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee attack to restore 20 Energy.",
+            "6-piece set: Restores 15 health per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Rattlegore",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16711",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16711",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18759",
+          "name": "Malicious Axe",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Two-Hand",
+          "type": "Axe",
+          "stats": [
+            "131 - 197 Damage",
+            "Speed 3.10",
+            "52.90 DPS",
+            "+30 Stamina",
+            "Equip: +28 Attack Power."
+          ],
+          "rogueUsable": false,
+          "source": "Death Knight Darkreaver (summoned)",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18759",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18759",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18761",
+          "name": "Oblivion's Touch",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Ranged",
+          "type": "Wand",
+          "stats": [
+            "78 - 147 Shadow Damage",
+            "Speed 1.80",
+            "62.50 DPS",
+            "+7 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 9."
+          ],
+          "rogueUsable": false,
+          "source": "Death Knight Darkreaver (summoned)",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18761",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18761",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18758",
+          "name": "Specter's Blade",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "One-Hand",
+          "type": "Dagger",
+          "stats": [
+            "51 - 96 Damage",
+            "Speed 1.80",
+            "40.83 DPS",
+            "Equip: +24 Attack Power.",
+            "Equip: +21 Attack Power against Undead."
+          ],
+          "rogueUsable": true,
+          "source": "Death Knight Darkreaver (summoned)",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18758",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18758",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18760",
+          "name": "Necromantic Band",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique",
+            "Restores +17 health per 5 sec.",
+            "+15 Shadow Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Death Knight Darkreaver (summoned)",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18760",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18760",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "14576",
+          "name": "Ebon Hilt of Marduk",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Main Hand",
+          "type": "Sword",
+          "stats": [
+            "73 - 137 Damage",
+            "Speed 2.70",
+            "38.89 DPS",
+            "Equip: Decreases all threat generated by 1%.",
+            "Chance on hit: Corrupts the target, causing 2395 damage over 9 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Marduk Blackpool",
+          "sourceOrder": 5,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14576",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14576",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18692",
+          "name": "Death Knight Sabatons",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Feet",
+          "type": "Plate",
+          "stats": [
+            "424 Armor",
+            "+11 Strength",
+            "+11 Stamina",
+            "+11 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 11."
+          ],
+          "rogueUsable": false,
+          "source": "Marduk Blackpool",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18692",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18692",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "276069",
+          "name": "Gravetoll Gavel",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Two-Hand",
+          "type": "Mace",
+          "stats": [
+            "99 - 149 Damage",
+            "Speed 3.30",
+            "37.58 DPS",
+            "+16 Stamina",
+            "+21 Intellect",
+            "+13 Spirit",
+            "Equip: Increases healing done by up to 127 and damage done by up to 42 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Marduk Blackpool",
+          "sourceOrder": 5,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=276069",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/276069",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "276071",
+          "name": "The Black Helm",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Head",
+          "type": "Plate",
+          "stats": [
+            "501 Armor",
+            "+13 Strength",
+            "+25 Stamina",
+            "Equip: Increased Defense +8."
+          ],
+          "rogueUsable": false,
+          "source": "Marduk Blackpool",
+          "sourceOrder": 5,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=276071",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/276071",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18691",
+          "name": "Dark Advisor's Pendant",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Neck",
+          "type": "Necklace",
+          "stats": [
+            "+9 Stamina",
+            "+8 Intellect",
+            "Equip: Increases damage done by Shadow spells and effects by up to 20."
+          ],
+          "rogueUsable": true,
+          "source": "Vectus",
+          "sourceOrder": 6,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18691",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18691",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "14577",
+          "name": "Skullsmoke Pants",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "76 Armor",
+            "+20 Stamina",
+            "+15 Intellect",
+            "+10 Fire Resistance",
+            "+5 Shadow Resistance",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Vectus",
+          "sourceOrder": 6,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14577",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14577",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "276073",
+          "name": "Band of the Damned",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "+11 Intellect",
+            "+6 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 15."
+          ],
+          "rogueUsable": true,
+          "source": "Vectus",
+          "sourceOrder": 6,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=276073",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/276073",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "276072",
+          "name": "Soulwoven Drape",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Back",
+          "type": "Cloak",
+          "stats": [
+            "43 Armor",
+            "+8 Stamina",
+            "+12 Spirit",
+            "Equip: Increases healing done by up to 20 and damage done by up to 7 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Vectus",
+          "sourceOrder": 6,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=276072",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/276072",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "14487",
+          "name": "Bonechill Hammer",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "One-Hand",
+          "type": "Mace",
+          "stats": [
+            "68 - 127 Damage",
+            "Speed 2.40",
+            "40.63 DPS",
+            "Chance on hit: Blasts a target for 105 Frost damage."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14487",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14487",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "13952",
+          "name": "Iceblade Hacker",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Main Hand",
+          "type": "Axe",
+          "stats": [
+            "16 - 65 Damage",
+            "Speed 2.00",
+            "20.33 DPS",
+            "Equip: Melee attacks with this weapon deal 41 Frost damage.",
+            "Chance on hit: Deal an additional 74 to 137 Frost damage and slow movement speed by 50% for 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13952",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13952",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18696",
+          "name": "Intricately Runed Shield",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Off Hand",
+          "type": "Shield",
+          "stats": [
+            "2121 Armor",
+            "39 Block",
+            "+8 Stamina",
+            "+23 Block Value",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 6."
+          ],
+          "rogueUsable": false,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18696",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18696",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18695",
+          "name": "Spellbound Tome",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Held In Off-hand",
+          "type": "Miscellaneous",
+          "stats": [
+            "+6 Stamina",
+            "+16 Intellect",
+            "Equip: Your spells pierce 2 Magical Resistance."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18695",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18695",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16689",
+          "name": "Magister's Mantle",
+          "quality": 3,
+          "requiredLevel": 55,
+          "itemLevel": 60,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "64 Armor",
+            "+6 Stamina",
+            "+22 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 8.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to energize you for 200 mana.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16689",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16689",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "13314",
+          "name": "Alanna's Embrace",
+          "quality": 4,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "96 Armor",
+            "+20 Stamina",
+            "+20 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 23.",
+            "Equip: Your spells pierce 5 Magical Resistance."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13314",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13314",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14503",
+          "name": "Death's Clutch",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Shoulder",
+          "type": "Leather",
+          "stats": [
+            "131 Armor",
+            "+10 Strength",
+            "+10 Agility",
+            "+10 Stamina",
+            "+10 Intellect",
+            "Equip: Improves your chance to hit by 0.6%."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14503",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14503",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14525",
+          "name": "Boneclenched Gauntlets",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Hands",
+          "type": "Plate",
+          "stats": [
+            "404 Armor",
+            "+16 Strength",
+            "+15 Stamina",
+            "Equip: Increased Defense +7."
+          ],
+          "rogueUsable": false,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14525",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14525",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18693",
+          "name": "Shivery Handwraps",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Hands",
+          "type": "Cloth",
+          "stats": [
+            "55 Armor",
+            "+12 Stamina",
+            "+12 Intellect",
+            "+9 Spirit",
+            "Equip: Increases damage done by Frost spells and effects by up to 17."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18693",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18693",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "14340",
+          "name": "Freezing Lich Robes",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "88 Armor",
+            "+19 Stamina",
+            "+15 Frost Resistance",
+            "Equip: Increases damage done by Frost spells and effects by up to 30."
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14340",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14340",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14502",
+          "name": "Frostbite Girdle",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Waist",
+          "type": "Leather",
+          "stats": [
+            "98 Armor",
+            "+3 Strength",
+            "+15 Agility",
+            "+15 Stamina",
+            "+10 Frost Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14502",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14502",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14522",
+          "name": "Maelstrom Leggings",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "320 Armor",
+            "+20 Stamina",
+            "+20 Intellect",
+            "+10 Spirit",
+            "Equip: Increases healing done by up to 22 and damage done by up to 8 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14522",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14522",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18694",
+          "name": "Shadowy Mail Greaves",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "251 Armor",
+            "+20 Stamina",
+            "+10 Shadow Resistance",
+            "Equip: +14 Attack Power.",
+            "Equip: +18 Attack Power against Humanoids."
+          ],
+          "rogueUsable": false,
+          "source": "Ras Frostwhisper",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18694",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18694",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "22332",
+          "name": "Blade of Necromancy",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Main Hand",
+          "type": "Sword",
+          "stats": [
+            "28 - 53 Damage",
+            "Speed 1.50",
+            "27.00 DPS",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 72.",
+            "Equip: Killing a non-trivial enemy has a chance to raise a Skeleton from their corpse for 2 min."
+          ],
+          "rogueUsable": true,
+          "source": "Kormok (summoned)",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22332",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22332",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "22333",
+          "name": "Hammer of Divine Might",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Two-Hand",
+          "type": "Mace",
+          "stats": [
+            "66 - 99 Damage",
+            "Speed 2.10",
+            "39.29 DPS",
+            "+21 Stamina",
+            "+26 Intellect",
+            "Equip: Increases healing done by up to 135 and damage done by up to 45 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Kormok (summoned)",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22333",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22333",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "22303",
+          "name": "Ironweave Pants",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "77 Armor",
+            "+24 Stamina",
+            "+15 Intellect",
+            "+70 Armor",
+            "Equip: Improves your chance to hit by 1.0%.",
+            "2-piece set: +200 Armor.",
+            "3-piece set: Decreases the magical resistances of your spell targets by 5.",
+            "4-piece set: Reduces the hit chance of Silence and Interrupt effects against you by 10%.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23.",
+            "6-piece set: The Ironweave hardens under duress, reducing damage taken while Stunned by 15%.",
+            "Classes: Priest, Mage, Warlock"
+          ],
+          "rogueUsable": false,
+          "source": "Kormok (summoned)",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22303",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22303",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "22326",
+          "name": "Amalgam's Band",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "+5 Stamina",
+            "+6 Intellect",
+            "Restores +3 mana per 5 sec.",
+            "Equip: Improves your chance to get a critical strike by 1.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Kormok (summoned)",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22326",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22326",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "22331",
+          "name": "Band of the Steadfast Hero",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "+7 Strength",
+            "+12 Stamina",
+            "Equip: Increased Defense +7."
+          ],
+          "rogueUsable": true,
+          "source": "Kormok (summoned)",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22331",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22331",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "18680",
+          "name": "Ancient Bone Bow",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Ranged",
+          "type": "Bow",
+          "stats": [
+            "61 - 114 Damage",
+            "Speed 2.80",
+            "31.25 DPS",
+            "+11 Agility"
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18680",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18680",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18683",
+          "name": "Hammer of the Vesper",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "One-Hand",
+          "type": "Mace",
+          "stats": [
+            "70 - 131 Damage",
+            "Speed 2.50",
+            "40.20 DPS",
+            "+8 Strength",
+            "+12 Stamina"
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18683",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18683",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14611",
+          "name": "Bloodmail Hauberk",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Chest",
+          "type": "Mail",
+          "stats": [
+            "360 Armor",
+            "+11 Strength",
+            "+15 Stamina",
+            "+15 Intellect",
+            "Restores +4 mana per 5 sec.",
+            "Equip: Increases your chance to Dodge an attack by 1.0%.",
+            "2-piece set: +10 Attack Power.",
+            "3-piece set: Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to get a critical strike by 1.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14611",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14611",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14615",
+          "name": "Bloodmail Gauntlets",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "225 Armor",
+            "+11 Strength",
+            "+10 Stamina",
+            "+10 Intellect",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "2-piece set: +10 Attack Power.",
+            "3-piece set: Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to get a critical strike by 1.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14615",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14615",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14614",
+          "name": "Bloodmail Belt",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Waist",
+          "type": "Mail",
+          "stats": [
+            "202 Armor",
+            "+12 Strength",
+            "+12 Agility",
+            "+11 Stamina",
+            "+9 Intellect",
+            "2-piece set: +10 Attack Power.",
+            "3-piece set: Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to get a critical strike by 1.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14614",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14614",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14612",
+          "name": "Bloodmail Legguards",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "315 Armor",
+            "+15 Strength",
+            "+12 Agility",
+            "+16 Stamina",
+            "+15 Intellect",
+            "2-piece set: +10 Attack Power.",
+            "3-piece set: Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to get a critical strike by 1.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14612",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14612",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14616",
+          "name": "Bloodmail Boots",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "247 Armor",
+            "+9 Strength",
+            "+8 Agility",
+            "+10 Stamina",
+            "+10 Intellect",
+            "Equip: Improves your chance to hit by 1.0%.",
+            "2-piece set: +10 Attack Power.",
+            "3-piece set: Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to get a critical strike by 1.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14616",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14616",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18681",
+          "name": "Burial Shawl",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "65 Armor",
+            "+4 Stamina",
+            "+16 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 20."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18681",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18681",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14637",
+          "name": "Cadaverous Armor",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Chest",
+          "type": "Leather",
+          "stats": [
+            "172 Armor",
+            "+10 Stamina",
+            "Equip: Increases your chance to Dodge an attack by 0.5%.",
+            "Equip: +60 Attack Power.",
+            "3-piece set: +10 Attack Power.",
+            "3-piece set: Reduces the duration of all movement impairing effects on you by 10%.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to hit by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14637",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14637",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14640",
+          "name": "Cadaverous Gloves",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "107 Armor",
+            "+9 Stamina",
+            "+30 Armor",
+            "Equip: +44 Attack Power.",
+            "3-piece set: +10 Attack Power.",
+            "3-piece set: Reduces the duration of all movement impairing effects on you by 10%.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to hit by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14640",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14640",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14636",
+          "name": "Cadaverous Belt",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Waist",
+          "type": "Leather",
+          "stats": [
+            "97 Armor",
+            "+12 Stamina",
+            "Equip: Increases your chance to Dodge an attack by 0.5%.",
+            "Equip: +40 Attack Power.",
+            "3-piece set: +10 Attack Power.",
+            "3-piece set: Reduces the duration of all movement impairing effects on you by 10%.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to hit by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14636",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14636",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14638",
+          "name": "Cadaverous Leggings",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "150 Armor",
+            "+18 Stamina",
+            "Equip: Increases your chance to Dodge an attack by 0.5%.",
+            "Equip: +52 Attack Power.",
+            "3-piece set: +10 Attack Power.",
+            "3-piece set: Reduces the duration of all movement impairing effects on you by 10%.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to hit by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14638",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14638",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14641",
+          "name": "Cadaverous Walkers",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Feet",
+          "type": "Leather",
+          "stats": [
+            "118 Armor",
+            "+20 Stamina",
+            "+40 Armor",
+            "Equip: +24 Attack Power.",
+            "3-piece set: +10 Attack Power.",
+            "3-piece set: Reduces the duration of all movement impairing effects on you by 10%.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Improves your chance to hit by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14641",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14641",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14624",
+          "name": "Deathbone Chestplate",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Chest",
+          "type": "Plate",
+          "stats": [
+            "637 Armor",
+            "+16 Stamina",
+            "+11 Intellect",
+            "Equip: Increased Defense +17.",
+            "2-piece set: Increased Defense +3.",
+            "3-piece set: Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Reduces the chance for your attacks to be dodged or parried by 2%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14624",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14624",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14622",
+          "name": "Deathbone Gauntlets",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Hands",
+          "type": "Plate",
+          "stats": [
+            "398 Armor",
+            "+14 Stamina",
+            "+11 Intellect",
+            "Equip: Increased Defense +10.",
+            "2-piece set: Increased Defense +3.",
+            "3-piece set: Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Reduces the chance for your attacks to be dodged or parried by 2%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14622",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14622",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14620",
+          "name": "Deathbone Girdle",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Waist",
+          "type": "Plate",
+          "stats": [
+            "358 Armor",
+            "+15 Stamina",
+            "+11 Intellect",
+            "Equip: Increased Defense +9.",
+            "2-piece set: Increased Defense +3.",
+            "3-piece set: Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Reduces the chance for your attacks to be dodged or parried by 2%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14620",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14620",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14623",
+          "name": "Deathbone Legguards",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Plate",
+          "stats": [
+            "557 Armor",
+            "+20 Stamina",
+            "+14 Intellect",
+            "Equip: Increased Defense +13.",
+            "2-piece set: Increased Defense +3.",
+            "3-piece set: Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Reduces the chance for your attacks to be dodged or parried by 2%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14623",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14623",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14621",
+          "name": "Deathbone Sabatons",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Feet",
+          "type": "Plate",
+          "stats": [
+            "438 Armor",
+            "+11 Stamina",
+            "+14 Intellect",
+            "Equip: Increased Defense +10.",
+            "2-piece set: Increased Defense +3.",
+            "3-piece set: Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Reduces the chance for your attacks to be dodged or parried by 2%."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14621",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14621",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "18684",
+          "name": "Dimly Opalescent Ring",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "<Random enchantment>",
+            "+7 Intellect"
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18684",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18684",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "18682",
+          "name": "Ghoul Skin Leggings",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "150 Armor",
+            "+20 Stamina",
+            "+8 Intellect",
+            "+9 Spirit",
+            "Equip: Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18682",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18682",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14633",
+          "name": "Necropile Mantle",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "65 Armor",
+            "+17 Stamina",
+            "+11 Intellect",
+            "+9 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 9.",
+            "2-piece set: Improves your chance to hit by 0.5%.",
+            "3-piece set: Harmful spell casts have a chance to steal 28 life from the target enemy. (10ms cooldown)",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14633",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14633",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14626",
+          "name": "Necropile Robe",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "87 Armor",
+            "+22 Stamina",
+            "+12 Intellect",
+            "+12 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 15.",
+            "2-piece set: Improves your chance to hit by 0.5%.",
+            "3-piece set: Harmful spell casts have a chance to steal 28 life from the target enemy. (10ms cooldown)",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14626",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14626",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "14629",
+          "name": "Necropile Cuffs",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Wrist",
+          "type": "Cloth",
+          "stats": [
+            "38 Armor",
+            "+12 Stamina",
+            "+11 Intellect",
+            "+4 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 6.",
+            "2-piece set: Improves your chance to hit by 0.5%.",
+            "3-piece set: Harmful spell casts have a chance to steal 28 life from the target enemy. (10ms cooldown)",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14629",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14629",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14632",
+          "name": "Necropile Leggings",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "76 Armor",
+            "+21 Stamina",
+            "+18 Intellect",
+            "+12 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 8.",
+            "2-piece set: Improves your chance to hit by 0.5%.",
+            "3-piece set: Harmful spell casts have a chance to steal 28 life from the target enemy. (10ms cooldown)",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14632",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14632",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "14631",
+          "name": "Necropile Boots",
+          "quality": 3,
+          "requiredLevel": 56,
+          "itemLevel": 61,
+          "slot": "Feet",
+          "type": "Cloth",
+          "stats": [
+            "60 Armor",
+            "+15 Stamina",
+            "+10 Intellect",
+            "+9 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 13.",
+            "2-piece set: Improves your chance to hit by 0.5%.",
+            "3-piece set: Harmful spell casts have a chance to steal 28 life from the target enemy. (10ms cooldown)",
+            "4-piece set: +5 All Resistances.",
+            "5-piece set: Increases damage and healing done by magical spells and effects by up to 23."
+          ],
+          "rogueUsable": true,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14631",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14631",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "23201",
+          "name": "Libram of Divinity",
+          "quality": 3,
+          "requiredLevel": 60,
+          "itemLevel": 65,
+          "slot": "Relic",
+          "type": "Libram",
+          "stats": [
+            "Equip: Causes Judgement to heal all nearby party members for 23 to 28."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=23201",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/23201",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "23200",
+          "name": "Totem of Sustaining",
+          "quality": 3,
+          "requiredLevel": 60,
+          "itemLevel": 65,
+          "slot": "Relic",
+          "type": "Totem",
+          "stats": [
+            "Equip: Increases the maximum number of charges on your Water Shield by 1."
+          ],
+          "rogueUsable": false,
+          "source": "Headmaster’s Study (shared boss loot)",
+          "sourceOrder": 9,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=23200",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/23200",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "16710",
+          "name": "Shadowcraft Bracers",
+          "quality": 3,
+          "requiredLevel": 52,
+          "itemLevel": 57,
+          "slot": "Wrist",
+          "type": "Leather",
+          "stats": [
+            "71 Armor",
+            "+15 Agility",
+            "+7 Stamina",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee attack to restore 20 Energy.",
+            "6-piece set: Restores 15 health per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Instructor Malicia",
+          "sourceOrder": 10,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16710",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16710",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16684",
+          "name": "Magister's Gloves",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Hands",
+          "type": "Cloth",
+          "stats": [
+            "52 Armor",
+            "+8 Stamina",
+            "+14 Intellect",
+            "+14 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 7.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to energize you for 200 mana.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Doctor Theolen Krastinov",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16684",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16684",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "14617",
+          "name": "Sawbones Shirt",
+          "quality": 1,
+          "requiredLevel": 0,
+          "itemLevel": 1,
+          "slot": "Shirt",
+          "type": "Shirt",
+          "stats": [],
+          "rogueUsable": true,
+          "source": "Doctor Theolen Krastinov",
+          "sourceOrder": 11,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=14617",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/14617",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "16705",
+          "name": "Dreadmist Wraps",
+          "quality": 3,
+          "requiredLevel": 54,
+          "itemLevel": 59,
+          "slot": "Hands",
+          "type": "Cloth",
+          "stats": [
+            "52 Armor",
+            "+13 Stamina",
+            "+9 Intellect",
+            "+14 Spirit",
+            "Equip: Improves your chance to hit by 1.0%.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to heal you for 270 to 330.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Lorekeeper Polkelt",
+          "sourceOrder": 12,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16705",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16705",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16716",
+          "name": "Wildheart Belt",
+          "quality": 3,
+          "requiredLevel": 53,
+          "itemLevel": 58,
+          "slot": "Waist",
+          "type": "Leather",
+          "stats": [
+            "93 Armor",
+            "+9 Stamina",
+            "+17 Intellect",
+            "+10 Spirit",
+            "Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec.",
+            "5-piece set: Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "The Ravenian",
+          "sourceOrder": 13,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16716",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16716",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+          ]
+        },
+        {
+          "id": "16722",
+          "name": "Lightforge Bracers",
+          "quality": 3,
+          "requiredLevel": 52,
+          "itemLevel": 57,
+          "slot": "Wrist",
+          "type": "Plate",
+          "stats": [
+            "261 Armor",
+            "+8 Strength",
+            "+5 Agility",
+            "+10 Stamina",
+            "+7 Intellect",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck by a harmful spell, has a 7% chance of Silencing the caster for 3 sec. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Lord Alexei Barov",
+          "sourceOrder": 14,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16722",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16722",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13937",
+          "name": "Headmaster's Charge",
+          "quality": 4,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "100 - 151 Damage",
+            "Speed 2.90",
+            "43.28 DPS",
+            "+30 Stamina",
+            "+20 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 90.",
+            "Use: Gives 20 additional intellect to party members within 30 yards. (10 Min Cooldown)"
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13937",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13937",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "13938",
+          "name": "Bonecreeper Stylus",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Ranged",
+          "type": "Wand",
+          "stats": [
+            "83 - 155 Arcane Damage",
+            "Speed 1.90",
+            "62.63 DPS",
+            "+5 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 11."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13938",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13938",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13953",
+          "name": "Silent Fang",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Main Hand",
+          "type": "Sword",
+          "stats": [
+            "45 - 85 Damage",
+            "Speed 1.60",
+            "40.63 DPS",
+            "Chance on hit: Silences an enemy, preventing it from casting spells for 6 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13953",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13953",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "13964",
+          "name": "Witchblade",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Main Hand",
+          "type": "Dagger",
+          "stats": [
+            "30 - 57 Damage",
+            "Speed 1.60",
+            "27.19 DPS",
+            "+8 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 72.",
+            "Equip: Your spells pierce 4 Magical Resistance."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13964",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13964",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16677",
+          "name": "Beaststalker's Cap",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Mail",
+          "stats": [
+            "297 Armor",
+            "+20 Agility",
+            "+20 Stamina",
+            "+13 Intellect",
+            "+6 Spirit",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16677",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16677",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16667",
+          "name": "Coif of Elements",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Mail",
+          "stats": [
+            "297 Armor",
+            "+7 Strength",
+            "+13 Stamina",
+            "+23 Intellect",
+            "+12 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16667",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16667",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16693",
+          "name": "Devout Crown",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Cloth",
+          "stats": [
+            "71 Armor",
+            "+13 Stamina",
+            "+24 Intellect",
+            "+15 Spirit",
+            "Equip: Increases healing done by up to 20 and damage done by up to 7 for all magical spells and effects.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to energize you for 200 mana.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16693",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16693",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16698",
+          "name": "Dreadmist Mask",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Cloth",
+          "stats": [
+            "71 Armor",
+            "+15 Stamina",
+            "+23 Intellect",
+            "+12 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 14.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to heal you for 270 to 330.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16698",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16698",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "16731",
+          "name": "Helm of Valor",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Plate",
+          "stats": [
+            "526 Armor",
+            "+15 Strength",
+            "+9 Agility",
+            "+27 Stamina",
+            "Restores +8 health per 5 sec.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +15 Strength.",
+            "4-piece set: When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee attack to heal for 88 to 132 and generate 10 Rage",
+            "6-piece set: Restores 15 health per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16731",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16731",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "16727",
+          "name": "Lightforge Helm",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Plate",
+          "stats": [
+            "526 Armor",
+            "+14 Strength",
+            "+7 Agility",
+            "+20 Stamina",
+            "+13 Intellect",
+            "Restores +4 mana per 5 sec.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck by a harmful spell, has a 7% chance of Silencing the caster for 3 sec. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16727",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16727",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "16686",
+          "name": "Magister's Crown",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Cloth",
+          "stats": [
+            "71 Armor",
+            "+10 Stamina",
+            "+30 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 11.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "4-piece set: When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec.",
+            "5-piece set: Your spellcasts have a 5% chance to energize you for 200 mana.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16686",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16686",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "16707",
+          "name": "Shadowcraft Cap",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Leather",
+          "stats": [
+            "141 Armor",
+            "+6 Strength",
+            "+20 Agility",
+            "+20 Stamina",
+            "+13 Spirit",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec.",
+            "5-piece set: Chance on melee attack to restore 20 Energy.",
+            "6-piece set: Restores 15 health per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16707",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16707",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+          ]
+        },
+        {
+          "id": "16720",
+          "name": "Wildheart Cowl",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Head",
+          "type": "Leather",
+          "stats": [
+            "141 Armor",
+            "+6 Strength",
+            "+10 Stamina",
+            "+20 Intellect",
+            "+20 Spirit",
+            "Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects.",
+            "2-piece set: +8 All Resistances.",
+            "3-piece set: Increases damage and healing done by magical spells and effects by up to 18.",
+            "3-piece set: +30 Attack Power.",
+            "4-piece set: When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec.",
+            "5-piece set: Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage.",
+            "6-piece set: Restores 8 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=16720",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/16720",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "13944",
+          "name": "Tombstone Breastplate",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Chest",
+          "type": "Leather",
+          "stats": [
+            "174 Armor",
+            "+12 Strength",
+            "+12 Stamina",
+            "Equip: Improves your chance to get a critical strike by 2.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13944",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13944",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "13951",
+          "name": "Vigorsteel Vambraces",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Wrist",
+          "type": "Plate",
+          "stats": [
+            "283 Armor",
+            "+7 Agility",
+            "+17 Stamina",
+            "Equip: Improves your chance to hit by 0.3%."
+          ],
+          "rogueUsable": false,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13951",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13951",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance",
+            "https://patchvaultapp.com/forever/dungeons/scholomance/"
+          ]
+        },
+        {
+          "id": "13398",
+          "name": "Boots of the Shrieker",
+          "quality": 3,
+          "requiredLevel": 57,
+          "itemLevel": 62,
+          "slot": "Feet",
+          "type": "Leather",
+          "stats": [
+            "120 Armor",
+            "+10 Stamina",
+            "+10 Intellect",
+            "+10 Shadow Resistance",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 12.",
+            "Equip: Your spells pierce 2 Magical Resistance."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=13398",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/13398",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        },
+        {
+          "id": "22433",
+          "name": "Don Mauricio's Band of Domination",
+          "quality": 3,
+          "requiredLevel": 58,
+          "itemLevel": 63,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "Unique-Equipped",
+            "+10 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 11."
+          ],
+          "rogueUsable": true,
+          "source": "Darkmaster Gandling",
+          "sourceOrder": 15,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=22433",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/22433",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua",
+            "https://foreverdb.net/dungeon/289-scholomance"
+          ]
+        }
+      ]
     }
   }
 }
