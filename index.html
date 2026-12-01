@@ -15,7 +15,7 @@
   <script src="./map.js?v=82" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./app.js?v=95" defer></script>
+  <script src="./app.js?v=96" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -26,9 +26,9 @@
         <div class="character-control">
           <label class="sr-only" for="character-select">Active character</label>
           <select id="character-select">
-            <option value="1">Character 1</option>
-            <option value="2">Character 2</option>
-            <option value="3">Character 3</option>
+            <option value="1">Rogue</option>
+            <option value="2">Warrior</option>
+            <option value="3">Shaman</option>
           </select>
           <p id="character-error" class="character-error" role="alert" hidden>Could not save your character selection.</p>
         </div>
@@ -40,7 +40,7 @@
         <button type="button" data-zone-group="zones" aria-expanded="false" aria-controls="zones-list" disabled>Zones</button>
         <button type="button" data-zone-group="dungeons" aria-expanded="false" aria-controls="dungeons-list" disabled>Dungeons</button>
         <button type="button" data-zone-group="classes" aria-expanded="false" aria-controls="classes-list" disabled>Class</button>
-        <button type="button" id="darkmantle-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
+        <button type="button" id="tier-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
         <button type="button" data-zone-group="professions" aria-expanded="false" aria-controls="professions-list">Professions</button>
         <a class="tool-link" href="./rogue-model/">Rogue simulator</a>
         <span id="selected-zone">Teldrassil (1–10)</span>

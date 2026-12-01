@@ -5,9 +5,12 @@ const state = { quests: [], forwardLinks: new Map(), completed: new Set(), expan
 const rows = $('#quests');
 const characterSelect = $('#character-select');
 characterSelect.value = CharacterSelection.active;
-const classLists = ['Rogue'];
-const darkmantleTab = $('#darkmantle-tab');
-const darkmantleList = darkmantleTab.dataset.zone;
+const classLists = ['Rogue', 'Warrior', 'Shaman'];
+const tierList = name => `${name} Tier 0.5`;
+const tierLists = classLists.map(tierList);
+const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
+const tierTab = $('#tier-tab');
+let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
 let zoneSort = sortControl.value;
@@ -76,6 +79,19 @@ function questListGroup(zone) {
   return isDungeon(zone) ? 'dungeons' : 'zones';
 }
 
+function profileList(zone) {
+  if (classLists.includes(zone)) return activeClass();
+  if (tierLists.includes(zone)) return tierList(activeClass());
+  return zone;
+}
+
+function loadProfileQuests() {
+  const name = activeClass();
+  state.quests = questCatalog.filter(quest => profileList(quest.zone) === quest.zone &&
+    (!quest.classes || quest.classes.includes(name)));
+  state.forwardLinks = buildForwardLinks(state.quests);
+}
+
 function completionCounts(quests) {
   const tracked = new Set();
   const completed = new Set();
@@ -92,8 +108,11 @@ function renderZoneNavigation() {
   const selection = state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);
-  darkmantleTab.disabled = !state.loaded;
-  darkmantleTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === darkmantleList));
+  const activeTier = tierList(activeClass());
+  tierTab.textContent = activeTier;
+  tierTab.dataset.zone = activeTier;
+  tierTab.disabled = !state.loaded;
+  tierTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === activeTier));
   const professionToggle = $('[data-zone-group="professions"]');
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
@@ -104,8 +123,9 @@ function renderZoneNavigation() {
     toggle.disabled = !state.loaded;
     toggle.setAttribute('aria-expanded', String(navigation.open === group));
     list.hidden = navigation.open !== group;
-    if (!list.childElementCount) {
-      const entries = group === 'classes' ? [...classLists] : zones.filter(zone => questListGroup(zone) === group);
+    if (!list.childElementCount || (group === 'classes' && list.firstElementChild.dataset.zone !== activeClass())) {
+      list.replaceChildren();
+      const entries = group === 'classes' ? [activeClass()] : zones.filter(zone => questListGroup(zone) === group);
       const unranked = [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER];
       entries.sort((a, b) => {
         const [minA, maxA] = suggestedLevels[a] ?? unranked;
@@ -138,7 +158,8 @@ function renderZoneNavigation() {
 }
 
 function selectZone(zone, updateHistory = true) {
-  if (!(zones.includes(zone) || classLists.includes(zone) || zone === darkmantleList)) return;
+  zone = profileList(zone);
+  if (!(zones.includes(zone) || classLists.includes(zone) || tierLists.includes(zone))) return;
   navigation.open = null;
   if (!updateHistory || zone !== state.zone || state.section === 'professions') {
     state.section = 'quests';
@@ -151,7 +172,7 @@ function selectZone(zone, updateHistory = true) {
     render();
   } else renderZoneNavigation();
   if (updateHistory) {
-    const toggle = zone === darkmantleList ? darkmantleTab : $(`[data-zone-group="${questListGroup(zone)}"]`);
+    const toggle = tierLists.includes(zone) ? tierTab : $(`[data-zone-group="${questListGroup(zone)}"]`);
     toggle.focus({ preventScroll: true });
   }
 }
@@ -204,7 +225,7 @@ function supportsView(zone, view) {
 
 function viewURL(zone, view) {
   if (classLists.includes(zone)) return `#${new URLSearchParams({ class: zone })}`;
-  if (zone === darkmantleList) return `#${new URLSearchParams({ zone })}`;
+  if (tierLists.includes(zone)) return `#${new URLSearchParams({ zone })}`;
   return view === 'quests' ? location.pathname + location.search : `#${new URLSearchParams({ zone, view })}`;
 }
 
@@ -214,7 +235,7 @@ function restoreHistoryView() {
     state.profession = history.state.profession;
     globalThis.ProfessionGuide.filterItem(state.profession, history.state.itemId);
   }
-  const zone = history.state?.zone;
+  const zone = profileList(history.state?.zone);
   if (isDungeon(zone) || hasMap(zone) || state.quests.some(quest => quest.zone === zone)) state.zone = zone;
   state.view = supportsView(state.zone, history.state?.view) ? history.state.view : 'quests';
 }
@@ -244,12 +265,18 @@ function revealHashRoute() {
   const params = new URLSearchParams(location.hash.slice(1));
   if (selectProfession(params.get('profession'), false, params.get('item'))) return true;
   const className = params.get('class');
+  const zone = params.get('zone');
   const id = params.get('id');
-  if (state.loaded && classLists.includes(className)) {
-    if (!revealQuest(id, className, false)) selectZone(className, false);
+  const classRoute = classLists.includes(className) ? className : tierLists.includes(zone) ? zone : null;
+  if (state.loaded && classRoute) {
+    const list = profileList(classRoute);
+    if (list !== classRoute) {
+      const target = state.quests.find(quest => quest.id === id && quest.zone === list);
+      history.replaceState(history.state, '', target ? questHash(target) : viewURL(list, 'quests'));
+    }
+    if (!revealQuest(id, list, false)) selectZone(list, false);
     return true;
   }
-  const zone = params.get('zone');
   const view = params.get('view');
   if (['drops', 'map'].includes(view) && supportsView(zone, view)) {
     state.section = 'quests';
@@ -259,17 +286,19 @@ function revealHashRoute() {
     render();
     return true;
   }
-  if (state.loaded && !id && (zones.includes(zone) || zone === darkmantleList)) {
-    selectZone(zone, false);
-    return true;
-  }
   if (revealQuest(id, zone, false)) return true;
   if (id && isDungeon(zone)) {
-    const moved = state.quests.find(quest => quest.id === id && quest.zone === darkmantleList);
+    const activeTier = tierList(activeClass());
+    const moved = state.quests.find(quest => quest.id === id && quest.zone === activeTier);
     if (moved) {
       history.replaceState(history.state, '', questHash(moved));
-      return revealQuest(id, darkmantleList, false);
+      return revealQuest(id, activeTier, false);
     }
+  }
+  if (state.loaded && zones.includes(zone)) {
+    if (id) history.replaceState(history.state, '', `#${new URLSearchParams({ zone })}`);
+    selectZone(zone, false);
+    return true;
   }
   return false;
 }
@@ -398,12 +427,12 @@ function render() {
 
   const search = $('#search').value.trim().toLocaleLowerCase();
   const status = $('#status').value;
-  const isDarkmantle = state.zone === darkmantleList;
+  const isTierChain = tierLists.includes(state.zone);
   const showsChainOrder = !chainOrder.hidden;
-  if (isDarkmantle !== showsChainOrder) {
-    if (isDarkmantle) zoneSort = sortControl.value;
-    chainOrder.hidden = !isDarkmantle;
-    sortControl.value = isDarkmantle ? 'chain' : zoneSort;
+  if (isTierChain !== showsChainOrder) {
+    if (isTierChain) zoneSort = sortControl.value;
+    chainOrder.hidden = !isTierChain;
+    sortControl.value = isTierChain ? 'chain' : zoneSort;
   }
   const visible = zoneQuests.filter(quest => {
     const repeatable = quest.repeatable === true;
@@ -487,12 +516,12 @@ function render() {
   if (focusedID) rows.querySelector(`${focusedType}[data-id="${focusedID}"]`)?.focus({ preventScroll: true });
   $('#empty').hidden = visible.length > 0 || !state.loaded;
   $('#empty').textContent = dungeon && !zoneQuests.length
-    ? 'No Alliance or Rogue quests recorded for this dungeon.'
+    ? 'No quests recorded for this character in this dungeon.'
     : 'No quests match your filters.';
   const repeatables = visible.filter(quest => quest.repeatable === true).length;
   const visibleTotal = completionCounts(visible).total;
   const alternatives = visible.length - repeatables - visibleTotal;
-  const countLabel = isDarkmantle ? 'steps' : 'quests';
+  const countLabel = isTierChain ? 'steps' : 'quests';
   $('#result-count').textContent = `${visibleTotal} of ${progress.total} ${countLabel}${repeatables ? ` · ${repeatables} repeatable` : ''}${alternatives ? ` · ${alternatives} alternate versions` : ''}`;
 }
 
@@ -541,7 +570,17 @@ characterSelect.addEventListener('change', () => {
     $('#character-error').hidden = false;
     return;
   }
-  if (state.loaded) readQuestProgress();
+  if (state.loaded) {
+    loadProfileQuests();
+    readQuestProgress();
+    const zone = profileList(state.zone);
+    if (state.section === 'quests' && zone !== state.zone) {
+      history.replaceState(history.state, '', viewURL(zone, 'quests'));
+      selectZone(zone, false);
+      return;
+    }
+    state.zone = zone;
+  }
   if (state.loaded || state.section === 'professions') render();
 });
 
@@ -587,14 +626,15 @@ try {
   if (!Array.isArray(quests) || !quests.every(quest => quest &&
     stringFields.every(key => typeof quest[key] === 'string') &&
     /^\d+$/.test(quest.id) && Number.isInteger(quest.level) && quest.level >= 0 &&
+    (quest.classes === undefined || (Array.isArray(quest.classes) && quest.classes.every(name => classLists.includes(name)))) &&
     ['prerequisites', 'previousQuests'].every(key => quest[key] === undefined ||
       (Array.isArray(quest[key]) && quest[key].every(reference => reference &&
         typeof reference.id === 'string' && /^\d+$/.test(reference.id) &&
         reference.id !== quest.id && typeof reference.name === 'string'))))) {
     throw new Error('Invalid quest data');
   }
-  state.quests = quests;
-  state.forwardLinks = buildForwardLinks(quests);
+  questCatalog = quests;
+  loadProfileQuests();
   state.loaded = true;
   readQuestProgress();
   if (!revealHashRoute()) {

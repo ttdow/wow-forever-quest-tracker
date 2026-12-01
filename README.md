@@ -10,8 +10,8 @@ Open [the GitHub Pages website](https://ttdow.github.io/wow-forever-quest-tracke
 - Expanded quests show known prerequisites, quests they unlock, and earlier/later chain steps. Click a tracked quest to jump to its list and expand it; completed quests are marked with a check. Quests outside the tracker link to their ForeverDB guide.
 - Search quest names, IDs, givers, areas, coordinates, and objectives.
 - Click **Zones**, **Dungeons**, **Class**, or **Professions** to see its lists. Zones and dungeons are ordered by suggested minimum level, then maximum level, with completion counts beside each name. Scarlet Monastery wings have separate ranges. Choosing a list collapses the navigation and keeps the current selection visible. Click the same tab again or press Escape to collapse it.
-- Choose **Class → Rogue** for 56 Alliance and shared quest records, including starter routes, class skills, Ravenholdt, and the solo dungeon heists. Progress is shared with the zone and dungeon lists. Expanded entries label Classic references and unverified availability. [Rogue quest research](research/rogue-class/README.md)
-- Open **Rogue Tier 0.5** for all 29 steps of the Alliance Darkmantle chain in quest order, with objectives, materials, and links between steps. The Kormok variants appear as alternate steps. Completion is shared with matching class and zone entries. [Darkmantle research](research/rogue-tier-05/README.md)
+- Choose **Class** for the selected character’s quests. The lists include Rogue starter routes and Ravenholdt, Warrior stance and weapon chains, and Dwarf Shaman totem and weapon chains. Matching quests share progress across lists for that character. [Rogue quest research](research/rogue-class/README.md) · [Warrior and Shaman quest research](research/character-classes/README.md)
+- Open the selected character’s **Tier 0.5** tab for the Alliance upgrade chain in quest order, including gear hand-ins and the class’s amulet route. [Darkmantle research](research/rogue-tier-05/README.md) · [Warrior and Shaman upgrade research](research/character-classes/README.md)
 - Open **Rogue simulator** to compare dual-wield weapons and Sinister Strike ranks. Set the weapon type, damage, and swing speed for each hand to model Hack and Slash. Adjust sheet stats, target armour, attack position, and fight length to test different fights. [Model assumptions and sources](rogue-model/research.md)
 - Choose **Professions → Fishing** for a searchable table of fish, catch locations, water/catch types, minimum Fishing, and no-fail Fishing. Fish with recorded recipes link to Cooking.
 - Choose **Professions → Cooking** for 132 recipe records covering food, drinks, feasts, and camp crafts. Check off recipes you know, search their effects and sources, and filter by skill, acquisition, or station. Fish ingredients link to their catch locations. The tab also lists Cooking rank unlocks. [Cooking data notes](research/cooking/README.md)
@@ -26,7 +26,7 @@ Uldaman has separate dungeon and Badlands approach views with bosses, quest loca
 
 Sunken Temple uses three client minimap images across four indoor views, plus the Swamp of Sorrows approach. It marks the boss encounters, six defender balconies, statue activation order, Morphaz's Azure Key, and seven outdoor Mossy Footlockers. Turn on **Quest materials** for tablet and Atal'ai Haze pins. [Sunken Temple map research](research/sunken-temple-map/README.md)
 
-Use the character selector at the top of the tracker to switch between three separate quest and recipe checklists. Character 1 includes your existing saves. Characters 2 and 3 start with empty checklists. The tracker remembers the last character you selected when you reopen it.
+Use the character selector at the top of the tracker to switch between **Rogue**, **Warrior**, and **Shaman** quest and recipe checklists. They use the existing first, second, and third save slots in that order. The tracker remembers the last character you selected when you reopen it.
 
 Progress saves automatically in this browser's local storage and survives closing the page or restarting the browser. Saves are local to this browser and device. Clearing site data removes progress. Private browsing saves last only for that private session. Each quest is tracked by its ID, including shared IDs across zones for the same character.
 
@@ -43,11 +43,13 @@ All assets use relative paths and work under a repository URL such as `https://U
 
 ## Quest data
 
-The browser loads all 1,780 quest entries (1,632 unique IDs) directly from `data/quests.json`. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
+The browser loads 1,953 quest entries (1,727 unique IDs) from `data/quests.json` and shows those available to the selected class. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
 
 The checklist excludes seasonal festivals and quests that depend on unopened raids. Attunements that can be completed in the current phase, such as Onyxia’s Lair, are included. [Blizzard’s raid and attunement overview](https://worldofwarcraft.blizzard.com/en-us/news/24303009/)
 
 Profession quests cover Skinning, Leatherworking, and secondary professions. General quests that accept crafted materials stay in the checklist.
+
+The list counts below use the Rogue profile.
 
 - Teldrassil: 73 quests
 - Elwynn Forest (1–10) has 101 checkable quests and two repeatables. The list covers Northshire, Goldshire, Crystal Lake, Eastvale, Westbrook, and the relevant Rogue, Camping, and Human riding quests. [Elwynn Forest research](research/elwynn-forest/README.md)
@@ -99,9 +101,9 @@ Profession quests cover Skinning, Leatherworking, and secondary professions. Gen
 - Lower Blackrock Spire: 14 Alliance/shared quests, including Bijou and Maxwell, the Seal of Ascension, Urok, the Mosh’aru Tablets, and the cross-dungeon legal records. Includes 66 unique equipment drops across 17 source cards. [Lower Blackrock Spire research](research/lower-blackrock-spire/README.md)
 - Upper Blackrock Spire (59–60) has 18 quests and 70 distinct equipment drops across nine cards. The Seal of Ascension, Rookery quests, and Onyxia attunement link across lists. [Upper Blackrock Spire research](research/upper-blackrock-spire/README.md)
 
-The researched lists include Alliance/neutral quests available to Rogues and omit known Horde-only quests and quests restricted to other classes. Vengeful Trail's Alliance classification is supported by community quest data. When the same ID occurs in several lists, changing its completion in any list updates all of those entries.
+The researched lists include Alliance and shared quests for the selected class. Vengeful Trail's Alliance classification is supported by community quest data. When the same ID occurs in several lists, changing its completion in any list updates those entries for the selected character.
 
-Each quest has `id`, `zone`, `level`, `name`, `stage`, `giver`, `coordinates`, `area`, and `objective` fields. `areaConfidence` and `notes` preserve additional source details. Researched entries include `sources` links and field-level provenance in `evidence`. Keep IDs as strings and preserve existing IDs so saved completion status continues to match. Use an empty string for unavailable text fields.
+Each quest has `id`, `zone`, `level`, `name`, `stage`, `giver`, `coordinates`, `area`, and `objective` fields. The optional `classes` array limits an entry to the listed classes. `areaConfidence` and `notes` preserve additional source details. Researched entries include `sources` links and field-level provenance in `evidence`. Keep IDs as strings and preserve existing IDs so saved completion status continues to match. Use an empty string for unavailable text fields.
 
 `prerequisites` contains explicit "Complete first" relationships and sourced player-reported requirements. References with `evidence: "community"` display a "player report" label in both directions. `previousQuests` contains sequence links displayed separately as "Earlier in chain". Each reference has a string `id`, `name`, `evidence`, and `sources`. Audited "Offered after" observations also carry `relation: "Offered after"` and display an "observed order" label in both directions. These are not confirmed mandatory prerequisites. An empty array means no relationship is currently recorded; it does not prove a quest has no prerequisite.
 
