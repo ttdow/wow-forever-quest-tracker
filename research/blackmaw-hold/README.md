@@ -22,4 +22,4 @@ Every selected item has an explicit matching boss source and current stats in it
 
 Quest items/rewards, recipes, generic world equipment, bags, and shared/trash-only drops are excluded. This includes Grove Subjugator's Blade and Satyr's Touch. Truesight Rifle and Furbolg Rib Protector explicitly name **Sabella No-Eyes**, but the inspected sources do not establish her dungeon location; they remain documented exclusions pending corroboration. No association is invented from adjacent item IDs. The current Method guide lists four rares, while the public loot index has recorded just Tunnelweb Matriarch; their coverage is combined with explicit tooltip sources.
 
-This addition supplies Quests and Drops. It does not register a map. All prior zone/dungeon records, the Rogue simulator, and progress-storage code remain unchanged. [Maintained quests](../../data/quests.json) · [Maintained drops](../../data/drops.json)
+Open **Map** to see all six dungeon sections, with route markers, encounter locations, and quest links. [Blackmaw Hold map](../blackmaw-hold-map/README.md) · [Maintained quests](../../data/quests.json) · [Maintained drops](../../data/drops.json)

@@ -77,6 +77,12 @@ const zones = {
     sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
   },
   'Blackrock Depths': { file: 'blackrock-depths', guide: 'https://foreverdb.net/dungeon/230-blackrock-depths', report: 'blackrock-depths', defaultHiddenLayers: ['dungeon-chest'] },
+  'Blackmaw Hold': {
+    file: 'blackmaw-hold', report: 'blackmaw-hold-map',
+    guide: 'https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards',
+    provider: 'Wowhead', attribution: 'Map artwork: Santiago Reyes · Atlas de Azeroth',
+    terms: 'https://www.wowhead.com/terms-of-service',
+  },
   'Sunken Temple': {
     file: 'sunken-temple', guide: 'https://foreverdb.net/dungeon/109-sunken-temple', report: 'sunken-temple-map',
     defaultHiddenLayers: ['quest-material'],
@@ -262,7 +268,7 @@ function pointPosition(point) {
 function referenceText(point) {
   if (point.verification === 'forever-confirmed') return 'Forever confirmed';
   if (point.verification === 'classic-derived') return 'Classic reference';
-  if (point.verification === 'community-reference') return 'Community map reference';
+  if (point.verification === 'community-reference') return point.approximate ? 'Community map reference · approximate location' : 'Community map reference';
   if (point.verification === 'player-reported') return point.approximate ? 'Player report · approximate location' : 'Player report';
   return 'Unverified reference';
 }
@@ -335,6 +341,14 @@ function popup(points) {
       const link = element('a', 'Dungeon drops');
       link.href = `#${new URLSearchParams({ zone: state.zone, view: 'drops' })}`;
       section.append(link);
+    }
+    const destination = state.data.floors.find(floor => floor.id === point.destinationFloor);
+    if (destination && destination.id !== state.floor.id) {
+      const link = element('a', `Open ${destination.name}`);
+      link.href = `#${new URLSearchParams({ zone: state.zone, view: 'map', floor: destination.id })}`;
+      const passage = element('p');
+      passage.append(link);
+      section.append(passage);
     }
     const sources = Array.isArray(point.sources) ? point.sources : [];
     const links = sources.map(id => state.data.sources?.[id]).filter(source => source && typeof source.name === 'string' && typeof source.url === 'string')

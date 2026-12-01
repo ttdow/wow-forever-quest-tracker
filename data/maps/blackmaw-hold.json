@@ -1,0 +1,540 @@
+{
+  "zone": "Blackmaw Hold",
+  "updated": "2026-12-01",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards",
+    "coordinateSystem": "guide-image",
+    "attribution": "Map artwork: Santiago Reyes · Atlas de Azeroth"
+  },
+  "floors": [
+    {
+      "id": "grove",
+      "name": "Blackmaw Grove",
+      "image": "./assets/maps/blackmaw-hold-grove.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309474.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Start at the portal in the southwest. The grotto openings branch off the outdoor area."
+    },
+    {
+      "id": "grotto",
+      "name": "Festering Grotto",
+      "image": "./assets/maps/blackmaw-hold-grotto.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309473.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Withermaw patrols through the cave."
+    },
+    {
+      "id": "fallen-grove",
+      "name": "Depths of the Fallen Grove",
+      "image": "./assets/maps/blackmaw-hold-fallen-grove.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309472.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Follow the side passage to Unbound Spirit, then return to the main corridor."
+    },
+    {
+      "id": "elders",
+      "name": "Depths of the Elders",
+      "image": "./assets/maps/blackmaw-hold-elders.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309471.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Elder Shaman Bloodmane waits in a wide chamber with Blackmaw Devotees."
+    },
+    {
+      "id": "burrow",
+      "name": "Depths of the Burrow",
+      "image": "./assets/maps/blackmaw-hold-burrow.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309470.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "The Flesh-Eating Lasher is on the route to the Behemoth and Clawbert."
+    },
+    {
+      "id": "forbidden-magic",
+      "name": "Depths of Forbidden Magic",
+      "image": "./assets/maps/blackmaw-hold-forbidden-magic.jpg",
+      "width": 1600,
+      "height": 1066,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1309469.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "The sparkling opening behind the Behemoth leads down to Varrox Bleakhoof."
+    }
+  ],
+  "note": "Guide map positions. Switch sections using the map selector or passage links.",
+  "points": [
+    {
+      "id": "instance-arrival",
+      "name": "Instance portal",
+      "category": "entrance",
+      "floor": "grove",
+      "x": 17.75,
+      "y": 74.1088,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "route-245",
+        "approach"
+      ],
+      "note": "After following the Azshara tunnel, the instance opens here in Blackmaw Grove."
+    },
+    {
+      "id": "npc-247206",
+      "name": "Impaan the Imprisoner",
+      "category": "boss",
+      "floor": "grove",
+      "x": 45.0,
+      "y": 75.0469,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-255"
+      ],
+      "approximate": true,
+      "npcId": "247206",
+      "drops": true,
+      "note": "Follow the uphill path to Defiled Peak."
+    },
+    {
+      "id": "defiled-peak-satyrs",
+      "name": "Legashi satyrs at Defiled Peak",
+      "category": "quest-material",
+      "floor": "grove",
+      "x": 45.0,
+      "y": 75.0469,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "memento",
+        "route-255"
+      ],
+      "approximate": true,
+      "questIds": [
+        "92070"
+      ],
+      "note": "The Feathered Charm Necklace can drop from satyrs inside Blackmaw Hold."
+    },
+    {
+      "id": "grotto-west",
+      "name": "Festering Grotto · west opening",
+      "category": "entrance",
+      "floor": "grove",
+      "x": 50.625,
+      "y": 32.2702,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "artist",
+        "tavern"
+      ],
+      "destinationFloor": "grotto"
+    },
+    {
+      "id": "grotto-east",
+      "name": "Festering Grotto · east opening",
+      "category": "entrance",
+      "floor": "grove",
+      "x": 70.375,
+      "y": 31.6135,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "artist",
+        "route-290"
+      ],
+      "destinationFloor": "grotto"
+    },
+    {
+      "id": "npc-247198",
+      "name": "Bonesnout the Unbroken",
+      "category": "boss",
+      "floor": "grove",
+      "x": 58.0,
+      "y": 76.5478,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method",
+        "route-270"
+      ],
+      "approximate": true,
+      "npcId": "247198",
+      "drops": true,
+      "questIds": [
+        "92069",
+        "97327",
+        "96246"
+      ],
+      "note": "Patrols the thicket. Defeat the four Legashi Ritualists to remove his protection. Drops Tusks of the Unbroken."
+    },
+    {
+      "id": "npc-269104",
+      "name": "Moontouched Wanderer",
+      "category": "rare",
+      "floor": "grove",
+      "x": 74.75,
+      "y": 84.8968,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method"
+      ],
+      "approximate": true,
+      "npcId": "269104",
+      "drops": true,
+      "note": "Possible rare spawn in the southeast corner of Bonesnout’s Thicket."
+    },
+    {
+      "id": "hold-bridge",
+      "name": "Bridge to the hold",
+      "category": "entrance",
+      "floor": "grove",
+      "x": 67.5,
+      "y": 54.409,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "tavern",
+        "route-315"
+      ],
+      "destinationFloor": "fallen-grove",
+      "note": "Cross the bridge at the edge of Bonesnout’s Thicket to reach the hold."
+    },
+    {
+      "id": "grotto-to-grove-west",
+      "name": "West opening to Blackmaw Grove",
+      "category": "entrance",
+      "floor": "grotto",
+      "x": 57.75,
+      "y": 78.5178,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "artist"
+      ],
+      "destinationFloor": "grove"
+    },
+    {
+      "id": "grotto-to-grove-east",
+      "name": "East opening to Blackmaw Grove",
+      "category": "entrance",
+      "floor": "grotto",
+      "x": 80.625,
+      "y": 67.0732,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "artist"
+      ],
+      "destinationFloor": "grove"
+    },
+    {
+      "id": "npc-247195",
+      "name": "Withermaw",
+      "category": "boss",
+      "floor": "grotto",
+      "x": 37.625,
+      "y": 44.6529,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "wowhead",
+        "route-290"
+      ],
+      "approximate": true,
+      "npcId": "247195",
+      "drops": true,
+      "questIds": [
+        "92069",
+        "97327",
+        "96246"
+      ],
+      "note": "Patrols Festering Grotto. Drops Claws of the Great Bear."
+    },
+    {
+      "id": "fallen-grove-arrival",
+      "name": "Entrance from Blackmaw Grove",
+      "category": "entrance",
+      "floor": "fallen-grove",
+      "x": 31.625,
+      "y": 86.773,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "route-315"
+      ],
+      "destinationFloor": "grove"
+    },
+    {
+      "id": "npc-247231",
+      "name": "Unbound Spirit",
+      "category": "boss",
+      "floor": "fallen-grove",
+      "x": 36.8125,
+      "y": 52.5328,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method",
+        "route-335"
+      ],
+      "approximate": true,
+      "npcId": "247231",
+      "drops": true,
+      "note": "This pin marks the junction for the side passage. Speak to Elder Bramblesnap in the clearing to start the encounter."
+    },
+    {
+      "id": "path-to-elders",
+      "name": "Continue to Depths of the Elders",
+      "category": "entrance",
+      "floor": "fallen-grove",
+      "x": 36.8125,
+      "y": 52.5328,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-335",
+        "route-350"
+      ],
+      "approximate": true,
+      "destinationFloor": "elders",
+      "note": "Return to the main corridor after the side encounter and continue deeper."
+    },
+    {
+      "id": "elders-arrival",
+      "name": "Route from the Fallen Grove",
+      "category": "entrance",
+      "floor": "elders",
+      "x": 60.0,
+      "y": 28.8931,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-350"
+      ],
+      "approximate": true,
+      "destinationFloor": "fallen-grove"
+    },
+    {
+      "id": "npc-247209",
+      "name": "Elder Shaman Bloodmane",
+      "category": "boss",
+      "floor": "elders",
+      "x": 45.0,
+      "y": 36.773,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method",
+        "route-350",
+        "route-370"
+      ],
+      "approximate": true,
+      "npcId": "247209",
+      "drops": true,
+      "questIds": [
+        "97173"
+      ],
+      "note": "Look for the wide chamber with Blackmaw Devotees between the route markers. Bloodmane drops the Blackmaw Ritual Totem."
+    },
+    {
+      "id": "elders-to-burrow",
+      "name": "Path toward Depths of the Burrow",
+      "category": "entrance",
+      "floor": "elders",
+      "x": 41.125,
+      "y": 43.3396,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-370",
+        "route-375"
+      ],
+      "approximate": true,
+      "destinationFloor": "burrow",
+      "note": "Continue past Bloodmane’s chamber to reach the Flesh-Eating Lasher."
+    },
+    {
+      "id": "npc-249717",
+      "name": "Flesh-Eating Lasher",
+      "category": "quest-giver",
+      "floor": "burrow",
+      "x": 45.25,
+      "y": 71.1069,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-375"
+      ],
+      "approximate": true,
+      "npcId": "249717",
+      "questIds": [
+        "92067"
+      ],
+      "note": "Trade 1 Fel-Tainted Flesh for a Regurgitated Seed Pod."
+    },
+    {
+      "id": "npc-269111",
+      "name": "Gortek the Apprentice",
+      "category": "rare",
+      "floor": "burrow",
+      "x": 50.0,
+      "y": 49.531,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method",
+        "route-390"
+      ],
+      "approximate": true,
+      "npcId": "269111",
+      "drops": true,
+      "note": "Possible rare spawn around the ramp before the Behemoth."
+    },
+    {
+      "id": "npc-247207",
+      "name": "Blackmaw Behemoth and Clawbert",
+      "category": "boss",
+      "floor": "burrow",
+      "x": 57.125,
+      "y": 37.4296,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "method",
+        "route-390"
+      ],
+      "approximate": true,
+      "npcId": "247207",
+      "drops": true,
+      "destinationFloor": "forbidden-magic",
+      "note": "The encounter is in the side chamber after the ramp. Drop through the sparkling opening beyond it to reach Varrox."
+    },
+    {
+      "id": "varrox-pool",
+      "name": "Sparkling pool and return air stream",
+      "category": "entrance",
+      "floor": "forbidden-magic",
+      "x": 44.125,
+      "y": 39.3058,
+      "verification": "community-reference",
+      "sources": [
+        "tavern",
+        "route-405",
+        "wowhead"
+      ],
+      "approximate": true,
+      "destinationFloor": "burrow",
+      "note": "Swim into the sparkling area and jump to ride the air stream back to the Behemoth."
+    },
+    {
+      "id": "npc-247234",
+      "name": "Varrox Bleakhoof",
+      "category": "boss",
+      "floor": "forbidden-magic",
+      "x": 64.75,
+      "y": 58.6304,
+      "verification": "community-reference",
+      "sources": [
+        "wowhead",
+        "tavern",
+        "route-405",
+        "titan-relics"
+      ],
+      "approximate": true,
+      "npcId": "247234",
+      "drops": true,
+      "questIds": [
+        "92065",
+        "96088"
+      ],
+      "note": "Final boss in the ritual chamber. Drops the Head of Varrox Bleakhoof and the Mark of Xavius."
+    }
+  ],
+  "sources": {
+    "wowhead": {
+      "name": "Wowhead Blackmaw Hold guide",
+      "url": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards"
+    },
+    "artist": {
+      "name": "Santiago Reyes · Atlas de Azeroth",
+      "url": "https://sreyesmaps.com/mapas/bastion-faucenegra"
+    },
+    "method": {
+      "name": "Method Blackmaw Hold guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/blackmaw-hold"
+    },
+    "tavern": {
+      "name": "Warcraft Tavern layout and strategy",
+      "url": "https://www.warcrafttavern.com/forever/guides/blackmaw-hold"
+    },
+    "approach": {
+      "name": "Blackmaw Hold tunnel mouth in Azshara",
+      "url": "https://www.ratchetreserve.com/dungeons/blackmaw-hold"
+    },
+    "memento": {
+      "name": "A Lost Memento quest record",
+      "url": "https://foreverdb.net/quest/92070"
+    },
+    "twin-bears": {
+      "name": "The Twin Bears quest record",
+      "url": "https://foreverdb.net/quest/92066"
+    },
+    "titan-relics": {
+      "name": "In Demand - Titan Relics quest record",
+      "url": "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics"
+    },
+    "route-245": {
+      "name": "Zygor walkthrough · 4:05",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=245s"
+    },
+    "route-255": {
+      "name": "Zygor walkthrough · 4:15",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=255s"
+    },
+    "route-270": {
+      "name": "Zygor walkthrough · 4:30",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=270s"
+    },
+    "route-290": {
+      "name": "Zygor walkthrough · 4:50",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=290s"
+    },
+    "route-315": {
+      "name": "Zygor walkthrough · 5:15",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=315s"
+    },
+    "route-335": {
+      "name": "Zygor walkthrough · 5:35",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=335s"
+    },
+    "route-350": {
+      "name": "Zygor walkthrough · 5:50",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=350s"
+    },
+    "route-370": {
+      "name": "Zygor walkthrough · 6:10",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=370s"
+    },
+    "route-375": {
+      "name": "Zygor walkthrough · 6:15",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=375s"
+    },
+    "route-390": {
+      "name": "Zygor walkthrough · 6:30",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=390s"
+    },
+    "route-405": {
+      "name": "Zygor walkthrough · 6:45",
+      "url": "https://www.youtube.com/watch?v=MFeQwSXuz1M&t=405s"
+    }
+  }
+}
