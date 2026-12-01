@@ -1,0 +1,11 @@
+# Elwynn Forest map
+
+Open **Zones → Elwynn Forest → Map**. Markers link to all 107 tracked quests across the Rogue, Warrior, and Shaman profiles. Each profile shows its own quest links and completion. [Open the map](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Elwynn+Forest&view=map) · [Quest research](../elwynn-forest/README.md)
+
+Quest markers cover pickups, local hand-ins, and selected objectives. They include Northshire Abbey, Goldshire, the two mines, Crystal Lake, Stone Cairn Lake, Eastvale Logging Camp, the Applejack Still, and the three objects for Downstream. Closely spaced entries share a pin. Their individual coordinates are listed in the popup. [Forever NPC sightings](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua) · [Forever object sightings](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua)
+
+The rare layer has 19 Classic positions for six NPCs and one Forever player sighting each for Elder Finseer and Matriarch Bristlefur. Croaky and Elmpaw appear under NPCs as quest targets with representative sightings. [Classic rare positions](https://foreverdb.net/data/maps/layer-rares.json) · [Forever NPC sightings](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua)
+
+**Chest spawns** is off by default. It shows 50 possible Battered Chest positions that agree between the Classic snapshot and the community layer. Forty-two entries have a Classic Lockpicking 20 requirement. Live Forever chest availability is unverified. [Classic chest layer](https://theforeverera.com/data/map-layers/k.json) · [CMaNGOS snapshot](https://github.com/cmangos/classic-db/releases/tag/latest)
+
+The background is the 1002 × 668 Blizzard client map for UI map 1429, area 12. Classic world coordinates are projected using the client map bounds. The zone polygon excludes 30 chest records that fall inside the map rectangle but belong to neighboring zones. [Client map](https://foreverdb.net/maps/1429) · [Client bounds](https://foreverdb.net/data/maps/zones.json) · [Source records](sources.json) · [CMaNGOS data license](../desolace-map/LICENSE-GPL-3.0.txt)

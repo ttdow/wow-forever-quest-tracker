@@ -1,0 +1,369 @@
+{
+  "checked": "2026-12-01",
+  "zone": "Elwynn Forest",
+  "uiMapId": 1429,
+  "areaId": 12,
+  "questieRevision": "3d6ad7a607cb17a693858dca58f9e08303402aec",
+  "image": {
+    "url": "https://foreverdb.net/img/maps/game/1429.webp",
+    "sha256": "3e36ecdcf89bbb21ea578cc7484775c98a188116ff7838acf0e682c8c1d7df8c",
+    "size": [
+      1002,
+      668
+    ]
+  },
+  "sources": {
+    "quests": {
+      "name": "Elwynn Forest quest research",
+      "url": "https://github.com/ttdow/wow-forever-quest-tracker/blob/main/research/elwynn-forest/README.md"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    }
+  },
+  "clientRegion": [
+    -10254.2,
+    -1935.4,
+    -7939.6,
+    1535.4
+  ],
+  "clientRect": [
+    21566.0,
+    19910.0,
+    24898.0,
+    22132.0
+  ],
+  "stats": {
+    "entries": 155,
+    "markers": 124,
+    "categories": {
+      "quest-giver": 47,
+      "quest-object": 15,
+      "quest-chest": 3,
+      "npc": 17,
+      "landmark": 2,
+      "rare": 21,
+      "dungeon-chest": 50
+    },
+    "linkedQuests": 107,
+    "rareNPCs": 8,
+    "chestPositions": 50
+  },
+  "linkedQuestIds": [
+    "6",
+    "7",
+    "11",
+    "15",
+    "16",
+    "18",
+    "21",
+    "33",
+    "35",
+    "37",
+    "39",
+    "40",
+    "45",
+    "46",
+    "47",
+    "52",
+    "54",
+    "59",
+    "60",
+    "61",
+    "62",
+    "69",
+    "70",
+    "71",
+    "74",
+    "75",
+    "76",
+    "78",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "94",
+    "106",
+    "107",
+    "109",
+    "111",
+    "112",
+    "114",
+    "118",
+    "119",
+    "123",
+    "147",
+    "176",
+    "178",
+    "239",
+    "249",
+    "344",
+    "345",
+    "346",
+    "347",
+    "783",
+    "1097",
+    "1638",
+    "1666",
+    "1667",
+    "2158",
+    "2205",
+    "2206",
+    "2300",
+    "3100",
+    "3102",
+    "3903",
+    "3904",
+    "3905",
+    "5261",
+    "5545",
+    "79092",
+    "91723",
+    "91724",
+    "91725",
+    "91732",
+    "91733",
+    "91736",
+    "91738",
+    "91740",
+    "91741",
+    "91743",
+    "91745",
+    "91746",
+    "91751",
+    "91752",
+    "91758",
+    "91772",
+    "91775",
+    "91777",
+    "92124",
+    "95998",
+    "96077",
+    "96626",
+    "96627",
+    "97045",
+    "97170",
+    "97919",
+    "97920",
+    "97922",
+    "97924",
+    "99127",
+    "99128",
+    "99129",
+    "99130",
+    "99131",
+    "99143",
+    "99206",
+    "99213"
+  ],
+  "rejectedRectangleOnlyChests": [
+    {
+      "guid": 31127,
+      "objectId": 2849,
+      "x": 98.6087,
+      "y": 66.1618
+    },
+    {
+      "guid": 85835,
+      "objectId": 2849,
+      "x": 98.8858,
+      "y": 67.5654
+    },
+    {
+      "guid": 18565,
+      "objectId": 2850,
+      "x": 48.2077,
+      "y": 98.1336
+    },
+    {
+      "guid": 18577,
+      "objectId": 2850,
+      "x": 66.2469,
+      "y": 96.3968
+    },
+    {
+      "guid": 55483,
+      "objectId": 2850,
+      "x": 45.6584,
+      "y": 98.6391
+    },
+    {
+      "guid": 85662,
+      "objectId": 2850,
+      "x": 30.5042,
+      "y": 97.9003
+    },
+    {
+      "guid": 85663,
+      "objectId": 2850,
+      "x": 73.7136,
+      "y": 96.7338
+    },
+    {
+      "guid": 85666,
+      "objectId": 2850,
+      "x": 39.3302,
+      "y": 97.9046
+    },
+    {
+      "guid": 85839,
+      "objectId": 2850,
+      "x": 68.1923,
+      "y": 96.4961
+    },
+    {
+      "guid": 85674,
+      "objectId": 2852,
+      "x": 32.9327,
+      "y": 99.205
+    },
+    {
+      "guid": 42718,
+      "objectId": 106319,
+      "x": 1.6794,
+      "y": 86.7195
+    },
+    {
+      "guid": 42739,
+      "objectId": 106319,
+      "x": 2.3799,
+      "y": 88.6836
+    },
+    {
+      "guid": 42749,
+      "objectId": 106319,
+      "x": 0.7716,
+      "y": 71.0732
+    },
+    {
+      "guid": 55548,
+      "objectId": 106319,
+      "x": 2.5841,
+      "y": 70.8688
+    },
+    {
+      "guid": 55550,
+      "objectId": 106319,
+      "x": 14.2679,
+      "y": 82.3425
+    },
+    {
+      "guid": 55551,
+      "objectId": 106319,
+      "x": 3.6216,
+      "y": 82.4216
+    },
+    {
+      "guid": 55552,
+      "objectId": 106319,
+      "x": 14.165,
+      "y": 76.5735
+    },
+    {
+      "guid": 85774,
+      "objectId": 106319,
+      "x": 5.9963,
+      "y": 83.509
+    },
+    {
+      "guid": 85887,
+      "objectId": 106319,
+      "x": 2.6613,
+      "y": 85.086
+    },
+    {
+      "guid": 300063,
+      "objectId": 106319,
+      "x": 3.2295,
+      "y": 84.0439
+    },
+    {
+      "guid": 300280,
+      "objectId": 106319,
+      "x": 10.206,
+      "y": 97.8398
+    },
+    {
+      "guid": 300281,
+      "objectId": 106319,
+      "x": 0.276,
+      "y": 75.4126
+    },
+    {
+      "guid": 300371,
+      "objectId": 106319,
+      "x": 13.4352,
+      "y": 70.7418
+    },
+    {
+      "guid": 6868,
+      "objectId": 153453,
+      "x": 78.269,
+      "y": 13.3677
+    },
+    {
+      "guid": 6871,
+      "objectId": 153453,
+      "x": 89.609,
+      "y": 9.962
+    },
+    {
+      "guid": 55774,
+      "objectId": 153453,
+      "x": 98.7282,
+      "y": 6.0779
+    },
+    {
+      "guid": 85794,
+      "objectId": 153453,
+      "x": 95.0248,
+      "y": 5.5655
+    },
+    {
+      "guid": 170024,
+      "objectId": 153453,
+      "x": 82.3343,
+      "y": 1.389
+    },
+    {
+      "guid": 300072,
+      "objectId": 153453,
+      "x": 84.6684,
+      "y": 6.599
+    },
+    {
+      "guid": 300074,
+      "objectId": 153453,
+      "x": 70.3022,
+      "y": 0.7431
+    }
+  ],
+  "classicSnapshot": {
+    "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "releasePublished": "2026-11-13T13:34:58Z",
+    "sha256": "daa16e44b95a9d4a0d17b8f8e3a91cf0b4be1af7d9b3bfc8ac71707a02399f5f"
+  }
+}

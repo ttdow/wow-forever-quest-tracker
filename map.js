@@ -25,6 +25,10 @@ const categories = {
   landmark: { label: 'Areas', symbol: '●', color: '#a6d7ed' },
 };
 const zones = {
+  'Elwynn Forest': {
+    file: 'elwynn-forest', guide: 'https://foreverdb.net/maps/1429', report: 'elwynn-forest-map',
+    defaultHiddenLayers: ['dungeon-chest'],
+  },
   Desolace: { file: 'desolace', guide: 'https://foreverdb.net/maps/1443', report: 'desolace-map' },
   Feralas: { file: 'feralas', guide: 'https://foreverdb.net/maps/1444', report: 'feralas-map' },
   Felwood: { file: 'felwood', guide: 'https://foreverdb.net/maps/1448', report: 'felwood-map' },
@@ -344,13 +348,18 @@ function render() {
   const query = $('#map-search').value.trim().toLocaleLowerCase();
   const evidence = $('#map-evidence').value;
   const selected = preferences().enabled;
-  const matching = state.data.points.filter(point => {
+  const activeQuests = new Map((state.context.quests ?? [])
+    .filter(quest => quest.zone === state.data.zone)
+    .map(quest => [quest.id, quest.name]));
+  const available = state.data.points.filter(point => point.requiresActiveQuest !== true ||
+    (Array.isArray(point.questIds) && point.questIds.some(id => activeQuests.has(id))));
+  const matching = available.filter(point => {
     const extra = point.coverage === 'additional-snapshot-only';
     if ((!selected.has(point.category) && !selected.has(point.secondaryLayer)) ||
       (evidence === 'shared' && extra) || (evidence === 'additional' && !extra) ||
       (evidence === 'forever' && point.verification !== 'forever-confirmed')) return false;
-    const questIDs = Array.isArray(point.questIds) ? point.questIds : [];
-    const names = questIDs.map(id => state.context.quests?.find(quest => quest.id === id)?.name || '');
+    const questIDs = Array.isArray(point.questIds) ? point.questIds.filter(id => activeQuests.has(id)) : [];
+    const names = questIDs.map(id => activeQuests.get(id));
     const variants = Array.isArray(point.variants) ? point.variants.map(variant => variant?.name || '') : [];
     const objectIDs = Array.isArray(point.objectIds) ? point.objectIds : [];
     const aliases = Array.isArray(point.aliases) ? point.aliases.filter(alias => typeof alias === 'string') : [];
@@ -394,10 +403,10 @@ function render() {
   }
   $('#map-floor-matches').replaceChildren(otherFloors);
   $('#map-floor-matches').hidden = !$('#map-floor-matches').childElementCount;
-  const total = state.data.points.filter(point => point.floor === state.floor.id).length;
+  const total = available.filter(point => point.floor === state.floor.id).length;
   $('#map-empty').hidden = points.length > 0 || total === 0;
   $('#map-empty').textContent = evidence === 'forever' ? 'No Forever-confirmed locations recorded.' : 'No locations match your filters on this map.';
-  $('#map-result-count').textContent = `${points.length} of ${total} entries${state.data.floors.length > 1 ? ` · ${state.data.points.length} across all sections` : ''}`;
+  $('#map-result-count').textContent = `${points.length} of ${total} entries${state.data.floors.length > 1 ? ` · ${available.length} across all sections` : ''}`;
 }
 
 function resizeMap(version) {

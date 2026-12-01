@@ -1,0 +1,3384 @@
+{
+  "zone": "Elwynn Forest",
+  "updated": "2026-12-01",
+  "map": {
+    "image": "./assets/maps/elwynn-forest.webp",
+    "width": 1002,
+    "height": 668,
+    "source": "https://foreverdb.net/maps/1429",
+    "coordinateSystem": "zone-percent",
+    "region": [
+      -10254.2,
+      -1935.4,
+      -7939.6,
+      1535.4
+    ],
+    "attribution": "World of Warcraft © Blizzard Entertainment; client map via ForeverDB"
+  },
+  "note": "Quest locations and rare sightings. Turn on Chest spawns for possible Battered Chest sites.",
+  "points": [
+    {
+      "id": "npc-823",
+      "name": "Deputy Willem",
+      "category": "quest-giver",
+      "x": 48.9226,
+      "y": 41.605,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8933.5400390625,
+        "y": -136.5229949951172
+      },
+      "npcId": "823",
+      "questIds": [
+        "6",
+        "18",
+        "783",
+        "3903",
+        "5261"
+      ],
+      "sourceCoordinates": {
+        "x": 48.1711,
+        "y": 42.9422
+      },
+      "displayGroup": "Northshire Abbey",
+      "approximate": true,
+      "note": "Northshire Abbey · 48.17, 42.94."
+    },
+    {
+      "id": "npc-197",
+      "name": "Marshal McBride",
+      "category": "quest-giver",
+      "x": 48.9226,
+      "y": 41.605,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8902.58984375,
+        "y": -162.6060028076172
+      },
+      "npcId": "197",
+      "questIds": [
+        "7",
+        "15",
+        "21",
+        "54",
+        "783",
+        "3100",
+        "3102",
+        "91752",
+        "91758",
+        "96627"
+      ],
+      "sourceCoordinates": {
+        "x": 48.9226,
+        "y": 41.605
+      },
+      "displayGroup": "Northshire Abbey",
+      "approximate": true,
+      "note": "Northshire Abbey · 48.92, 41.60."
+    },
+    {
+      "id": "npc-963",
+      "name": "Deputy Rainer",
+      "category": "quest-giver",
+      "x": 24.233,
+      "y": 74.447,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9662.75,
+        "y": 694.3209838867188
+      },
+      "npcId": "963",
+      "questIds": [
+        "11",
+        "109",
+        "239"
+      ],
+      "sourceCoordinates": {
+        "x": 24.233,
+        "y": 74.447
+      },
+      "displayGroup": "Westbrook Garrison",
+      "approximate": true,
+      "note": "Westbrook Garrison · 24.23, 74.45."
+    },
+    {
+      "id": "npc-255",
+      "name": "Gerard Tiller",
+      "category": "quest-giver",
+      "x": 43.1316,
+      "y": 85.7202,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9918.599609375,
+        "y": 39.36109924316406
+      },
+      "npcId": "255",
+      "questIds": [
+        "16"
+      ],
+      "sourceCoordinates": {
+        "x": 43.1036,
+        "y": 85.5007
+      },
+      "displayGroup": "Maclure Vineyards",
+      "approximate": true,
+      "note": "Maclure Vineyards · 43.10, 85.50."
+    },
+    {
+      "id": "npc-196",
+      "name": "Eagan Peltskinner",
+      "category": "quest-giver",
+      "x": 49.6062,
+      "y": 40.4074,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8869.2197265625,
+        "y": -163.23699951171875
+      },
+      "npcId": "196",
+      "questIds": [
+        "33",
+        "5261"
+      ],
+      "sourceCoordinates": {
+        "x": 48.9408,
+        "y": 40.1633
+      },
+      "displayGroup": "Northshire library",
+      "approximate": true,
+      "note": "Northshire library · 48.94, 40.16."
+    },
+    {
+      "id": "npc-240",
+      "name": "Marshal Dughan",
+      "category": "quest-giver",
+      "x": 41.7064,
+      "y": 65.5427,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9465.51953125,
+        "y": 74.00689697265625
+      },
+      "npcId": "240",
+      "questIds": [
+        "35",
+        "39",
+        "40",
+        "54",
+        "59",
+        "62",
+        "76",
+        "109",
+        "123",
+        "147",
+        "176",
+        "239",
+        "91772",
+        "91775",
+        "91777"
+      ],
+      "sourceCoordinates": {
+        "x": 42.1054,
+        "y": 65.9258
+      },
+      "displayGroup": "Goldshire smithy",
+      "approximate": true,
+      "note": "Goldshire smithy · 42.11, 65.93."
+    },
+    {
+      "id": "npc-261",
+      "name": "Guard Thomas",
+      "category": "quest-giver",
+      "x": 73.9729,
+      "y": 72.1779,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9610.23046875,
+        "y": -1032.050048828125
+      },
+      "npcId": "261",
+      "questIds": [
+        "35",
+        "37",
+        "39",
+        "46",
+        "52",
+        "71",
+        "109"
+      ]
+    },
+    {
+      "id": "obj-55",
+      "name": "A half-eaten body",
+      "category": "quest-object",
+      "x": 72.6571,
+      "y": 60.3374,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9336.169921875,
+        "y": -986.3839721679688
+      },
+      "objectId": "55",
+      "questIds": [
+        "37",
+        "45"
+      ]
+    },
+    {
+      "id": "npc-241",
+      "name": "Remy \"Two Times\"",
+      "category": "quest-giver",
+      "x": 42.1394,
+      "y": 67.2566,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9496.3203125,
+        "y": 72.82640075683594
+      },
+      "npcId": "241",
+      "questIds": [
+        "40",
+        "47",
+        "99129",
+        "99130",
+        "99131"
+      ]
+    },
+    {
+      "id": "obj-56",
+      "name": "Rolf's corpse",
+      "category": "quest-object",
+      "x": 79.8009,
+      "y": 55.4995,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9224.1904296875,
+        "y": -1234.3299560546875
+      },
+      "objectId": "56",
+      "questIds": [
+        "45",
+        "71"
+      ]
+    },
+    {
+      "id": "npc-278",
+      "name": "Sara Timberlain",
+      "category": "quest-giver",
+      "x": 79.4578,
+      "y": 68.7877,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9531.759765625,
+        "y": -1222.4200439453125
+      },
+      "npcId": "278",
+      "questIds": [
+        "59",
+        "83"
+      ]
+    },
+    {
+      "id": "npc-253",
+      "name": "William Pestle",
+      "category": "quest-giver",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9460.2998046875,
+        "y": 31.938899993896484
+      },
+      "npcId": "253",
+      "questIds": [
+        "60",
+        "61",
+        "107",
+        "112",
+        "114"
+      ],
+      "sourceCoordinates": {
+        "x": 43.3174,
+        "y": 65.7003
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true,
+      "note": "Lion’s Pride Inn · 43.32, 65.70."
+    },
+    {
+      "id": "npc-295",
+      "name": "Innkeeper Farley",
+      "category": "quest-giver",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9462.66015625,
+        "y": 16.191499710083008
+      },
+      "npcId": "295",
+      "questIds": [
+        "69",
+        "70",
+        "2158"
+      ],
+      "sourceCoordinates": {
+        "x": 43.7711,
+        "y": 65.8023
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true,
+      "note": "Lion’s Pride Inn · 43.77, 65.80."
+    },
+    {
+      "id": "npc-294",
+      "name": "Marshal Haggard",
+      "category": "quest-giver",
+      "x": 84.6059,
+      "y": 69.374,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9545.330078125,
+        "y": -1401.0999755859375
+      },
+      "npcId": "294",
+      "questIds": [
+        "74",
+        "75",
+        "78",
+        "1666",
+        "1667"
+      ],
+      "sourceCoordinates": {
+        "x": 84.6059,
+        "y": 69.374
+      },
+      "displayGroup": "Marshal Haggard’s lodge",
+      "approximate": true,
+      "note": "Marshal Haggard’s lodge · 84.61, 69.37."
+    },
+    {
+      "id": "npc-246",
+      "name": "\"Auntie\" Bernice Stonefield",
+      "category": "quest-giver",
+      "x": 34.4858,
+      "y": 84.2513,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9889.6796875,
+        "y": 338.4670104980469
+      },
+      "npcId": "246",
+      "questIds": [
+        "84",
+        "85",
+        "86",
+        "87"
+      ],
+      "sourceCoordinates": {
+        "x": 34.4858,
+        "y": 84.2513
+      },
+      "displayGroup": "Stonefield Farm",
+      "approximate": true,
+      "note": "Stonefield Farm · 34.49, 84.25."
+    },
+    {
+      "id": "npc-247",
+      "name": "Billy Maclure",
+      "category": "quest-giver",
+      "x": 43.1316,
+      "y": 85.7202,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9923.6796875,
+        "y": 38.38719940185547
+      },
+      "npcId": "247",
+      "questIds": [
+        "84",
+        "85",
+        "86",
+        "87"
+      ],
+      "sourceCoordinates": {
+        "x": 43.1316,
+        "y": 85.7202
+      },
+      "displayGroup": "Maclure Vineyards",
+      "approximate": true,
+      "note": "Maclure Vineyards · 43.13, 85.72."
+    },
+    {
+      "id": "npc-244",
+      "name": "Ma Stonefield",
+      "category": "quest-giver",
+      "x": 34.4858,
+      "y": 84.2513,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9895,
+        "y": 332.42401123046875
+      },
+      "npcId": "244",
+      "questIds": [
+        "88"
+      ],
+      "sourceCoordinates": {
+        "x": 34.6599,
+        "y": 84.4811
+      },
+      "displayGroup": "Stonefield Farm",
+      "approximate": true,
+      "note": "Stonefield Farm · 34.66, 84.48."
+    },
+    {
+      "id": "npc-313",
+      "name": "Theocritus",
+      "category": "quest-giver",
+      "x": 65.217,
+      "y": 69.7088,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9553.080078125,
+        "y": -728.1519775390625
+      },
+      "npcId": "313",
+      "questIds": [
+        "94",
+        "178",
+        "249"
+      ],
+      "sourceCoordinates": {
+        "x": 65.217,
+        "y": 69.7088
+      },
+      "displayGroup": "Tower of Azora",
+      "approximate": true,
+      "note": "Tower of Azora · 65.22, 69.71."
+    },
+    {
+      "id": "npc-251",
+      "name": "Maybell Maclure",
+      "category": "quest-giver",
+      "x": 43.1542,
+      "y": 89.6224,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10014,
+        "y": 37.60499954223633
+      },
+      "npcId": "251",
+      "questIds": [
+        "106",
+        "114"
+      ]
+    },
+    {
+      "id": "npc-252",
+      "name": "Tommy Joe Stonefield",
+      "category": "quest-giver",
+      "x": 29.8394,
+      "y": 85.9954,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9930.0498046875,
+        "y": 499.7340087890625
+      },
+      "npcId": "252",
+      "questIds": [
+        "106",
+        "111"
+      ]
+    },
+    {
+      "id": "npc-248",
+      "name": "Gramma Stonefield",
+      "category": "quest-giver",
+      "x": 34.4858,
+      "y": 84.2513,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9880.6298828125,
+        "y": 322.6189880371094
+      },
+      "npcId": "248",
+      "questIds": [
+        "107",
+        "111"
+      ],
+      "sourceCoordinates": {
+        "x": 34.9424,
+        "y": 83.8603
+      },
+      "displayGroup": "Stonefield Farm",
+      "approximate": true,
+      "note": "Stonefield Farm · 34.94, 83.86."
+    },
+    {
+      "id": "npc-514",
+      "name": "Smith Argus",
+      "category": "quest-giver",
+      "x": 41.7064,
+      "y": 65.5427,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9456.650390625,
+        "y": 87.85530090332031
+      },
+      "npcId": "514",
+      "questIds": [
+        "118",
+        "119",
+        "1097"
+      ],
+      "sourceCoordinates": {
+        "x": 41.7064,
+        "y": 65.5427
+      },
+      "displayGroup": "Goldshire smithy",
+      "approximate": true,
+      "note": "Goldshire smithy · 41.71, 65.54."
+    },
+    {
+      "id": "obj-68",
+      "name": "Wanted Poster",
+      "category": "quest-object",
+      "x": 24.233,
+      "y": 74.447,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9668.23046875,
+        "y": 683.3909912109375
+      },
+      "objectId": "68",
+      "questIds": [
+        "176"
+      ],
+      "sourceCoordinates": {
+        "x": 24.5479,
+        "y": 74.6838
+      },
+      "displayGroup": "Westbrook Garrison",
+      "approximate": true,
+      "note": "Westbrook Garrison · 24.55, 74.68."
+    },
+    {
+      "id": "obj-156561",
+      "name": "Wanted Poster",
+      "category": "quest-object",
+      "x": 24.5657,
+      "y": 78.2308,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9750.330078125,
+        "y": 682.7730102539062
+      },
+      "objectId": "156561",
+      "questIds": [
+        "176"
+      ]
+    },
+    {
+      "id": "npc-951",
+      "name": "Brother Paxton",
+      "category": "quest-giver",
+      "x": 49.6062,
+      "y": 40.4074,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8874.8701171875,
+        "y": -186.33200073242188
+      },
+      "npcId": "951",
+      "questIds": [
+        "344",
+        "345",
+        "346",
+        "347",
+        "91741",
+        "91743",
+        "91745",
+        "91777",
+        "92124"
+      ],
+      "sourceCoordinates": {
+        "x": 49.6062,
+        "y": 40.4074
+      },
+      "displayGroup": "Northshire library",
+      "approximate": true,
+      "note": "Northshire library · 49.61, 40.41."
+    },
+    {
+      "id": "npc-6774",
+      "name": "Falkhaan Isenstrider",
+      "category": "quest-giver",
+      "x": 45.5625,
+      "y": 47.7387,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9044.5595703125,
+        "y": -45.9817008972168
+      },
+      "npcId": "6774",
+      "questIds": [
+        "2158"
+      ]
+    },
+    {
+      "id": "npc-917",
+      "name": "Keryn Sylvius",
+      "category": "quest-giver",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9465.7900390625,
+        "y": 12.645400047302246
+      },
+      "npcId": "917",
+      "questIds": [
+        "2205",
+        "2300"
+      ],
+      "sourceCoordinates": {
+        "x": 43.8733,
+        "y": 65.9375
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true,
+      "note": "Lion’s Pride Inn · 43.87, 65.94.",
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-915",
+      "name": "Jorik Kerridan",
+      "category": "quest-giver",
+      "x": 50.3142,
+      "y": 39.9149,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8863.4697265625,
+        "y": -210.90499877929688
+      },
+      "npcId": "915",
+      "questIds": [
+        "3102"
+      ],
+      "sourceCoordinates": {
+        "x": 50.3142,
+        "y": 39.9149
+      },
+      "displayGroup": "Northshire stable",
+      "approximate": true,
+      "note": "Northshire stable · 50.31, 39.91.",
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-9296",
+      "name": "Milly Osworth",
+      "category": "quest-giver",
+      "x": 50.3142,
+      "y": 39.9149,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8850.2900390625,
+        "y": -224.02999877929688
+      },
+      "npcId": "9296",
+      "questIds": [
+        "3903",
+        "3904",
+        "3905"
+      ],
+      "sourceCoordinates": {
+        "x": 50.6923,
+        "y": 39.3455
+      },
+      "displayGroup": "Northshire stable",
+      "approximate": true,
+      "note": "Northshire stable · 50.69, 39.35."
+    },
+    {
+      "id": "npc-952",
+      "name": "Brother Neals",
+      "category": "quest-giver",
+      "x": 48.9226,
+      "y": 41.605,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8902.1298828125,
+        "y": -181.64599609375
+      },
+      "npcId": "952",
+      "questIds": [
+        "3905"
+      ],
+      "sourceCoordinates": {
+        "x": 49.4712,
+        "y": 41.5852
+      },
+      "displayGroup": "Northshire Abbey",
+      "approximate": true,
+      "note": "Northshire Abbey · 49.47, 41.59."
+    },
+    {
+      "id": "npc-10616",
+      "name": "Supervisor Raelen",
+      "category": "quest-giver",
+      "x": 81.3824,
+      "y": 66.1103,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9469.7900390625,
+        "y": -1289.219970703125
+      },
+      "npcId": "10616",
+      "questIds": [
+        "5545"
+      ]
+    },
+    {
+      "id": "npc-911",
+      "name": "Llane Beshere",
+      "category": "quest-giver",
+      "x": 48.9226,
+      "y": 41.605,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -8918.3603515625,
+        "y": -208.41099548339844
+      },
+      "npcId": "911",
+      "questIds": [
+        "3100"
+      ],
+      "sourceCoordinates": {
+        "x": 50.2423,
+        "y": 42.2864
+      },
+      "displayGroup": "Northshire Abbey",
+      "approximate": true,
+      "note": "Northshire Abbey · 50.24, 42.29.",
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-913",
+      "name": "Lyria Du Lac",
+      "category": "quest-giver",
+      "x": 41.7064,
+      "y": 65.5427,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9461.849609375,
+        "y": 109.35299682617188
+      },
+      "npcId": "913",
+      "questIds": [
+        "1638"
+      ],
+      "sourceCoordinates": {
+        "x": 41.087,
+        "y": 65.7673
+      },
+      "displayGroup": "Goldshire smithy",
+      "approximate": true,
+      "note": "Goldshire smithy · 41.09, 65.77.",
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-383",
+      "name": "Jason Mathers",
+      "category": "quest-giver",
+      "x": 47.4623,
+      "y": 62.1831,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9378.8896484375,
+        "y": -111.9229965209961
+      },
+      "npcId": "383",
+      "questIds": [
+        "99127",
+        "99128",
+        "99129",
+        "99131"
+      ],
+      "sourceCoordinates": {
+        "x": 47.4623,
+        "y": 62.1831
+      },
+      "displayGroup": "Crystal Lake fishing camp",
+      "approximate": true,
+      "note": "Crystal Lake fishing camp · 47.46, 62.18."
+    },
+    {
+      "id": "npc-384",
+      "name": "Katie Hunter",
+      "category": "quest-giver",
+      "x": 84.0,
+      "y": 66.0,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9455.3701171875,
+        "y": -1385.3299560546875
+      },
+      "npcId": "384",
+      "questIds": [
+        "97045",
+        "97170",
+        "99206",
+        "99213"
+      ],
+      "sourceCoordinates": {
+        "x": 84.1515,
+        "y": 65.4873
+      },
+      "displayGroup": "Eastvale riding trainers",
+      "approximate": true,
+      "note": "Eastvale riding trainers · 84.15, 65.49."
+    },
+    {
+      "id": "npc-955",
+      "name": "Sergeant De Vries",
+      "category": "quest-giver",
+      "x": 24.233,
+      "y": 74.447,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9633.7900390625,
+        "y": 699.489013671875
+      },
+      "npcId": "955",
+      "questIds": [
+        "91738"
+      ],
+      "sourceCoordinates": {
+        "x": 24.0841,
+        "y": 73.1958
+      },
+      "displayGroup": "Westbrook Garrison",
+      "approximate": true,
+      "note": "Westbrook Garrison · 24.08, 73.20."
+    },
+    {
+      "id": "npc-1430",
+      "name": "Tomas",
+      "category": "quest-giver",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9466.990234375,
+        "y": -4.533959865570068
+      },
+      "npcId": "1430",
+      "questIds": [
+        "96626"
+      ],
+      "sourceCoordinates": {
+        "x": 44.3683,
+        "y": 65.9894
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true,
+      "note": "Lion’s Pride Inn · 44.37, 65.99."
+    },
+    {
+      "id": "npc-1632",
+      "name": "Adele Fielder",
+      "category": "quest-giver",
+      "x": 46.2409,
+      "y": 62.241,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9375.6796875,
+        "y": -74.4760971069336
+      },
+      "npcId": "1632",
+      "questIds": [
+        "97922"
+      ],
+      "sourceCoordinates": {
+        "x": 46.3834,
+        "y": 62.0444
+      },
+      "displayGroup": "Goldshire camp",
+      "approximate": true,
+      "note": "Goldshire camp · 46.38, 62.04."
+    },
+    {
+      "id": "npc-1651",
+      "name": "Lee Brown",
+      "category": "quest-giver",
+      "x": 47.4623,
+      "y": 62.1831,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9382.080078125,
+        "y": -117.00499725341797
+      },
+      "npcId": "1651",
+      "questIds": [
+        "97920",
+        "99143"
+      ],
+      "sourceCoordinates": {
+        "x": 47.6088,
+        "y": 62.3209
+      },
+      "displayGroup": "Crystal Lake fishing camp",
+      "approximate": true,
+      "note": "Crystal Lake fishing camp · 47.61, 62.32."
+    },
+    {
+      "id": "npc-2329",
+      "name": "Michelle Belle",
+      "category": "quest-giver",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9456.8095703125,
+        "y": 29.361000061035156
+      },
+      "npcId": "2329",
+      "questIds": [
+        "96077",
+        "97919"
+      ],
+      "sourceCoordinates": {
+        "x": 43.3917,
+        "y": 65.5495
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true,
+      "note": "Lion’s Pride Inn · 43.39, 65.55."
+    },
+    {
+      "id": "npc-4732",
+      "name": "Randal Hunter",
+      "category": "quest-giver",
+      "x": 84.0,
+      "y": 66.0,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9441.01953125,
+        "y": -1391.25
+      },
+      "npcId": "4732",
+      "questIds": [
+        "97170",
+        "99206"
+      ],
+      "sourceCoordinates": {
+        "x": 84.3221,
+        "y": 64.8673
+      },
+      "displayGroup": "Eastvale riding trainers",
+      "approximate": true,
+      "note": "Eastvale riding trainers · 84.32, 64.87."
+    },
+    {
+      "id": "npc-6306",
+      "name": "Helene Peltskinner",
+      "category": "quest-giver",
+      "x": 46.2409,
+      "y": 62.241,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9380.23046875,
+        "y": -69.52950286865234
+      },
+      "npcId": "6306",
+      "questIds": [
+        "91746",
+        "91751",
+        "97924"
+      ],
+      "sourceCoordinates": {
+        "x": 46.2409,
+        "y": 62.241
+      },
+      "displayGroup": "Goldshire camp",
+      "approximate": true,
+      "note": "Goldshire camp · 46.24, 62.24."
+    },
+    {
+      "id": "npc-247226",
+      "name": "Kelsey Fargo",
+      "category": "quest-giver",
+      "x": 47.18,
+      "y": 32.16,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "247226",
+      "questIds": [
+        "91745",
+        "91752"
+      ]
+    },
+    {
+      "id": "npc-247229",
+      "name": "Daniel",
+      "category": "quest-giver",
+      "x": 49.6062,
+      "y": 40.4074,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "247229",
+      "questIds": [
+        "92124"
+      ],
+      "sourceCoordinates": {
+        "x": 49.48,
+        "y": 40.67
+      },
+      "displayGroup": "Northshire library",
+      "approximate": true,
+      "note": "Northshire library · 49.48, 40.67."
+    },
+    {
+      "id": "npc-248242",
+      "name": "Hamish Bergwort",
+      "category": "quest-giver",
+      "x": 65.217,
+      "y": 69.7088,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248242",
+      "questIds": [
+        "91723",
+        "91724"
+      ],
+      "sourceCoordinates": {
+        "x": 65.1,
+        "y": 69.84
+      },
+      "displayGroup": "Tower of Azora",
+      "approximate": true,
+      "note": "Tower of Azora · 65.10, 69.84."
+    },
+    {
+      "id": "npc-248248",
+      "name": "Blixie Fitzwink",
+      "category": "quest-giver",
+      "x": 63.2,
+      "y": 72.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248248",
+      "questIds": [
+        "91725"
+      ]
+    },
+    {
+      "id": "npc-248265",
+      "name": "Ormin Pelford",
+      "category": "quest-giver",
+      "x": 76.54,
+      "y": 71.91,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248265",
+      "questIds": [
+        "91733"
+      ]
+    },
+    {
+      "id": "npc-248266",
+      "name": "Hagar Lowe",
+      "category": "quest-giver",
+      "x": 82.47,
+      "y": 63.83,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248266",
+      "questIds": [
+        "91732"
+      ]
+    },
+    {
+      "id": "npc-248277",
+      "name": "Merell Ross",
+      "category": "quest-giver",
+      "x": 84.75,
+      "y": 79.3,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248277",
+      "questIds": [
+        "91740"
+      ]
+    },
+    {
+      "id": "npc-248415",
+      "name": "Tordrin Sternblade",
+      "category": "quest-giver",
+      "x": 50.3142,
+      "y": 39.9149,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248415",
+      "questIds": [
+        "91758",
+        "91772"
+      ],
+      "sourceCoordinates": {
+        "x": 51.21,
+        "y": 40.8
+      },
+      "displayGroup": "Northshire stable",
+      "approximate": true,
+      "note": "Northshire stable · 51.21, 40.80."
+    },
+    {
+      "id": "npc-263399",
+      "name": "Sam Sarsaparilla",
+      "category": "quest-giver",
+      "x": 44.9,
+      "y": 63.36,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "263399",
+      "questIds": [
+        "95998",
+        "96626",
+        "96627",
+        "97919",
+        "97920",
+        "97922",
+        "97924"
+      ]
+    },
+    {
+      "id": "obj-1560",
+      "name": "Storage Chest",
+      "category": "quest-chest",
+      "x": 43.7711,
+      "y": 65.8023,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9463.1396484375,
+        "y": -2.2251501083374023
+      },
+      "objectId": "1560",
+      "note": "Stalvan’s Undelivered Letter is inside the inn. Lion’s Pride Inn · 44.30, 65.82.",
+      "questIds": [
+        "70"
+      ],
+      "sourceCoordinates": {
+        "x": 44.3018,
+        "y": 65.823
+      },
+      "displayGroup": "Lion’s Pride Inn",
+      "approximate": true
+    },
+    {
+      "id": "obj-1562",
+      "name": "Marshal Haggard's Chest",
+      "category": "quest-chest",
+      "x": 84.6059,
+      "y": 69.374,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9549.080078125,
+        "y": -1439.2099609375
+      },
+      "objectId": "1562",
+      "note": "Look upstairs for the Faded Journal Page. Marshal Haggard’s lodge · 85.70, 69.54.",
+      "questIds": [
+        "75"
+      ],
+      "sourceCoordinates": {
+        "x": 85.7039,
+        "y": 69.536
+      },
+      "displayGroup": "Marshal Haggard’s lodge",
+      "approximate": true
+    },
+    {
+      "id": "obj-85563",
+      "name": "Dead-tooth's Strongbox",
+      "category": "quest-chest",
+      "x": 89.3621,
+      "y": 79.0262,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9765.26953125,
+        "y": -1565.239990234375
+      },
+      "objectId": "85563",
+      "note": "Contains Marshal Haggard’s Badge. Dead-tooth Jack’s camp · 89.33, 78.88.",
+      "questIds": [
+        "1667"
+      ],
+      "sourceCoordinates": {
+        "x": 89.335,
+        "y": 78.8762
+      },
+      "displayGroup": "Dead-tooth Jack’s camp",
+      "approximate": true,
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "obj-386759",
+      "name": "Library Book",
+      "category": "quest-object",
+      "x": 65.217,
+      "y": 69.7088,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "386759",
+      "note": "Find the book inside the Tower of Azora. Tower of Azora · 65.39, 70.07.",
+      "questIds": [
+        "79092"
+      ],
+      "sourceCoordinates": {
+        "x": 65.39,
+        "y": 70.07
+      },
+      "displayGroup": "Tower of Azora",
+      "approximate": true
+    },
+    {
+      "id": "obj-562131",
+      "name": "Applejack Still",
+      "category": "quest-object",
+      "x": 24.52,
+      "y": 58.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "562131",
+      "note": "Use four Shiny Red Apples for the repeatable Applejack Still quest.",
+      "questIds": [
+        "91736"
+      ]
+    },
+    {
+      "id": "obj-562103",
+      "name": "Waterlogged Saw",
+      "category": "quest-object",
+      "x": 74.25,
+      "y": 76.37,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "562103",
+      "questIds": [
+        "91733"
+      ]
+    },
+    {
+      "id": "obj-562105",
+      "name": "Waterlogged Axe",
+      "category": "quest-object",
+      "x": 76.73,
+      "y": 82.46,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "562105",
+      "questIds": [
+        "91733"
+      ]
+    },
+    {
+      "id": "obj-562106",
+      "name": "Waterlogged Toolbox",
+      "category": "quest-object",
+      "x": 77.28,
+      "y": 86.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "562106",
+      "questIds": [
+        "91733"
+      ]
+    },
+    {
+      "id": "npc-103",
+      "name": "Garrick Padfoot",
+      "category": "npc",
+      "x": 57.5171,
+      "y": 48.2537,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9056.48046875,
+        "y": -460.90301513671875
+      },
+      "npcId": "103",
+      "questIds": [
+        "6"
+      ]
+    },
+    {
+      "id": "npc-473",
+      "name": "Morgan the Collector",
+      "category": "npc",
+      "x": 71.0938,
+      "y": 80.6468,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9806.25,
+        "y": -932.1240234375
+      },
+      "npcId": "473",
+      "questIds": [
+        "147"
+      ]
+    },
+    {
+      "id": "npc-327",
+      "name": "Goldtooth",
+      "category": "npc",
+      "x": 41.7137,
+      "y": 78.026,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9745.58984375,
+        "y": 87.60209655761719
+      },
+      "npcId": "327",
+      "questIds": [
+        "87"
+      ]
+    },
+    {
+      "id": "npc-6093",
+      "name": "Dead-Tooth Jack",
+      "category": "npc",
+      "x": 89.3621,
+      "y": 79.0262,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9768.740234375,
+        "y": -1566.1800537109375
+      },
+      "npcId": "6093",
+      "questIds": [
+        "1667"
+      ],
+      "sourceCoordinates": {
+        "x": 89.3621,
+        "y": 79.0262
+      },
+      "displayGroup": "Dead-tooth Jack’s camp",
+      "approximate": true,
+      "note": "Dead-tooth Jack’s camp · 89.36, 79.03.",
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-330",
+      "name": "Princess",
+      "category": "npc",
+      "x": 69.6639,
+      "y": 79.2509,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9773.9404296875,
+        "y": -882.4949951171875
+      },
+      "npcId": "330",
+      "questIds": [
+        "88"
+      ]
+    },
+    {
+      "id": "npc-6846",
+      "name": "Defias Dockmaster",
+      "category": "npc",
+      "x": 48.062,
+      "y": 86.9593,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9952.3603515625,
+        "y": -132.73699951171875
+      },
+      "npcId": "6846",
+      "questIds": [
+        "2206"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-448",
+      "name": "Hogger",
+      "category": "npc",
+      "x": 25.78,
+      "y": 89.8211,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10018.599609375,
+        "y": 640.6290283203125
+      },
+      "npcId": "448",
+      "note": "One Classic sighting in the Riverpaw camps. Hogger can roam in this area.",
+      "questIds": [
+        "176"
+      ]
+    },
+    {
+      "id": "croaky",
+      "name": "Croaky",
+      "category": "npc",
+      "x": 76.41,
+      "y": 84.79,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248278",
+      "note": "Representative Forever sighting. This NPC has been seen at multiple positions.",
+      "questIds": [
+        "91740"
+      ]
+    },
+    {
+      "id": "elmpaw-north",
+      "name": "Elmpaw",
+      "category": "npc",
+      "x": 74.23,
+      "y": 40.77,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248299",
+      "note": "Representative Forever sighting. This NPC has been seen at multiple positions.",
+      "questIds": [
+        "91746"
+      ]
+    },
+    {
+      "id": "elmpaw-south",
+      "name": "Elmpaw",
+      "category": "npc",
+      "x": 84.86,
+      "y": 83.32,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248299",
+      "note": "Representative Forever sighting. This NPC has been seen at multiple positions.",
+      "questIds": [
+        "91746"
+      ]
+    },
+    {
+      "id": "shinyfinder-narf",
+      "name": "Shinyfinder Narf",
+      "category": "npc",
+      "x": 49.07,
+      "y": 29.03,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "248362",
+      "note": "Representative Forever sighting. This NPC has been seen at multiple positions.",
+      "questIds": [
+        "91752"
+      ]
+    },
+    {
+      "id": "fargodeep",
+      "name": "Fargodeep Mine",
+      "category": "landmark",
+      "x": 40.56,
+      "y": 82.26,
+      "verification": "classic-derived",
+      "sources": [
+        "quests"
+      ],
+      "note": "Exploration objective inside the mine.",
+      "questIds": [
+        "47",
+        "60",
+        "62"
+      ]
+    },
+    {
+      "id": "jasperlode",
+      "name": "Jasperlode Mine",
+      "category": "landmark",
+      "x": 60.17,
+      "y": 49.16,
+      "verification": "classic-derived",
+      "sources": [
+        "quests"
+      ],
+      "note": "Exploration objective inside the mine.",
+      "questIds": [
+        "76",
+        "91723",
+        "91732"
+      ]
+    },
+    {
+      "id": "obj-161557",
+      "name": "Milly's Harvest",
+      "category": "quest-object",
+      "x": 53.9253,
+      "y": 48.7799,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9068.66015625,
+        "y": -336.2380065917969
+      },
+      "objectId": "161557",
+      "note": "One reference in the vineyard where the harvest crates can be found.",
+      "questIds": [
+        "3904"
+      ]
+    },
+    {
+      "id": "obj-561159",
+      "name": "Stolen Enchanting Supplies",
+      "category": "quest-object",
+      "x": 67.43,
+      "y": 42.78,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "561159",
+      "note": "One player-recorded location. Other nearby copies may be available.",
+      "questIds": [
+        "91725"
+      ]
+    },
+    {
+      "id": "obj-562114",
+      "name": "Mining Tools",
+      "category": "quest-object",
+      "x": 61.15,
+      "y": 51.39,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "562114",
+      "note": "One player-recorded location. Other nearby copies may be available.",
+      "questIds": [
+        "91732"
+      ]
+    },
+    {
+      "id": "obj-694772",
+      "name": "Fishing Trap",
+      "category": "quest-object",
+      "x": 48.87,
+      "y": 64.86,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "694772",
+      "note": "One player-recorded location. Other nearby copies may be available.",
+      "questIds": [
+        "99127"
+      ]
+    },
+    {
+      "id": "obj-694785",
+      "name": "Junk Pile",
+      "category": "quest-object",
+      "x": 55.72,
+      "y": 67.03,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "694785",
+      "note": "One player-recorded location. Other nearby copies may be available.",
+      "questIds": [
+        "99143"
+      ]
+    },
+    {
+      "id": "obj-694855",
+      "name": "Overgrown Duskweed",
+      "category": "quest-object",
+      "x": 40.09,
+      "y": 86.43,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "694855",
+      "note": "One player-recorded location. Other nearby copies may be available.",
+      "questIds": [
+        "99130"
+      ]
+    },
+    {
+      "id": "npc-267674",
+      "name": "Brown Horse",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "267674",
+      "questIds": [
+        "97045"
+      ],
+      "sourceCoordinates": {
+        "x": 84.22,
+        "y": 64.6
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.22, 64.60."
+    },
+    {
+      "id": "npc-267677",
+      "name": "Chestnut Mare",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "267677",
+      "questIds": [
+        "97045"
+      ],
+      "sourceCoordinates": {
+        "x": 84.77,
+        "y": 64.86
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.77, 64.86."
+    },
+    {
+      "id": "npc-267678",
+      "name": "Pinto",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "267678",
+      "questIds": [
+        "97045"
+      ],
+      "sourceCoordinates": {
+        "x": 84.03,
+        "y": 64.9
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.03, 64.90."
+    },
+    {
+      "id": "npc-276785",
+      "name": "Swift Brown Steed",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "276785",
+      "questIds": [
+        "99213"
+      ],
+      "sourceCoordinates": {
+        "x": 84.84,
+        "y": 64.97
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.84, 64.97."
+    },
+    {
+      "id": "npc-276786",
+      "name": "Swift Palomino",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "276786",
+      "questIds": [
+        "99213"
+      ],
+      "sourceCoordinates": {
+        "x": 84.15,
+        "y": 65.43
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.15, 65.43."
+    },
+    {
+      "id": "npc-276787",
+      "name": "Swift White Steed",
+      "category": "npc",
+      "x": 85.2,
+      "y": 64.4,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "276787",
+      "questIds": [
+        "99213"
+      ],
+      "sourceCoordinates": {
+        "x": 84.84,
+        "y": 64.84
+      },
+      "displayGroup": "Eastvale horse stalls",
+      "approximate": true,
+      "note": "Eastvale horse stalls · 84.84, 64.84."
+    },
+    {
+      "id": "rare-99-26",
+      "name": "Morgaine the Sly",
+      "category": "rare",
+      "x": 30.7998,
+      "y": 64.698,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "99",
+      "world": {
+        "map": 0,
+        "x": -9437.1,
+        "y": 466.4
+      }
+    },
+    {
+      "id": "rare-471-27",
+      "name": "Mother Fang",
+      "category": "rare",
+      "x": 62.101,
+      "y": 48.099,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "471",
+      "world": {
+        "map": 0,
+        "x": -9052.9,
+        "y": -620.0
+      }
+    },
+    {
+      "id": "rare-79-29",
+      "name": "Narg the Taskmaster",
+      "category": "rare",
+      "x": 40.9012,
+      "y": 77.4994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "79",
+      "world": {
+        "map": 0,
+        "x": -9733.4,
+        "y": 115.8
+      }
+    },
+    {
+      "id": "rare-61-53",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 52.6997,
+      "y": 58.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9302.9,
+        "y": -293.7
+      }
+    },
+    {
+      "id": "rare-61-54",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 28.5986,
+      "y": 59.898,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9326.0,
+        "y": 542.8
+      }
+    },
+    {
+      "id": "rare-61-55",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 29.2008,
+      "y": 57.9971,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9282.0,
+        "y": 521.9
+      }
+    },
+    {
+      "id": "rare-61-56",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 30.7998,
+      "y": 57.0984,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9261.2,
+        "y": 466.4
+      }
+    },
+    {
+      "id": "rare-61-57",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 50.5013,
+      "y": 82.8999,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9858.4,
+        "y": -217.4
+      }
+    },
+    {
+      "id": "rare-61-58",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 89.9015,
+      "y": 79.4997,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9779.7,
+        "y": -1584.9
+      }
+    },
+    {
+      "id": "rare-61-59",
+      "name": "Thuros Lightfingers",
+      "category": "rare",
+      "x": 89.2993,
+      "y": 79.2966,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "61",
+      "world": {
+        "map": 0,
+        "x": -9775.0,
+        "y": -1564.0
+      }
+    },
+    {
+      "id": "rare-472-65",
+      "name": "Fedfennel",
+      "category": "rare",
+      "x": 69.0993,
+      "y": 38.9009,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "472",
+      "world": {
+        "map": 0,
+        "x": -8840.0,
+        "y": -862.9
+      }
+    },
+    {
+      "id": "rare-472-66",
+      "name": "Fedfennel",
+      "category": "rare",
+      "x": 67.9008,
+      "y": 39.4971,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "472",
+      "world": {
+        "map": 0,
+        "x": -8853.8,
+        "y": -821.3
+      }
+    },
+    {
+      "id": "rare-472-67",
+      "name": "Fedfennel",
+      "category": "rare",
+      "x": 66.5005,
+      "y": 40.8969,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "472",
+      "world": {
+        "map": 0,
+        "x": -8886.2,
+        "y": -772.7
+      }
+    },
+    {
+      "id": "rare-472-68",
+      "name": "Fedfennel",
+      "category": "rare",
+      "x": 68.0996,
+      "y": 44.8976,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "472",
+      "world": {
+        "map": 0,
+        "x": -8978.8,
+        "y": -828.2
+      }
+    },
+    {
+      "id": "rare-100-73",
+      "name": "Gruff Swiftbite",
+      "category": "rare",
+      "x": 27.6997,
+      "y": 85.9976,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "100",
+      "world": {
+        "map": 0,
+        "x": -9930.1,
+        "y": 574.0
+      }
+    },
+    {
+      "id": "rare-100-74",
+      "name": "Gruff Swiftbite",
+      "category": "rare",
+      "x": 26.2994,
+      "y": 86.6975,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "100",
+      "world": {
+        "map": 0,
+        "x": -9946.3,
+        "y": 622.6
+      }
+    },
+    {
+      "id": "rare-100-75",
+      "name": "Gruff Swiftbite",
+      "category": "rare",
+      "x": 27.8985,
+      "y": 88.1967,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "100",
+      "world": {
+        "map": 0,
+        "x": -9981.0,
+        "y": 567.1
+      }
+    },
+    {
+      "id": "rare-100-76",
+      "name": "Gruff Swiftbite",
+      "category": "rare",
+      "x": 25.4005,
+      "y": 89.7995,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "100",
+      "world": {
+        "map": 0,
+        "x": -10018.1,
+        "y": 653.8
+      }
+    },
+    {
+      "id": "rare-100-77",
+      "name": "Gruff Swiftbite",
+      "category": "rare",
+      "x": 25.8989,
+      "y": 92.5992,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "100",
+      "world": {
+        "map": 0,
+        "x": -10082.9,
+        "y": 636.5
+      }
+    },
+    {
+      "id": "npc-276180",
+      "name": "Elder Finseer",
+      "category": "rare",
+      "x": 79.17,
+      "y": 53.78,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "276180",
+      "note": "Representative Forever sighting. Its exact spawn or patrol route is unverified."
+    },
+    {
+      "id": "npc-276189",
+      "name": "Matriarch Bristlefur",
+      "category": "rare",
+      "x": 57.76,
+      "y": 78.84,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "276189",
+      "note": "Representative Forever sighting. Its exact spawn or patrol route is unverified."
+    },
+    {
+      "id": "chest-300020",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 49.9741,
+      "y": 26.656,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -8556.580078125,
+        "y": -199.1009979248047
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300021",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 49.3137,
+      "y": 29.1281,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -8613.7998046875,
+        "y": -176.18099975585938
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300022",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 52.9861,
+      "y": 47.4976,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -9038.98046875,
+        "y": -303.6419982910156
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300023",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 52.3633,
+      "y": 51.8872,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -9140.580078125,
+        "y": -282.0260009765625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300024",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 57.5897,
+      "y": 48.4468,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -9060.9501953125,
+        "y": -463.42401123046875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300025",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.8923,
+      "y": 43.8858,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -8955.3798828125,
+        "y": -439.2170104980469
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300029",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 49.1282,
+      "y": 28.2308,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -8593.0302734375,
+        "y": -169.7429962158203
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300282",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 50.3467,
+      "y": 27.0034,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2843",
+      "world": {
+        "map": 0,
+        "x": -8564.6201171875,
+        "y": -212.0330047607422
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-5433",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 64.9915,
+      "y": 56.2071,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9240.5703125,
+        "y": -720.3259887695312
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83066",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 54.3049,
+      "y": 66.732,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9484.1796875,
+        "y": -349.4150085449219
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83067",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 41.6111,
+      "y": 52.686,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9159.0703125,
+        "y": 91.1624984741211
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83068",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 36.1444,
+      "y": 65.7021,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9460.33984375,
+        "y": 280.89898681640625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83069",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 27.8489,
+      "y": 88.325,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9983.9697265625,
+        "y": 568.8189697265625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83070",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 41.8949,
+      "y": 77.9482,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9743.7900390625,
+        "y": 81.31210327148438
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83071",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 47.9404,
+      "y": 87.0772,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9955.08984375,
+        "y": -128.51699829101562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83072",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 71.4215,
+      "y": 76.5717,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9711.9296875,
+        "y": -943.4979858398438
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83073",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 62.2643,
+      "y": 48.0217,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9051.1103515625,
+        "y": -625.6699829101562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83074",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.7274,
+      "y": 66.6824,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9483.0302734375,
+        "y": -433.4939880371094
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83075",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 66.1838,
+      "y": 40.7025,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -8881.7001953125,
+        "y": -761.7080078125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83076",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 74.0161,
+      "y": 50.1387,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9100.1103515625,
+        "y": -1033.550048828125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83077",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 77.1975,
+      "y": 85.2955,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9913.849609375,
+        "y": -1143.969970703125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83078",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 64.8129,
+      "y": 57.247,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9264.6396484375,
+        "y": -714.1270141601562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83079",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 79.3771,
+      "y": 57.0077,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9259.099609375,
+        "y": -1219.6199951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83080",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 61.0865,
+      "y": 49.0124,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9074.0400390625,
+        "y": -584.7890014648438
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83081",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 40.7739,
+      "y": 77.635,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9736.5400390625,
+        "y": 120.21900177001953
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83082",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 37.8478,
+      "y": 83.2394,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9866.259765625,
+        "y": 221.77999877929688
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83083",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 41.7238,
+      "y": 81.6119,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9828.58984375,
+        "y": 87.2500991821289
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83084",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 78.2399,
+      "y": 57.359,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9267.23046875,
+        "y": -1180.1500244140625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83085",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 76.4665,
+      "y": 86.427,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9940.0400390625,
+        "y": -1118.5999755859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83086",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 55.6626,
+      "y": 67.0513,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9491.5703125,
+        "y": -396.53900146484375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83087",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 24.4299,
+      "y": 93.5108,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -10104,
+        "y": 687.4869995117188
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83088",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 61.7162,
+      "y": 46.7532,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9021.75,
+        "y": -606.64599609375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-83089",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 23.8211,
+      "y": 58.989,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9304.9599609375,
+        "y": 708.6160278320312
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85745",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 71.1625,
+      "y": 77.7629,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9739.5,
+        "y": -934.5089721679688
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85746",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 47.602,
+      "y": 86.4633,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9940.8798828125,
+        "y": -116.77100372314453
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85747",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 26.0359,
+      "y": 92.1109,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -10071.599609375,
+        "y": 631.7470092773438
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85751",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 61.2799,
+      "y": 49.5144,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9085.66015625,
+        "y": -591.5029907226562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85752",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 30.7368,
+      "y": 64.6531,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9436.0595703125,
+        "y": 468.5870056152344
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85756",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 71.0234,
+      "y": 80.2108,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9796.16015625,
+        "y": -929.6790161132812
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85759",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 79.6229,
+      "y": 55.1477,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9216.0498046875,
+        "y": -1228.1500244140625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85761",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 52.3877,
+      "y": 58.9186,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9303.330078125,
+        "y": -282.8739929199219
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85762",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 76.3593,
+      "y": 85.7552,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9924.490234375,
+        "y": -1114.8800048828125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85763",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 75.5281,
+      "y": 85.2761,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9913.400390625,
+        "y": -1086.030029296875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85770",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 38.2606,
+      "y": 82.0237,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9838.1201171875,
+        "y": 207.4499969482422
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85771",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 40.2979,
+      "y": 77.4808,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9732.9697265625,
+        "y": 136.73899841308594
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85879",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 71.1755,
+      "y": 80.5781,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9804.66015625,
+        "y": -934.9580078125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-85880",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 79.3509,
+      "y": 54.5965,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9203.2900390625,
+        "y": -1218.7099609375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-87390",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 48.7121,
+      "y": 87.8769,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -9973.599609375,
+        "y": -155.2989959716797
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-300065",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 64.9156,
+      "y": 41.2542,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -8894.4697265625,
+        "y": -717.6909790039062
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    },
+    {
+      "id": "chest-300287",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 69.7842,
+      "y": 38.7121,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106318",
+      "world": {
+        "map": 0,
+        "x": -8835.6298828125,
+        "y": -886.6699829101562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified. The Classic reference requires Lockpicking 20."
+    }
+  ],
+  "sources": {
+    "quests": {
+      "name": "Elwynn Forest quest research",
+      "url": "https://github.com/ttdow/wow-forever-quest-tracker/blob/main/research/elwynn-forest/README.md"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    }
+  },
+  "coverage": {
+    "entries": 155,
+    "markers": 124,
+    "categories": {
+      "quest-giver": 47,
+      "quest-object": 15,
+      "quest-chest": 3,
+      "npc": 17,
+      "landmark": 2,
+      "rare": 21,
+      "dungeon-chest": 50
+    },
+    "linkedQuests": 107,
+    "rareNPCs": 8,
+    "chestPositions": 50
+  },
+  "license": "GPL-3.0 for CMaNGOS-derived reference positions; Blizzard artwork retains its copyright."
+}
