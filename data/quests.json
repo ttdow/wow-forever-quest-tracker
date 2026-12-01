@@ -63879,5 +63879,2044 @@
     "prerequisites": [],
     "previousQuests": [],
     "notes": "Inherited quest record. Live offer unverified."
+  },
+  {
+    "id": "9",
+    "zone": "Westfall",
+    "level": 15,
+    "minimumLevel": 8,
+    "name": "The Killing Fields",
+    "stage": "",
+    "giver": "Farmer Saldean",
+    "coordinates": "56, 31.2",
+    "area": "Saldean's Farm",
+    "objective": "Kill 20 Harvest Watchers for Farmer Saldean.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/9/the-killing-fields",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "12",
+    "zone": "Westfall",
+    "level": 12,
+    "minimumLevel": 9,
+    "name": "The People's Militia",
+    "stage": "Defias Trappers and Smugglers",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Kill 15 Defias Trappers and 15 Defias Smugglers, then return to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/12/the-peoples-militia",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "13",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 9,
+    "name": "The People's Militia",
+    "stage": "Defias Pillagers and Looters",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Kill 15 Defias Pillagers and 15 Defias Looters, then return to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/13/the-peoples-militia",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "12",
+        "name": "The People's Militia",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "14",
+    "zone": "Westfall",
+    "level": 17,
+    "minimumLevel": 9,
+    "name": "The People's Militia",
+    "stage": "Defias Highwaymen, Pathstalkers, and Knuckledusters",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Kill 15 Defias Highwaymen, 5 Defias Pathstalkers, and 5 Defias Knuckledusters, then return to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/14/the-peoples-militia",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "13",
+        "name": "The People's Militia",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "22",
+    "zone": "Westfall",
+    "level": 12,
+    "minimumLevel": 9,
+    "name": "Goretusk Liver Pie",
+    "stage": "",
+    "giver": "Salma Saldean",
+    "coordinates": "56.4, 30.5",
+    "area": "Saldean's Farm",
+    "objective": "Bring 8 Goretusk Livers to Salma Saldean.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/22/goretusk-liver-pie",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "36",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 9,
+    "name": "Westfall Stew",
+    "stage": "Deliver the recipe",
+    "giver": "Verna Furlbrow",
+    "coordinates": "59.9, 19.4",
+    "area": "Furlbrow's Pumpkin Farm",
+    "objective": "Bring Verna Furlbrow’s recipe to Salma Saldean.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/36/westfall-stew",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "38",
+    "zone": "Westfall",
+    "level": 13,
+    "minimumLevel": 9,
+    "name": "Westfall Stew",
+    "stage": "Gather ingredients",
+    "giver": "Salma Saldean",
+    "coordinates": "56.4, 30.5",
+    "area": "Saldean's Farm",
+    "objective": "Bring Salma Saldean 3 Stringy Vulture Meat, 3 Goretusk Snouts, 3 Murloc Eyes, and 3 Okra.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/38/westfall-stew",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "36",
+        "name": "Westfall Stew",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "48",
+    "zone": "Westfall",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Sweet Amber",
+    "stage": "Holy spring water",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Bring Holy Spring Water to Grimbooze Thunderbrew.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/48/sweet-amber",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "49",
+    "zone": "Westfall",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Sweet Amber",
+    "stage": "Barley, rye, and corn",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Grimbooze Thunderbrew wants a Sack of Barley, a Sack of Rye and a Sack of Corn.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/49/sweet-amber",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "48",
+        "name": "Sweet Amber",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "50",
+    "zone": "Westfall",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Sweet Amber",
+    "stage": "Truesilver",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Grimbooze Thunderbrew wants Truesilver.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/50/sweet-amber",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "49",
+        "name": "Sweet Amber",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "51",
+    "zone": "Westfall",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Sweet Amber",
+    "stage": "Sycamore branch",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Bring a Sycamore Branch to Grimbooze Thunderbrew.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/51/sweet-amber",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "50",
+        "name": "Sweet Amber",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "53",
+    "zone": "Westfall",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Sweet Amber",
+    "stage": "Charred oak",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Bring Grimbooze Thunderbrew a bundle of Charred Oak.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/53/sweet-amber",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "51",
+        "name": "Sweet Amber",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "64",
+    "zone": "Westfall",
+    "level": 12,
+    "minimumLevel": 9,
+    "name": "The Forgotten Heirloom",
+    "stage": "",
+    "giver": "Farmer Furlbrow",
+    "coordinates": "60, 19.4",
+    "area": "Furlbrow's Pumpkin Farm",
+    "objective": "Recover Furlbrow’s pocket watch from the wardrobe at his old pumpkin farm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/64/the-forgotten-heirloom",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "65",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Speak to Wiley",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Gryan Stoutmantle wants you to talk to Wiley in Lakeshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/65/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "67",
+    "zone": "Westfall",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Search the schoolhouse",
+    "giver": "Clerk Daltry",
+    "coordinates": "72.5, 46.9",
+    "area": "Darkshire, Duskwood",
+    "objective": "Search the Old Footlocker in the Moonbrook Schoolhouse for information about Stalvan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/67/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "66",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "68",
+    "zone": "Westfall",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Return to Clerk Daltry",
+    "giver": "Old Footlocker",
+    "coordinates": "41.5, 66.7",
+    "area": "Moonbrook Schoolhouse",
+    "objective": "Bring the Dusty Unsent Letter to Clerk Daltry in Darkshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/68/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "67",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "102",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 8,
+    "name": "Patrolling Westfall",
+    "stage": "",
+    "giver": "Captain Danuvin",
+    "coordinates": "56.4, 47.6",
+    "area": "Sentinel Hill",
+    "objective": "Bring 8 Gnoll Paws to Captain Danuvin at Sentinel Hill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/102/patrolling-westfall",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "103",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 10,
+    "name": "Keeper of the Flame",
+    "stage": "",
+    "giver": "Captain Grayson",
+    "coordinates": "30, 86",
+    "area": "Westfall Lighthouse",
+    "objective": "Bring 5 Flasks of Oil to Captain Grayson at Westfall Lighthouse.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/103/keeper-of-the-flame",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "104",
+    "zone": "Westfall",
+    "level": 20,
+    "minimumLevel": 15,
+    "name": "The Coastal Menace",
+    "stage": "",
+    "giver": "Captain Grayson",
+    "coordinates": "30, 86",
+    "area": "Westfall Lighthouse",
+    "objective": "Kill Old Murk-Eye and bring his scale to Captain Grayson.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/104/the-coastal-menace",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "109",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 9,
+    "name": "Report to Gryan Stoutmantle",
+    "stage": "",
+    "giver": "Farmer Furlbrow",
+    "coordinates": "60, 19.4",
+    "area": "Furlbrow’s Pumpkin Farm",
+    "objective": "Speak to Gryan Stoutmantle at Sentinel Hill. Farmer Furlbrow and Farmer Saldean both offer this introduction in Westfall.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/109/report-to-gryan-stoutmantle",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "117",
+    "zone": "Westfall",
+    "level": 15,
+    "minimumLevel": 1,
+    "name": "Thunderbrew",
+    "stage": "",
+    "giver": "Grimbooze Thunderbrew",
+    "coordinates": "44.6, 80.3",
+    "area": "Dagger Hills",
+    "objective": "Bring Grimbooze Thunderbrew 5 hops to complete his special brew.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "repeatable": true,
+    "sources": [
+      "https://foreverchanges.pro/quest/117/thunderbrew",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "132",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Bring Wiley’s note",
+    "giver": "Wiley the Black",
+    "coordinates": "21.4, 45.3",
+    "area": "Lakeshire, Redridge Mountains",
+    "objective": "Take Wiley's Note to Gryan Stoutmantle in Westfall.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/132/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "65",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "135",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Contact SI:7",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Take Wiley's Note to Mathias Shaw in Stormwind.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/135/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "132",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "136",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 10,
+    "name": "Captain Sander's Hidden Treasure",
+    "stage": "Find the footlocker",
+    "giver": "Captain Sander's Treasure Map (item)",
+    "coordinates": "",
+    "area": "Westfall",
+    "objective": "Loot Captain Sander’s Treasure Map from a coastal murloc, then search the Captain’s Footlocker by the shipwreck.",
+    "areaConfidence": "",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/136/captain-sanders-hidden-treasure",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "unlocated",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "138",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 10,
+    "name": "Captain Sander's Hidden Treasure",
+    "stage": "Find the barrel",
+    "giver": "Captain's Footlocker",
+    "coordinates": "25.9, 47.8",
+    "area": "Gold Coast shipwreck",
+    "objective": "Find the old barrel near the ruined chimney and search it for your next clue.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/138/captain-sanders-hidden-treasure",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "136",
+        "name": "Captain Sander's Hidden Treasure",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "139",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 10,
+    "name": "Captain Sander's Hidden Treasure",
+    "stage": "Find the jug",
+    "giver": "Broken Barrel",
+    "coordinates": "40.5, 47.8",
+    "area": "Near Gold Coast Quarry",
+    "objective": "Search the empty jug next to the windmill for the next clue.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/139/captain-sanders-hidden-treasure",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "138",
+        "name": "Captain Sander's Hidden Treasure",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "140",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 10,
+    "name": "Captain Sander's Hidden Treasure",
+    "stage": "Open the chest",
+    "giver": "Old Jug",
+    "coordinates": "40.6, 17",
+    "area": "Windmill north of Jangolode Mine",
+    "objective": "Locate Captain Sanders' chest and open it for your reward.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/140/captain-sanders-hidden-treasure",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "139",
+        "name": "Captain Sander's Hidden Treasure",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "141",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Return to Gryan",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "SI:7, Stormwind City",
+    "objective": "Take Shaw's report to Gryan Stoutmantle in Westfall.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/141/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "135",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "142",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Track the messenger",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Find the Defias Messenger and bring his message to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/142/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "141",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "143",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 14,
+    "name": "Messenger to Westfall",
+    "stage": "Deliver Solomon’s plea",
+    "giver": "Magistrate Solomon",
+    "coordinates": "24.9, 44.5",
+    "area": "Lakeshire, Redridge Mountains",
+    "objective": "Take Magistrate Solomon’s plea to Gryan Stoutmantle at Sentinel Hill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/143/messenger-to-westfall",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "121",
+        "name": "Messenger to Stormwind",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "144",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 14,
+    "name": "Messenger to Westfall",
+    "stage": "Return to Solomon",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Return to Magistrate Solomon with Gryan Stoutmantle's response.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/144/messenger-to-westfall",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "143",
+        "name": "Messenger to Westfall",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "151",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 9,
+    "name": "Poor Old Blanchy",
+    "stage": "",
+    "giver": "Verna Furlbrow",
+    "coordinates": "59.9, 19.4",
+    "area": "Furlbrow's Pumpkin Farm",
+    "objective": "Bring 8 Handfuls of Oats to Verna Furlbrow.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/151/poor-old-blanchy",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "152",
+    "zone": "Westfall",
+    "level": 19,
+    "minimumLevel": 10,
+    "name": "The Coast Isn't Clear",
+    "stage": "",
+    "giver": "Captain Grayson",
+    "coordinates": "30, 86",
+    "area": "Westfall Lighthouse",
+    "objective": "Kill 7 Murloc Tidehunters, 7 Warriors, 7 Oracles, and 7 Coastrunners, then report to Captain Grayson.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/152/the-coast-isnt-clear",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "153",
+    "zone": "Westfall",
+    "level": 15,
+    "minimumLevel": 10,
+    "name": "Red Leather Bandanas",
+    "stage": "",
+    "giver": "Scout Galiaan",
+    "coordinates": "54, 53",
+    "area": "Sentinel Hill",
+    "objective": "Bring 15 Red Leather Bandanas to Scout Galiaan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/153/red-leather-bandanas",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "155",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Escort the Defias Traitor",
+    "giver": "Defias Traitor",
+    "coordinates": "55.7, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Escort the Defias Traitor to the hideout in Moonbrook, then report to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/155/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "142",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "166",
+    "zone": "Westfall",
+    "level": 22,
+    "minimumLevel": 14,
+    "name": "The Defias Brotherhood",
+    "stage": "Defeat VanCleef",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Sentinel Hill",
+    "objective": "Defeat Edwin VanCleef inside Deadmines and bring his head to Gryan Stoutmantle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/166/the-defias-brotherhood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "155",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "184",
+    "zone": "Westfall",
+    "level": 9,
+    "minimumLevel": 8,
+    "name": "Furlbrow's Deed",
+    "stage": "",
+    "giver": "Westfall Deed (item)",
+    "coordinates": "",
+    "area": "Elwynn Forest",
+    "objective": "Loot the Westfall Deed from Defias in Elwynn Forest and bring it to Farmer Furlbrow in Westfall.",
+    "areaConfidence": "",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/184/furlbrows-deed",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "classic-loot-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "214",
+    "zone": "Westfall",
+    "level": 17,
+    "minimumLevel": 14,
+    "name": "Red Silk Bandanas",
+    "stage": "",
+    "giver": "Scout Riell",
+    "coordinates": "56.7, 47.3",
+    "area": "Sentinel Hill",
+    "objective": "Bring Scout Riell 10 Red Silk Bandanas from the Defias inside Deadmines.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/214/red-silk-bandanas",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "155",
+        "name": "The Defias Brotherhood",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2359",
+    "zone": "Westfall",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Klaven's Tower",
+    "stage": "",
+    "giver": "Agent Kearnen",
+    "coordinates": "68.5, 70.1",
+    "area": "Near the Defias Tower, Westfall",
+    "objective": "Pickpocket the Defias Tower Key, take Klaven Mortwake’s journal from the Duskwood Chest, and return it to Mathias Shaw.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "classes": [
+      "Rogue"
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/2359/klavens-tower",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "2360",
+        "name": "Mathias and the Defias",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2359/klavens-tower",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2360",
+    "zone": "Westfall",
+    "level": 20,
+    "minimumLevel": 20,
+    "name": "Mathias and the Defias",
+    "stage": "",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "SI:7, Stormwind City",
+    "objective": "Travel to Westfall and find Agent Kearnen for your debriefing.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "classes": [
+      "Rogue"
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/2360/mathias-and-the-defias",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3861",
+    "zone": "Westfall",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "CLUCK!",
+    "stage": "",
+    "giver": "Chicken",
+    "coordinates": "38.2, 57.1",
+    "area": "Westfall farms",
+    "objective": "Use /chicken until a chicken offers the quest. Buy Special Chicken Feed from Farmer Saldean and use /cheer to turn it in.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "repeatable": true,
+    "sources": [
+      "https://foreverchanges.pro/quest/3861/cluck",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "Any chicken that reacts to the emote can offer this repeatable quest."
+  },
+  {
+    "id": "6181",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "A Swift Message",
+    "stage": "",
+    "giver": "Quartermaster Lewis",
+    "coordinates": "57, 47.2",
+    "area": "Sentinel Hill",
+    "objective": "Bring Lewis' Note to Thor the gryphon master.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6181/a-swift-message",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "Human flight-path quest."
+  },
+  {
+    "id": "6261",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Dungar Longdrink",
+    "stage": "",
+    "giver": "Osric Strang",
+    "coordinates": "77.2, 61",
+    "area": "Old Town, Stormwind City",
+    "objective": "Bring Osric's Crate to Dungar Longdrink the gryphon master.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6261/dungar-longdrink",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "6281",
+        "name": "Continue to Stormwind",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Human flight-path quest."
+  },
+  {
+    "id": "6281",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Continue to Stormwind",
+    "stage": "",
+    "giver": "Thor",
+    "coordinates": "56.6, 52.6",
+    "area": "Sentinel Hill",
+    "objective": "Buy a gryphon ride from the gryphon master Thor, then bring Lewis' Note to Osric Strang, in the shop Limited Immunity, in the Old Town of Stormwind.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6281/continue-to-stormwind",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "6181",
+        "name": "A Swift Message",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Human flight-path quest."
+  },
+  {
+    "id": "6285",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Return to Lewis",
+    "stage": "",
+    "giver": "Dungar Longdrink",
+    "coordinates": "71, 72.5",
+    "area": "Trade District, Stormwind City",
+    "objective": "Buy a gryphon ride to Sentinel Hill from the gryphon master Dungar Longdrink, then take Osric's Crate to Lewis at Sentinel Hill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6285/return-to-lewis",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "6261",
+        "name": "Dungar Longdrink",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Human flight-path quest."
+  },
+  {
+    "id": "79008",
+    "zone": "Westfall",
+    "level": 22,
+    "minimumLevel": 14,
+    "name": "... and that note you found",
+    "stage": "",
+    "giver": "Burned-Out Remains",
+    "coordinates": "37.5, 50.7",
+    "area": "Gold Coast Quarry",
+    "objective": "Read the charred note at the Burned-Out Remains and follow its clue to the matching site in the Barrens.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/79008/and-that-note-you-found",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "79192",
+    "zone": "Westfall",
+    "level": 24,
+    "minimumLevel": 14,
+    "name": "Stepping Stones",
+    "stage": "",
+    "giver": "Nailed Plank",
+    "coordinates": "37.4, 50.7",
+    "area": "Gold Coast Quarry",
+    "objective": "Read the note on the Nailed Plank and look for the Pocket Litter in Stonetalon Mountains.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/79192/stepping-stones",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "79008",
+        "name": "... and that note you found",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "The same quest also starts in the Barrens."
+  },
+  {
+    "id": "92742",
+    "zone": "Westfall",
+    "level": 12,
+    "minimumLevel": 9,
+    "name": "Testing the Wells",
+    "stage": "",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Use the Well Water Sample Kit at the wells at Jansen Stead and Molsen Farm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92742/testing-the-wells",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "92744",
+    "zone": "Westfall",
+    "level": 12,
+    "minimumLevel": 9,
+    "name": "Murloc Gills",
+    "stage": "",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Bring 7 Longshore Murloc Gills to Alba Fairmoon.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92744/murloc-gills",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "92745",
+    "zone": "Westfall",
+    "level": 14,
+    "minimumLevel": 9,
+    "name": "The State of the Mines",
+    "stage": "",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Kill 4 Kobold Diggers in Jangolode Mine and 6 Riverpaw Miners in Gold Coast Quarry.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92745/the-state-of-the-mines",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92742",
+        "name": "Testing the Wells",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "92744",
+        "name": "Murloc Gills",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92747",
+    "zone": "Westfall",
+    "level": 15,
+    "minimumLevel": 9,
+    "name": "Moonbrook Espionage",
+    "stage": "",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Collect 8 Suspicious Industrial Supplies in Moonbrook for Alba Fairmoon.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92747/moonbrook-espionage",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92745",
+        "name": "The State of the Mines",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92748",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "Explosive Consultation",
+    "stage": "Consult the engineer",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Speak with Sprite Jumpsprocket in the Dwarven District of Stormwind.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92748/explosive-consultation",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92747",
+        "name": "Moonbrook Espionage",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92752",
+    "zone": "Westfall",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "Explosive Consultation",
+    "stage": "Return to Westfall",
+    "giver": "Sprite Jumpsprocket",
+    "coordinates": "62, 30.8",
+    "area": "Dwarven District, Stormwind City",
+    "objective": "Return to Alba Fairmoon near Sentinel Hill with the explosives.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92752/explosive-consultation",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92749",
+        "name": "A Dynamite Plan",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "92751",
+        "name": "Detonation at a Distance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92753",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 9,
+    "name": "Destruction in Deadmines",
+    "stage": "Place the explosives",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Sentinel Hill",
+    "objective": "Place the Extra-Destructive Explosives by the foundry forge inside Deadmines, then meet Alba Fairmoon at the exit.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92753/destruction-in-deadmines",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92752",
+        "name": "Explosive Consultation",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92819",
+    "zone": "Westfall",
+    "level": 18,
+    "minimumLevel": 9,
+    "name": "Destruction in Deadmines",
+    "stage": "Use the detonator",
+    "giver": "Alba Fairmoon",
+    "coordinates": "38.7, 83.8",
+    "area": "Deadmines exit, Westfall",
+    "objective": "Use Alba Fairmoon’s detonator at the Deadmines exit.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92819/destruction-in-deadmines",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92753",
+        "name": "Destruction in Deadmines",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92909",
+    "zone": "Westfall",
+    "level": 15,
+    "minimumLevel": 8,
+    "name": "Harvesting the Harvesters",
+    "stage": "",
+    "giver": "Ozwin Ironsprocket",
+    "coordinates": "51.6, 32.2",
+    "area": "Saldean's Farm",
+    "objective": "Bring Ozwin Ironsprocket 14 Golem Isosprings and 5 Harvester Gyrostabilizers.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92909/harvesting-the-harvesters",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94502",
+    "zone": "Westfall",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Cleanse the pond",
+    "giver": "Norric Lochthane",
+    "coordinates": "41.9, 19",
+    "area": "Thelsamar, Loch Modan",
+    "objective": "Drink the Water Sapta at Stendel’s Pond, defeat the corrupted water elemental, and take its bracers to the Forgotten Shrine.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "classes": [
+      "Shaman"
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/94502/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "94501",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94503",
+    "zone": "Westfall",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Speak to the water elemental",
+    "giver": "Forgotten Shrine",
+    "coordinates": "45.5, 59.7",
+    "area": "Stendel's Pond",
+    "objective": "Speak to the Minor Manifestation of Water in Westfall.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "classes": [
+      "Shaman"
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/94503/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "94502",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94505",
+    "zone": "Westfall",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Return to Norric",
+    "giver": "Minor Manifestation of Water",
+    "coordinates": "46.4, 59.3",
+    "area": "Stendel's Pond",
+    "objective": "Bring the Shard of Water to Norric Lochthane in Loch Modan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "classes": [
+      "Shaman"
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/94505/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "94503",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96337",
+    "zone": "Westfall",
+    "level": 53,
+    "minimumLevel": 48,
+    "name": "More Valuable Than Gold",
+    "stage": "",
+    "giver": "Mason Connery",
+    "coordinates": "",
+    "area": "Maximum Security Unit, Alcaz Prison",
+    "objective": "Follow Mason’s Note to the upstairs floorboards and Connery’s Trunk in the Moonbrook inn. Recover the Document Box.",
+    "areaConfidence": "",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/96337/more-valuable-than-gold",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://www.wowhead.com/forever/quest=96337",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/f79803332c8e5eefc2b5840c4ce9efa17880a304/.contrib/.db/forever/dungeons%20%26%20raids/alcaz%20prison.lua",
+      "https://warcraft.wiki.gg/wiki/Document_Box",
+      "https://nether.wowhead.com/forever/tooltip/object/653847",
+      "https://nether.wowhead.com/forever/tooltip/object/611086"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "unlocated",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "96335",
+        "name": "The Man in the Iron Chains",
+        "evidence": "addon",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/f79803332c8e5eefc2b5840c4ce9efa17880a304/.contrib/.db/forever/dungeons%20%26%20raids/alcaz%20prison.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Starts in Alcaz Prison and ends in Westfall."
+  },
+  {
+    "id": "98021",
+    "zone": "Westfall",
+    "level": 13,
+    "minimumLevel": 7,
+    "name": "Journey to Sentinel Hill",
+    "stage": "",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80, 38.5",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Report to Gryan Stoutmantle at Sentinel Hill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98021/journey-to-sentinel-hill",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "94947",
+        "name": "Welcome to Azeroth",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Alliance Skyborne introduction."
   }
 ]

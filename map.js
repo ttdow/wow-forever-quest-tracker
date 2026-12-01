@@ -29,6 +29,10 @@ const zones = {
     file: 'elwynn-forest', guide: 'https://foreverdb.net/maps/1429', report: 'elwynn-forest-map',
     defaultHiddenLayers: ['dungeon-chest'],
   },
+  Westfall: {
+    file: 'westfall', guide: 'https://foreverdb.net/maps/1436', report: 'westfall',
+    defaultHiddenLayers: ['dungeon-chest'],
+  },
   Desolace: { file: 'desolace', guide: 'https://foreverdb.net/maps/1443', report: 'desolace-map' },
   Feralas: { file: 'feralas', guide: 'https://foreverdb.net/maps/1444', report: 'feralas-map' },
   Felwood: { file: 'felwood', guide: 'https://foreverdb.net/maps/1448', report: 'felwood-map' },

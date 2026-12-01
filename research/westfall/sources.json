@@ -1,0 +1,439 @@
+{
+  "date": "2026-12-01",
+  "zone": "Westfall",
+  "uiMapId": 1436,
+  "areaId": 40,
+  "sourceRevision": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec",
+  "indexes": [
+    "https://foreverchanges.pro/quests/westfall",
+    "https://foreverdb.net/quests/westfall"
+  ],
+  "mapArt": {
+    "url": "https://foreverdb.net/img/maps/game/1436.webp",
+    "sha256": "272bb9e31a1a66994d32924803a05edae432f76bb54e1d63cc352bce9ca22336",
+    "size": [
+      1002,
+      668
+    ]
+  },
+  "sources": {
+    "quests": {
+      "name": "Forever Westfall quest index",
+      "url": "https://foreverchanges.pro/quests/westfall"
+    },
+    "questie": {
+      "name": "Questie Forever quest records",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "object-fixes": {
+      "name": "Questie Forever object corrections",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverObjectFixes.lua"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "guide": {
+      "name": "WoW Handbook Westfall guide",
+      "url": "https://wowhandbook.com/zones/eastern-kingdoms/westfall/"
+    },
+    "water-totem": {
+      "name": "Forever Call of Water",
+      "url": "https://foreverchanges.pro/quest/94505/call-of-water"
+    }
+  },
+  "stats": {
+    "entries": 149,
+    "markers": 141,
+    "linkedQuests": 60,
+    "unmapped": [
+      {
+        "id": "6261",
+        "reason": "Stormwind-only leg of the Westfall flight tutorial."
+      }
+    ],
+    "categories": {
+      "quest-giver": 19,
+      "quest-chest": 5,
+      "quest-object": 10,
+      "npc": 3,
+      "landmark": 2,
+      "entrance": 1,
+      "rare": 67,
+      "dungeon-chest": 42
+    },
+    "rareNPCs": 9,
+    "chestShared": 40,
+    "chestAdditional": 2
+  },
+  "clientRegion": [
+    -11733.3,
+    -483.3,
+    -9400,
+    3016.7
+  ],
+  "clientRect": [
+    20144.0,
+    21312.0,
+    23504.0,
+    23552.0
+  ],
+  "rejectedRectangleOnlyChests": [
+    {
+      "guid": 16983,
+      "objectId": 2850,
+      "x": 78.9349,
+      "y": 70.3382
+    },
+    {
+      "guid": 18565,
+      "objectId": 2850,
+      "x": 90.1283,
+      "y": 34.7576
+    },
+    {
+      "guid": 18572,
+      "objectId": 2850,
+      "x": 86.7264,
+      "y": 38.5891
+    },
+    {
+      "guid": 55483,
+      "objectId": 2850,
+      "x": 87.6003,
+      "y": 35.2591
+    },
+    {
+      "guid": 55756,
+      "objectId": 2850,
+      "x": 81.0491,
+      "y": 69.1724
+    },
+    {
+      "guid": 85661,
+      "objectId": 2850,
+      "x": 79.3243,
+      "y": 69.2281
+    },
+    {
+      "guid": 85662,
+      "objectId": 2850,
+      "x": 72.5725,
+      "y": 34.5262
+    },
+    {
+      "guid": 85665,
+      "objectId": 2850,
+      "x": 86.8251,
+      "y": 44.212
+    },
+    {
+      "guid": 85666,
+      "objectId": 2850,
+      "x": 81.3249,
+      "y": 34.5305
+    },
+    {
+      "guid": 85667,
+      "objectId": 2850,
+      "x": 87.7151,
+      "y": 50.4436
+    },
+    {
+      "guid": 85808,
+      "objectId": 2850,
+      "x": 89.1663,
+      "y": 55.6294
+    },
+    {
+      "guid": 300351,
+      "objectId": 2850,
+      "x": 73.6863,
+      "y": 47.8421
+    },
+    {
+      "guid": 15672,
+      "objectId": 2852,
+      "x": 75.946,
+      "y": 41.5678
+    },
+    {
+      "guid": 18547,
+      "objectId": 2852,
+      "x": 89.7795,
+      "y": 75.4639
+    },
+    {
+      "guid": 18562,
+      "objectId": 2852,
+      "x": 88.0975,
+      "y": 72.2925
+    },
+    {
+      "guid": 55488,
+      "objectId": 2852,
+      "x": 90.5774,
+      "y": 78.0097
+    },
+    {
+      "guid": 55492,
+      "objectId": 2852,
+      "x": 91.1176,
+      "y": 73.5825
+    },
+    {
+      "guid": 55493,
+      "objectId": 2852,
+      "x": 88.9707,
+      "y": 72.1168
+    },
+    {
+      "guid": 55495,
+      "objectId": 2852,
+      "x": 82.4737,
+      "y": 41.7178
+    },
+    {
+      "guid": 55777,
+      "objectId": 2852,
+      "x": 91.7294,
+      "y": 75.4211
+    },
+    {
+      "guid": 55781,
+      "objectId": 2852,
+      "x": 89.3376,
+      "y": 76.2011
+    },
+    {
+      "guid": 55782,
+      "objectId": 2852,
+      "x": 90.8542,
+      "y": 75.6696
+    },
+    {
+      "guid": 85673,
+      "objectId": 2852,
+      "x": 72.2125,
+      "y": 39.622
+    },
+    {
+      "guid": 85674,
+      "objectId": 2852,
+      "x": 74.9808,
+      "y": 35.8205
+    },
+    {
+      "guid": 85675,
+      "objectId": 2852,
+      "x": 93.4462,
+      "y": 71.8553
+    },
+    {
+      "guid": 85844,
+      "objectId": 2852,
+      "x": 88.0723,
+      "y": 67.1367
+    },
+    {
+      "guid": 12054,
+      "objectId": 2855,
+      "x": 67.094,
+      "y": 98.8686
+    },
+    {
+      "guid": 11691,
+      "objectId": 2857,
+      "x": 68.9767,
+      "y": 93.327
+    },
+    {
+      "guid": 55510,
+      "objectId": 2857,
+      "x": 65.1339,
+      "y": 90.3613
+    },
+    {
+      "guid": 85711,
+      "objectId": 2857,
+      "x": 59.9081,
+      "y": 97.1671
+    },
+    {
+      "guid": 85860,
+      "objectId": 2857,
+      "x": 70.5479,
+      "y": 91.5227
+    },
+    {
+      "guid": 83066,
+      "objectId": 106318,
+      "x": 96.1747,
+      "y": 3.6078
+    },
+    {
+      "guid": 83068,
+      "objectId": 106318,
+      "x": 78.1657,
+      "y": 2.586
+    },
+    {
+      "guid": 83069,
+      "objectId": 106318,
+      "x": 69.9395,
+      "y": 25.0276
+    },
+    {
+      "guid": 83070,
+      "objectId": 106318,
+      "x": 83.8682,
+      "y": 14.7341
+    },
+    {
+      "guid": 83071,
+      "objectId": 106318,
+      "x": 89.8633,
+      "y": 23.7899
+    },
+    {
+      "guid": 83074,
+      "objectId": 106318,
+      "x": 98.577,
+      "y": 3.5585
+    },
+    {
+      "guid": 83081,
+      "objectId": 106318,
+      "x": 82.7566,
+      "y": 14.4234
+    },
+    {
+      "guid": 83082,
+      "objectId": 106318,
+      "x": 79.8549,
+      "y": 19.9828
+    },
+    {
+      "guid": 83083,
+      "objectId": 106318,
+      "x": 83.6986,
+      "y": 18.3684
+    },
+    {
+      "guid": 83086,
+      "objectId": 106318,
+      "x": 97.5211,
+      "y": 3.9245
+    },
+    {
+      "guid": 83087,
+      "objectId": 106318,
+      "x": 66.5489,
+      "y": 30.1719
+    },
+    {
+      "guid": 85746,
+      "objectId": 106318,
+      "x": 89.5277,
+      "y": 23.1809
+    },
+    {
+      "guid": 85747,
+      "objectId": 106318,
+      "x": 68.1415,
+      "y": 28.7833
+    },
+    {
+      "guid": 85752,
+      "objectId": 106318,
+      "x": 72.8032,
+      "y": 1.5454
+    },
+    {
+      "guid": 85770,
+      "objectId": 106318,
+      "x": 80.2643,
+      "y": 18.7768
+    },
+    {
+      "guid": 85771,
+      "objectId": 106318,
+      "x": 82.2846,
+      "y": 14.2703
+    },
+    {
+      "guid": 87390,
+      "objectId": 106318,
+      "x": 90.6285,
+      "y": 24.5832
+    },
+    {
+      "guid": 42749,
+      "objectId": 106319,
+      "x": 43.088,
+      "y": 7.9141
+    },
+    {
+      "guid": 55548,
+      "objectId": 106319,
+      "x": 44.8854,
+      "y": 7.7114
+    },
+    {
+      "guid": 300371,
+      "objectId": 106319,
+      "x": 55.646,
+      "y": 7.5854
+    }
+  ],
+  "existingQuestIds": [
+    "65",
+    "109",
+    "132",
+    "135",
+    "141",
+    "142",
+    "155",
+    "166",
+    "214",
+    "2359",
+    "2360",
+    "92742",
+    "92744",
+    "92745",
+    "92747",
+    "92748",
+    "92752",
+    "92753",
+    "92819",
+    "94502",
+    "94503",
+    "94505",
+    "96337"
+  ],
+  "classicSnapshot": {
+    "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "releasePublished": "2026-11-13T13:34:58Z",
+    "sha256": "daa16e44b95a9d4a0d17b8f8e3a91cf0b4be1af7d9b3bfc8ac71707a02399f5f"
+  }
+}

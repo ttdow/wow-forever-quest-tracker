@@ -1,0 +1,2957 @@
+{
+  "zone": "Westfall",
+  "updated": "2026-12-01",
+  "map": {
+    "image": "./assets/maps/westfall.webp",
+    "width": 1002,
+    "height": 668,
+    "source": "https://foreverdb.net/maps/1436",
+    "coordinateSystem": "zone-percent",
+    "region": [
+      -11733.3,
+      -483.3,
+      -9400,
+      3016.7
+    ],
+    "attribution": "World of Warcraft © Blizzard Entertainment; client map via ForeverDB"
+  },
+  "note": "Quest locations and rare references. Turn on Chest spawns for possible Battered Chest sites.",
+  "points": [
+    {
+      "id": "npc-233",
+      "name": "Farmer Saldean",
+      "category": "quest-giver",
+      "x": 56.0426,
+      "y": 31.2305,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10128.7001953125,
+        "y": 1055.2099609375
+      },
+      "npcId": "233",
+      "questIds": [
+        "9",
+        "109"
+      ],
+      "sourceCoordinates": {
+        "x": 56.0426,
+        "y": 31.2305
+      },
+      "displayGroup": "Saldean’s farmhouse",
+      "approximate": true,
+      "note": "Saldean’s farmhouse · 56.04, 31.23."
+    },
+    {
+      "id": "npc-234",
+      "name": "Gryan Stoutmantle",
+      "category": "quest-giver",
+      "x": 56.3277,
+      "y": 47.5207,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10508.7998046875,
+        "y": 1045.22998046875
+      },
+      "npcId": "234",
+      "questIds": [
+        "12",
+        "13",
+        "14",
+        "65",
+        "109",
+        "132",
+        "135",
+        "141",
+        "142",
+        "143",
+        "144",
+        "155",
+        "166",
+        "98021"
+      ],
+      "sourceCoordinates": {
+        "x": 56.3277,
+        "y": 47.5207
+      },
+      "displayGroup": "Sentinel Hill tower",
+      "approximate": true,
+      "note": "Sentinel Hill tower · 56.33, 47.52."
+    },
+    {
+      "id": "npc-235",
+      "name": "Salma Saldean",
+      "category": "quest-giver",
+      "x": 56.0426,
+      "y": 31.2305,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10112.099609375,
+        "y": 1042.0999755859375
+      },
+      "npcId": "235",
+      "questIds": [
+        "22",
+        "36",
+        "38"
+      ],
+      "sourceCoordinates": {
+        "x": 56.4171,
+        "y": 30.519
+      },
+      "displayGroup": "Saldean’s farmhouse",
+      "approximate": true,
+      "note": "Saldean’s farmhouse · 56.42, 30.52."
+    },
+    {
+      "id": "npc-238",
+      "name": "Verna Furlbrow",
+      "category": "quest-giver",
+      "x": 59.9544,
+      "y": 19.358,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9853.0498046875,
+        "y": 919.5419921875
+      },
+      "npcId": "238",
+      "questIds": [
+        "36",
+        "151"
+      ],
+      "sourceCoordinates": {
+        "x": 59.9188,
+        "y": 19.4167
+      },
+      "displayGroup": "Furlbrow’s camp",
+      "approximate": true,
+      "note": "Furlbrow’s camp · 59.92, 19.42."
+    },
+    {
+      "id": "npc-239",
+      "name": "Grimbooze Thunderbrew",
+      "category": "quest-giver",
+      "x": 44.6191,
+      "y": 80.2554,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11272.599609375,
+        "y": 1455.030029296875
+      },
+      "npcId": "239",
+      "questIds": [
+        "48",
+        "49",
+        "50",
+        "51",
+        "53",
+        "117"
+      ]
+    },
+    {
+      "id": "npc-237",
+      "name": "Farmer Furlbrow",
+      "category": "quest-giver",
+      "x": 59.9544,
+      "y": 19.358,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9851.6796875,
+        "y": 918.2960205078125
+      },
+      "npcId": "237",
+      "questIds": [
+        "64",
+        "109",
+        "184"
+      ],
+      "sourceCoordinates": {
+        "x": 59.9544,
+        "y": 19.358
+      },
+      "displayGroup": "Furlbrow’s camp",
+      "approximate": true,
+      "note": "Furlbrow’s camp · 59.95, 19.36."
+    },
+    {
+      "id": "obj-3643",
+      "name": "Old Footlocker",
+      "category": "quest-chest",
+      "x": 41.5151,
+      "y": 66.7295,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10957,
+        "y": 1563.6700439453125
+      },
+      "objectId": "3643",
+      "questIds": [
+        "67",
+        "68"
+      ]
+    },
+    {
+      "id": "npc-821",
+      "name": "Captain Danuvin",
+      "category": "quest-giver",
+      "x": 56.3277,
+      "y": 47.5207,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10511.2001953125,
+        "y": 1041.8399658203125
+      },
+      "npcId": "821",
+      "questIds": [
+        "102"
+      ],
+      "sourceCoordinates": {
+        "x": 56.4246,
+        "y": 47.6235
+      },
+      "displayGroup": "Sentinel Hill tower",
+      "approximate": true,
+      "note": "Sentinel Hill tower · 56.42, 47.62."
+    },
+    {
+      "id": "npc-392",
+      "name": "Captain Grayson",
+      "category": "quest-giver",
+      "x": 30.0157,
+      "y": 86.0198,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11407.099609375,
+        "y": 1966.1500244140625
+      },
+      "npcId": "392",
+      "questIds": [
+        "103",
+        "104",
+        "152"
+      ]
+    },
+    {
+      "id": "obj-35",
+      "name": "Captain's Footlocker",
+      "category": "quest-chest",
+      "x": 25.906,
+      "y": 47.7521,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10514.2001953125,
+        "y": 2109.989990234375
+      },
+      "objectId": "35",
+      "questIds": [
+        "136",
+        "138"
+      ]
+    },
+    {
+      "id": "obj-36",
+      "name": "Broken Barrel",
+      "category": "quest-object",
+      "x": 40.5169,
+      "y": 47.795,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10515.2001953125,
+        "y": 1598.6099853515625
+      },
+      "objectId": "36",
+      "questIds": [
+        "138",
+        "139"
+      ]
+    },
+    {
+      "id": "obj-34",
+      "name": "Old Jug",
+      "category": "quest-object",
+      "x": 40.6297,
+      "y": 17.027,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9797.2900390625,
+        "y": 1594.6600341796875
+      },
+      "objectId": "34",
+      "questIds": [
+        "139",
+        "140"
+      ]
+    },
+    {
+      "id": "obj-33",
+      "name": "Captain Sander’s Locked Chest",
+      "category": "quest-chest",
+      "x": 25.9731,
+      "y": 16.907,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9794.490234375,
+        "y": 2107.639892578125
+      },
+      "objectId": "33",
+      "questIds": [
+        "140"
+      ]
+    },
+    {
+      "id": "npc-878",
+      "name": "Scout Galiaan",
+      "category": "quest-giver",
+      "x": 53.984,
+      "y": 52.985,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10636.2998046875,
+        "y": 1127.260009765625
+      },
+      "npcId": "878",
+      "questIds": [
+        "153"
+      ]
+    },
+    {
+      "id": "npc-467",
+      "name": "The Defias Traitor",
+      "category": "quest-giver",
+      "x": 56.3277,
+      "y": 47.5207,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10508.400390625,
+        "y": 1068
+      },
+      "npcId": "467",
+      "questIds": [
+        "155"
+      ],
+      "sourceCoordinates": {
+        "x": 55.6771,
+        "y": 47.5036
+      },
+      "displayGroup": "Sentinel Hill tower",
+      "approximate": true,
+      "note": "Sentinel Hill tower · 55.68, 47.50."
+    },
+    {
+      "id": "npc-820",
+      "name": "Scout Riell",
+      "category": "quest-giver",
+      "x": 56.3277,
+      "y": 47.5207,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10504.7998046875,
+        "y": 1033.25
+      },
+      "npcId": "820",
+      "questIds": [
+        "214"
+      ],
+      "sourceCoordinates": {
+        "x": 56.67,
+        "y": 47.3492
+      },
+      "displayGroup": "Sentinel Hill tower",
+      "approximate": true,
+      "note": "Sentinel Hill tower · 56.67, 47.35."
+    },
+    {
+      "id": "npc-7024",
+      "name": "Agent Kearnen",
+      "category": "quest-giver",
+      "x": 68.4956,
+      "y": 70.081,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11035.2001953125,
+        "y": 619.35400390625
+      },
+      "npcId": "7024",
+      "questIds": [
+        "2359",
+        "2360"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-620",
+      "name": "Chicken",
+      "category": "quest-giver",
+      "x": 38.2311,
+      "y": 57.0779,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10731.7998046875,
+        "y": 1678.6099853515625
+      },
+      "note": "One chicken near Alexston Farm. Other chickens can offer the quest.",
+      "npcId": "620",
+      "questIds": [
+        "3861"
+      ]
+    },
+    {
+      "id": "npc-491",
+      "name": "Quartermaster Lewis",
+      "category": "quest-giver",
+      "x": 56.3277,
+      "y": 47.5207,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10500.599609375,
+        "y": 1021.5900268554688
+      },
+      "npcId": "491",
+      "questIds": [
+        "6181",
+        "6285"
+      ],
+      "sourceCoordinates": {
+        "x": 57.0031,
+        "y": 47.1692
+      },
+      "displayGroup": "Sentinel Hill tower",
+      "approximate": true,
+      "note": "Sentinel Hill tower · 57.00, 47.17."
+    },
+    {
+      "id": "npc-523",
+      "name": "Thor",
+      "category": "quest-giver",
+      "x": 56.5551,
+      "y": 52.6422,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10628.2998046875,
+        "y": 1037.27001953125
+      },
+      "npcId": "523",
+      "questIds": [
+        "6181",
+        "6281"
+      ],
+      "note": "Alliance flight master at Sentinel Hill."
+    },
+    {
+      "id": "obj-290",
+      "name": "Furlbrow's Wardrobe",
+      "category": "quest-object",
+      "x": 49.3291,
+      "y": 19.2778,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9849.8095703125,
+        "y": 1290.1800537109375
+      },
+      "note": "The pocket watch is in the wardrobe inside the farmhouse.",
+      "objectId": "290",
+      "questIds": [
+        "64"
+      ]
+    },
+    {
+      "id": "npc-550",
+      "name": "Defias Messenger",
+      "category": "npc",
+      "x": 45.096,
+      "y": 69.331,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11017.7001953125,
+        "y": 1438.3399658203125
+      },
+      "note": "One Classic location on the messenger’s patrol.",
+      "npcId": "550",
+      "questIds": [
+        "142"
+      ]
+    },
+    {
+      "id": "npc-391",
+      "name": "Old Murk-Eye",
+      "category": "npc",
+      "x": 29.2691,
+      "y": 75.9482,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11172.099609375,
+        "y": 1992.280029296875
+      },
+      "note": "One Classic location along the shore.",
+      "npcId": "391",
+      "questIds": [
+        "104"
+      ]
+    },
+    {
+      "id": "obj-123214",
+      "name": "Duskwood Chest",
+      "category": "quest-chest",
+      "x": 70.4156,
+      "y": 73.9296,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11125,
+        "y": 552.1530151367188
+      },
+      "note": "Klaven Mortwake’s journal is in the tower chest.",
+      "objectId": "123214",
+      "questIds": [
+        "2359"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-253092",
+      "name": "Alba Fairmoon",
+      "category": "quest-giver",
+      "x": 52.48,
+      "y": 52.97,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "253092",
+      "questIds": [
+        "92742",
+        "92744",
+        "92745",
+        "92747",
+        "92748",
+        "92752",
+        "92753"
+      ]
+    },
+    {
+      "id": "npc-253279",
+      "name": "Alba Fairmoon at the Deadmines exit",
+      "category": "quest-giver",
+      "x": 38.68,
+      "y": 83.7,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "253279",
+      "questIds": [
+        "92753",
+        "92819"
+      ],
+      "sourceCoordinates": {
+        "x": 38.68,
+        "y": 83.7
+      },
+      "displayGroup": "Deadmines exit",
+      "approximate": true,
+      "note": "Deadmines exit · 38.68, 83.70."
+    },
+    {
+      "id": "npc-253395",
+      "name": "Ozwin Ironsprocket",
+      "category": "quest-giver",
+      "x": 51.53,
+      "y": 32.31,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "npcId": "253395",
+      "questIds": [
+        "92909"
+      ]
+    },
+    {
+      "id": "obj-415107",
+      "name": "Burned-Out Remains",
+      "category": "quest-object",
+      "x": 37.41,
+      "y": 50.71,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "415107",
+      "questIds": [
+        "79008"
+      ],
+      "sourceCoordinates": {
+        "x": 37.41,
+        "y": 50.71
+      },
+      "displayGroup": "Gold Coast camp",
+      "approximate": true,
+      "note": "Gold Coast camp · 37.41, 50.71."
+    },
+    {
+      "id": "obj-424010",
+      "name": "Nailed Plank",
+      "category": "quest-object",
+      "x": 37.41,
+      "y": 50.71,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "note": "Another copy of the note is in the Barrens. Gold Coast camp · 37.42, 50.77.",
+      "objectId": "424010",
+      "questIds": [
+        "79192"
+      ],
+      "sourceCoordinates": {
+        "x": 37.42,
+        "y": 50.77
+      },
+      "displayGroup": "Gold Coast camp",
+      "approximate": true
+    },
+    {
+      "id": "obj-581777",
+      "name": "Suspicious Crate",
+      "category": "quest-object",
+      "x": 42.42,
+      "y": 68.75,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "note": "One of several reported supply crates in Moonbrook.",
+      "objectId": "581777",
+      "questIds": [
+        "92747"
+      ]
+    },
+    {
+      "id": "obj-611086",
+      "name": "Connery's Trunk",
+      "category": "quest-chest",
+      "x": 43.42,
+      "y": 67.89,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "note": "Inside the Moonbrook inn, upstairs.",
+      "objectId": "611086",
+      "questIds": [
+        "96337"
+      ]
+    },
+    {
+      "id": "obj-619896",
+      "name": "Forgotten Shrine",
+      "category": "quest-object",
+      "x": 45.59,
+      "y": 59.91,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "objectId": "619896",
+      "questIds": [
+        "94502",
+        "94503"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-7051",
+      "name": "Malformed Defias Drone",
+      "category": "npc",
+      "x": 69.4726,
+      "y": 73.9896,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11126.400390625,
+        "y": 585.1589965820312
+      },
+      "note": "Pickpocket the Defias Tower Key.",
+      "npcId": "7051",
+      "questIds": [
+        "2359"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "obj-460005",
+      "name": "Jansen Stead Water Well",
+      "category": "quest-object",
+      "x": 56.62,
+      "y": 18.69,
+      "verification": "community-reference",
+      "sources": [
+        "object-fixes"
+      ],
+      "objectId": "460005",
+      "note": "Collect the Jansen Stead water sample here.",
+      "questIds": [
+        "92742"
+      ]
+    },
+    {
+      "id": "obj-460006",
+      "name": "Molsen Farm Water Well",
+      "category": "quest-object",
+      "x": 46.08,
+      "y": 38.14,
+      "verification": "community-reference",
+      "sources": [
+        "object-fixes"
+      ],
+      "objectId": "460006",
+      "note": "Collect the Molsen Farm water sample here.",
+      "questIds": [
+        "92742"
+      ]
+    },
+    {
+      "id": "obj-581792",
+      "name": "Detonator",
+      "category": "quest-object",
+      "x": 38.68,
+      "y": 83.7,
+      "verification": "community-reference",
+      "sources": [
+        "object-fixes"
+      ],
+      "objectId": "581792",
+      "note": "Use this after planting the explosives inside Deadmines. Deadmines exit · 38.72, 83.60.",
+      "questIds": [
+        "92819"
+      ],
+      "sourceCoordinates": {
+        "x": 38.72,
+        "y": 83.6
+      },
+      "displayGroup": "Deadmines exit",
+      "approximate": true
+    },
+    {
+      "id": "npc-258661",
+      "name": "Minor Manifestation of Water",
+      "category": "quest-giver",
+      "x": 46.4,
+      "y": 59.3,
+      "verification": "community-reference",
+      "sources": [
+        "water-totem"
+      ],
+      "npcId": "258661",
+      "questIds": [
+        "94503",
+        "94505"
+      ],
+      "requiresActiveQuest": true
+    },
+    {
+      "id": "npc-1236",
+      "name": "Jangolode Mine",
+      "category": "landmark",
+      "x": 45.3186,
+      "y": 20.459,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -9877.3701171875,
+        "y": 1430.550048828125
+      },
+      "note": "Kobold Diggers. Marker uses a Classic creature location inside the mine.",
+      "npcId": "1236",
+      "questIds": [
+        "92745"
+      ]
+    },
+    {
+      "id": "npc-1426",
+      "name": "Gold Coast Quarry",
+      "category": "landmark",
+      "x": 30.2754,
+      "y": 47.5593,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10509.7001953125,
+        "y": 1957.06005859375
+      },
+      "note": "Riverpaw Miners. Marker uses a Classic creature location in the quarry.",
+      "npcId": "1426",
+      "questIds": [
+        "92745"
+      ]
+    },
+    {
+      "id": "deadmines-entrance",
+      "name": "Deadmines instance entrance",
+      "category": "entrance",
+      "x": 38.16,
+      "y": 77.48,
+      "verification": "community-reference",
+      "sources": [
+        "guide"
+      ],
+      "note": "Follow the mine tunnels under Moonbrook to reach the portal.",
+      "questIds": [
+        "166",
+        "214",
+        "92753"
+      ]
+    },
+    {
+      "id": "rare-1424-94",
+      "name": "Master Digger",
+      "category": "rare",
+      "x": 46.4,
+      "y": 19.1017,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "1424",
+      "world": {
+        "map": 0,
+        "x": -9845.7,
+        "y": 1392.7
+      }
+    },
+    {
+      "id": "rare-519-96",
+      "name": "Slark",
+      "category": "rare",
+      "x": 47.0,
+      "y": 10.8987,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "519",
+      "world": {
+        "map": 0,
+        "x": -9654.3,
+        "y": 1371.7
+      }
+    },
+    {
+      "id": "rare-596-127",
+      "name": "Brainwashed Noble",
+      "category": "rare",
+      "x": 44.0,
+      "y": 78.3011,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "596",
+      "world": {
+        "map": 0,
+        "x": -11227.0,
+        "y": 1476.7
+      }
+    },
+    {
+      "id": "rare-599-128",
+      "name": "Marisa du'Paige",
+      "category": "rare",
+      "x": 42.2,
+      "y": 79.8997,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "599",
+      "world": {
+        "map": 0,
+        "x": -11264.3,
+        "y": 1539.7
+      }
+    },
+    {
+      "id": "rare-599-129",
+      "name": "Marisa du'Paige",
+      "category": "rare",
+      "x": 43.9,
+      "y": 79.1026,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "599",
+      "world": {
+        "map": 0,
+        "x": -11245.7,
+        "y": 1480.2
+      }
+    },
+    {
+      "id": "rare-599-130",
+      "name": "Marisa du'Paige",
+      "category": "rare",
+      "x": 44.2,
+      "y": 76.8011,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "599",
+      "world": {
+        "map": 0,
+        "x": -11192.0,
+        "y": 1469.7
+      }
+    },
+    {
+      "id": "rare-506-131",
+      "name": "Sergeant Brashclaw",
+      "category": "rare",
+      "x": 36.9,
+      "y": 31.899,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "506",
+      "world": {
+        "map": 0,
+        "x": -10144.3,
+        "y": 1725.2
+      }
+    },
+    {
+      "id": "rare-520-144",
+      "name": "Brack",
+      "category": "rare",
+      "x": 27.3,
+      "y": 44.4992,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "520",
+      "world": {
+        "map": 0,
+        "x": -10438.3,
+        "y": 2061.2
+      }
+    },
+    {
+      "id": "rare-572-150",
+      "name": "Leprithus",
+      "category": "rare",
+      "x": 41.7,
+      "y": 29.3018,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "572",
+      "world": {
+        "map": 0,
+        "x": -10083.7,
+        "y": 1557.2
+      }
+    },
+    {
+      "id": "rare-572-151",
+      "name": "Leprithus",
+      "category": "rare",
+      "x": 57.0,
+      "y": 80.4997,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "572",
+      "world": {
+        "map": 0,
+        "x": -11278.3,
+        "y": 1021.7
+      }
+    },
+    {
+      "id": "rare-572-152",
+      "name": "Leprithus",
+      "category": "rare",
+      "x": 45.6,
+      "y": 26.6018,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "572",
+      "world": {
+        "map": 0,
+        "x": -10020.7,
+        "y": 1420.7
+      }
+    },
+    {
+      "id": "rare-573-189",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 44.8,
+      "y": 35.4005,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10226.0,
+        "y": 1448.7
+      }
+    },
+    {
+      "id": "rare-573-190",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 51.4,
+      "y": 68.401,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10996.0,
+        "y": 1217.7
+      }
+    },
+    {
+      "id": "rare-573-191",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 50.5,
+      "y": 69.301,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -11017.0,
+        "y": 1249.2
+      }
+    },
+    {
+      "id": "rare-573-192",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 50.1,
+      "y": 67.1024,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10965.7,
+        "y": 1263.2
+      }
+    },
+    {
+      "id": "rare-573-193",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 47.7,
+      "y": 68.9024,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -11007.7,
+        "y": 1347.2
+      }
+    },
+    {
+      "id": "rare-573-194",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 47.3,
+      "y": 66.9995,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10963.3,
+        "y": 1361.2
+      }
+    },
+    {
+      "id": "rare-573-195",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 46.4,
+      "y": 66.0009,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10940.0,
+        "y": 1392.7
+      }
+    },
+    {
+      "id": "rare-573-196",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 46.2,
+      "y": 63.2023,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10874.7,
+        "y": 1399.7
+      }
+    },
+    {
+      "id": "rare-573-197",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 53.9,
+      "y": 63.0995,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10872.3,
+        "y": 1130.2
+      }
+    },
+    {
+      "id": "rare-573-198",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 50.8,
+      "y": 65.1995,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10921.3,
+        "y": 1238.7
+      }
+    },
+    {
+      "id": "rare-573-199",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 40.6,
+      "y": 49.5993,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10557.3,
+        "y": 1595.7
+      }
+    },
+    {
+      "id": "rare-573-200",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 40.1,
+      "y": 51.9007,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10611.0,
+        "y": 1613.2
+      }
+    },
+    {
+      "id": "rare-573-201",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 38.4,
+      "y": 54.3008,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10667.0,
+        "y": 1672.7
+      }
+    },
+    {
+      "id": "rare-573-202",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 37.9,
+      "y": 51.9993,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10613.3,
+        "y": 1690.2
+      }
+    },
+    {
+      "id": "rare-573-203",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 36.0,
+      "y": 51.3007,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10597.0,
+        "y": 1756.7
+      }
+    },
+    {
+      "id": "rare-573-204",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 38.0,
+      "y": 49.4021,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10552.7,
+        "y": 1686.7
+      }
+    },
+    {
+      "id": "rare-573-205",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 33.2,
+      "y": 52.8993,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10634.3,
+        "y": 1854.7
+      }
+    },
+    {
+      "id": "rare-573-206",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 34.3,
+      "y": 51.3007,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10597.0,
+        "y": 1816.2
+      }
+    },
+    {
+      "id": "rare-573-207",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 44.5,
+      "y": 45.5021,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10461.7,
+        "y": 1459.2
+      }
+    },
+    {
+      "id": "rare-573-208",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 44.7,
+      "y": 38.902,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10307.7,
+        "y": 1452.2
+      }
+    },
+    {
+      "id": "rare-573-209",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 43.9,
+      "y": 36.6991,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10256.3,
+        "y": 1480.2
+      }
+    },
+    {
+      "id": "rare-573-210",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 42.6,
+      "y": 35.4991,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10228.3,
+        "y": 1525.7
+      }
+    },
+    {
+      "id": "rare-573-211",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 44.7,
+      "y": 32.7005,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10163.0,
+        "y": 1452.2
+      }
+    },
+    {
+      "id": "rare-573-212",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 46.3,
+      "y": 33.399,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10179.3,
+        "y": 1396.2
+      }
+    },
+    {
+      "id": "rare-573-213",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 46.9,
+      "y": 35.4991,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10228.3,
+        "y": 1375.2
+      }
+    },
+    {
+      "id": "rare-573-214",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 48.6,
+      "y": 30.099,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10102.3,
+        "y": 1315.7
+      }
+    },
+    {
+      "id": "rare-573-215",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 49.2,
+      "y": 27.399,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10039.3,
+        "y": 1294.7
+      }
+    },
+    {
+      "id": "rare-573-216",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 50.5,
+      "y": 26.6018,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10020.7,
+        "y": 1249.2
+      }
+    },
+    {
+      "id": "rare-573-217",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 51.4,
+      "y": 25.4018,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -9992.7,
+        "y": 1217.7
+      }
+    },
+    {
+      "id": "rare-573-218",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 52.5,
+      "y": 22.8989,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -9934.3,
+        "y": 1179.2
+      }
+    },
+    {
+      "id": "rare-573-219",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 51.1,
+      "y": 22.2003,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -9918.0,
+        "y": 1228.2
+      }
+    },
+    {
+      "id": "rare-573-220",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 49.4,
+      "y": 21.9003,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -9911.0,
+        "y": 1287.7
+      }
+    },
+    {
+      "id": "rare-573-221",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 50.7,
+      "y": 19.2988,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -9850.3,
+        "y": 1242.2
+      }
+    },
+    {
+      "id": "rare-573-222",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 53.5,
+      "y": 27.6004,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10044.0,
+        "y": 1144.2
+      }
+    },
+    {
+      "id": "rare-573-223",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 54.3,
+      "y": 25.8004,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10002.0,
+        "y": 1116.2
+      }
+    },
+    {
+      "id": "rare-573-224",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 62.4,
+      "y": 57.9994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10753.3,
+        "y": 832.7
+      }
+    },
+    {
+      "id": "rare-573-225",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 63.8,
+      "y": 59.4994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10788.3,
+        "y": 783.7
+      }
+    },
+    {
+      "id": "rare-573-226",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 65.0,
+      "y": 61.2994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10830.3,
+        "y": 741.7
+      }
+    },
+    {
+      "id": "rare-573-227",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 63.4,
+      "y": 62.0023,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10846.7,
+        "y": 797.7
+      }
+    },
+    {
+      "id": "rare-573-228",
+      "name": "Foe Reaper 4000",
+      "category": "rare",
+      "x": 62.1,
+      "y": 62.4009,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "573",
+      "world": {
+        "map": 0,
+        "x": -10856.0,
+        "y": 843.2
+      }
+    },
+    {
+      "id": "rare-462-355",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 50.6,
+      "y": 43.5006,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10415.0,
+        "y": 1245.7
+      }
+    },
+    {
+      "id": "rare-462-356",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 40.6,
+      "y": 60.5023,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10811.7,
+        "y": 1595.7
+      }
+    },
+    {
+      "id": "rare-462-357",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 36.8,
+      "y": 62.4995,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10858.3,
+        "y": 1728.7
+      }
+    },
+    {
+      "id": "rare-462-358",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 46.1,
+      "y": 57.6994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10746.3,
+        "y": 1403.2
+      }
+    },
+    {
+      "id": "rare-462-359",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 45.7,
+      "y": 60.0994,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10802.3,
+        "y": 1417.2
+      }
+    },
+    {
+      "id": "rare-462-360",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 44.1,
+      "y": 46.2007,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10478.0,
+        "y": 1473.2
+      }
+    },
+    {
+      "id": "rare-462-361",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 45.4,
+      "y": 43.8992,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10424.3,
+        "y": 1427.7
+      }
+    },
+    {
+      "id": "rare-462-362",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 46.8,
+      "y": 44.1992,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10431.3,
+        "y": 1378.7
+      }
+    },
+    {
+      "id": "rare-462-363",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 51.1,
+      "y": 23.7989,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -9955.3,
+        "y": 1228.2
+      }
+    },
+    {
+      "id": "rare-462-364",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 54.8,
+      "y": 23.1989,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -9941.3,
+        "y": 1098.7
+      }
+    },
+    {
+      "id": "rare-462-365",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 63.3,
+      "y": 57.0008,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10730.0,
+        "y": 801.2
+      }
+    },
+    {
+      "id": "rare-462-366",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 63.9,
+      "y": 58.2008,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10758.0,
+        "y": 780.2
+      }
+    },
+    {
+      "id": "rare-462-367",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 65.5,
+      "y": 58.7023,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -10769.7,
+        "y": 724.2
+      }
+    },
+    {
+      "id": "rare-462-368",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 62.0,
+      "y": 75.5025,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -11161.7,
+        "y": 846.7
+      }
+    },
+    {
+      "id": "rare-462-369",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 61.5,
+      "y": 73.8996,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -11124.3,
+        "y": 864.2
+      }
+    },
+    {
+      "id": "rare-462-370",
+      "name": "Vultros",
+      "category": "rare",
+      "x": 62.6,
+      "y": 74.1996,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "462",
+      "world": {
+        "map": 0,
+        "x": -11131.3,
+        "y": 825.7
+      }
+    },
+    {
+      "id": "chest-5418",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.5951,
+      "y": 70.0167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11033.7001953125,
+        "y": 1035.8699951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-5432",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 44.1583,
+      "y": 76.5654,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11186.5,
+        "y": 1471.1600341796875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42684",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 36.6997,
+      "y": 82.7626,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11331.099609375,
+        "y": 1732.2099609375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42734",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 65.3269,
+      "y": 75.0439,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11151,
+        "y": 730.260009765625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42748",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 40.6489,
+      "y": 76.9597,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11195.7001953125,
+        "y": 1593.989990234375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55462",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 42.8823,
+      "y": 80.624,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11281.2001953125,
+        "y": 1515.8199462890625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55464",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 41.438,
+      "y": 82.5183,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11325.400390625,
+        "y": 1566.3699951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55466",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.2597,
+      "y": 74.5211,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11138.7998046875,
+        "y": 1047.6099853515625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300055",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 34.7263,
+      "y": 85.6555,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11398.599609375,
+        "y": 1801.280029296875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300373",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 53.0271,
+      "y": 78.9997,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "2849",
+      "world": {
+        "map": 0,
+        "x": -11243.3,
+        "y": 1160.75
+      },
+      "coverage": "additional-snapshot-only",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-5436",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 29.1331,
+      "y": 45.8449,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10469.7001953125,
+        "y": 1997.0400390625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-5437",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 31.0557,
+      "y": 44.1649,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10430.5,
+        "y": 1929.75
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-5438",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 48.1777,
+      "y": 47.1435,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10500,
+        "y": 1330.47998046875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42680",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 30.9863,
+      "y": 46.2478,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10479.099609375,
+        "y": 1932.1800537109375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42681",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 42.9826,
+      "y": 71.6667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -11072.2001953125,
+        "y": 1512.31005859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42718",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 43.9883,
+      "y": 23.435,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9946.8095703125,
+        "y": 1477.1099853515625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42719",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 36.3174,
+      "y": 31.8904,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10144.099609375,
+        "y": 1745.5899658203125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42736",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 60.5663,
+      "y": 58.2351,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10758.7998046875,
+        "y": 896.8779907226562
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42738",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 38.7274,
+      "y": 69.7338,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -11027.099609375,
+        "y": 1661.239990234375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42739",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 44.6829,
+      "y": 25.3833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9992.26953125,
+        "y": 1452.800048828125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-42788",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 51.0991,
+      "y": 39.0606,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10311.400390625,
+        "y": 1228.22998046875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55545",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 33.3026,
+      "y": 56.5937,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10720.5,
+        "y": 1851.1099853515625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55546",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 41.5229,
+      "y": 40.9592,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10355.7001953125,
+        "y": 1563.4000244140625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55549",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 29.334,
+      "y": 49.6164,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10557.7001953125,
+        "y": 1990.010009765625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55550",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.4717,
+      "y": 19.0931,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9845.5,
+        "y": 1040.18994140625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55551",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 45.9143,
+      "y": 19.1716,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9847.330078125,
+        "y": 1409.699951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55552",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 56.3697,
+      "y": 13.3703,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9711.9697265625,
+        "y": 1043.760009765625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55553",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 48.4686,
+      "y": 60.8794,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10820.5,
+        "y": 1320.300048828125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55554",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 45.4317,
+      "y": 70.4539,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -11043.900390625,
+        "y": 1426.5899658203125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55555",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 29.166,
+      "y": 48.7507,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10537.5,
+        "y": 1995.8900146484375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85773",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 43.9669,
+      "y": 68.3581,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10995,
+        "y": 1477.8599853515625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85774",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 48.2691,
+      "y": 20.2503,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9872.5,
+        "y": 1327.280029296875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85828",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 53.0963,
+      "y": 62.2937,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10853.5,
+        "y": 1158.3299560546875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85887",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 44.962,
+      "y": 21.8146,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9909,
+        "y": 1443.030029296875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85889",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 42.2437,
+      "y": 68.8553,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -11006.599609375,
+        "y": 1538.1700439453125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-87391",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 46.7343,
+      "y": 53.435,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10646.7998046875,
+        "y": 1381
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300057",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 44.472,
+      "y": 70.2481,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -11039.099609375,
+        "y": 1460.1800537109375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300059",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 29.5991,
+      "y": 47.3321,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10504.400390625,
+        "y": 1980.72998046875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300063",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 45.5254,
+      "y": 20.7809,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9884.8798828125,
+        "y": 1423.31005859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300280",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 52.4437,
+      "y": 34.4662,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10204.2001953125,
+        "y": 1181.1700439453125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300281",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 42.5966,
+      "y": 12.2187,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -9685.099609375,
+        "y": 1525.8199462890625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300372",
+      "name": "Battered Chest",
+      "category": "dungeon-chest",
+      "x": 46.1146,
+      "y": 38.5891,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "106319",
+      "world": {
+        "map": 0,
+        "x": -10300.4,
+        "y": 1402.69
+      },
+      "coverage": "additional-snapshot-only",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    }
+  ],
+  "sources": {
+    "quests": {
+      "name": "Forever Westfall quest index",
+      "url": "https://foreverchanges.pro/quests/westfall"
+    },
+    "questie": {
+      "name": "Questie Forever quest records",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "object-fixes": {
+      "name": "Questie Forever object corrections",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverObjectFixes.lua"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "guide": {
+      "name": "WoW Handbook Westfall guide",
+      "url": "https://wowhandbook.com/zones/eastern-kingdoms/westfall/"
+    },
+    "water-totem": {
+      "name": "Forever Call of Water",
+      "url": "https://foreverchanges.pro/quest/94505/call-of-water"
+    }
+  },
+  "coverage": {
+    "entries": 149,
+    "markers": 141,
+    "linkedQuests": 60,
+    "unmapped": [
+      {
+        "id": "6261",
+        "reason": "Stormwind-only leg of the Westfall flight tutorial."
+      }
+    ],
+    "categories": {
+      "quest-giver": 19,
+      "quest-chest": 5,
+      "quest-object": 10,
+      "npc": 3,
+      "landmark": 2,
+      "entrance": 1,
+      "rare": 67,
+      "dungeon-chest": 42
+    },
+    "rareNPCs": 9,
+    "chestShared": 40,
+    "chestAdditional": 2
+  },
+  "license": "GPL-3.0 for CMaNGOS-derived reference positions; Blizzard artwork retains its copyright."
+}
