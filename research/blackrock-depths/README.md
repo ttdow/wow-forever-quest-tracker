@@ -1,6 +1,6 @@
 # Blackrock Depths
 
-Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **58 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 56 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
+Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **50 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 56 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
 
 ## Quest coverage
 
@@ -10,7 +10,7 @@ The [43-entry current index](https://foreverchanges.pro/quests/blackrock-depths)
 - **Royal rescue:** the two Smoldering Ruins steps, Kharan's prison/conversation steps, the Ironforge return, Emperor kill, and Moira's hand-in. **The Royal Rescue (4003) and The Princess Saved? (4004)** are Horde variants despite broad public-page labels: the primary race mask is Horde and their route begins with Thrall. They are excluded. The Alliance route requires sparing Moira.
 - The list has both Dark Iron Legacy steps and the Dark Iron Ore and Blood of the Mountain repeatable Thorium Brotherhood hand-ins. Speak to Franclorn while in ghost form outside the instance. Attunement to the Core and the Fiery Core, Lava Core, and Core Leather hand-ins are excluded pending Molten Core. [Molten Core availability](https://foreverdb.net/dungeon/409-molten-core)
 - **Boss and bar tasks:** Incendius and the Pyron introduction; Bael'Gar; Hurley, Ribbly, the Love Potion, Rocknot's door event, Heart of the Mountain, and the Good Stuff.
-- **Summoned encounters:** The Challenge and its explicit Dungeon Set 2 preparation chain, plus Three Kings of Flame. These are available to a Rogue but require progression/summoning conditions; their presence does not mean the summoned arena party appears on an ordinary run.
+- **Summoned encounters:** Theldren appears in the Ring of Law after the Banner of Provocation is used. The Challenge and Three Kings of Flame are tracked in **Rogue Tier 0.5**. [Darkmantle chain](../rogue-tier-05/README.md)
 - **Current Forever delivery:** In Demand - Blackrock Legal Records (96075), started by Pix Xizzix in Booty Bay. Its current tooltip and primary offer/completion traces corroborate the BRD/Blackrock Spire objectives and Alliance restriction despite the public quest page returning 404.
 
 The 37 explicit prerequisite references retain primary Classic provenance. Optional introductions such as Ragnar Thunderbrew and Yuka Screwspigot are earlier-chain links rather than invented completion requirements. **A Taste of Flame (4022 and 4023) are alternative introductions** in the same exclusive group; the Bael'Gar step does not demand completing both. The Kalaran/Trinkets preparation is labeled optional and belongs to the existing-molt route.

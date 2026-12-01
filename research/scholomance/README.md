@@ -7,7 +7,7 @@ Scholomance is a five-player dungeon on Caer Darrow in the Western Plaguelands. 
 - The Alliance **Skeleton Key** chain starts at Chillwind Camp. **Fire Plume Forged** shares completion with Un’Goro Crater. [Forever quest chain](https://foreverchanges.pro/quest/5505/the-key-to-scholomance)
 - **Dawn’s Gambit** follows the Rookery egg quests in Upper Blackrock Spire. The first egg quest links back to **Return to Tinkee** in Winterspring. [Dawn’s Gambit](https://foreverchanges.pro/quest/4771/dawns-gambit)
 - **Kirtonos the Herald** leads into the Ras Frostwhisper chain. The three steps in Stratholme Undead link to and from the Scholomance list. **Healthy Dragon Scale** is repeatable and becomes available after **Plagued Hatchlings**. [Forever quest index](https://foreverchanges.pro/quests/scholomance) · [QuestieDB quest records](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua)
-- The Kormok summon quests apply when Bodley offers that branch of Dungeon Set 2. **Anthion’s Parting Words** shares progress with Rogue and both Stratholme wings. [Dungeon Set 2 branch guide](https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/) · [Left-piece quest](https://foreverchanges.pro/quest/8969) · [Right-piece quest](https://foreverchanges.pro/quest/8992)
+- The Kormok summon quests are listed as alternate steps in **Rogue Tier 0.5**. [Darkmantle chain](../rogue-tier-05/README.md)
 
 ## Drops
 

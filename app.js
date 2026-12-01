@@ -74,8 +74,15 @@ function questListGroup(zone) {
 }
 
 function completionCounts(quests) {
-  const tracked = quests.filter(quest => quest.repeatable !== true);
-  return { total: tracked.length, completed: tracked.filter(quest => state.completed.has(quest.id)).length };
+  const tracked = new Set();
+  const completed = new Set();
+  for (const quest of quests) {
+    if (quest.repeatable === true) continue;
+    const step = quest.alternativeTo ?? quest.id;
+    tracked.add(step);
+    if (state.completed.has(quest.id)) completed.add(step);
+  }
+  return { total: tracked.size, completed: completed.size };
 }
 
 function renderZoneNavigation() {
@@ -253,7 +260,15 @@ function revealHashRoute() {
     selectZone(zone, false);
     return true;
   }
-  return revealQuest(id, zone, false);
+  if (revealQuest(id, zone, false)) return true;
+  if (id && isDungeon(zone)) {
+    const moved = state.quests.find(quest => quest.id === id && quest.zone === darkmantleList);
+    if (moved) {
+      history.replaceState(history.state, '', questHash(moved));
+      return revealQuest(id, darkmantleList, false);
+    }
+  }
+  return false;
 }
 
 function buildForwardLinks(quests) {
@@ -472,7 +487,10 @@ function render() {
     ? 'No Alliance or Rogue quests recorded for this dungeon.'
     : 'No quests match your filters.';
   const repeatables = visible.filter(quest => quest.repeatable === true).length;
-  $('#result-count').textContent = `${visible.length - repeatables} of ${progress.total} quests${repeatables ? ` · ${repeatables} repeatable` : ''}`;
+  const visibleTotal = completionCounts(visible).total;
+  const alternatives = visible.length - repeatables - visibleTotal;
+  const countLabel = isDarkmantle ? 'steps' : 'quests';
+  $('#result-count').textContent = `${visibleTotal} of ${progress.total} ${countLabel}${repeatables ? ` · ${repeatables} repeatable` : ''}${alternatives ? ` · ${alternatives} alternate versions` : ''}`;
 }
 
 function toggleQuest(id, completed) {

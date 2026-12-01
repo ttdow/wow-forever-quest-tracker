@@ -42960,316 +42960,6 @@
     "previousQuests": []
   },
   {
-    "id": "8945",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Dead Man's Plea",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Eastern Plaguelands",
-    "objective": "Go into Stratholme and rescue Ysida Harmon from Baron Rivendare.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8945/dead-mans-plea",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8929",
-        "name": "In Search of Anthion",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8946",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Proof of Life",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Ysida Harmon",
-    "coordinates": "",
-    "area": "Stratholme",
-    "objective": "Bring Ysida's Locket to Anthion Harmon in Eastern Plaguelands.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8946/proof-of-life",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8945",
-        "name": "Dead Man's Plea",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8947",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Anthion's Strange Request",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Eastern Plaguelands",
-    "objective": "Bring 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides to Anthion Harmon in the Eastern Plaguelands.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8947/anthions-strange-request",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8946",
-        "name": "Proof of Life",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8948",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Anthion's Old Friend",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Eastern Plaguelands",
-    "objective": "Take the incomplete Banner of Provocation to Falrin Treeshaper at the library in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8948/anthions-old-friend",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8947",
-        "name": "Anthion's Strange Request",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8949",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Falrin's Vendetta",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper inside the Athenaeum in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8949/falrins-vendetta",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8948",
-        "name": "Anthion's Old Friend",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8950",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "The Instigator's Enchantment",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8950/the-instigators-enchantment",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8949",
-        "name": "Falrin's Vendetta",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8961",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "Three Kings of Flame",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, outside Blackrock Spire (Burning Steppes map)",
-    "objective": "Bring Bodley the Incendicite of Incendius (Lord Incendius), Ember of Emberseer (Pyroguard Emberseer), Ash of Asharell (summon Executor Asharell at the Forgotten Brazier in Burning Steppes, 72.6, 68.8), and a Hallowed Brazier (Argent Dawn quartermaster, Honored, 120 gold before discounts).",
-    "areaConfidence": "Approximate",
-    "notes": "Executor Asharell in the Burning Steppes supplies the third ash in Forever.",
-    "sources": [
-      "https://foreverchanges.pro/quest/8961/three-kings-of-flame",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
-      "https://nether.wowhead.com/forever/tooltip/quest/8961",
-      "https://foreverdb.net/quest/8961",
-      "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-      "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "forever-tooltip-and-guides",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8960",
-        "name": "Bodley's Unfortunate Fate",
-        "evidence": "forever-guide",
-        "sources": [
-          "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-          "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "9015",
-    "zone": "Blackrock Depths",
-    "level": 60,
-    "name": "The Challenge",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Travel to the Ring of the Law in Blackrock Depths and place the Banner of Provocation in its center as you are sentenced by High Justice Grimstone.  Slay Theldren and his gladiators and return to Anthion Harmon in the Eastern Plaguelands with the first piece of Lord Valthalak's amulet.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/9015/the-challenge",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8950",
-        "name": "The Instigator's Enchantment",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "96075",
     "zone": "Blackrock Depths",
     "level": 60,
@@ -49956,40 +49646,6 @@
     "previousQuests": []
   },
   {
-    "id": "8990",
-    "zone": "Dire Maul East",
-    "level": 60,
-    "name": "The Right Piece of Lord Valthalak's Amulet",
-    "stage": "Dungeon Set 2 · Warrior/Rogue branch · Summoned encounter · min. level 58",
-    "giver": "Bodley",
-    "area": "Blackrock Mountain (Burning Steppes approach)",
-    "coordinates": "32.3, 25.8",
-    "objective": "Use the Brazier of Beckoning in Alzzin’s room to summon Isalien. Defeat her, combine the amulet pieces, and return the recombined amulet and brazier to Bodley in Blackrock Mountain.",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8990/the-right-piece-of-lord-valthalaks-amulet",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
-      "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic-reference-in-current-index",
-      "pickupLocation": "classic-reference"
-    },
-    "prerequisites": [
-      {
-        "id": "8985",
-        "name": "More Components of Importance",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "7498",
     "giver": "Garona: A Study on Stealth and Treachery",
     "area": "Item start · Dire Maul",
@@ -50383,44 +50039,6 @@
     "previousQuests": []
   },
   {
-    "id": "8949",
-    "zone": "Lower Blackrock Spire",
-    "level": 60,
-    "name": "Falrin's Vendetta",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper inside the Athenaeum in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8949/falrins-vendetta",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8948",
-        "name": "Anthion's Old Friend",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "96075",
     "zone": "Lower Blackrock Spire",
     "level": 60,
@@ -50710,158 +50328,6 @@
     },
     "minimumLevel": 54,
     "prerequisites": [],
-    "previousQuests": []
-  },
-  {
-    "id": "8948",
-    "zone": "Dire Maul West",
-    "level": 60,
-    "name": "Anthion's Old Friend",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Eastern Plaguelands",
-    "objective": "Take the incomplete Banner of Provocation to Falrin Treeshaper at the library in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8948/anthions-old-friend",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8947",
-        "name": "Anthion's Strange Request",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8949",
-    "zone": "Dire Maul West",
-    "level": 60,
-    "name": "Falrin's Vendetta",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper inside the Athenaeum in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8949/falrins-vendetta",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8948",
-        "name": "Anthion's Old Friend",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8950",
-    "zone": "Dire Maul West",
-    "level": 60,
-    "name": "The Instigator's Enchantment",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8950/the-instigators-enchantment",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8949",
-        "name": "Falrin's Vendetta",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "9015",
-    "zone": "Dire Maul West",
-    "level": 60,
-    "name": "The Challenge",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Travel to the Ring of the Law in Blackrock Depths and place the Banner of Provocation in its center as you are sentenced by High Justice Grimstone.  Slay Theldren and his gladiators and return to Anthion Harmon in the Eastern Plaguelands with the first piece of Lord Valthalak's amulet.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/9015/the-challenge",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8950",
-        "name": "The Instigator's Enchantment",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
     "previousQuests": []
   },
   {
@@ -51263,158 +50729,6 @@
     "notes": "The quest objective identifies Lydros. A player log records the book from Magister Kalendris, and the addon also lists Immol’thar. Minimum level, prerequisites, and repeatability are unverified."
   },
   {
-    "id": "8948",
-    "zone": "Dire Maul North",
-    "level": 60,
-    "name": "Anthion's Old Friend",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Eastern Plaguelands",
-    "objective": "Take the incomplete Banner of Provocation to Falrin Treeshaper at the library in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8948/anthions-old-friend",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8947",
-        "name": "Anthion's Strange Request",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8949",
-    "zone": "Dire Maul North",
-    "level": 60,
-    "name": "Falrin's Vendetta",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper inside the Athenaeum in Dire Maul.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8949/falrins-vendetta",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8948",
-        "name": "Anthion's Old Friend",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8950",
-    "zone": "Dire Maul North",
-    "level": 60,
-    "name": "The Instigator's Enchantment",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/8950/the-instigators-enchantment",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8949",
-        "name": "Falrin's Vendetta",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "9015",
-    "zone": "Dire Maul North",
-    "level": 60,
-    "name": "The Challenge",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Falrin Treeshaper",
-    "coordinates": "",
-    "area": "Dire Maul library",
-    "objective": "Travel to the Ring of the Law in Blackrock Depths and place the Banner of Provocation in its center as you are sentenced by High Justice Grimstone.  Slay Theldren and his gladiators and return to Anthion Harmon in the Eastern Plaguelands with the first piece of Lord Valthalak's amulet.",
-    "areaConfidence": "Approximate",
-    "notes": "Human, Orc, Dwarf, Night Elf, Undead, Tauren, Gnome, Troll; No class restriction recorded; Minimum level 58",
-    "sources": [
-      "https://foreverchanges.pro/quest/9015/the-challenge",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "foreverchanges",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8950",
-        "name": "The Instigator's Enchantment",
-        "evidence": "classic",
-        "sources": [
-          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "95924",
     "zone": "The Shaper's Terrace",
     "level": 60,
@@ -51726,75 +51040,6 @@
         "sources": [
           "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
           "https://foreverchanges.pro/quest/5846/of-love-and-family"
-        ]
-      }
-    ],
-    "previousQuests": [],
-    "zone": "Stratholme Live"
-  },
-  {
-    "id": "8956",
-    "giver": "Anthion Harmon",
-    "area": "Outside Stratholme, Eastern Plaguelands",
-    "coordinates": "26.1, 11.3",
-    "zone": "Stratholme Live",
-    "name": "Anthion's Parting Words",
-    "level": 60,
-    "stage": "Darkmantle gear · Rogue",
-    "faction": "Alliance",
-    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
-    "sources": [
-      "https://www.wowhead.com/forever/quest=8956",
-      "https://www.wowhead.com/classic/quest=8956",
-      "https://github.com/cmangos/classic-db/releases/tag/latest",
-      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
-      "https://nether.wowhead.com/forever/tooltip/quest/8956"
-    ],
-    "evidence": {
-      "identity": "forever-record",
-      "availability": "unverified",
-      "objective": "forever-record"
-    },
-    "minimumLevel": 58,
-    "prerequisites": [
-      {
-        "id": "9015",
-        "name": "The Challenge",
-        "evidence": "classic-reference",
-        "sources": [
-          "https://www.wowhead.com/forever/quest=8956",
-          "https://www.wowhead.com/classic/quest=8956"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8968",
-    "level": 60,
-    "name": "The Left Piece of Lord Valthalak's Amulet",
-    "stage": "Dungeon Set 2 · Rogue and Hunter branch",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "Use the Brazier of Beckoning in Balnazzar’s room. Defeat Jarien and Sothos, then return to Bodley with the left piece of the amulet and the brazier.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://nether.wowhead.com/forever/tooltip/quest/8968",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://foreverchanges.pro/quest/8968/the-left-piece-of-lord-valthalaks-amulet",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua"
-    ],
-    "prerequisites": [
-      {
-        "id": "8964",
-        "name": "Components of Importance",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8964/components-of-importance"
         ]
       }
     ],
@@ -52116,137 +51361,6 @@
     ],
     "previousQuests": [],
     "zone": "Stratholme Undead"
-  },
-  {
-    "id": "8929",
-    "level": 60,
-    "name": "In Search of Anthion",
-    "stage": "Dungeon Set 2 · Alliance",
-    "giver": "Deliana",
-    "coordinates": "43.2, 52.6",
-    "area": "The High Seat, Ironforge",
-    "objective": "Use the Extra-Dimensional Ghost Revealer outside the Stratholme Main Gate and speak to Anthion Harmon.",
-    "minimumLevel": 58,
-    "faction": "Alliance",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://nether.wowhead.com/forever/tooltip/quest/8929",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
-    ],
-    "prerequisites": [
-      {
-        "id": "8935",
-        "name": "Just Compensation",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8935/just-compensation"
-        ]
-      }
-    ],
-    "previousQuests": [],
-    "zone": "Stratholme Undead"
-  },
-  {
-    "id": "8945",
-    "level": 60,
-    "name": "Dead Man's Plea",
-    "stage": "Dungeon Set 2",
-    "giver": "Anthion Harmon",
-    "coordinates": "26.1, 11.3",
-    "area": "Outside the Main Gate, Eastern Plaguelands",
-    "objective": "Rescue Ysida Harmon by defeating Baron Rivendare within 45 minutes after the rescue timer begins. Speak to Ysida in the Slaughter House.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://nether.wowhead.com/forever/tooltip/quest/8945",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://foreverchanges.pro/quest/8945/dead-mans-plea",
-      "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
-    ],
-    "prerequisites": [
-      {
-        "id": "8929",
-        "name": "In Search of Anthion",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8929/in-search-of-anthion"
-        ]
-      }
-    ],
-    "previousQuests": [],
-    "zone": "Stratholme Undead"
-  },
-  {
-    "id": "8946",
-    "level": 60,
-    "name": "Proof of Life",
-    "stage": "Dungeon Set 2",
-    "giver": "Ysida Harmon",
-    "coordinates": "",
-    "area": "Slaughter House, Stratholme Undead",
-    "objective": "Bring Ysida’s Locket to Anthion Harmon outside the Stratholme Main Gate.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://nether.wowhead.com/forever/tooltip/quest/8946",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://foreverchanges.pro/quest/8946/proof-of-life"
-    ],
-    "prerequisites": [
-      {
-        "id": "8945",
-        "name": "Dead Man's Plea",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8945/dead-mans-plea"
-        ]
-      }
-    ],
-    "previousQuests": [],
-    "zone": "Stratholme Undead"
-  },
-  {
-    "id": "8956",
-    "giver": "Anthion Harmon",
-    "area": "Outside Stratholme, Eastern Plaguelands",
-    "coordinates": "26.1, 11.3",
-    "zone": "Stratholme Undead",
-    "name": "Anthion's Parting Words",
-    "level": 60,
-    "stage": "Darkmantle gear · Rogue",
-    "faction": "Alliance",
-    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
-    "sources": [
-      "https://www.wowhead.com/forever/quest=8956",
-      "https://www.wowhead.com/classic/quest=8956",
-      "https://github.com/cmangos/classic-db/releases/tag/latest",
-      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
-      "https://nether.wowhead.com/forever/tooltip/quest/8956"
-    ],
-    "evidence": {
-      "identity": "forever-record",
-      "availability": "unverified",
-      "objective": "forever-record"
-    },
-    "minimumLevel": 58,
-    "prerequisites": [
-      {
-        "id": "9015",
-        "name": "The Challenge",
-        "evidence": "classic-reference",
-        "sources": [
-          "https://www.wowhead.com/forever/quest=8956",
-          "https://www.wowhead.com/classic/quest=8956"
-        ]
-      }
-    ],
-    "previousQuests": []
   },
   {
     "id": "4734",
@@ -52928,107 +52042,6 @@
     "previousQuests": []
   },
   {
-    "id": "8956",
-    "giver": "Anthion Harmon",
-    "area": "Outside Stratholme, Eastern Plaguelands",
-    "coordinates": "26.1, 11.3",
-    "zone": "Scholomance",
-    "name": "Anthion's Parting Words",
-    "level": 60,
-    "stage": "Darkmantle gear · Rogue",
-    "faction": "Alliance",
-    "objective": "Return from Anthion Harmon to Deliana with Shadowcraft Boots, Shadowcraft Pants, and Shadowcraft Spaulders.",
-    "sources": [
-      "https://www.wowhead.com/forever/quest=8956",
-      "https://www.wowhead.com/classic/quest=8956",
-      "https://github.com/cmangos/classic-db/releases/tag/latest",
-      "https://foreverchanges.pro/quest/8956/anthions-parting-words",
-      "https://nether.wowhead.com/forever/tooltip/quest/8956"
-    ],
-    "evidence": {
-      "identity": "forever-record",
-      "availability": "unverified",
-      "objective": "forever-record"
-    },
-    "minimumLevel": 58,
-    "prerequisites": [
-      {
-        "id": "9015",
-        "name": "The Challenge",
-        "evidence": "classic-reference",
-        "sources": [
-          "https://www.wowhead.com/forever/quest=8956",
-          "https://www.wowhead.com/classic/quest=8956"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8969",
-    "zone": "Scholomance",
-    "level": 60,
-    "name": "The Left Piece of Lord Valthalak's Amulet",
-    "stage": "Dungeon Set 2 · Kormok branch",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok and return with the left piece of the amulet and the brazier.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8969/the-left-piece-of-lord-valthalaks-amulet",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://nether.wowhead.com/forever/tooltip/quest/8969",
-      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
-    ],
-    "prerequisites": [
-      {
-        "id": "8965",
-        "name": "Components of Importance",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://www.wowhead.com/forever/quest=8965"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8992",
-    "zone": "Scholomance",
-    "level": 60,
-    "name": "The Right Piece of Lord Valthalak's Amulet",
-    "stage": "Dungeon Set 2 · Kormok branch",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok, recombine the amulet, and return it and the brazier to Bodley.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8992/the-right-piece-of-lord-valthalaks-amulet",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://nether.wowhead.com/forever/tooltip/quest/8992",
-      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
-    ],
-    "prerequisites": [
-      {
-        "id": "8988",
-        "name": "More Components of Importance",
-        "evidence": "questie",
-        "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/8988/more-components-of-importance"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
     "id": "4734",
     "zone": "Upper Blackrock Spire",
     "level": 60,
@@ -53485,212 +52498,6 @@
         "evidence": "classic-reference",
         "sources": [
           "https://github.com/Questie/QuestieDB/blob/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e/data/Forever/foreverQuestDB.lua"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8961",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "Three Kings of Flame",
-    "stage": "Dungeon Set 2 / summoned encounter",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, outside Blackrock Spire (Burning Steppes map)",
-    "objective": "Bring Bodley the Incendicite of Incendius (Lord Incendius), Ember of Emberseer (Pyroguard Emberseer), Ash of Asharell (summon Executor Asharell at the Forgotten Brazier in Burning Steppes, 72.6, 68.8), and a Hallowed Brazier (Argent Dawn quartermaster, Honored, 120 gold before discounts).",
-    "areaConfidence": "Approximate",
-    "notes": "Executor Asharell in the Burning Steppes supplies the third ash in Forever.",
-    "sources": [
-      "https://foreverchanges.pro/quest/8961/three-kings-of-flame",
-      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
-      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
-      "https://nether.wowhead.com/forever/tooltip/quest/8961",
-      "https://foreverdb.net/quest/8961",
-      "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-      "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
-    ],
-    "evidence": {
-      "quest": "classic",
-      "level": "foreverchanges",
-      "minimumLevel": "foreverchanges",
-      "objective": "forever-tooltip-and-guides",
-      "giver": "foreverchanges",
-      "pickupLocation": "classic-reference",
-      "faction": "foreverchanges-and-classic"
-    },
-    "prerequisites": [
-      {
-        "id": "8960",
-        "name": "Bodley's Unfortunate Fate",
-        "evidence": "forever-guide",
-        "sources": [
-          "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-          "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8994",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "Final Preparations",
-    "stage": "Dungeon Set 2",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "After returning the right piece of Lord Valthalak’s amulet, bring 40 Blackrock Bracers and a Flask of Supreme Power to Bodley.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8994/final-preparations",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://nether.wowhead.com/forever/tooltip/quest/8994",
-      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
-    ],
-    "prerequisites": [],
-    "previousQuests": [
-      {
-        "id": "8990",
-        "name": "The Right Piece of Lord Valthalak's Amulet",
-        "evidence": "forever-reference",
-        "sources": [
-          "https://foreverchanges.pro/quest/8990/the-right-piece-of-lord-valthalaks-amulet"
-        ]
-      },
-      {
-        "id": "8992",
-        "name": "The Right Piece of Lord Valthalak's Amulet",
-        "evidence": "forever-reference",
-        "sources": [
-          "https://foreverchanges.pro/quest/8992/the-right-piece-of-lord-valthalaks-amulet"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "8995",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "Mea Culpa, Lord Valthalak",
-    "stage": "Dungeon Set 2 · Summoned encounter",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "Use the Brazier of Beckoning in The Beast’s room to summon Lord Valthalak. Defeat him, use the amulet on his corpse, and speak to his spirit.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8995/mea-culpa-lord-valthalak",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://nether.wowhead.com/forever/tooltip/quest/8995",
-      "https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/"
-    ],
-    "prerequisites": [
-      {
-        "id": "8994",
-        "name": "Final Preparations",
-        "evidence": "forever-reference",
-        "sources": [
-          "https://foreverchanges.pro/quest/8994/final-preparations"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8996",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "Return to Bodley",
-    "stage": "Dungeon Set 2",
-    "giver": "Spirit of Lord Valthalak",
-    "coordinates": "",
-    "area": "The Furnace, Upper Blackrock Spire",
-    "objective": "Take the Brazier of Beckoning to Bodley in Blackrock Mountain.",
-    "minimumLevel": 58,
-    "faction": "Both",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://foreverchanges.pro/quest/8996/return-to-bodley",
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-      "https://nether.wowhead.com/forever/tooltip/quest/8996"
-    ],
-    "prerequisites": [
-      {
-        "id": "8995",
-        "name": "Mea Culpa, Lord Valthalak",
-        "evidence": "forever-reference",
-        "sources": [
-          "https://foreverchanges.pro/quest/8995/mea-culpa-lord-valthalak"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "8997",
-    "zone": "Upper Blackrock Spire",
-    "level": 60,
-    "name": "Back to the Beginning",
-    "stage": "Dungeon Set 2",
-    "giver": "Bodley",
-    "coordinates": "32.3, 25.8",
-    "area": "Blackrock Mountain, near the Blackrock Spire portal",
-    "objective": "Speak with Deliana in the High Seat in Ironforge.",
-    "minimumLevel": 58,
-    "faction": "Alliance",
-    "areaConfidence": "Approximate",
-    "sources": [
-      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
-    ],
-    "prerequisites": [
-      {
-        "id": "8996",
-        "name": "Return to Bodley",
-        "evidence": "forever-reference",
-        "sources": [
-          "https://foreverchanges.pro/quest/8996/return-to-bodley"
-        ]
-      }
-    ],
-    "previousQuests": []
-  },
-  {
-    "id": "9004",
-    "giver": "Deliana",
-    "area": "Ironforge",
-    "coordinates": "43.5, 52.6",
-    "zone": "Upper Blackrock Spire",
-    "name": "Saving the Best for Last",
-    "level": 60,
-    "stage": "Darkmantle gear · Rogue",
-    "faction": "Alliance",
-    "objective": "Exchange Shadowcraft Cap and Shadowcraft Tunic with Deliana for the final Darkmantle pieces.",
-    "sources": [
-      "https://www.wowhead.com/forever/quest=9004",
-      "https://www.wowhead.com/classic/quest=9004",
-      "https://github.com/cmangos/classic-db/releases/tag/latest"
-    ],
-    "evidence": {
-      "identity": "classic-reference",
-      "availability": "unverified",
-      "objective": "classic-reference"
-    },
-    "minimumLevel": 58,
-    "prerequisites": [
-      {
-        "id": "8997",
-        "name": "Back to the Beginning",
-        "evidence": "classic-reference",
-        "sources": [
-          "https://www.wowhead.com/forever/quest=9004",
-          "https://www.wowhead.com/classic/quest=9004"
         ]
       }
     ],
@@ -54511,6 +53318,42 @@
     "previousQuests": []
   },
   {
+    "id": "8965",
+    "zone": "Rogue Tier 0.5",
+    "level": 60,
+    "minimumLevel": 58,
+    "name": "Components of Importance",
+    "stage": "Alternate · Purgation Isle · Rogue assignment unverified",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, outside Blackrock Spire (Burning Steppes map)",
+    "objective": "If Bodley offers this version, collect Soul Ashes of the Banished from the undead on Purgation Isle off the Hillsbrad Foothills coast. Return to Bodley.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8965",
+      "https://foreverdb.net/quest/8965",
+      "https://wowforever.be/guides/dungeon-set-2/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "rogue-assignment-unverified",
+      "objective": "forever-tooltip-and-quest-reference",
+      "location": "quest-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "8961",
+        "name": "Three Kings of Flame",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8961"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "8964"
+  },
+  {
     "id": "8968",
     "zone": "Rogue Tier 0.5",
     "level": 60,
@@ -54548,6 +53391,38 @@
     "previousQuests": []
   },
   {
+    "id": "8969",
+    "zone": "Rogue Tier 0.5",
+    "level": 60,
+    "name": "The Left Piece of Lord Valthalak's Amulet",
+    "stage": "Alternate · Scholomance · Kormok · Rogue assignment unverified",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok and return with the left piece of the amulet and the brazier.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8969/the-left-piece-of-lord-valthalaks-amulet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8969",
+      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8965",
+        "name": "Components of Importance",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8965"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "8968"
+  },
+  {
     "id": "8970",
     "zone": "Rogue Tier 0.5",
     "level": 60,
@@ -54571,18 +53446,25 @@
       "objective": "forever-tooltip-and-guides",
       "location": "quest-and-guide-reference"
     },
-    "prerequisites": [
+    "prerequisites": [],
+    "previousQuests": [
       {
         "id": "8968",
         "name": "The Left Piece of Lord Valthalak's Amulet",
-        "evidence": "forever-guide",
+        "evidence": "forever-reference",
         "sources": [
-          "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-          "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
+          "https://foreverdb.net/quest/8968"
+        ]
+      },
+      {
+        "id": "8969",
+        "name": "The Left Piece of Lord Valthalak's Amulet",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8969"
         ]
       }
-    ],
-    "previousQuests": []
+    ]
   },
   {
     "id": "8985",
@@ -54622,6 +53504,42 @@
     "previousQuests": []
   },
   {
+    "id": "8988",
+    "zone": "Rogue Tier 0.5",
+    "level": 60,
+    "minimumLevel": 58,
+    "name": "More Components of Importance",
+    "stage": "Alternate · Purgation Isle · Rogue assignment unverified",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, outside Blackrock Spire (Burning Steppes map)",
+    "objective": "If Bodley offers this version, collect Soul Ashes of the Banished from the undead on Purgation Isle off the Hillsbrad Foothills coast. Return to Bodley.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8988",
+      "https://foreverdb.net/quest/8988",
+      "https://wowforever.be/guides/dungeon-set-2/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "rogue-assignment-unverified",
+      "objective": "forever-tooltip-and-quest-reference",
+      "location": "quest-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "8970",
+        "name": "I See Alcaz Island In Your Future...",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8970"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "8985"
+  },
+  {
     "id": "8990",
     "zone": "Rogue Tier 0.5",
     "level": 60,
@@ -54659,6 +53577,38 @@
     "previousQuests": []
   },
   {
+    "id": "8992",
+    "zone": "Rogue Tier 0.5",
+    "level": 60,
+    "name": "The Right Piece of Lord Valthalak's Amulet",
+    "stage": "Alternate · Scholomance · Kormok · Rogue assignment unverified",
+    "giver": "Bodley",
+    "coordinates": "32.3, 25.8",
+    "area": "Blackrock Mountain, near the Blackrock Spire portal",
+    "objective": "If Bodley offers the Kormok branch, use the Brazier of Beckoning in Ras Frostwhisper’s room. Defeat Kormok, recombine the amulet, and return it and the brazier to Bodley.",
+    "minimumLevel": 58,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/8992/the-right-piece-of-lord-valthalaks-amulet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/8992",
+      "https://www.warcrafttavern.com/wow-classic/guides/tier-0-5/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8988",
+        "name": "More Components of Importance",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8988"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "8990"
+  },
+  {
     "id": "8994",
     "zone": "Rogue Tier 0.5",
     "level": 60,
@@ -54682,18 +53632,25 @@
       "objective": "forever-tooltip-and-guides",
       "location": "quest-and-guide-reference"
     },
-    "prerequisites": [
+    "prerequisites": [],
+    "previousQuests": [
       {
         "id": "8990",
         "name": "The Right Piece of Lord Valthalak's Amulet",
-        "evidence": "forever-guide",
+        "evidence": "forever-reference",
         "sources": [
-          "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
-          "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever"
+          "https://foreverdb.net/quest/8990"
+        ]
+      },
+      {
+        "id": "8992",
+        "name": "The Right Piece of Lord Valthalak's Amulet",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverdb.net/quest/8992"
         ]
       }
-    ],
-    "previousQuests": []
+    ]
   },
   {
     "id": "8995",

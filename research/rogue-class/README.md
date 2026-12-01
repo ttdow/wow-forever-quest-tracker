@@ -10,4 +10,4 @@ Reviewed November 23, 2026. The Class tab includes 56 quest IDs for Alliance Rog
 
 The audit compared the class catalogs with quest class masks and NPC, item, and object start records. It omits Horde-only routes, Season of Discovery rune quests carried in client indexes, and the Rokar Bladeshadow entries, which lacked corroborating Forever quest starts or objectives. Shared prerequisites outside the Rogue list are linked by their own IDs. [Wowhead Forever class index](https://www.wowhead.com/forever/quests/classes/rogue) · [Legacy of Warcraft class index](https://legacyofwarcraft.com/db/forever/quests/rogue.html)
 
-Eleven IDs already appear in the geographic lists. Class tracking uses the same IDs, so existing completion marks apply automatically.
+Nine IDs also appear in the geographic lists. Class tracking uses the same IDs, so existing completion marks apply automatically.
