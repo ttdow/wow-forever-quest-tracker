@@ -4,6 +4,11 @@ const $ = selector => document.querySelector(selector);
 const state = { quests: [], forwardLinks: new Map(), completed: new Set(), expanded: new Set(), zone: 'Teldrassil', view: 'quests', section: 'quests', profession: 'Fishing', storageReady: false, loaded: false };
 const rows = $('#quests');
 const classLists = ['Rogue'];
+const darkmantleTab = $('#darkmantle-tab');
+const darkmantleList = darkmantleTab.dataset.zone;
+const sortControl = $('#sort');
+const chainOrder = sortControl.querySelector('[value="chain"]');
+let zoneSort = sortControl.value;
 const zones = ['Teldrassil', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Deadmines', 'Wailing Caverns', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
 // Suggested leveling bands; keep the underlying names stable for routes and saves.
 const suggestedLevels = {
@@ -77,6 +82,8 @@ function renderZoneNavigation() {
   const selection = state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);
+  darkmantleTab.disabled = !state.loaded;
+  darkmantleTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === darkmantleList));
   const professionToggle = $('[data-zone-group="professions"]');
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
@@ -121,7 +128,7 @@ function renderZoneNavigation() {
 }
 
 function selectZone(zone, updateHistory = true) {
-  if (!(zones.includes(zone) || classLists.includes(zone))) return;
+  if (!(zones.includes(zone) || classLists.includes(zone) || zone === darkmantleList)) return;
   navigation.open = null;
   if (!updateHistory || zone !== state.zone || state.section === 'professions') {
     state.section = 'quests';
@@ -133,7 +140,10 @@ function selectZone(zone, updateHistory = true) {
     else history.replaceState(routeState, '', location.href);
     render();
   } else renderZoneNavigation();
-  if (updateHistory) $(`[data-zone-group="${questListGroup(zone)}"]`).focus({ preventScroll: true });
+  if (updateHistory) {
+    const toggle = zone === darkmantleList ? darkmantleTab : $(`[data-zone-group="${questListGroup(zone)}"]`);
+    toggle.focus({ preventScroll: true });
+  }
 }
 
 function selectProfession(profession, updateHistory = true, itemId = null) {
@@ -184,6 +194,7 @@ function supportsView(zone, view) {
 
 function viewURL(zone, view) {
   if (classLists.includes(zone)) return `#${new URLSearchParams({ class: zone })}`;
+  if (zone === darkmantleList) return `#${new URLSearchParams({ zone })}`;
   return view === 'quests' ? location.pathname + location.search : `#${new URLSearchParams({ zone, view })}`;
 }
 
@@ -238,7 +249,7 @@ function revealHashRoute() {
     render();
     return true;
   }
-  if (state.loaded && !id && zones.includes(zone)) {
+  if (state.loaded && !id && (zones.includes(zone) || zone === darkmantleList)) {
     selectZone(zone, false);
     return true;
   }
@@ -267,7 +278,7 @@ function referenceRow(quest) {
     ['Prerequisites', quest.prerequisites || []],
     ['Earlier in chain', quest.previousQuests || []],
     ['Unlocks', following?.unlocks || []],
-    ['Later in chain', following?.later || []],
+    ['Later in chain', following?.later?.filter(reference => !following.unlocks?.some(next => next.id === reference.id)) || []],
   ].filter(([, references]) => references.length);
   if (!groups.length) return null;
   const row = document.createElement('tr');
@@ -369,14 +380,21 @@ function render() {
 
   const search = $('#search').value.trim().toLocaleLowerCase();
   const status = $('#status').value;
+  const isDarkmantle = state.zone === darkmantleList;
+  const showsChainOrder = !chainOrder.hidden;
+  if (isDarkmantle !== showsChainOrder) {
+    if (isDarkmantle) zoneSort = sortControl.value;
+    chainOrder.hidden = !isDarkmantle;
+    sortControl.value = isDarkmantle ? 'chain' : zoneSort;
+  }
   const visible = zoneQuests.filter(quest => {
     const repeatable = quest.repeatable === true;
     const completed = state.completed.has(quest.id);
     return (status === 'all' || (!repeatable && completed === (status === 'completed'))) &&
       (!search || [quest.name, quest.stage, quest.id, quest.level, quest.giver, quest.area, quest.coordinates, quest.objective, repeatable ? 'repeatable' : ''].join(' ').toLocaleLowerCase().includes(search));
   });
-  const sort = $('#sort').value;
-  visible.sort((a, b) => sort === 'level' ? a.level - b.level : sort === 'level-desc' ? b.level - a.level : a[sort].localeCompare(b[sort]));
+  const sort = sortControl.value;
+  if (sort !== 'chain') visible.sort((a, b) => sort === 'level' ? a.level - b.level : sort === 'level-desc' ? b.level - a.level : a[sort].localeCompare(b[sort]));
   const fragment = document.createDocumentFragment();
   for (const quest of visible) {
     const repeatable = quest.repeatable === true;

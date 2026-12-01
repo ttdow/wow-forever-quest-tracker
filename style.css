@@ -17,8 +17,8 @@ button, input, select { font: inherit; }
 .zone-groups button, .tool-link { display: flex; align-items: center; gap: 10px; border: 1px solid #405046; border-radius: 5px; padding: 9px 14px; background: #171e19; color: #dce6dd; font-size: 13px; cursor: pointer; }
 .tool-link { width: fit-content; text-decoration: none; }
 .tool-link:hover { background: #263d2e; color: #adddb9; }
-.zone-groups button::after { content: '›'; color: #8fc69b; font-size: 18px; line-height: 18px; }
-.zone-groups button[aria-expanded="true"] { background: #263d2e; border-color: #55735b; color: #adddb9; }
+.zone-groups button[aria-expanded]::after { content: '›'; color: #8fc69b; font-size: 18px; line-height: 18px; }
+.zone-groups button[aria-expanded="true"], .zone-groups button[aria-pressed="true"] { background: #263d2e; border-color: #55735b; color: #adddb9; }
 .zone-groups button[aria-expanded="true"]::after { transform: rotate(90deg); }
 .zone-groups button:disabled { opacity: .5; cursor: wait; }
 #selected-zone { margin-left: 6px; color: #bdcbbf; font-size: 13px; overflow-wrap: anywhere; }

@@ -8,14 +8,14 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=67">
+  <link rel="stylesheet" href="./style.css?v=68">
   <script src="./progress.js?v=62" defer></script>
   <script src="./drops.js?v=87" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=82" defer></script>
   <script src="./recipe-guide.js?v=4" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./app.js?v=91" defer></script>
+  <script src="./app.js?v=92" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -29,6 +29,7 @@
         <button type="button" data-zone-group="zones" aria-expanded="false" aria-controls="zones-list" disabled>Zones</button>
         <button type="button" data-zone-group="dungeons" aria-expanded="false" aria-controls="dungeons-list" disabled>Dungeons</button>
         <button type="button" data-zone-group="classes" aria-expanded="false" aria-controls="classes-list" disabled>Class</button>
+        <button type="button" id="darkmantle-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
         <button type="button" data-zone-group="professions" aria-expanded="false" aria-controls="professions-list">Professions</button>
         <a class="tool-link" href="./rogue-model/">Rogue simulator</a>
         <span id="selected-zone">Teldrassil (1–10)</span>
@@ -53,7 +54,7 @@
         <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search quests, givers, areas, IDs…" aria-label="Search quests"></div>
         <div class="filters">
           <label class="sr-only" for="status">Completion status</label><select id="status"><option value="all">All quests</option><option value="incomplete">Not completed</option><option value="completed">Completed</option></select>
-          <label class="sr-only" for="sort">Sort quests</label><select id="sort"><option value="level">Level: low to high</option><option value="level-desc">Level: high to low</option><option value="name">Quest: A–Z</option><option value="area">Area: A–Z</option></select>
+          <label class="sr-only" for="sort">Sort quests</label><select id="sort"><option value="level">Level: low to high</option><option value="level-desc">Level: high to low</option><option value="name">Quest: A–Z</option><option value="area">Area: A–Z</option><option value="chain" hidden>Chain order</option></select>
         </div>
       </div>
       <div id="error" class="error" role="alert" hidden></div>

@@ -11,6 +11,7 @@ Open [the GitHub Pages website](https://ttdow.github.io/wow-forever-quest-tracke
 - Search quest names, IDs, givers, areas, coordinates, and objectives.
 - Click **Zones**, **Dungeons**, **Class**, or **Professions** to see its lists. Zones and dungeons are ordered by suggested minimum level, then maximum level, with completion counts beside each name. Scarlet Monastery wings have separate ranges. Choosing a list collapses the navigation and keeps the current selection visible. Click the same tab again or press Escape to collapse it.
 - Choose **Class → Rogue** for 56 Alliance and shared quest records, including starter routes, class skills, Ravenholdt, and the solo dungeon heists. Progress is shared with the zone and dungeon lists. Expanded entries label Classic references and unverified availability. [Rogue quest research](research/rogue-class/README.md)
+- Open **Rogue Tier 0.5** for all 29 steps of the Alliance Darkmantle chain in quest order, with objectives, materials, and links between steps. Completion is shared with matching class, zone, and dungeon entries. [Darkmantle research](research/rogue-tier-05/README.md)
 - Open **Rogue simulator** to compare dual-wield weapons and Sinister Strike ranks. Set the weapon type, damage, and swing speed for each hand to model Hack and Slash. Adjust sheet stats, target armour, attack position, and fight length to test different fights. [Model assumptions and sources](rogue-model/research.md)
 - Choose **Professions → Fishing** for a searchable table of fish, catch locations, water/catch types, minimum Fishing, and no-fail Fishing. Fish with recorded recipes link to Cooking.
 - Choose **Professions → Cooking** for 132 recipe records covering food, drinks, feasts, and camp crafts. Check off recipes you know, search their effects and sources, and filter by skill, acquisition, or station. Fish ingredients link to their catch locations. The tab also lists Cooking rank unlocks. [Cooking data notes](research/cooking/README.md)
@@ -40,7 +41,7 @@ All assets use relative paths and work under a repository URL such as `https://U
 
 ## Quest data
 
-The browser loads all 1,672 quest entries (1,522 unique IDs) directly from `data/quests.json`. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
+The browser loads all 1,701 quest entries (1,531 unique IDs) directly from `data/quests.json`. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
 
 The checklist excludes seasonal festivals and quests that depend on unopened raids. Attunements that can be completed in the current phase, such as Onyxia’s Lair, are included. [Blizzard’s raid and attunement overview](https://worldofwarcraft.blizzard.com/en-us/news/24303009/)
 
@@ -82,7 +83,7 @@ Profession quests cover Skinning, Leatherworking, and secondary professions. Gen
 - Zul'Farrak: 21 Alliance/shared entries, including the Sharpbeak chain, Mosh'aru preparation/follow-up, the new Witch Doctor task, and two Rogue entries; Horde-only quests are excluded
 - Alcaz Prison: 12 Alliance/shared entries, including the Theramore investigation, The Dragon's Journal, and Mason Connery's chain with its two eligible State Secrets hand-ins
 - Sunken Temple: 20 Alliance/shared entries, including Brohann's investigation, Marvon's statue and altar quests, the Hakkar and Eranikus chains, and the Rogue quest The Azure Key. [Sunken Temple research](research/sunken-temple/README.md)
-- Rogue: 56 Alliance/shared entries, with 48 drawn from Forever records and eight labeled references with unverified availability. Eleven IDs also appear in the existing geographic lists. [Rogue quest research](research/rogue-class/README.md)
+- Rogue: 56 Alliance/shared entries, with 52 supported by Forever records or guides and four references with unverified availability. Eleven IDs also appear in the geographic lists. [Rogue quest research](research/rogue-class/README.md)
 
 - Blackrock Depths: 58 Alliance/shared entries, including Windsor/Onyxia, royal rescue, keys, reputation tasks, bar events, and summoned encounters; 131 equipment drops and four map views. [BRD research](research/blackrock-depths/README.md)
 - Blackmaw Hold: 10 Alliance/shared entries, including the roots introduction, seven main dungeon quests, Feeding Time!, and repeatable pouches; 29 unique equipment drops across seven main encounters and four rares. Six quest IDs share progress with Azshara. [Blackmaw Hold research](research/blackmaw-hold/README.md)
