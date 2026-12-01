@@ -1,0 +1,15 @@
+# Duskwood
+
+Open **Zones → Duskwood (19–30) → Map**. The zone has 90 quest entries across the three profiles, including two repeatables and one alternate version. The same quest IDs preserve shared progress with Elwynn Forest, Westfall, Ashenvale, Stranglethorn Vale, and The Stockades. [Open the map](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Duskwood&view=map) · [Duskwood guide](https://wowhandbook.com/zones/eastern-kingdoms/duskwood/)
+
+## Quest coverage
+
+The list includes the full Legend of Stalvan, Morbent Fel, and Embalmer chains, plus Mor’Ladim, the Night Watch, the Scythe of Elune, and the local Missing Diplomat steps. **The Lost Ingots** and **Lightforge Ingots** are alternate pickups for one step and count once toward the total. **Digging Through the Dirt** is available while **Bride of the Embalmer** is active. [ForeverChanges index](https://foreverchanges.pro/quests/duskwood) · [ForeverDB index](https://foreverdb.net/quests/duskwood) · [Questie prerequisite corrections](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua) · [Grave quest record](https://foreverdb.net/quest/254)
+
+The Forever entries include **The Valor Family**, **Ira’s Dagger**, **Merrick’s Bow**, the original **An Unfortunate End** torch pickup, and the local hand-in for **Remember That I Love You**. The Dark Leather Tunic writ and **CLUCK!** are repeatable. The available records list **Grant’s Shield** and **Silvia’s Sword** as Horde Shaman quests. The second **The Valor Family** record, #98447, has a published objective and lacks a confirmed pickup or hand-in. [The Valor Family](https://foreverdb.net/quest/96139) · [An Unfortunate End](https://foreverdb.net/quest/98372) · [Dark Leather Tunic writ](https://foreverdb.net/quest/94241) · [Audit records](sources.json)
+
+## Map
+
+Markers link to 81 quests through local pickups, hand-ins, or objectives. Nine stages of the Stalvan and Morbent Fel chains take place outside Duskwood. The map includes Darkshire’s flight master, the Memory of Valor, the fallen guard, Eliza’s grave, the Defias Strongbox, and the Scythe of Elune site in Roland’s Doom. Closely spaced locations share a pin with each entry’s individual coordinates in the popup. [Client map](https://foreverdb.net/maps/1431) · [Map data](../../data/maps/duskwood.json)
+
+The rare layer shows 44 Classic positions for six rare NPCs. **Chest spawns** reveals 53 possible Solid Chest sites and is off by default. Fifty-two sites agree with the Classic chest layer, and one additional snapshot site has a dashed pin. Classic reference markers do not establish live Forever spawns. The source ledger records the client map bounds and chest sites excluded by the Duskwood terrain polygon. [Rare layer](https://foreverdb.net/data/maps/layer-rares.json) · [Chest layer](https://theforeverera.com/data/map-layers/k.json) · [Source records](sources.json) · [CMaNGOS data license](../desolace-map/LICENSE-GPL-3.0.txt)

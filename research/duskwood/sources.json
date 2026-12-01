@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-01",
+  "zone": "Duskwood",
+  "uiMapId": 1431,
+  "areaId": 10,
+  "sourceRevision": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec",
+  "indexes": [
+    "https://foreverchanges.pro/quests/duskwood",
+    "https://foreverdb.net/quests/duskwood"
+  ],
+  "mapArt": {
+    "url": "https://foreverdb.net/img/maps/game/1431.webp",
+    "sha256": "c6437d5c80efceee4e5dec5ef1d6442d49a650771267af1028e70951f8e11035",
+    "size": [
+      1002,
+      668
+    ]
+  },
+  "sources": {
+    "quests": {
+      "name": "Forever Duskwood quest index",
+      "url": "https://foreverchanges.pro/quests/duskwood"
+    },
+    "questie": {
+      "name": "Questie Forever quest records",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "object-fixes": {
+      "name": "Questie Forever object corrections",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverObjectFixes.lua"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "guide": {
+      "name": "WoW Handbook Duskwood guide",
+      "url": "https://wowhandbook.com/zones/eastern-kingdoms/duskwood/"
+    },
+    "torch": {
+      "name": "ForeverDB Night Watchman’s Torch quest",
+      "url": "https://foreverdb.net/quest/98372"
+    }
+  },
+  "stats": {
+    "entries": 142,
+    "markers": 128,
+    "linkedQuests": 81,
+    "unmapped": {
+      "70": "The Legend of Stalvan",
+      "72": "The Legend of Stalvan",
+      "74": "The Legend of Stalvan",
+      "75": "The Legend of Stalvan",
+      "270": "The Doomed Fleet",
+      "321": "Lightforge Iron",
+      "322": "Blessed Arm",
+      "324": "The Lost Ingots",
+      "526": "Lightforge Ingots"
+    },
+    "categories": {
+      "quest-giver": 24,
+      "quest-object": 6,
+      "quest-chest": 1,
+      "npc": 7,
+      "vendor": 1,
+      "landmark": 6,
+      "rare": 44,
+      "dungeon-chest": 53
+    },
+    "rareNPCs": 6,
+    "chestShared": 52,
+    "chestAdditional": 1
+  },
+  "clientRegion": [
+    -11516.7,
+    -1866.7,
+    -9716.7,
+    833.3
+  ],
+  "clientRect": [
+    22240.0,
+    21616.0,
+    24832.0,
+    23344.0
+  ],
+  "rejectedRectangleOnlyChests": [
+    {
+      "guid": 42734,
+      "objectId": 2849,
+      "x": 3.8163,
+      "y": 79.6833
+    },
+    {
+      "guid": 12049,
+      "objectId": 2857,
+      "x": 63.6624,
+      "y": 94.8722
+    },
+    {
+      "guid": 55510,
+      "objectId": 2857,
+      "x": 3.5662,
+      "y": 99.5389
+    },
+    {
+      "guid": 55513,
+      "objectId": 2857,
+      "x": 63.3041,
+      "y": 97.3555
+    },
+    {
+      "guid": 55516,
+      "objectId": 2857,
+      "x": 65.8893,
+      "y": 99.3333
+    },
+    {
+      "guid": 300054,
+      "objectId": 2857,
+      "x": 60.0652,
+      "y": 93.5889
+    },
+    {
+      "guid": 83069,
+      "objectId": 106318,
+      "x": 9.7956,
+      "y": 14.8483
+    },
+    {
+      "guid": 83070,
+      "objectId": 106318,
+      "x": 27.8514,
+      "y": 1.505
+    },
+    {
+      "guid": 83071,
+      "objectId": 106318,
+      "x": 35.6229,
+      "y": 13.2439
+    },
+    {
+      "guid": 83077,
+      "objectId": 106318,
+      "x": 73.2322,
+      "y": 10.9528
+    },
+    {
+      "guid": 83081,
+      "objectId": 106318,
+      "x": 26.4104,
+      "y": 1.1022
+    },
+    {
+      "guid": 83082,
+      "objectId": 106318,
+      "x": 22.6489,
+      "y": 8.3089
+    },
+    {
+      "guid": 83083,
+      "objectId": 106318,
+      "x": 27.6315,
+      "y": 6.2161
+    },
+    {
+      "guid": 83085,
+      "objectId": 106318,
+      "x": 72.2926,
+      "y": 12.4078
+    },
+    {
+      "guid": 83087,
+      "objectId": 106318,
+      "x": 5.4005,
+      "y": 21.5167
+    },
+    {
+      "guid": 85745,
+      "objectId": 106318,
+      "x": 65.4744,
+      "y": 1.2667
+    },
+    {
+      "guid": 85746,
+      "objectId": 106318,
+      "x": 35.1878,
+      "y": 12.4544
+    },
+    {
+      "guid": 85747,
+      "objectId": 106318,
+      "x": 7.4649,
+      "y": 19.7166
+    },
+    {
+      "guid": 85756,
+      "objectId": 106318,
+      "x": 65.2955,
+      "y": 4.4145
+    },
+    {
+      "guid": 85762,
+      "objectId": 106318,
+      "x": 72.1548,
+      "y": 11.5439
+    },
+    {
+      "guid": 85763,
+      "objectId": 106318,
+      "x": 71.0863,
+      "y": 10.9278
+    },
+    {
+      "guid": 85770,
+      "objectId": 106318,
+      "x": 23.1796,
+      "y": 6.7456
+    },
+    {
+      "guid": 85771,
+      "objectId": 106318,
+      "x": 25.7986,
+      "y": 0.9039
+    },
+    {
+      "guid": 85879,
+      "objectId": 106318,
+      "x": 65.491,
+      "y": 4.8867
+    },
+    {
+      "guid": 87390,
+      "objectId": 106318,
+      "x": 36.6148,
+      "y": 14.2722
+    }
+  ],
+  "existingQuestIds": [
+    "67",
+    "68",
+    "69",
+    "70",
+    "74",
+    "75",
+    "78",
+    "377",
+    "1041",
+    "1042",
+    "1043",
+    "1044",
+    "3861"
+  ],
+  "excludedQuests": {
+    "1372": "Horde-only",
+    "1383": "Horde-only",
+    "1388": "Horde-only",
+    "1391": "Horde-only",
+    "79362": "Horde Shaman in the quest record and static metadata; Alliance pickup unverified.",
+    "79363": "Horde Shaman in the quest record and static metadata; Alliance pickup unverified.",
+    "94216": "Alchemical writ delivered to Stonetalon Mountains.",
+    "98447": "Indexed with an objective, but no confirmed quest giver, turn-in, or player completion.",
+    "94214": "Alchemical writ",
+    "94223": "Blacksmithing writ",
+    "94232": "Engineering writ",
+    "94250": "Tailoring writ",
+    "95771": "Paladin class quest",
+    "78147": "Mage book quest",
+    "99267": "Torch recovery variant of An Unfortunate End; tracked acquisition uses #98372."
+  },
+  "classicSnapshot": {
+    "url": "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip",
+    "releasePublished": "2026-11-13T13:34:58Z",
+    "sha256": "daa16e44b95a9d4a0d17b8f8e3a91cf0b4be1af7d9b3bfc8ac71707a02399f5f"
+  }
+}

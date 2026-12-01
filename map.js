@@ -33,6 +33,10 @@ const zones = {
     file: 'westfall', guide: 'https://foreverdb.net/maps/1436', report: 'westfall',
     defaultHiddenLayers: ['dungeon-chest'],
   },
+  Duskwood: {
+    file: 'duskwood', guide: 'https://foreverdb.net/maps/1431', report: 'duskwood',
+    defaultHiddenLayers: ['dungeon-chest'],
+  },
   Desolace: { file: 'desolace', guide: 'https://foreverdb.net/maps/1443', report: 'desolace-map' },
   Feralas: { file: 'feralas', guide: 'https://foreverdb.net/maps/1444', report: 'feralas-map' },
   Felwood: { file: 'felwood', guide: 'https://foreverdb.net/maps/1448', report: 'felwood-map' },

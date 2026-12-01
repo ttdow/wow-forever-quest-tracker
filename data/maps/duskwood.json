@@ -1,0 +1,3039 @@
+{
+  "zone": "Duskwood",
+  "updated": "2026-12-01",
+  "map": {
+    "image": "./assets/maps/duskwood.webp",
+    "width": 1002,
+    "height": 668,
+    "source": "https://foreverdb.net/maps/1431",
+    "coordinateSystem": "zone-percent",
+    "region": [
+      -11516.7,
+      -1866.7,
+      -9716.7,
+      833.3
+    ],
+    "attribution": "World of Warcraft © Blizzard Entertainment; client map via ForeverDB"
+  },
+  "note": "Quest locations and rare references. Enable Chest spawns for possible Solid Chest sites.",
+  "points": [
+    {
+      "id": "npc-288",
+      "name": "Jitters",
+      "category": "quest-giver",
+      "x": 18.3778,
+      "y": 56.3667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10731.2998046875,
+        "y": 337.1000061035156
+      },
+      "npcId": "288",
+      "questIds": [
+        "5",
+        "163",
+        "240",
+        "268",
+        "453"
+      ]
+    },
+    {
+      "id": "npc-272",
+      "name": "Chef Grual",
+      "category": "quest-giver",
+      "x": 73.7763,
+      "y": 44.4834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10499.2998046875,
+        "y": -1157.97998046875
+      },
+      "npcId": "272",
+      "questIds": [
+        "5",
+        "90",
+        "93",
+        "240"
+      ],
+      "sourceCoordinates": {
+        "x": 73.7511,
+        "y": 43.4778
+      },
+      "displayGroup": "Scarlet Raven Tavern",
+      "approximate": true,
+      "note": "Scarlet Raven Tavern · 73.75, 43.48."
+    },
+    {
+      "id": "npc-311",
+      "name": "Sven Yorgen",
+      "category": "quest-giver",
+      "x": 7.78,
+      "y": 34.0667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10329.900390625,
+        "y": 623.2410278320312
+      },
+      "npcId": "311",
+      "questIds": [
+        "55",
+        "95",
+        "164",
+        "230",
+        "262",
+        "268",
+        "269",
+        "323",
+        "325"
+      ],
+      "sourceCoordinates": {
+        "x": 7.78,
+        "y": 34.0667
+      },
+      "displayGroup": "Sven’s camp",
+      "approximate": true,
+      "note": "Sven’s camp · 7.78, 34.07."
+    },
+    {
+      "id": "npc-264",
+      "name": "Commander Althea Ebonlocke",
+      "category": "quest-giver",
+      "x": 72.5367,
+      "y": 46.8667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10559.5,
+        "y": -1152.25
+      },
+      "npcId": "264",
+      "questIds": [
+        "56",
+        "57",
+        "58",
+        "79",
+        "80",
+        "97",
+        "98",
+        "227",
+        "228",
+        "229"
+      ],
+      "sourceCoordinates": {
+        "x": 73.5389,
+        "y": 46.8222
+      },
+      "displayGroup": "Darkshire town hall",
+      "approximate": true,
+      "note": "Darkshire town hall · 73.54, 46.82."
+    },
+    {
+      "id": "npc-265",
+      "name": "Madame Eva",
+      "category": "quest-giver",
+      "x": 75.7933,
+      "y": 45.3167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10532.400390625,
+        "y": -1213.1199951171875
+      },
+      "npcId": "265",
+      "questIds": [
+        "66",
+        "98",
+        "101",
+        "148",
+        "149",
+        "154",
+        "157",
+        "262",
+        "265"
+      ],
+      "sourceCoordinates": {
+        "x": 75.7933,
+        "y": 45.3167
+      },
+      "displayGroup": "Darkshire east",
+      "approximate": true,
+      "note": "Darkshire east · 75.79, 45.32."
+    },
+    {
+      "id": "npc-267",
+      "name": "Clerk Daltry",
+      "category": "quest-giver",
+      "x": 72.5367,
+      "y": 46.8667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10560.2998046875,
+        "y": -1125.18994140625
+      },
+      "npcId": "267",
+      "questIds": [
+        "66",
+        "67",
+        "68",
+        "69",
+        "80",
+        "97",
+        "265",
+        "266",
+        "1041",
+        "1042"
+      ],
+      "sourceCoordinates": {
+        "x": 72.5367,
+        "y": 46.8667
+      },
+      "displayGroup": "Darkshire town hall",
+      "approximate": true,
+      "note": "Darkshire town hall · 72.54, 46.87."
+    },
+    {
+      "id": "npc-273",
+      "name": "Tavernkeep Smitts",
+      "category": "quest-giver",
+      "x": 73.7763,
+      "y": 44.4834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10517.400390625,
+        "y": -1158.6600341796875
+      },
+      "npcId": "273",
+      "questIds": [
+        "78",
+        "79",
+        "156",
+        "158",
+        "159",
+        "266",
+        "453"
+      ],
+      "sourceCoordinates": {
+        "x": 73.7763,
+        "y": 44.4834
+      },
+      "displayGroup": "Scarlet Raven Tavern",
+      "approximate": true,
+      "note": "Scarlet Raven Tavern · 73.78, 44.48."
+    },
+    {
+      "id": "obj-59",
+      "name": "Mound of loose dirt",
+      "category": "quest-object",
+      "x": 49.8508,
+      "y": 77.7111,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11115.5,
+        "y": -512.6719970703125
+      },
+      "objectId": "59",
+      "questIds": [
+        "95",
+        "230"
+      ]
+    },
+    {
+      "id": "npc-289",
+      "name": "Abercrombie",
+      "category": "quest-giver",
+      "x": 28.1074,
+      "y": 31.4611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10283,
+        "y": 74.40139770507812
+      },
+      "npcId": "289",
+      "questIds": [
+        "133",
+        "134",
+        "148",
+        "157",
+        "158",
+        "159",
+        "160",
+        "165"
+      ],
+      "sourceCoordinates": {
+        "x": 28.1074,
+        "y": 31.4611
+      },
+      "displayGroup": "Abercrombie’s shack",
+      "approximate": true,
+      "note": "Abercrombie’s shack · 28.11, 31.46."
+    },
+    {
+      "id": "npc-263",
+      "name": "Lord Ello Ebonlocke",
+      "category": "quest-giver",
+      "x": 72.5367,
+      "y": 46.8667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10552.2001953125,
+        "y": -1108.7900390625
+      },
+      "npcId": "263",
+      "questIds": [
+        "145",
+        "146",
+        "160",
+        "251",
+        "252",
+        "253"
+      ],
+      "sourceCoordinates": {
+        "x": 71.9293,
+        "y": 46.4167
+      },
+      "displayGroup": "Darkshire town hall",
+      "approximate": true,
+      "note": "Darkshire town hall · 71.93, 46.42."
+    },
+    {
+      "id": "npc-302",
+      "name": "Blind Mary",
+      "category": "quest-giver",
+      "x": 81.9844,
+      "y": 59.0833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10780.2001953125,
+        "y": -1380.280029296875
+      },
+      "npcId": "302",
+      "questIds": [
+        "149",
+        "154",
+        "175",
+        "177"
+      ]
+    },
+    {
+      "id": "npc-633",
+      "name": "Elaine Carevin",
+      "category": "quest-giver",
+      "x": 75.3396,
+      "y": 48.7444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10594.099609375,
+        "y": -1200.8699951171875
+      },
+      "npcId": "633",
+      "questIds": [
+        "163",
+        "164",
+        "165"
+      ],
+      "sourceCoordinates": {
+        "x": 75.3396,
+        "y": 48.7444
+      },
+      "displayGroup": "Darkshire south",
+      "approximate": true,
+      "note": "Darkshire south · 75.34, 48.74."
+    },
+    {
+      "id": "npc-663",
+      "name": "Calor",
+      "category": "quest-giver",
+      "x": 75.3396,
+      "y": 48.7444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10572.900390625,
+        "y": -1211.97998046875
+      },
+      "npcId": "663",
+      "questIds": [
+        "173",
+        "221",
+        "222",
+        "223"
+      ],
+      "sourceCoordinates": {
+        "x": 75.7511,
+        "y": 47.5667
+      },
+      "displayGroup": "Darkshire south",
+      "approximate": true,
+      "note": "Darkshire south · 75.75, 47.57."
+    },
+    {
+      "id": "npc-276",
+      "name": "Viktori Prism'Antras",
+      "category": "quest-giver",
+      "x": 79.8004,
+      "y": 48.0222,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10581.099609375,
+        "y": -1321.31005859375
+      },
+      "npcId": "276",
+      "questIds": [
+        "174",
+        "175",
+        "177",
+        "181"
+      ]
+    },
+    {
+      "id": "npc-661",
+      "name": "Jonathan Carevin",
+      "category": "quest-giver",
+      "x": 75.3396,
+      "y": 48.7444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10599.099609375,
+        "y": -1200.3699951171875
+      },
+      "npcId": "661",
+      "questIds": [
+        "223",
+        "1042",
+        "1043",
+        "1044"
+      ],
+      "sourceCoordinates": {
+        "x": 75.3211,
+        "y": 49.0222
+      },
+      "displayGroup": "Darkshire south",
+      "approximate": true,
+      "note": "Darkshire south · 75.32, 49.02."
+    },
+    {
+      "id": "obj-61",
+      "name": "A Weathered Grave",
+      "category": "quest-object",
+      "x": 17.7273,
+      "y": 29.0778,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10240.099609375,
+        "y": 354.6629943847656
+      },
+      "objectId": "61",
+      "questIds": [
+        "225",
+        "231"
+      ]
+    },
+    {
+      "id": "npc-268",
+      "name": "Sirra Von'Indi",
+      "category": "quest-giver",
+      "x": 72.5367,
+      "y": 46.8667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10573.900390625,
+        "y": -1127.3199462890625
+      },
+      "npcId": "268",
+      "questIds": [
+        "225",
+        "227",
+        "251",
+        "252",
+        "401",
+        "96137",
+        "96138",
+        "96139"
+      ],
+      "sourceCoordinates": {
+        "x": 72.6156,
+        "y": 47.6222
+      },
+      "displayGroup": "Darkshire town hall",
+      "approximate": true,
+      "note": "Darkshire town hall · 72.62, 47.62."
+    },
+    {
+      "id": "npc-893",
+      "name": "Lars",
+      "category": "quest-giver",
+      "x": 7.78,
+      "y": 34.0667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10314.2001953125,
+        "y": 625.0390014648438
+      },
+      "npcId": "893",
+      "questIds": [
+        "226"
+      ],
+      "sourceCoordinates": {
+        "x": 7.7134,
+        "y": 33.1945
+      },
+      "displayGroup": "Sven’s camp",
+      "approximate": true,
+      "note": "Sven’s camp · 7.71, 33.19."
+    },
+    {
+      "id": "npc-576",
+      "name": "Watcher Ladimore",
+      "category": "quest-giver",
+      "x": 75.3396,
+      "y": 48.7444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10577.5,
+        "y": -1165.1600341796875
+      },
+      "npcId": "576",
+      "questIds": [
+        "229",
+        "231"
+      ],
+      "sourceCoordinates": {
+        "x": 74.017,
+        "y": 47.8222
+      },
+      "displayGroup": "Darkshire south",
+      "approximate": true,
+      "note": "Darkshire south · 74.02, 47.82."
+    },
+    {
+      "id": "npc-888",
+      "name": "Watcher Dodds",
+      "category": "quest-giver",
+      "x": 45.1196,
+      "y": 67.0278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10923.2001953125,
+        "y": -384.9280090332031
+      },
+      "npcId": "888",
+      "questIds": [
+        "245"
+      ]
+    },
+    {
+      "id": "obj-51708",
+      "name": "Eliza's Grave Dirt",
+      "category": "quest-object",
+      "x": 28.1074,
+      "y": 31.4611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10270.2001953125,
+        "y": 53.87419891357422
+      },
+      "objectId": "51708",
+      "questIds": [
+        "253",
+        "254"
+      ],
+      "sourceCoordinates": {
+        "x": 28.8676,
+        "y": 30.75
+      },
+      "displayGroup": "Abercrombie’s shack",
+      "approximate": true,
+      "note": "Abercrombie’s shack · 28.87, 30.75."
+    },
+    {
+      "id": "npc-270",
+      "name": "Councilman Millstipe",
+      "category": "quest-giver",
+      "x": 72.5367,
+      "y": 46.8667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10576.900390625,
+        "y": -1108.47998046875
+      },
+      "npcId": "270",
+      "questIds": [
+        "377"
+      ],
+      "sourceCoordinates": {
+        "x": 71.9178,
+        "y": 47.7889
+      },
+      "displayGroup": "Darkshire town hall",
+      "approximate": true,
+      "note": "Darkshire town hall · 71.92, 47.79."
+    },
+    {
+      "id": "npc-840",
+      "name": "Watcher Backus",
+      "category": "quest-giver",
+      "x": 73.7763,
+      "y": 44.4834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10512.7001953125,
+        "y": -1187.0799560546875
+      },
+      "npcId": "840",
+      "questIds": [
+        "1243",
+        "1244",
+        "1245"
+      ],
+      "sourceCoordinates": {
+        "x": 74.8289,
+        "y": 44.2222
+      },
+      "displayGroup": "Scarlet Raven Tavern",
+      "approximate": true,
+      "note": "Scarlet Raven Tavern · 74.83, 44.22."
+    },
+    {
+      "id": "npc-5464",
+      "name": "Watchmaster Sorigal",
+      "category": "quest-giver",
+      "x": 75.7933,
+      "y": 45.3167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10547.5,
+        "y": -1212.6700439453125
+      },
+      "npcId": "5464",
+      "questIds": [
+        "1395",
+        "1477"
+      ],
+      "sourceCoordinates": {
+        "x": 75.7767,
+        "y": 46.1556
+      },
+      "displayGroup": "Darkshire east",
+      "approximate": true,
+      "note": "Darkshire east · 75.78, 46.16."
+    },
+    {
+      "id": "npc-620",
+      "name": "Chicken",
+      "category": "quest-giver",
+      "x": 72.7289,
+      "y": 54.3333,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10694.7001953125,
+        "y": -1130.3800048828125
+      },
+      "note": "One chicken location south of Darkshire. Other chickens can give the quest.",
+      "npcId": "620",
+      "questIds": [
+        "3861"
+      ]
+    },
+    {
+      "id": "obj-119",
+      "name": "Abercrombie's Crate",
+      "category": "quest-object",
+      "x": 33.4171,
+      "y": 76.35,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11091,
+        "y": -68.96179962158203
+      },
+      "note": "Abercrombie’s missing crate at Vul’Gol Ogre Mound.",
+      "objectId": "119",
+      "questIds": [
+        "134"
+      ]
+    },
+    {
+      "id": "obj-19030",
+      "name": "Mound of Dirt in Roland’s Doom",
+      "category": "quest-object",
+      "x": 73.5256,
+      "y": 79.1389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11141.2001953125,
+        "y": -1151.8900146484375
+      },
+      "note": "Search the mound for evidence of the Scythe of Elune.",
+      "objectId": "19030",
+      "questIds": [
+        "1043"
+      ]
+    },
+    {
+      "id": "obj-21052",
+      "name": "Defias Strongbox",
+      "category": "quest-chest",
+      "x": 23.9237,
+      "y": 72.0722,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11014,
+        "y": 187.36099243164062
+      },
+      "note": "Contains the Defias Docket.",
+      "objectId": "21052",
+      "questIds": [
+        "1244"
+      ]
+    },
+    {
+      "id": "npc-315",
+      "name": "Stalvan Mistmantle",
+      "category": "npc",
+      "x": 77.3441,
+      "y": 36.1833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10368,
+        "y": -1254.989990234375
+      },
+      "note": "Classic reference at Manor Mistmantle.",
+      "npcId": "315",
+      "questIds": [
+        "98"
+      ]
+    },
+    {
+      "id": "npc-300",
+      "name": "Zzarc’Vul",
+      "category": "npc",
+      "x": 36.0923,
+      "y": 80.6389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11168.2001953125,
+        "y": -141.19200134277344
+      },
+      "note": "One Classic spawn reference at the southern ogre mound.",
+      "npcId": "300",
+      "questIds": [
+        "181"
+      ]
+    },
+    {
+      "id": "npc-511",
+      "name": "Insane Ghoul",
+      "category": "npc",
+      "x": 80.8967,
+      "y": 71.9611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11012,
+        "y": -1350.9100341796875
+      },
+      "note": "Drops Blind Mary’s Looking Glass.",
+      "npcId": "511",
+      "questIds": [
+        "177"
+      ]
+    },
+    {
+      "id": "npc-522",
+      "name": "Mor'Ladim",
+      "category": "npc",
+      "x": 16.6723,
+      "y": 37.35,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10389,
+        "y": 383.14801025390625
+      },
+      "note": "Classic reference for the roaming elite at Raven Hill Cemetery.",
+      "npcId": "522",
+      "questIds": [
+        "228"
+      ]
+    },
+    {
+      "id": "npc-1200",
+      "name": "Morbent Fel",
+      "category": "npc",
+      "x": 16.9003,
+      "y": 33.4,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10317.900390625,
+        "y": 376.9909973144531
+      },
+      "note": "Use Morbent’s Bane here and then defeat Morbent Fel.",
+      "npcId": "1200",
+      "questIds": [
+        "55"
+      ]
+    },
+    {
+      "id": "npc-210",
+      "name": "Bone Chewer",
+      "category": "npc",
+      "x": 23.2165,
+      "y": 32.7833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10306.7998046875,
+        "y": 206.4550018310547
+      },
+      "note": "One source for An Old History Book. It also drops from other Duskwood enemies.",
+      "npcId": "210",
+      "questIds": [
+        "337"
+      ]
+    },
+    {
+      "id": "npc-228",
+      "name": "Avette Fellwood",
+      "category": "quest-giver",
+      "x": 73.7763,
+      "y": 44.4834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10516.2001953125,
+        "y": -1138.5400390625
+      },
+      "note": "Local hand-in for the Blood-Stained Letter from Stormwind. Scarlet Raven Tavern · 73.03, 44.42.",
+      "npcId": "228",
+      "questIds": [
+        "95161"
+      ],
+      "sourceCoordinates": {
+        "x": 73.0311,
+        "y": 44.4167
+      },
+      "displayGroup": "Scarlet Raven Tavern",
+      "approximate": true
+    },
+    {
+      "id": "npc-3134",
+      "name": "Kzixx",
+      "category": "vendor",
+      "x": 81.8207,
+      "y": 19.7667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10072.5,
+        "y": -1375.8599853515625
+      },
+      "note": "Hand in the repeatable Dark Leather Tunic writ at Kzixx’s camp.",
+      "npcId": "3134",
+      "questIds": [
+        "94241"
+      ]
+    },
+    {
+      "id": "npc-271866",
+      "name": "Fallen Night Watch Guard",
+      "category": "quest-giver",
+      "x": 17.03,
+      "y": 54.89,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc-traces"
+      ],
+      "note": "A recorded position for the Night Watchman’s Torch.",
+      "npcId": "271866",
+      "questIds": [
+        "98372"
+      ]
+    },
+    {
+      "id": "obj-673515",
+      "name": "Memory of Valor",
+      "category": "quest-object",
+      "x": 21.13,
+      "y": 55.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "object-traces"
+      ],
+      "note": "Search the Memory of Valor for the Raven Hill Tome.",
+      "objectId": "673515",
+      "questIds": [
+        "96139"
+      ]
+    },
+    {
+      "id": "npc-48",
+      "name": "Tranquil Gardens Cemetery",
+      "category": "landmark",
+      "x": 78.63,
+      "y": 70.8445,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10991.900390625,
+        "y": -1289.7099609375
+      },
+      "note": "One Classic Skeletal Warrior location. Skeletal Mages are nearby.",
+      "npcId": "48",
+      "questIds": [
+        "56"
+      ]
+    },
+    {
+      "id": "npc-531",
+      "name": "Raven Hill Cemetery · east",
+      "category": "landmark",
+      "x": 20.6453,
+      "y": 46.4,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10551.900390625,
+        "y": 275.8760070800781
+      },
+      "note": "One Classic objective reference for the second and third Night Watch quests.",
+      "npcId": "531",
+      "questIds": [
+        "57",
+        "58"
+      ]
+    },
+    {
+      "id": "npc-785",
+      "name": "Raven Hill Cemetery · west",
+      "category": "landmark",
+      "x": 15.9538,
+      "y": 34.6444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10340.2998046875,
+        "y": 402.5480041503906
+      },
+      "note": "One Classic Skeletal Warder location. Skeletal Raiders and Healers are nearby.",
+      "npcId": "785",
+      "questIds": [
+        "323"
+      ]
+    },
+    {
+      "id": "npc-533",
+      "name": "Brightwood Grove",
+      "category": "landmark",
+      "x": 61.9412,
+      "y": 52.05,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10653.599609375,
+        "y": -839.1129760742188
+      },
+      "note": "One Classic Nightbane Shadow Weaver location. Dark Runners are nearby.",
+      "npcId": "533",
+      "questIds": [
+        "173",
+        "221"
+      ]
+    },
+    {
+      "id": "npc-206",
+      "name": "Nightbane worgen near Roland’s Doom",
+      "category": "landmark",
+      "x": 71.763,
+      "y": 72.8389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11027.7998046875,
+        "y": -1104.300048828125
+      },
+      "note": "One Classic Vile Fang location. Tainted Ones share the area.",
+      "npcId": "206",
+      "questIds": [
+        "222"
+      ]
+    },
+    {
+      "id": "npc-212",
+      "name": "Vul’Gol Ogre Mound",
+      "category": "landmark",
+      "x": 33.0818,
+      "y": 75.2056,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -11070.400390625,
+        "y": -59.90840148925781
+      },
+      "note": "One Classic Splinter Fist Warrior location. Also look for Taskmasters nearby.",
+      "npcId": "212",
+      "questIds": [
+        "96138"
+      ]
+    },
+    {
+      "id": "npc-2409",
+      "name": "Felicia Maline",
+      "category": "npc",
+      "x": 75.7933,
+      "y": 45.3167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": -10513.7998046875,
+        "y": -1258.7900390625
+      },
+      "note": "Alliance flight master for Darkshire. Darkshire east · 77.48, 44.28.",
+      "npcId": "2409",
+      "sourceCoordinates": {
+        "x": 77.4848,
+        "y": 44.2833
+      },
+      "displayGroup": "Darkshire east",
+      "approximate": true
+    },
+    {
+      "id": "rare-521-274",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 32.6,
+      "y": 25.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10181.1,
+        "y": -46.9
+      }
+    },
+    {
+      "id": "rare-521-275",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 70.6,
+      "y": 26.6,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10195.5,
+        "y": -1072.9
+      }
+    },
+    {
+      "id": "rare-521-276",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 67.3,
+      "y": 26.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10199.1,
+        "y": -983.8
+      }
+    },
+    {
+      "id": "rare-521-277",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 64.5,
+      "y": 26.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10197.3,
+        "y": -908.2
+      }
+    },
+    {
+      "id": "rare-521-278",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 62.0,
+      "y": 24.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10164.9,
+        "y": -840.7
+      }
+    },
+    {
+      "id": "rare-521-279",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 61.2,
+      "y": 22.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10127.1,
+        "y": -819.1
+      }
+    },
+    {
+      "id": "rare-521-280",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 38.3,
+      "y": 25.3,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10172.1,
+        "y": -200.8
+      }
+    },
+    {
+      "id": "rare-521-281",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 36.3,
+      "y": 24.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10155.9,
+        "y": -146.8
+      }
+    },
+    {
+      "id": "rare-521-282",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 34.2,
+      "y": 29.6,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10249.5,
+        "y": -90.1
+      }
+    },
+    {
+      "id": "rare-521-283",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 31.6,
+      "y": 29.1,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10240.5,
+        "y": -19.9
+      }
+    },
+    {
+      "id": "rare-521-284",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 29.6,
+      "y": 29.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10251.3,
+        "y": 34.1
+      }
+    },
+    {
+      "id": "rare-521-285",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 27.1,
+      "y": 27.2,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10206.3,
+        "y": 101.6
+      }
+    },
+    {
+      "id": "rare-521-286",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 24.9,
+      "y": 28.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10227.9,
+        "y": 161.0
+      }
+    },
+    {
+      "id": "rare-521-287",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 23.6,
+      "y": 27.0,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10202.7,
+        "y": 196.1
+      }
+    },
+    {
+      "id": "rare-521-288",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 20.0,
+      "y": 26.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10191.9,
+        "y": 293.3
+      }
+    },
+    {
+      "id": "rare-521-289",
+      "name": "Lupos",
+      "category": "rare",
+      "x": 21.5,
+      "y": 26.5,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "521",
+      "world": {
+        "map": 0,
+        "x": -10193.7,
+        "y": 252.8
+      }
+    },
+    {
+      "id": "rare-574-380",
+      "name": "Naraxis",
+      "category": "rare",
+      "x": 86.4,
+      "y": 47.6,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "574",
+      "world": {
+        "map": 0,
+        "x": -10573.5,
+        "y": -1499.5
+      }
+    },
+    {
+      "id": "rare-503-398",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 21.1,
+      "y": 27.2,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10206.3,
+        "y": 263.6
+      }
+    },
+    {
+      "id": "rare-503-399",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 20.3,
+      "y": 28.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10235.1,
+        "y": 285.2
+      }
+    },
+    {
+      "id": "rare-503-400",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 22.1,
+      "y": 28.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10227.9,
+        "y": 236.6
+      }
+    },
+    {
+      "id": "rare-503-401",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 22.8,
+      "y": 28.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10236.9,
+        "y": 217.7
+      }
+    },
+    {
+      "id": "rare-503-402",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 24.7,
+      "y": 29.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10245.9,
+        "y": 166.4
+      }
+    },
+    {
+      "id": "rare-503-403",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 24.5,
+      "y": 31.2,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10278.3,
+        "y": 171.8
+      }
+    },
+    {
+      "id": "rare-503-404",
+      "name": "Lord Malathrom",
+      "category": "rare",
+      "x": 25.9,
+      "y": 30.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "503",
+      "world": {
+        "map": 0,
+        "x": -10272.9,
+        "y": 134.0
+      }
+    },
+    {
+      "id": "rare-771-408",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 18.0,
+      "y": 37.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10398.9,
+        "y": 347.3
+      }
+    },
+    {
+      "id": "rare-771-409",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 13.2,
+      "y": 36.2,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10368.3,
+        "y": 476.9
+      }
+    },
+    {
+      "id": "rare-771-410",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 14.8,
+      "y": 36.5,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10373.7,
+        "y": 433.7
+      }
+    },
+    {
+      "id": "rare-771-411",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 16.3,
+      "y": 37.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10389.9,
+        "y": 393.2
+      }
+    },
+    {
+      "id": "rare-771-412",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 18.5,
+      "y": 35.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10359.3,
+        "y": 333.8
+      }
+    },
+    {
+      "id": "rare-771-413",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 16.5,
+      "y": 35.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10359.3,
+        "y": 387.8
+      }
+    },
+    {
+      "id": "rare-771-414",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 16.8,
+      "y": 34.3,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10334.1,
+        "y": 379.7
+      }
+    },
+    {
+      "id": "rare-771-415",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 14.8,
+      "y": 33.3,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10316.1,
+        "y": 433.7
+      }
+    },
+    {
+      "id": "rare-771-416",
+      "name": "Commander Felstrom",
+      "category": "rare",
+      "x": 14.0,
+      "y": 34.6,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "771",
+      "world": {
+        "map": 0,
+        "x": -10339.5,
+        "y": 455.3
+      }
+    },
+    {
+      "id": "rare-507-418",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 61.7,
+      "y": 36.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10379.1,
+        "y": -832.6
+      }
+    },
+    {
+      "id": "rare-507-419",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 61.5,
+      "y": 39.0,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10418.7,
+        "y": -827.2
+      }
+    },
+    {
+      "id": "rare-507-420",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 60.7,
+      "y": 40.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10449.3,
+        "y": -805.6
+      }
+    },
+    {
+      "id": "rare-507-421",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 60.8,
+      "y": 43.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10503.3,
+        "y": -808.3
+      }
+    },
+    {
+      "id": "rare-507-422",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 62.2,
+      "y": 45.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10542.9,
+        "y": -846.1
+      }
+    },
+    {
+      "id": "rare-507-423",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 61.2,
+      "y": 49.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10614.9,
+        "y": -819.1
+      }
+    },
+    {
+      "id": "rare-507-424",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 63.9,
+      "y": 51.8,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10649.1,
+        "y": -892.0
+      }
+    },
+    {
+      "id": "rare-507-425",
+      "name": "Fenros",
+      "category": "rare",
+      "x": 63.7,
+      "y": 47.1,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "507",
+      "world": {
+        "map": 0,
+        "x": -10564.5,
+        "y": -886.6
+      }
+    },
+    {
+      "id": "rare-534-432",
+      "name": "Nefaru",
+      "category": "rare",
+      "x": 63.5,
+      "y": 83.7,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "534",
+      "world": {
+        "map": 0,
+        "x": -11223.3,
+        "y": -881.2
+      }
+    },
+    {
+      "id": "rare-534-433",
+      "name": "Nefaru",
+      "category": "rare",
+      "x": 74.3,
+      "y": 77.9,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "534",
+      "world": {
+        "map": 0,
+        "x": -11118.9,
+        "y": -1172.8
+      }
+    },
+    {
+      "id": "rare-534-434",
+      "name": "Nefaru",
+      "category": "rare",
+      "x": 61.8,
+      "y": 81.4,
+      "verification": "classic-derived",
+      "sources": [
+        "rares"
+      ],
+      "npcId": "534",
+      "world": {
+        "map": 0,
+        "x": -11181.9,
+        "y": -835.3
+      }
+    },
+    {
+      "id": "chest-16983",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 21.4564,
+      "y": 73.5833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -11041.2001953125,
+        "y": 253.97799682617188
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-17033",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 81.9359,
+      "y": 58.7334,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10773.900390625,
+        "y": -1378.969970703125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-18565",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 35.9664,
+      "y": 27.4611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10211,
+        "y": -137.79200744628906
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-18572",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 31.5564,
+      "y": 32.4278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10300.400390625,
+        "y": -18.72330093383789
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-18577",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 59.1555,
+      "y": 25.2278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10170.7998046875,
+        "y": -763.8980102539062
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-33475",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 51.9104,
+      "y": 62.1667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10835.7001953125,
+        "y": -568.281005859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55475",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 52.5701,
+      "y": 59.3278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10784.599609375,
+        "y": -586.0919799804688
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55483",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 32.6893,
+      "y": 28.1111,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10222.7001953125,
+        "y": -49.310699462890625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55756",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 24.1969,
+      "y": 72.0722,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -11014,
+        "y": 179.98300170898438
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85661",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 21.9612,
+      "y": 72.1444,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -11015.2998046875,
+        "y": 240.34800720214844
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85662",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 13.2089,
+      "y": 27.1611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10205.599609375,
+        "y": 476.6610107421875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85663",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 68.7537,
+      "y": 25.6611,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10178.599609375,
+        "y": -1023.0499877929688
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85665",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 31.6843,
+      "y": 39.7166,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10431.599609375,
+        "y": -22.17729949951172
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85666",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 24.5545,
+      "y": 27.1667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10205.7001953125,
+        "y": 170.32899475097656
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85667",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 32.8381,
+      "y": 47.7944,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10577,
+        "y": -53.329200744628906
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85807",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 52.6119,
+      "y": 57.9222,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10759.2998046875,
+        "y": -587.2210083007812
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85808",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 34.7193,
+      "y": 54.5167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10698,
+        "y": -104.12200164794922
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85809",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 81.8711,
+      "y": 59.7555,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10792.2998046875,
+        "y": -1377.219970703125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85810",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 82.1352,
+      "y": 61.2833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10819.7998046875,
+        "y": -1384.3499755859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85839",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 61.6562,
+      "y": 25.3555,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10173.099609375,
+        "y": -831.4169921875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300351",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 14.6526,
+      "y": 44.4222,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "objectId": "2850",
+      "world": {
+        "map": 0,
+        "x": -10516.3,
+        "y": 437.68
+      },
+      "coverage": "additional-snapshot-only",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-15672",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 17.5819,
+      "y": 36.2889,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10369.900390625,
+        "y": 358.5899963378906
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-16763",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 50.6113,
+      "y": 77.2889,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11107.900390625,
+        "y": -533.2039794921875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-16989",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 60.8257,
+      "y": 75.4944,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11075.599609375,
+        "y": -808.9949951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-17134",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 71.2059,
+      "y": 72.3667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11019.2998046875,
+        "y": -1089.260009765625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-18547",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 35.5141,
+      "y": 80.2278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11160.7998046875,
+        "y": -125.58200073242188
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-18562",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 33.3338,
+      "y": 76.1167,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11086.7998046875,
+        "y": -66.71179962158203
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-33431",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 60.6045,
+      "y": 41.4389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10462.599609375,
+        "y": -803.02197265625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-33434",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 80.7419,
+      "y": 71.1111,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10996.7001953125,
+        "y": -1346.72998046875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55487",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 76.9007,
+      "y": 35.6333,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10358.099609375,
+        "y": -1243.02001953125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55488",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 36.5485,
+      "y": 83.5278,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11220.2001953125,
+        "y": -153.50900268554688
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55489",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 71.66,
+      "y": 71.9778,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11012.2998046875,
+        "y": -1101.52001953125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55491",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 57.8113,
+      "y": 30.75,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10270.2001953125,
+        "y": -727.60400390625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55492",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 37.2487,
+      "y": 77.7889,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11116.900390625,
+        "y": -172.4149932861328
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55493",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 34.4657,
+      "y": 75.8889,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11082.7001953125,
+        "y": -97.27369689941406
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55494",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 73.1322,
+      "y": 72.0667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11013.900390625,
+        "y": -1141.27001953125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55495",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 26.0437,
+      "y": 36.4834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10373.400390625,
+        "y": 130.1199951171875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55496",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 66.1064,
+      "y": 76.25,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11089.2001953125,
+        "y": -951.572021484375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55498",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 64.2408,
+      "y": 72.9944,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11030.599609375,
+        "y": -901.2009887695312
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55777",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 38.0418,
+      "y": 80.1722,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11159.7998046875,
+        "y": -193.8280029296875
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55781",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 34.9413,
+      "y": 81.1833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11178,
+        "y": -110.11599731445312
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-55782",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 36.9073,
+      "y": 80.4944,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11165.599609375,
+        "y": -163.1959991455078
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85669",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 49.3374,
+      "y": 77.45,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11110.7998046875,
+        "y": -498.80999755859375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85671",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 78.6989,
+      "y": 32.3889,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10299.7001953125,
+        "y": -1291.5699462890625
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85672",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 64.3296,
+      "y": 51.7,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10647.2998046875,
+        "y": -903.5989990234375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85673",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 12.7422,
+      "y": 33.7667,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10324.5,
+        "y": 489.260986328125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85674",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 16.3307,
+      "y": 28.8389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10235.7998046875,
+        "y": 392.3710021972656
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85675",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 40.2673,
+      "y": 75.55,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -11076.599609375,
+        "y": -253.91799926757812
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85844",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 33.3012,
+      "y": 69.4333,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10966.5,
+        "y": -65.83149719238281
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85845",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 65.7929,
+      "y": 67.5055,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10931.7998046875,
+        "y": -943.1079711914062
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-85848",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 60.3975,
+      "y": 40.8389,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10451.7998046875,
+        "y": -797.4320068359375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-87587",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 65.8683,
+      "y": 69.1833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10962,
+        "y": -945.14501953125
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    },
+    {
+      "id": "chest-300060",
+      "name": "Solid Chest",
+      "category": "dungeon-chest",
+      "x": 77.3244,
+      "y": 36.5556,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "chests"
+      ],
+      "objectId": "2852",
+      "world": {
+        "map": 0,
+        "x": -10374.7001953125,
+        "y": -1254.4599609375
+      },
+      "coverage": "shared-reference",
+      "note": "Possible Classic chest location. Live Forever availability is unverified."
+    }
+  ],
+  "sources": {
+    "quests": {
+      "name": "Forever Duskwood quest index",
+      "url": "https://foreverchanges.pro/quests/duskwood"
+    },
+    "questie": {
+      "name": "Questie Forever quest records",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    },
+    "npc-traces": {
+      "name": "Questie Forever NPC sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    },
+    "object-traces": {
+      "name": "Questie Forever object sightings",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    },
+    "object-fixes": {
+      "name": "Questie Forever object corrections",
+      "url": "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverObjectFixes.lua"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic spawn database",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "rares": {
+      "name": "ForeverDB Classic rare layer",
+      "url": "https://foreverdb.net/data/maps/layer-rares.json"
+    },
+    "chests": {
+      "name": "The Forever Era Classic chest layer",
+      "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "bounds": {
+      "name": "ForeverDB client map bounds and zone polygons",
+      "url": "https://foreverdb.net/data/maps/zones.json"
+    },
+    "guide": {
+      "name": "WoW Handbook Duskwood guide",
+      "url": "https://wowhandbook.com/zones/eastern-kingdoms/duskwood/"
+    },
+    "torch": {
+      "name": "ForeverDB Night Watchman’s Torch quest",
+      "url": "https://foreverdb.net/quest/98372"
+    }
+  },
+  "coverage": {
+    "entries": 142,
+    "markers": 128,
+    "linkedQuests": 81,
+    "unmapped": {
+      "70": "The Legend of Stalvan",
+      "72": "The Legend of Stalvan",
+      "74": "The Legend of Stalvan",
+      "75": "The Legend of Stalvan",
+      "270": "The Doomed Fleet",
+      "321": "Lightforge Iron",
+      "322": "Blessed Arm",
+      "324": "The Lost Ingots",
+      "526": "Lightforge Ingots"
+    },
+    "categories": {
+      "quest-giver": 24,
+      "quest-object": 6,
+      "quest-chest": 1,
+      "npc": 7,
+      "vendor": 1,
+      "landmark": 6,
+      "rare": 44,
+      "dungeon-chest": 53
+    },
+    "rareNPCs": 6,
+    "chestShared": 52,
+    "chestAdditional": 1
+  },
+  "license": "GPL-3.0 for CMaNGOS-derived reference positions; Blizzard artwork retains its copyright."
+}
