@@ -1,6 +1,6 @@
 # Silithus
 
-Researched November 27, 2026. **103 Alliance/shared quests** under Zones, suggested levels **55–60**. The suggested band describes the ordinary leveling quests. Introductions and raid tasks have their own requirements. Maintained data: [quests.json](../../data/quests.json).
+Researched November 27, 2026. **92 Alliance/shared quests** under Zones, suggested levels **55–60**. The suggested band describes the ordinary leveling quests. Introductions and outdoor reputation tasks have their own requirements. Maintained data: [quests.json](../../data/quests.json).
 
 Sources: the [119-entry current index](https://foreverchanges.pro/quests/silithus), individual pages at build **1.60.1.71139**, the [57-entry secondary index](https://foreverdb.net/quests/silithus), the [124-entry API-derived index](https://legacyofwarcraft.com/db/forever/quests/silithus.html), and Questie's primary Forever baseline, generated records, authored corrections, and starter-location records at revision `0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba`. The public pages explicitly identify inherited Classic data; this is reference coverage rather than a claim that every raid/event quest is available in the current phase.
 
@@ -19,22 +19,22 @@ The [166-candidate ledger](sources.json) draws on all three indexes, generated z
 
 The original review added 17 entries outside the main index, including Wasteland, A Reliquary of Purity, the Thunderfury chain, Alliance Taking Back Silithus, the Smoked Desert Dumplings Cooking chain, both outdoor Lunar Festival elders, the Rogue Veiled Shadows hand-ins, The Fall of Ossirian, Hunting for Ectoplasm, and Wild Fires in Kalimdor.
 
-The list includes the venom/supply-line chains, Southwind investigation, Twilight Lexicon/texts, Natalia/Crystal Calling chain, Abyssal summons and repeatables, Alliance Field Duty, all twelve Combat Task assignments, Tactical/Alliance Logistics tasks, Cenarion battlegear, Silithyst, Cooking 285, and supported local raid/event references. Item-started quests retain their actual item names and do not acquire invented fixed pickup coordinates.
+The list includes the venom/supply-line chains, Southwind investigation, Twilight Lexicon/texts, Natalia/Crystal Calling chain, Abyssal summons and repeatables, Alliance Field Duty, all twelve Combat Task assignments, Tactical/Alliance Logistics tasks, Cenarion battlegear, Silithyst, and Cooking 285. Item-started quests retain their actual item names and do not acquire invented fixed pickup coordinates.
 
-**Armaments of War (8378), Cloak of Veiled Shadows (8693), Band of Veiled Shadows (8701), and Dagger of Veiled Shadows (8709)** copy the existing Rogue records, changing only the list name. Completion continues to use the same IDs. The other class variants remain excluded. No prior quest record or progress storage behavior is changed.
+**Armaments of War (8378)** uses the same quest ID and completion state as the Rogue list.
 
 ## Chains and requirements
 
-There are **39 prerequisite references and two earlier/active-quest links**, backed by the primary Forever baseline's explicit prerequisite fields and labeled as Classic references. The app derives reverse links and resolves shared quests between Silithus and Rogue.
+There are **37 prerequisite references and two earlier/active-quest links**, backed by the primary Forever baseline's explicit prerequisite fields and labeled as Classic references. The app derives reverse links and resolves shared quests between Silithus and Rogue.
 
 - **Glyph Chasing and Breaking the Code are both required for Unraveling the Mystery.** This comes from `preQuestGroup`, rather than a guessed order between the two parallel quests.
 - **Goldleaf's Discovery precedes Lords of the Council.** The primary table supplies this requirement even though the separate Classic SQL `PrevQuestId` differs.
 - **Taking Back Silithus is an optional introduction** to Securing the Supply Lines. It appears under Earlier in chain, not Prerequisites.
 - **Field Duty Papers requires Field Duty active**, not completed. Its expanded objective preserves that distinction. Assignment briefings are item requirements, not invented mandatory completion links between all assignments.
 - **Wasteland links to the Alliance Rabine Saturna introduction (6762)**; the Horde alternative is omitted. The Ectoplasmic Distiller links to its external guide.
-- Cooking 285, Cenarion Circle reputation, briefing items, raid access, and event windows are listed where supported. Repeatable records show the repeat icon in All quests and are excluded from completion totals.
+- Cooking 285, Cenarion Circle reputation, and briefing items are listed where supported. Repeatable records show the repeat icon in All quests and are excluded from completion totals.
 
-Thunderfury, Ahn'Qiraj raid hand-ins, and Colossus researchers have detail labels for their respective content phases or events. The existing stage field carries these visible conditions; the notes field retains additional research metadata.
+The Thunderfury chain, Ahn'Qiraj raid hand-ins, and Colossus researchers are excluded while their required raids and opening event are unavailable. Outdoor Twilight Council summons remain in the checklist.
 
 ## Locations and excluded records
 

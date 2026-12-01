@@ -1,6 +1,6 @@
 # Blackrock Depths
 
-Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **62 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 57 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
+Added November 25, 2026 under **Dungeons → Blackrock Depths (52–60)**, with **58 Alliance/shared quest entries**, **131 equipment drops across 30 encounter cards**, and **four map views with 56 entries**. **80 items** pass the Rogue equipment filter. [Quest data](../../data/quests.json) · [Drop data](../../data/drops.json) · [Map data](../../data/maps/blackrock-depths.json)
 
 ## Quest coverage
 
@@ -8,7 +8,7 @@ The [43-entry current index](https://foreverchanges.pro/quests/blackrock-depths)
 
 - **Alliance Onyxia attunement:** Dragonkin Menace, the six True Masters steps, Windsor, Abandoned Hope, the item-started note, A Shred of Hope, Jail Break!, and the Stormwind continuation. The Dragon's Eye and Drakefire Amulet reuse their existing Winterspring records and completion IDs.
 - **Royal rescue:** the two Smoldering Ruins steps, Kharan's prison/conversation steps, the Ironforge return, Emperor kill, and Moira's hand-in. **The Royal Rescue (4003) and The Princess Saved? (4004)** are Horde variants despite broad public-page labels: the primary race mask is Horde and their route begins with Thrall. They are excluded. The Alliance route requires sparing Moira.
-- The list has both Dark Iron Legacy steps, Attunement to the Core (7848), and five repeatable Thorium Brotherhood reputation hand-ins. Speak to Franclorn while in ghost form outside the instance.
+- The list has both Dark Iron Legacy steps and the Dark Iron Ore and Blood of the Mountain repeatable Thorium Brotherhood hand-ins. Speak to Franclorn while in ghost form outside the instance. Attunement to the Core and the Fiery Core, Lava Core, and Core Leather hand-ins are excluded pending Molten Core. [Molten Core availability](https://foreverdb.net/dungeon/409-molten-core)
 - **Boss and bar tasks:** Incendius and the Pyron introduction; Bael'Gar; Hurley, Ribbly, the Love Potion, Rocknot's door event, Heart of the Mountain, and the Good Stuff.
 - **Summoned encounters:** The Challenge and its explicit Dungeon Set 2 preparation chain, plus Three Kings of Flame. These are available to a Rogue but require progression/summoning conditions; their presence does not mean the summoned arena party appears on an ordinary run.
 - **Current Forever delivery:** In Demand - Blackrock Legal Records (96075), started by Pix Xizzix in Booty Bay. Its current tooltip and primary offer/completion traces corroborate the BRD/Blackrock Spire objectives and Alliance restriction despite the public quest page returning 404.
@@ -39,7 +39,7 @@ All item levels, requirements, quality, damage, armor, stats, procs, and conditi
 
 Four unmodified client minimaps are stored locally: **Main dungeon & lava route**, **Arena & Forgewright monument**, **Grim Guzzler & Flamelash**, and **Vault & upper walkways**. [Client maps and encounter reference](https://foreverdb.net/dungeon/230-blackrock-depths)
 
-The views mark main bosses, all arena variants at the shared encounter center, Panzor/Verek, Windsor/Kharan, bar quest NPCs, Gloom'rel, the Monument, Shadowforge Lock, Core Fragment, Black Forge, vault containers, and the entrance arrival. Hurley's marker uses the three source keg positions as an approximate event center. Theldren requires the Banner of Provocation; arena references do not assert seven simultaneous bosses.
+The views mark main bosses, all arena variants at the shared encounter center, Panzor/Verek, Windsor/Kharan, bar quest NPCs, Gloom'rel, the Monument, Shadowforge Lock, Black Forge, vault containers, and the entrance arrival. Hurley's marker uses the three source keg positions as an approximate event center. Theldren requires the Banner of Provocation; arena references do not assert seven simultaneous bosses.
 
 **Chest spawns is off by default.** Relic Coffers require keys; opening all 12 triggers the vault encounter and access to the Heart of the Mountain. These are encounter containers, not generic random-treasure guarantees. The Secret Safe, Dark Coffer, and Chest of The Seven remain separate. Outside quest givers and speculative item-drop clouds are not drawn into the instance.
 
@@ -49,4 +49,4 @@ Each view uses its client transform: `pixelX = (floor.y - worldY) × scale`, `pi
 
 Research uses ForeverDB build **1.60.1.71091**, the exact build recorded by its dungeon registry, Questie revision `498734b13f1ed25931566298f6ca119ad058c17f`, [All The Things](addon.lua) revision `832410d86fdf3902d0804d8f84056a119a0c0292`, current Forever quest/item tooltips, and the read-only Classic snapshot identified in [sources.json](sources.json). The registry's own recorded build takes precedence if it differs from a current site's header. [primary-records.json](primary-records.json) preserves inspected quest conditions; the source ledger records fetched pages, failures, hashes, and removed loot associations.
 
-Existing quests, dungeon drops, maps, professions, and both progress-storage keys are preserved. The tracker totals are **1,414 list entries / 1,331 unique quest IDs** and **530 equipment entries**. Map artwork retains Blizzard's copyright; Classic-derived positions retain their [GPL-3.0 data license](../desolace-map/LICENSE-GPL-3.0.txt). Hosting remains static with no runtime or build installation.
+Existing quests, dungeon drops, maps, professions, and both progress-storage keys are preserved. At the time of the original BRD addition, the tracker contained **1,414 list entries / 1,331 unique quest IDs** and **530 equipment entries**. Map artwork retains Blizzard's copyright; Classic-derived positions retain their [GPL-3.0 data license](../desolace-map/LICENSE-GPL-3.0.txt). Hosting remains static with no runtime or build installation.

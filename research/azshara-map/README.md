@@ -1,6 +1,6 @@
 # Azshara map
 
-Open **Zones → Azshara → Map**. The 113 entries link 72 of the zone’s 73 Alliance and shared quests. Quests picked up elsewhere appear at their Azshara objectives or hand-ins. **Chieftain Bloodmaw** takes place in Felwood and Timbermaw Hold, so it stays in the checklist. The map uses unmodified Blizzard client artwork from ForeverDB, UI map 1447. [Quest coverage](../azshara/README.md) · [Client map](https://foreverdb.net/maps/1447) · [Map data](../../data/maps/azshara.json)
+Open **Zones → Azshara → Map**. The 112 entries link 68 of the zone’s 69 Alliance and shared quests. Quests picked up elsewhere appear at their Azshara objectives or hand-ins. **Chieftain Bloodmaw** takes place in Felwood and Timbermaw Hold, so it stays in the checklist. The map uses unmodified Blizzard client artwork from ForeverDB, UI map 1447. [Quest coverage](../azshara/README.md) · [Client map](https://foreverdb.net/maps/1447) · [Map data](../../data/maps/azshara.json)
 
 ## Quest locations
 

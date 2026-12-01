@@ -1,10 +1,10 @@
 # Stranglethorn Vale
 
-Researched November 16, 2026. **147 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
+Researched November 16, 2026. **130 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
 
 ## Coverage
 
-All **173 quests** in the [current ForeverChanges zone index](https://foreverchanges.pro/quests/stranglethorn-vale) are accounted for:
+All **173 quests** in the [current ForeverChanges zone index](https://foreverchanges.pro/quests/stranglethorn-vale) were classified in the original review.
 
 | Decision | Entries |
 | --- | ---: |
@@ -15,11 +15,11 @@ All **173 quests** in the [current ForeverChanges zone index](https://forevercha
 
 The comparison also checks every active generated Stranglethorn zone assignment and quests offered by NPCs/objects with Stranglethorn positions. That finds quests filed under professions, class, dungeon, and other zone categories. The [secondary ForeverDB index](https://foreverdb.net/quests/stranglethorn-vale) contributes two additional shared Krazek dungeon quests already verified in the tracker. The original review included **39 entries beyond the main index**. Across both indexes and the primary starter scan, the [ledger](sources.json) accounts for **259 candidates**: 156 included, 41 Horde-only, 54 other-class, five duplicate variants, two holiday deliveries outside this zone, and one unresolved quest.
 
-Included groups cover the hunting masteries, Rebel Camp, Booty Bay and Bloodsail routes, Kurzen, troll tablets, Green Hills chapters, arena, item-started quests, profession hand-ins, fishing contest, Zul'Gurub reputation hand-ins, and all seven inspected Rogue-specific Zandalar armor/talisman quests. Professions, events, and Rogue upgrades have concise expanded subtitles. Bloodsail allegiance is not the Horde faction; its eligible quests remain included with their reputation objectives.
+Included groups cover the hunting masteries, Rebel Camp, Booty Bay and Bloodsail routes, Kurzen, troll tablets, Green Hills chapters, arena, item-started quests, and profession hand-ins. The Zul'Gurub reputation and loot hand-ins, including the Rogue armor and talisman quests, are excluded while the raid is unavailable. Bloodsail allegiance is not the Horde faction; its eligible quests remain included with their reputation objectives.
 
 Newer Forever quests include the Cook in the Cage/Returning to Port chain, Anything of Value, Zimmix's rescue chain, Twice Misplaced Trust, Noise Complaints, Reduce, Reuse, Reconcile, Lost Shipping Crate, the mystical-note item starts, In Demand, and Talk of the Town. The starter scan finds the three-step **We've Been Robbed! (95325) → The Big Payback (95326) → All's Well That Ends Well (95327)**, omitted by the main zone index. The middle step starts at **Venture Co. Ledger, 42.7, 18.5**; the other two start with Caravaneer Ruzzgot in Booty Bay. The earlier Get the Goods remains an external Riverglades reference.
 
-Other additions include Booty Bay delivery and handoff quests, four Rogue talisman upgrades, Fishing Extravaganza hand-ins, and Flipfin's three Tip the Scales exchanges. Their published quest level **0** remains explicitly unconfirmed; it is not replaced with an invented level. Show Me the Money! (83934) is corroborated by the current [Wowhead Forever tooltip](https://nether.wowhead.com/forever/tooltip/quest/83934) and primary observations, despite its missing public quest page. Level 60/minimum 55 and shared access retain community-reference provenance.
+Other additions include Booty Bay delivery and handoff quests and Flipfin's three Tip the Scales exchanges. Their published quest level **0** remains explicitly unconfirmed; it is not replaced with an invented level. Show Me the Money! (83934) is corroborated by the current [Wowhead Forever tooltip](https://nether.wowhead.com/forever/tooltip/quest/83934) and primary observations, despite its missing public quest page. Level 60/minimum 55 and shared access retain community-reference provenance.
 
 **State Secrets (96379)** is not added: a current tooltip establishes its name and Document Box requirement, and player traces identify Rix Xizzix in Booty Bay as a starter, but no reliable level or faction/class eligibility was established. Winter's Presents and New Year Celebrations are not included merely because a multi-location Wonderform Operator has a Stranglethorn spawn: their current pickup/delivery records concern Stormwind/Ironforge. The original review identified two local Lunar Festival elders, which are excluded from the current checklist.
 
@@ -37,7 +37,7 @@ The selected versions have actual item/NPC starters. The older chest/cutlass/Neg
 
 ## Prerequisites and shared progress
 
-There are **97 recorded backward links** on the added entries. Explicit baseline prerequisites retain **Classic reference** provenance. Questie's inferred handoffs remain **Earlier in chain / observed order**, not mandatory requirements. Reverse links are derived by the app. Multiple `preQuestSingle` values mean alternatives in Questie and are not silently presented as simultaneous mandatory requirements. Big Game Hunter correctly requires all three final hunting masteries; An OOX of Your Own requires the three rescue completions; Galvan's reward requires the three crafting tasks. Chapter requests and the Negolash summoning event do not require completion of the parent quest they help finish.
+The current list has **87 recorded backward links**. Explicit baseline prerequisites retain **Classic reference** provenance. Questie's inferred handoffs remain **Earlier in chain / observed order**, not mandatory requirements. Reverse links are derived by the app. Multiple `preQuestSingle` values mean alternatives in Questie and are not silently presented as simultaneous mandatory requirements. Big Game Hunter correctly requires all three final hunting masteries; An OOX of Your Own requires the three rescue completions; Galvan's reward requires the three crafting tasks. Chapter requests and the Negolash summoning event do not require completion of the parent quest they help finish.
 
 Six quests share existing IDs with other lists:
 
