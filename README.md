@@ -4,7 +4,7 @@ Static HTML, CSS, and JavaScript. No installation, application server, package m
 
 Open [the GitHub Pages website](https://ttdow.github.io/wow-forever-quest-tracker/) in Chrome, Firefox, or another modern browser.
 
-- Choose Teldrassil, Darkshore, Ashenvale, Stonetalon Mountains, Desolace, Badlands, Shen'dralas, Feralas, Stranglethorn Vale, Azshara, Felwood, Riverglades, Un'Goro Crater, Winterspring, Mount Hyjal, Silithus, Deadmines, Wailing Caverns, Blackfathom Deeps, The Stockades, Gnomeregan, Excavation Site: Wetlands, The City of Dalaran, Razorfen Kraul, Razorfen Downs, Scarlet Monastery Graveyard, Scarlet Monastery Library, Scarlet Monastery Armory, Scarlet Monastery Cathedral, The Drowned City, Krol'dok Stronghold, Uldaman, Maraudon, Zul'Farrak, Alcaz Prison, Sunken Temple, Blackrock Depths, Blackmaw Hold, Dire Maul East, Dire Maul West, Dire Maul North, Lower Blackrock Spire, Upper Blackrock Spire, The Shaper’s Terrace, Stratholme Live, Stratholme Undead, or Scholomance.
+- Choose Teldrassil, Elwynn Forest, Darkshore, Ashenvale, Stonetalon Mountains, Desolace, Badlands, Shen'dralas, Feralas, Stranglethorn Vale, Azshara, Felwood, Riverglades, Un'Goro Crater, Winterspring, Mount Hyjal, Silithus, Deadmines, Wailing Caverns, Blackfathom Deeps, The Stockades, Gnomeregan, Excavation Site: Wetlands, The City of Dalaran, Razorfen Kraul, Razorfen Downs, Scarlet Monastery Graveyard, Scarlet Monastery Library, Scarlet Monastery Armory, Scarlet Monastery Cathedral, The Drowned City, Krol'dok Stronghold, Uldaman, Maraudon, Zul'Farrak, Alcaz Prison, Sunken Temple, Blackrock Depths, Blackmaw Hold, Dire Maul East, Dire Maul West, Dire Maul North, Lower Blackrock Spire, Upper Blackrock Spire, The Shaper’s Terrace, Stratholme Live, Stratholme Undead, or Scholomance.
 - Check a quest to complete it; uncheck it to undo.
 - Quests use one line by default. Click a quest name or its chevron to expand or collapse its full details.
 - Expanded quests show known prerequisites, quests they unlock, and earlier/later chain steps. Click a tracked quest to jump to its list and expand it; completed quests are marked with a check. Quests outside the tracker link to their ForeverDB guide.
@@ -43,13 +43,14 @@ All assets use relative paths and work under a repository URL such as `https://U
 
 ## Quest data
 
-The browser loads all 1,677 quest entries (1,534 unique IDs) directly from `data/quests.json`. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
+The browser loads all 1,780 quest entries (1,632 unique IDs) directly from `data/quests.json`. This JSON file is the authoritative quest data and can be edited directly. No conversion tools, CSV files, Node.js, package manager, or build step are needed.
 
 The checklist excludes seasonal festivals and quests that depend on unopened raids. Attunements that can be completed in the current phase, such as Onyxia’s Lair, are included. [Blizzard’s raid and attunement overview](https://worldofwarcraft.blizzard.com/en-us/news/24303009/)
 
 Profession quests cover Skinning, Leatherworking, and secondary professions. General quests that accept crafted materials stay in the checklist.
 
 - Teldrassil: 73 quests
+- Elwynn Forest (1–10) has 101 checkable quests and two repeatables. The list covers Northshire, Goldshire, Crystal Lake, Eastvale, Westbrook, and the relevant Rogue, Camping, and Human riding quests. [Elwynn Forest research](research/elwynn-forest/README.md)
 - Darkshore: 73 quests
 - Ashenvale: 58 quests, including Shared Fury, Seeking Caitlin, and the six Althalaxx steps that start in or lead to Ashenvale; known Horde-only and non-Rogue class quests are excluded
 - Stonetalon Mountains: 28 quests, including relevant introductions and follow-ups; The Zoram Strand is linked as a prerequisite in Ashenvale

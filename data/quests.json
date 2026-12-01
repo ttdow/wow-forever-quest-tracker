@@ -53994,5 +53994,3452 @@
       }
     ],
     "previousQuests": []
+  },
+  {
+    "id": "6",
+    "zone": "Elwynn Forest",
+    "level": 5,
+    "minimumLevel": 2,
+    "name": "Bounty on Garrick Padfoot",
+    "stage": "",
+    "giver": "Deputy Willem",
+    "coordinates": "48.2, 42.9",
+    "area": "Northshire Abbey",
+    "objective": "Kill Garrick Padfoot and bring his head to Deputy Willem at Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6/bounty-on-garrick-padfoot",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "18",
+        "name": "Brotherhood of Thieves",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Kobold Camp Cleanup",
+    "stage": "",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Kill 10 Kobold Vermin, then return to Marshal McBride.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7/kobold-camp-cleanup",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "783",
+        "name": "A Threat Within",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "11",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 6,
+    "name": "Riverpaw Gnoll Bounty",
+    "stage": "",
+    "giver": "Deputy Rainer",
+    "coordinates": "24.2, 74.4",
+    "area": "Westbrook Garrison",
+    "objective": "Bring 8 Painted Gnoll Armbands to Deputy Rainer at the Barracks.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/11/riverpaw-gnoll-bounty",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "239",
+        "name": "Westbrook Garrison Needs Help!",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ],
+        "relation": "Breadcrumb"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "zone": "Elwynn Forest",
+    "level": 3,
+    "minimumLevel": 1,
+    "name": "Investigate Echo Ridge",
+    "stage": "",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Kill 10 Kobold Workers, then report back to Marshal McBride.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/15/investigate-echo-ridge",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "7",
+        "name": "Kobold Camp Cleanup",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "16",
+    "zone": "Elwynn Forest",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Give Gerard a Drink",
+    "stage": "Repeatable",
+    "giver": "Gerard Tiller",
+    "coordinates": "43.1, 85.5",
+    "area": "Maclure Vineyards",
+    "objective": "Bring Gerard Tiller a Refreshing Spring Water at the Maclure Vineyards.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/16/give-gerard-a-drink",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "18",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 2,
+    "name": "Brotherhood of Thieves",
+    "stage": "",
+    "giver": "Deputy Willem",
+    "coordinates": "48.2, 42.9",
+    "area": "Northshire Abbey",
+    "objective": "Bring 12 Red Burlap Bandanas to Deputy Willem outside the Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/18/brotherhood-of-thieves",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "783",
+        "name": "A Threat Within",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "21",
+    "zone": "Elwynn Forest",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Skirmish at Echo Ridge",
+    "stage": "",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Kill 12 Kobold Laborers, then return to Marshal McBride at Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/21/skirmish-at-echo-ridge",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "15",
+        "name": "Investigate Echo Ridge",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "33",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Wolves Across the Border",
+    "stage": "",
+    "giver": "Eagan Peltskinner",
+    "coordinates": "48.9, 40.2",
+    "area": "Northshire Abbey",
+    "objective": "Bring 8 pieces of Tough Wolf Meat to Eagan Peltskinner outside Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/33/wolves-across-the-border",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "5261",
+        "name": "Eagan Peltskinner",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "35",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Further Concerns",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Marshal Dughan wants you to speak with Guard Thomas.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/35/further-concerns",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "40",
+        "name": "A Fishy Peril",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "37",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Find the Lost Guards",
+    "stage": "",
+    "giver": "Guard Thomas",
+    "coordinates": "74, 72.2",
+    "area": "Elwynn’s eastern bridge",
+    "objective": "Guard Thomas wants you to travel north up the river and search for the two lost guards, Rolf and Malakai.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/37/find-the-lost-guards",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "35",
+        "name": "Further Concerns",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "39",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Deliver Thomas' Report",
+    "stage": "",
+    "giver": "Guard Thomas",
+    "coordinates": "74, 72.2",
+    "area": "Elwynn’s eastern bridge",
+    "objective": "Report to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/39/deliver-thomas-report",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "71",
+        "name": "Report to Thomas",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "40",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "A Fishy Peril",
+    "stage": "",
+    "giver": "Remy \"Two Times\"",
+    "coordinates": "42.1, 67.3",
+    "area": "Goldshire",
+    "objective": "Remy \"Two Times\" wants you to speak with Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/40/a-fishy-peril",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "45",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Discover Rolf's Fate",
+    "stage": "",
+    "giver": "A half-eaten body",
+    "coordinates": "72.7, 60.3",
+    "area": "River north of the eastern bridge",
+    "objective": "Search the murloc village for Rolf, or signs of his death.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/45/discover-rolfs-fate",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "37",
+        "name": "Find the Lost Guards",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "46",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Bounty on Murlocs",
+    "stage": "",
+    "giver": "Guard Thomas",
+    "coordinates": "74, 72.2",
+    "area": "Elwynn’s eastern bridge",
+    "objective": "Bring 8 Torn Murloc Fins to Guard Thomas at the east Elwynn bridge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/46/bounty-on-murlocs",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "47",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "Gold Dust Exchange",
+    "stage": "",
+    "giver": "Remy \"Two Times\"",
+    "coordinates": "42.1, 67.3",
+    "area": "Goldshire",
+    "objective": "Bring 10 Gold Dust to Remy \"Two Times\" in Goldshire. Gold Dust is gathered from Kobolds in Elwynn Forest.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/47/gold-dust-exchange",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "52",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Protect the Frontier",
+    "stage": "",
+    "giver": "Guard Thomas",
+    "coordinates": "74, 72.2",
+    "area": "Elwynn’s eastern bridge",
+    "objective": "Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/52/protect-the-frontier",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "54",
+    "zone": "Elwynn Forest",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Report to Goldshire",
+    "stage": "",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Take Marshal McBride's Documents to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/54/report-to-goldshire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "21",
+        "name": "Skirmish at Echo Ridge",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "59",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Cloth and Leather Armor",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Give Sara Timberlain the Stormwind Armor Marker.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/59/cloth-and-leather-armor",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "39",
+        "name": "Deliver Thomas' Report",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "60",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 3,
+    "name": "Kobold Candles",
+    "stage": "",
+    "giver": "William Pestle",
+    "coordinates": "43.3, 65.7",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "objective": "Bring 8 Large Candles to William Pestle in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/60/kobold-candles",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "61",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 3,
+    "name": "Shipment to Stormwind",
+    "stage": "",
+    "giver": "William Pestle",
+    "coordinates": "43.3, 65.7",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "objective": "Take William’s Shipment to Morgan Pestle in Stormwind’s Trade District.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/61/shipment-to-stormwind",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "60",
+        "name": "Kobold Candles",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "62",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "The Fargodeep Mine",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Explore the Fargodeep Mine, then return to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/62/the-fargodeep-mine",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "69",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Goldshire handoff",
+    "giver": "Clerk Daltry",
+    "coordinates": "72.5, 46.9",
+    "area": "Duskwood",
+    "objective": "Speak with Innkeeper Farley at the Lion’s Pride Inn in Goldshire about Stalvan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/69/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "68",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "70",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Undelivered letter",
+    "giver": "Innkeeper Farley",
+    "coordinates": "43.8, 65.8",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "objective": "Retrieve Stalvan’s Undelivered Letter from the chest at the Lion’s Pride Inn and deliver it to Caretaker Folsom in Stormwind.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/70/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "69",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "71",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Report to Thomas",
+    "stage": "",
+    "giver": "Rolf's corpse",
+    "coordinates": "79.8, 55.5",
+    "area": "Stone Cairn Lake",
+    "objective": "Deliver Rolf and Malakai's Medallions to Guard Thomas at the eastern Elwynn bridge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/71/report-to-thomas",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "45",
+        "name": "Discover Rolf's Fate",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "74",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Torn journal page",
+    "giver": "Sealed Crate",
+    "coordinates": "42.5, 72",
+    "area": "Stormwind City",
+    "objective": "Take the Torn Journal Page from the Sealed Crate in Stormwind to Marshal Haggard at Eastvale Logging Camp.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/74/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "72",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "75",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Faded journal page",
+    "giver": "Marshal Haggard",
+    "coordinates": "84.6, 69.4",
+    "area": "Eastvale Logging Camp",
+    "objective": "Marshal Haggard wants you to check the chest upstairs for the Faded Journal Page.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/75/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "74",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "76",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 4,
+    "name": "The Jasperlode Mine",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Explore the Jasperlode Mine, then report back to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/76/the-jasperlode-mine",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "62",
+        "name": "The Fargodeep Mine",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "78",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 22,
+    "name": "The Legend of Stalvan",
+    "stage": "Return to Darkshire",
+    "giver": "Marshal Haggard",
+    "coordinates": "84.6, 69.4",
+    "area": "Eastvale Logging Camp",
+    "objective": "Take the Faded Journal Page to Tavernkeep Smitts in Darkshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/78/the-legend-of-stalvan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "75",
+        "name": "The Legend of Stalvan",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "83",
+    "zone": "Elwynn Forest",
+    "level": 9,
+    "minimumLevel": 4,
+    "name": "Red Linen Goods",
+    "stage": "",
+    "giver": "Sara Timberlain",
+    "coordinates": "79.5, 68.8",
+    "area": "Eastvale Logging Camp",
+    "objective": "Bring 6 Red Linen Bandanas to Sara Timberlain at the Eastvale Logging Camp.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/83/red-linen-goods",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "84",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Back to Billy",
+    "stage": "",
+    "giver": "\"Auntie\" Bernice Stonefield",
+    "coordinates": "34.5, 84.3",
+    "area": "Stonefield Farm",
+    "objective": "Bring the Pork Belly Pie to Billy Maclure at the Maclure Vineyards.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/84/back-to-billy",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "86",
+        "name": "Pie for Billy",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "85",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Lost Necklace",
+    "stage": "",
+    "giver": "\"Auntie\" Bernice Stonefield",
+    "coordinates": "34.5, 84.3",
+    "area": "Stonefield Farm",
+    "objective": "Speak with Billy Maclure.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/85/lost-necklace",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "86",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Pie for Billy",
+    "stage": "",
+    "giver": "Billy Maclure",
+    "coordinates": "43.1, 85.7",
+    "area": "Maclure Vineyards",
+    "objective": "Bring 4 Chunks of Boar Meat to Auntie Bernice Stonefield at the Stonefield's Farm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/86/pie-for-billy",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "85",
+        "name": "Lost Necklace",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "87",
+    "zone": "Elwynn Forest",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Goldtooth",
+    "stage": "",
+    "giver": "Billy Maclure",
+    "coordinates": "43.1, 85.7",
+    "area": "Maclure Vineyards",
+    "objective": "Bring Bernice's Necklace to \"Auntie\" Bernice Stonefield at the Stonefield Farm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/87/goldtooth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "84",
+        "name": "Back to Billy",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "88",
+    "zone": "Elwynn Forest",
+    "level": 9,
+    "minimumLevel": 6,
+    "name": "Princess Must Die!",
+    "stage": "",
+    "giver": "Ma Stonefield",
+    "coordinates": "34.7, 84.5",
+    "area": "Stonefield Farm",
+    "objective": "Kill Princess, grab her collar, then bring it back to Ma Stonefield at the Stonefield Farm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/88/princess-must-die",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94",
+    "zone": "Elwynn Forest",
+    "level": 21,
+    "minimumLevel": 20,
+    "name": "A Watchful Eye",
+    "stage": "",
+    "giver": "Theocritus",
+    "coordinates": "65.2, 69.7",
+    "area": "Tower of Azora",
+    "objective": "Take the Glyph of Azora to the Old Lion Statue near the Tower of Ilgalar in Redridge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94/a-watchful-eye",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "106",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Young Lovers",
+    "stage": "",
+    "giver": "Maybell Maclure",
+    "coordinates": "43.2, 89.6",
+    "area": "Maclure Vineyards",
+    "objective": "Give Maybell's Love Letter to Tommy Joe Stonefield.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/106/young-lovers",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "107",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Note to William",
+    "stage": "",
+    "giver": "Gramma Stonefield",
+    "coordinates": "34.9, 83.9",
+    "area": "Stonefield Farm",
+    "objective": "Take Gramma Stonefield's Note to William Pestle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/107/note-to-william",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "111",
+        "name": "Speak with Gramma",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "109",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 9,
+    "name": "Report to Gryan Stoutmantle",
+    "stage": "Westfall introduction",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Report to Gryan Stoutmantle at Sentinel Hill in Westfall. In Elwynn, Marshal Dughan, Guard Thomas, and Deputy Rainer can offer this introduction.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/109/report-to-gryan-stoutmantle",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "111",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Speak with Gramma",
+    "stage": "",
+    "giver": "Tommy Joe Stonefield",
+    "coordinates": "29.8, 86",
+    "area": "River near Stonefield Farm",
+    "objective": "Speak with Gramma Stonefield.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/111/speak-with-gramma",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "106",
+        "name": "Young Lovers",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "112",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 5,
+    "name": "Collecting Kelp",
+    "stage": "",
+    "giver": "William Pestle",
+    "coordinates": "43.3, 65.7",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "objective": "Bring 4 Crystal Kelp Fronds to William Pestle in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/112/collecting-kelp",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "107",
+        "name": "Note to William",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "114",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 5,
+    "name": "The Escape",
+    "stage": "",
+    "giver": "William Pestle",
+    "coordinates": "43.3, 65.7",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "objective": "Take the Invisibility Liquor to Maybell Maclure.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/114/the-escape",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "112",
+        "name": "Collecting Kelp",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "118",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "minimumLevel": 14,
+    "name": "The Price of Shoes",
+    "stage": "",
+    "giver": "Verner Osgood",
+    "coordinates": "25.9, 47.3",
+    "area": "Redridge Mountains",
+    "objective": "Take Verner's Note to Smith Argus in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/118/the-price-of-shoes",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "119",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "minimumLevel": 13,
+    "name": "Return to Verner",
+    "stage": "",
+    "giver": "Smith Argus",
+    "coordinates": "41.7, 65.5",
+    "area": "Goldshire",
+    "objective": "Return to Verner Osgood in Redridge. Give him the Crate of Horseshoes.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/119/return-to-verner",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "118",
+        "name": "The Price of Shoes",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "123",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "The Collector",
+    "stage": "",
+    "giver": "Gold Pickup Schedule (item)",
+    "coordinates": "",
+    "area": "Elwynn Forest",
+    "objective": "Bring the Gold Pickup Schedule to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Item pickup varies",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/123/the-collector",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "147",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Manhunt",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Kill Morgan the Collector and bring his ring to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/147/manhunt",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "123",
+        "name": "The Collector",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "176",
+    "zone": "Elwynn Forest",
+    "level": 11,
+    "minimumLevel": 5,
+    "name": "WANTED: \"Hogger\"",
+    "stage": "Elite",
+    "giver": "Wanted Poster",
+    "coordinates": "24.5, 74.7",
+    "area": "Westbrook Garrison",
+    "objective": "Kill Hogger and bring the Huge Gnoll Claw to Marshal Dughan in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/176/wanted-hogger",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "178",
+    "zone": "Elwynn Forest",
+    "level": 23,
+    "minimumLevel": 15,
+    "name": "Theocritus' Retrieval",
+    "stage": "Item-started",
+    "giver": "Glowing Shadowhide Pendant (item)",
+    "coordinates": "",
+    "area": "Redridge Mountains",
+    "objective": "Bring the Faded Shadowhide Pendant to Theocritus at the Tower of Azora.",
+    "areaConfidence": "Item pickup varies",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/178/theocritus-retrieval",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "239",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 6,
+    "name": "Westbrook Garrison Needs Help!",
+    "stage": "",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Go to the Westbrook Garrison and speak with Deputy Rainer.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/239/westbrook-garrison-needs-help",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "76",
+        "name": "The Jasperlode Mine",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "249",
+    "zone": "Elwynn Forest",
+    "level": 27,
+    "minimumLevel": 20,
+    "name": "Morganth",
+    "stage": "Elite · Redridge",
+    "giver": "Old Lion Statue",
+    "coordinates": "79.4, 46.8",
+    "area": "Redridge Mountains",
+    "objective": "Defeat Morganth in Redridge and bring his Pendant of Shadow to Theocritus at the Tower of Azora.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/249/morganth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "248",
+        "name": "Looking Further",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "344",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Brother Paxton",
+    "stage": "Northshire handoff",
+    "giver": "Milton Sheaf",
+    "coordinates": "77.1, 30.2",
+    "area": "Stormwind City",
+    "objective": "Speak with Brother Paxton in the Northshire Abbey library.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/344/brother-paxton",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "343",
+        "name": "Speaking of Fortitude",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "345",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Ink Supplies",
+    "stage": "",
+    "giver": "Brother Paxton",
+    "coordinates": "49.6, 40.4",
+    "area": "Northshire Abbey library",
+    "objective": "Ask Foreman Oslow in Lakeshire for Rethban Iron Ore.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/345/ink-supplies",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "344",
+        "name": "Brother Paxton",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "346",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Return to Kristoff",
+    "stage": "",
+    "giver": "Brother Paxton",
+    "coordinates": "49.6, 40.4",
+    "area": "Northshire Abbey library",
+    "objective": "Take The Stresses of Iron to Brother Kristoff in Stormwind’s Cathedral Square.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/346/return-to-kristoff",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "347",
+        "name": "Rethban Ore",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "347",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Rethban Ore",
+    "stage": "Redridge delivery to Northshire",
+    "giver": "Foreman Oslow",
+    "coordinates": "27.1, 48.6",
+    "area": "Redridge Mountains",
+    "objective": "Gather 5 loads of Rethban Ore and deliver them to Brother Paxton in the Northshire Abbey library.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/347/rethban-ore",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "345",
+        "name": "Ink Supplies",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "783",
+    "zone": "Elwynn Forest",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "A Threat Within",
+    "stage": "",
+    "giver": "Deputy Willem",
+    "coordinates": "48.2, 42.9",
+    "area": "Northshire Abbey",
+    "objective": "Speak with Marshal McBride.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/783/a-threat-within",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1097",
+    "zone": "Elwynn Forest",
+    "level": 15,
+    "minimumLevel": 9,
+    "name": "Elmore's Task",
+    "stage": "",
+    "giver": "Smith Argus",
+    "coordinates": "41.7, 65.5",
+    "area": "Goldshire",
+    "objective": "Speak with Grimand Elmore.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1097/elmores-task",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "2158",
+    "zone": "Elwynn Forest",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Rest and Relaxation",
+    "stage": "",
+    "giver": "Falkhaan Isenstrider",
+    "coordinates": "45.6, 47.7",
+    "area": "Road south of Northshire",
+    "objective": "Speak with Innkeeper Farley at the Lion's Pride Inn.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/2158/rest-and-relaxation",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "2205",
+    "giver": "Keryn Sylvius",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "coordinates": "43.9, 65.9",
+    "zone": "Elwynn Forest",
+    "name": "Seek out SI:7",
+    "level": 10,
+    "stage": "Stormwind trainer route",
+    "faction": "Alliance",
+    "objective": "Take Keryn’s package to Master Mathias Shaw in the Stormwind Barracks.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2205/seek-out-si-7",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 10,
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "2206",
+    "giver": "Master Mathias Shaw",
+    "area": "Stormwind Barracks, Stormwind City",
+    "coordinates": "78.3, 70.7",
+    "zone": "Elwynn Forest",
+    "name": "Snatch and Grab",
+    "level": 10,
+    "stage": "Stormwind trainer route",
+    "faction": "Alliance",
+    "objective": "Recover the Shipping Schedule from the Defias Dockmaster near Jerod’s Landing and take it to Mathias Shaw.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2206/snatch-and-grab",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 10,
+    "prerequisites": [
+      {
+        "id": "2205",
+        "name": "Seek out SI: 7",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2206/snatch-and-grab",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2300",
+    "giver": "Keryn Sylvius",
+    "area": "Lion’s Pride Inn, Goldshire",
+    "coordinates": "43.9, 65.9",
+    "zone": "Elwynn Forest",
+    "name": "SI:7",
+    "level": 16,
+    "stage": "Lockpicking",
+    "faction": "Alliance",
+    "objective": "Report to Renzik “The Shiv” at the Stormwind Barracks.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2300/si-7",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 16,
+    "prerequisites": [
+      {
+        "id": "2205",
+        "name": "Seek out SI: 7",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2300/si-7",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3102",
+    "giver": "Marshal McBride",
+    "area": "Northshire Abbey",
+    "coordinates": "48.9, 41.6",
+    "zone": "Elwynn Forest",
+    "name": "Encrypted Letter",
+    "level": 1,
+    "stage": "Human starter",
+    "faction": "Alliance",
+    "objective": "Read the Encrypted Letter, then find Jorik Kerridan in the stable behind Northshire Abbey.",
+    "sources": [
+      "https://foreverchanges.pro/quest/3102/encrypted-letter",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [
+      {
+        "id": "7",
+        "name": "Kobold Camp Cleanup",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/3102/encrypted-letter",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3903",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 2,
+    "name": "Milly Osworth",
+    "stage": "",
+    "giver": "Deputy Willem",
+    "coordinates": "48.2, 42.9",
+    "area": "Northshire Abbey",
+    "objective": "Speak with Milly Osworth.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3903/milly-osworth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "33",
+        "name": "Wolves Across the Border",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3904",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 2,
+    "name": "Milly's Harvest",
+    "stage": "",
+    "giver": "Milly Osworth",
+    "coordinates": "50.7, 39.3",
+    "area": "Northshire Vineyards",
+    "objective": "Bring 8 crates of Milly's Harvest to Milly Osworth at Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3904/millys-harvest",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "3903",
+        "name": "Milly Osworth",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3905",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 2,
+    "name": "Grape Manifest",
+    "stage": "",
+    "giver": "Milly Osworth",
+    "coordinates": "50.7, 39.3",
+    "area": "Northshire Vineyards",
+    "objective": "Bring the Grape Manifest to Brother Neals in Northshire Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3905/grape-manifest",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "3904",
+        "name": "Milly's Harvest",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5261",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Eagan Peltskinner",
+    "stage": "",
+    "giver": "Deputy Willem",
+    "coordinates": "48.2, 42.9",
+    "area": "Northshire Abbey",
+    "objective": "Speak with Eagan Peltskinner.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/5261/eagan-peltskinner",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "783",
+        "name": "A Threat Within",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5545",
+    "zone": "Elwynn Forest",
+    "level": 9,
+    "minimumLevel": 5,
+    "name": "A Bundle of Trouble",
+    "stage": "",
+    "giver": "Supervisor Raelen",
+    "coordinates": "81.4, 66.1",
+    "area": "Eastvale Logging Camp",
+    "objective": "Bring 8 Bundles of Wood to Raelen at the Eastvale Logging Camp.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/5545/a-bundle-of-trouble",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "79092",
+    "zone": "Elwynn Forest",
+    "level": 20,
+    "minimumLevel": 1,
+    "name": "Archmage Theocritus' Research Journal",
+    "stage": "Library book",
+    "giver": "Library Book",
+    "coordinates": "65.4, 70.1",
+    "area": "Tower of Azora",
+    "objective": "Collect the research journal from the Library Book in the Tower of Azora. Deliver it to Garion Wendell in Stormwind City.",
+    "areaConfidence": "Approximate",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/79092/archmage-theocritus-research-journal",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/79092",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverObjectFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverObjectTraces.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "questie-object-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91723",
+    "zone": "Elwynn Forest",
+    "level": 8,
+    "minimumLevel": 6,
+    "name": "Delicate Instruments",
+    "stage": "Jasperlode Mine",
+    "giver": "Hamish Bergwort",
+    "coordinates": "65, 69.8",
+    "area": "Tower of Azora",
+    "objective": "Kill 8 Kobold Geomancers in Jasperlode Mine, then return to Hamish Bergwort in the Tower of Azora.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91723/delicate-instruments",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91723"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "questie-player-records",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91724",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Delicate Instruments",
+    "stage": "Stone Cairn Lake",
+    "giver": "Hamish Bergwort",
+    "coordinates": "65, 69.8",
+    "area": "Tower of Azora",
+    "objective": "Kill 6 Defias Rogue Wizards at Stone Cairn Lake, then return to Hamish Bergwort in the Tower of Azora.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91724/delicate-instruments",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91723",
+        "name": "Delicate Instruments",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91725",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Stolen Enchanting Supplies",
+    "stage": "",
+    "giver": "Blixie Fitzwink",
+    "coordinates": "63.3, 72.7",
+    "area": "Near the Tower of Azora",
+    "objective": "Collect 5 Stolen Enchanting Supplies from gnoll camps around Stone Cairn Lake, then return to Blixie Fitzwink near the Tower of Azora.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91725/stolen-enchanting-supplies",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91732",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 6,
+    "name": "Good Steel",
+    "stage": "",
+    "giver": "Hagar Lowe",
+    "coordinates": "82.4, 63.9",
+    "area": "Eastvale Logging Camp",
+    "objective": "Collect 4 Mining Tools from Jasperlode Mine, then return to Hagar Lowe in Eastvale Logging Camp.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91732/good-steel",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91732"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "questie-player-records",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91733",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Downstream",
+    "stage": "",
+    "giver": "Ormin Pelford",
+    "coordinates": "76.5, 72",
+    "area": "River below Eastvale Logging Camp",
+    "objective": "Collect the Waterlogged Axe, Waterlogged Saw, and Waterlogged Toolbox that have washed downstream from Eastvale Logging Camp, then return to Ormin Pelford.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91733/downstream",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91736",
+    "zone": "Elwynn Forest",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Applejack Still",
+    "stage": "Repeatable",
+    "giver": "Applejack Still",
+    "coordinates": "24.55, 58.04",
+    "area": "West of Mirror Lake",
+    "objective": "Put 4 Shiny Red Apples into the still to make Thunder Applejack.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91736/applejack-still",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91736"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "questie-player-records",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "questie-object-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "91738",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "An Apple Treat",
+    "stage": "",
+    "giver": "Sergeant De Vries",
+    "coordinates": "24, 73",
+    "area": "Westbrook Garrison",
+    "objective": "Bring a Thunder Applejack from the Applejack Still to Sergeant De Vries at Westbrook Garrison.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91738/an-apple-treat",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://foreverdb.net/quest/91736"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "91736",
+        "name": "Applejack Still",
+        "evidence": "questie",
+        "sources": [
+          "https://nether.wowhead.com/forever/tooltip/quest/91738"
+        ],
+        "relation": "Provides required item"
+      }
+    ]
+  },
+  {
+    "id": "91740",
+    "zone": "Elwynn Forest",
+    "level": 11,
+    "minimumLevel": 7,
+    "name": "Croaky's Head",
+    "stage": "Item-started",
+    "giver": "Croaky's Head (item)",
+    "coordinates": "",
+    "area": "Elwynn Forest",
+    "objective": "Loot Croaky’s Head and take it to Merell Ross at Ridgepoint Tower.",
+    "areaConfidence": "Item pickup varies",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91740/croakys-head",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91740"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "questie-player-records",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91741",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Nibbled-On Book",
+    "stage": "Item-started",
+    "giver": "Nibbled-On Book (item)",
+    "coordinates": "",
+    "area": "Northshire Valley",
+    "objective": "Recover the Nibbled-On Book from a kobold in Northshire Valley and return it to Brother Paxton in Northshire Abbey.",
+    "areaConfidence": "Item pickup varies",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91741/nibbled-on-book",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91741"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91743",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Rascally Rodents",
+    "stage": "",
+    "giver": "Brother Paxton",
+    "coordinates": "49.5, 40.4",
+    "area": "Northshire Abbey library",
+    "objective": "Retrieve 8 Stolen Books from kobolds in Northshire Valley and return them to Brother Paxton.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91743/rascally-rodents",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92124",
+        "name": "Book Inventory",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91745",
+    "zone": "Elwynn Forest",
+    "level": 3,
+    "minimumLevel": 1,
+    "name": "Mining Consultant",
+    "stage": "",
+    "giver": "Brother Paxton",
+    "coordinates": "49.6, 40.4",
+    "area": "Northshire Abbey library",
+    "objective": "Talk to Kelsey Fargo outside the Echo Ridge Mine in Northshire Valley.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91745/mining-consultant",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91743",
+        "name": "Rascally Rodents",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91746",
+    "zone": "Elwynn Forest",
+    "level": 12,
+    "minimumLevel": 7,
+    "name": "Elmpaw's Head",
+    "stage": "Item-started",
+    "giver": "Elmpaw's Head (item)",
+    "coordinates": "",
+    "area": "Elwynn Forest",
+    "objective": "Loot Elmpaw’s Head and bring it to Helene Peltskinner near Goldshire.",
+    "areaConfidence": "Item pickup varies",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91746/elmpaws-head",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/91746"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "questie-player-records",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91751",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 5,
+    "name": "Rough Wolf Pelts",
+    "stage": "Skinning required",
+    "giver": "Helene Peltskinner",
+    "coordinates": "46.4, 62.2",
+    "area": "Camp near Goldshire",
+    "objective": "Skin wolves in Elwynn Forest for 7 Rough Wolf Pelts, then bring them to Helene Peltskinner near Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91751/rough-wolf-pelts",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "91752",
+    "zone": "Elwynn Forest",
+    "level": 3,
+    "minimumLevel": 1,
+    "name": "The Big Picture",
+    "stage": "Elite",
+    "giver": "Kelsey Fargo",
+    "coordinates": "47.2, 32.4",
+    "area": "Echo Ridge Mine",
+    "objective": "Retrieve a Sack of \"Picture\" Books from Shinyfinder Narf. Bring the sack to Marshal McBride just inside Northshire's Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91752/the-big-picture",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91745",
+        "name": "Mining Consultant",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91758",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 1,
+    "name": "Follow That Kobold!",
+    "stage": "",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Speak to Tordrin Sternblade near the stable behind Northshire's Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91758/follow-that-kobold",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91752",
+        "name": "The Big Picture",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91772",
+    "zone": "Elwynn Forest",
+    "level": 4,
+    "minimumLevel": 1,
+    "name": "Shhh! We're Hunting Kobolds",
+    "stage": "",
+    "giver": "Tordrin Sternblade",
+    "coordinates": "51.2, 40.9",
+    "area": "Northshire Abbey stable",
+    "objective": "Follow the kobold tracks and report to Marshal Dughan in Goldshire with your findings and the Kobold Tracking Kit.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91772/shhh-were-hunting-kobolds",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91758",
+        "name": "Follow That Kobold!",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91775",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 1,
+    "name": "Book Return",
+    "stage": "Elite",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Find 6 Lost Books and \"Fun with Elementals\" and return them to Marshal Dughan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91775/book-return",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91772",
+        "name": "Shhh! We're Hunting Kobolds",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "91777",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 1,
+    "name": "Rare Books",
+    "stage": "Elite",
+    "giver": "Marshal Dughan",
+    "coordinates": "42.1, 65.9",
+    "area": "Goldshire",
+    "objective": "Recover \"Geomancy for Curious Young Wizards\" and \"Arcane Explainer: Magical Stuff in Simple Words\" and return them to Brother Paxton inside Northshire's Abbey.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/91777/rare-books",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91775",
+        "name": "Book Return",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92124",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Book Inventory",
+    "stage": "",
+    "giver": "Brother Paxton",
+    "coordinates": "49.6, 40.5",
+    "area": "Northshire Abbey library",
+    "objective": "Speak to Daniel, Brother Paxton's assistant in the library.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92124/book-inventory",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "91741",
+        "name": "Nibbled-On Book",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "95998",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "The Great Outdoors",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Sit near Sam's Basic Campfire and wait until you receive the Boosted Rest buff.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95998/the-great-outdoors",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96627",
+        "name": "The Adventurer",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "relation": "Breadcrumb"
+      }
+    ]
+  },
+  {
+    "id": "96077",
+    "zone": "Elwynn Forest",
+    "name": "Belle's Ring",
+    "level": 58,
+    "minimumLevel": 54,
+    "giver": "Daythor Brellan",
+    "area": "Elderwild, Mount Hyjal",
+    "coordinates": "15.4, 52.2",
+    "stage": "Elderwild · Alliance · Goldshire delivery",
+    "objective": "Deliver Thomas’s Ring to Michelle Belle at the Lion’s Pride Inn in Goldshire.",
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/96077/belles-ring",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "availability": "forever-records"
+    },
+    "prerequisites": [
+      {
+        "id": "94832",
+        "name": "Belle's Ring",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96626",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Cooking",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Speak with Tomas in Goldshire to learn to become a cook.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96626/camping-101-cooking",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+  },
+  {
+    "id": "96627",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "The Adventurer",
+    "stage": "Camping introduction",
+    "giver": "Marshal McBride",
+    "coordinates": "48.9, 41.6",
+    "area": "Northshire Abbey",
+    "objective": "Speak to Sam Sarsparilla near Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96627/the-adventurer",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "21",
+        "name": "Skirmish at Echo Ridge",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97045",
+    "zone": "Elwynn Forest",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Your First Horse",
+    "stage": "Human · Apprentice Riding required",
+    "giver": "Katie Hunter",
+    "coordinates": "84.1, 65.4",
+    "area": "Eastvale Logging Camp",
+    "objective": "Learn Apprentice Riding, then inspect the Pinto, Brown, and Chestnut horses and choose your mount from Katie Hunter.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97045/your-first-horse",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "97170",
+        "name": "Learning to Ride",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ],
+    "notes": "Human riding route."
+  },
+  {
+    "id": "97170",
+    "zone": "Elwynn Forest",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Learning to Ride",
+    "stage": "Human · Apprentice Riding",
+    "giver": "Randal Hunter",
+    "coordinates": "84.2, 65",
+    "area": "Eastvale Logging Camp",
+    "objective": "Learn Apprentice Riding from Randal Hunter and report to Katie Hunter.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97170/learning-to-ride",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "Human riding route."
+  },
+  {
+    "id": "97919",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: First Aid",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Raise First Aid to 20 and speak with Michelle Belle in Goldshire for the camping recipe.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97919/camping-101-first-aid",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+  },
+  {
+    "id": "97920",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Fishing",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Raise Fishing to 20 and speak with Lee Brown on Crystal Lake for the camping recipe.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97920/camping-101-fishing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+  },
+  {
+    "id": "97922",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Leatherworking",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Raise Leatherworking to 20 and speak with Adele Fielder near Goldshire for the camping recipe.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97922/camping-101-leatherworking",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+  },
+  {
+    "id": "97924",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Skinning",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "44.8, 63.2",
+    "area": "Camp near Goldshire",
+    "objective": "Raise Skinning to 20 and speak with Helene Peltskinner near Goldshire for the camping recipe.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97924/camping-101-skinning",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+  },
+  {
+    "id": "99127",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "A Net Disaster",
+    "stage": "",
+    "giver": "Jason Mathers",
+    "coordinates": "47.4, 62.3",
+    "area": "Crystal Lake",
+    "objective": "Search the fishing traps in Crystal Lake for 7 Half-Eaten Fish and return to Jason Mathers.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99127/a-net-disaster",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99128",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "Slimy Menace",
+    "stage": "",
+    "giver": "Jason Mathers",
+    "coordinates": "47.5, 62.3",
+    "area": "Crystal Lake",
+    "objective": "Kill 7 Murlocs and 4 Murloc Streamrunners at Crystal Lake, then return to Jason Mathers.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99128/slimy-menace",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "99127",
+        "name": "A Net Disaster",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99129",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "A Man About a Murloc",
+    "stage": "",
+    "giver": "Jason Mathers",
+    "coordinates": "47.4, 62.2",
+    "area": "Crystal Lake",
+    "objective": "Speak with Remy \"Two Times\" about Jason's murloc problems.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99129/a-man-about-a-murloc",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "99128",
+        "name": "Slimy Menace",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99130",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "An Enticing Offer",
+    "stage": "",
+    "giver": "Remy \"Two Times\"",
+    "coordinates": "42.1, 67.1",
+    "area": "Goldshire",
+    "objective": "Collect 6 Vials of Animal Blood and 18 Duskweed Petals for murloc bait, then return to Remy \"Two Times\" in Goldshire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99130/an-enticing-offer",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "99129",
+        "name": "A Man About a Murloc",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99131",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "Baited for Success",
+    "stage": "",
+    "giver": "Remy \"Two Times\"",
+    "coordinates": "42.1, 67.1",
+    "area": "Goldshire",
+    "objective": "Return to Jason Mathers.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99131/baited-for-success",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "99130",
+        "name": "An Enticing Offer",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99143",
+    "zone": "Elwynn Forest",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "Bottles and Baubles",
+    "stage": "",
+    "giver": "Lee Brown",
+    "coordinates": "47.5, 62.3",
+    "area": "Crystal Lake",
+    "objective": "Collect 6 Shiny Junk from the murloc camp at Crystal Lake and return to Lee Brown.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99143/bottles-and-baubles",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "foreverchanges-and-quest-records",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99206",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Swift as the Wind",
+    "stage": "Human · Journeyman Riding",
+    "giver": "Randal Hunter",
+    "coordinates": "84.3, 64.9",
+    "area": "Eastvale Logging Camp",
+    "objective": "Learn Journeyman Riding from Randal Hunter and report to Katie Hunter.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/99206",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/99206"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "wowhead-forever-tooltip",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "Human riding route."
+  },
+  {
+    "id": "99213",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "An Epic Ride",
+    "stage": "Human · Journeyman Riding required",
+    "giver": "Katie Hunter",
+    "coordinates": "84.2, 65.5",
+    "area": "Eastvale Logging Camp",
+    "objective": "Learn Journeyman Riding, then inspect the three swift horses and choose your epic mount from Katie Hunter.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/99213",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://foreverdb.net/quest/99213"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "wowhead-forever-tooltip",
+      "pickupLocation": "quest-and-location-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "99206",
+        "name": "Swift as the Wind",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ],
+    "notes": "Human riding route."
   }
 ]
