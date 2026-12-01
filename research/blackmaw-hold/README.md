@@ -1,6 +1,6 @@
 # Blackmaw Hold
 
-Researched November 27, 2026. Added under **Dungeons**, suggested levels **55–60**, with **10 quest entries and 29 unique encounter equipment drops in 11 expandable cards**. Instance ID **2974**, area **16554**. The level range comes from [Blizzard's dungeon overview](https://worldofwarcraft.blizzard.com/en-us/news/24301455/).
+Researched November 27, 2026. Added under **Dungeons**, suggested levels **55–60**, with **11 quest entries and 29 unique encounter equipment drops in 11 expandable cards**. Instance ID **2974**, area **16554**. The level range comes from Blizzard’s dungeon overview. Varrox Bleakhoof supplies the Mark of Xavius for Pix Xizzix’s Titan Relics weekly. [Blizzard’s dungeon overview](https://worldofwarcraft.blizzard.com/en-us/news/24301455/) · [Titan Relics](https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics)
 
 ## Quests
 

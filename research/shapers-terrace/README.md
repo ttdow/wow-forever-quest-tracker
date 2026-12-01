@@ -1,6 +1,6 @@
 # The Shaper’s Terrace
 
-The dungeon in northern Un’Goro Crater is recommended for levels 58–60. Its three Alliance quests are level 60 and can be started at level 55. [Blizzard dungeon overview](https://worldofwarcraft.blizzard.com/en-us/news/24301455/) · [Method dungeon guide](https://www.method.gg/wow-forever/dungeons/shapers-terrace)
+The dungeon in northern Un’Goro Crater is recommended for levels 58–60. Its three Alliance quests are level 60 and can be started at level 55. At level 60, Nanaya supplies Freya’s Sigil for Pix Xizzix’s Titan Relics weekly. [Titan Relics](https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics) · [Blizzard dungeon overview](https://worldofwarcraft.blizzard.com/en-us/news/24301455/) · [Method dungeon guide](https://www.method.gg/wow-forever/dungeons/shapers-terrace)
 
 ## Quests
 

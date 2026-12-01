@@ -1,8 +1,10 @@
 # Stranglethorn Vale
 
-Researched November 16, 2026. **130 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
+Researched November 16, 2026. **132 quest entries** are tracked under **Zones**, using current Forever quest pages, the two public zone indexes, and Questie's baseline, generated corrections, and player observations at revision `e1652ce62113c152da682baf2d6fb85f1396bcfb`. The current pages report build **1.60.1.70938**. Maintained data: [quests.json](../../data/quests.json). This addition does not include a map or drops view.
 
 ## Coverage
+
+**Pix Xizzix** offers a weekly quest at level 60. Ancient Elven Curiosities (96076), Blackrock Legal Records (96075), and Titan Relics (96088) had all been offered by November 30, 2026. They also appear in their objective dungeons as repeatables. Plague Records (96087) has a client record, with live availability still unverified. [Weekly rotation guide](https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/) · [Titan Relics player observations](https://foreverdb.net/quest/96088-in-demand-titan-relics) · [Plague Records client entry](https://foreverdb.net/quest/96087)
 
 All **173 quests** in the [current ForeverChanges zone index](https://foreverchanges.pro/quests/stranglethorn-vale) were classified in the original review.
 

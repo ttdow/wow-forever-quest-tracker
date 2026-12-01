@@ -1,6 +1,6 @@
 # Sunken Temple
 
-Researched November 23, 2026. **Dungeons → Sunken Temple (50–60)** uses the current Group Finder range in the full dungeon record for instance 109. The entrance is in the Pool of Tears in the Swamp of Sorrows. The tracker lists 20 Alliance/shared quests available to Rogues and 39 equipment drops across eight sources. [Dungeon record, build 1.60.1.71037](https://foreverdb.net/data/dungeons/109.json)
+Researched November 23, 2026. **Dungeons → Sunken Temple (50–60)** uses the current Group Finder range in the full dungeon record for instance 109. The entrance is in the Pool of Tears in the Swamp of Sorrows. The tracker lists 20 one-time quests available to Alliance Rogues, the Titan Relics weekly, and 39 equipment drops across eight sources. [Dungeon record, build 1.60.1.71037](https://foreverdb.net/data/dungeons/109.json)
 
 ## Quests
 

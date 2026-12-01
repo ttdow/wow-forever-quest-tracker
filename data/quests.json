@@ -17738,7 +17738,7 @@
     "zone": "Stranglethorn Vale",
     "level": 60,
     "name": "In Demand - Ancient Elven Curiosities",
-    "stage": "",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.5, 75.9",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -17750,7 +17750,9 @@
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverQuestTraces.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverNpcTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Ancient_Elven_Curiosities",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "foreverchanges",
@@ -17759,10 +17761,12 @@
       "objective": "foreverchanges",
       "giver": "community",
       "pickupLocation": "community",
-      "faction": "foreverchanges"
+      "faction": "foreverchanges",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "97047",
@@ -18221,6 +18225,74 @@
       "pickupLocation": "foreverchanges",
       "faction": "foreverchanges",
       "classRestriction": "questie"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96075",
+    "zone": "Stranglethorn Vale",
+    "level": 60,
+    "name": "In Demand - Blackrock Legal Records",
+    "stage": "Weekly dungeon rotation",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.52, 75.86",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Recover Nefarian's Remit from General Drakkisath and the Overseer's License from Overlord Wyrmthalak in Blackrock Spire, plus the Bronzebeard Wedding Contract from Emperor Thaurissan in Blackrock Depths. Return all three to Pix Xizzix in Booty Bay.",
+    "areaConfidence": "High",
+    "notes": "Alliance; Minimum level 60; Quest identity/objective and starter are corroborated by current tooltip and primary player traces; The public quest page is unavailable",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=96075",
+      "https://nether.wowhead.com/forever/tooltip/quest/96075",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Blackrock_Legal_Records",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
+    ],
+    "evidence": {
+      "quest": "wowhead-and-questie-trace",
+      "level": "questie-generated",
+      "minimumLevel": "questie-generated",
+      "objective": "wowhead-and-questie-trace",
+      "giver": "questie-generated-and-trace",
+      "pickupLocation": "questie-npc-trace",
+      "faction": "questie-generated",
+      "repeatable": "forever-weekly-rotation"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "96088",
+    "zone": "Stranglethorn Vale",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "In Demand - Titan Relics",
+    "stage": "Weekly dungeon rotation",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.5, 75.8",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Collect Ysera's Tear from the Shade of Eranikus in Sunken Temple, the Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in The Shaper's Terrace. Return to Pix Xizzix for an Undermine Satchel.",
+    "areaConfidence": "High",
+    "repeatable": true,
+    "notes": "Both factions. Level 60. Offered as part of the weekly dungeon rotation.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96088",
+      "https://foreverdb.net/quest/96088-in-demand-titan-relics",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "minimumLevel": "forever-records",
+      "objective": "wowhead-forever-tooltip",
+      "giver": "forever-player-reports",
+      "pickupLocation": "forever-player-reports",
+      "faction": "warcraft-wiki",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
     "previousQuests": []
@@ -30887,6 +30959,39 @@
     "previousQuests": []
   },
   {
+    "id": "96088",
+    "zone": "Sunken Temple",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "In Demand - Titan Relics",
+    "stage": "Weekly dungeon rotation",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.5, 75.8",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Collect Ysera's Tear from the Shade of Eranikus in Sunken Temple, the Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in The Shaper's Terrace. Return to Pix Xizzix for an Undermine Satchel.",
+    "areaConfidence": "High",
+    "repeatable": true,
+    "notes": "Both factions. Level 60. Offered as part of the weekly dungeon rotation.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96088",
+      "https://foreverdb.net/quest/96088-in-demand-titan-relics",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "minimumLevel": "forever-records",
+      "objective": "wowhead-forever-tooltip",
+      "giver": "forever-player-reports",
+      "pickupLocation": "forever-player-reports",
+      "faction": "warcraft-wiki",
+      "repeatable": "forever-weekly-rotation"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
     "id": "2205",
     "giver": "Keryn Sylvius",
     "area": "Elwynn Forest",
@@ -42964,7 +43069,7 @@
     "zone": "Blackrock Depths",
     "level": 60,
     "name": "In Demand - Blackrock Legal Records",
-    "stage": "Cross-dungeon delivery",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.52, 75.86",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -42976,7 +43081,9 @@
       "https://nether.wowhead.com/forever/tooltip/quest/96075",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/generated/foreverBaseQuest.lua",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverQuestTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua"
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Blackrock_Legal_Records",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "wowhead-and-questie-trace",
@@ -42985,10 +43092,12 @@
       "objective": "wowhead-and-questie-trace",
       "giver": "questie-generated-and-trace",
       "pickupLocation": "questie-npc-trace",
-      "faction": "questie-generated"
+      "faction": "questie-generated",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "1124",
@@ -46271,6 +46380,39 @@
       "faction": "questie-and-guide",
       "giver": "questie-and-addon",
       "pickupLocation": "current-guide-and-records"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96088",
+    "zone": "Blackmaw Hold",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "In Demand - Titan Relics",
+    "stage": "Weekly dungeon rotation",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.5, 75.8",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Collect Ysera's Tear from the Shade of Eranikus in Sunken Temple, the Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in The Shaper's Terrace. Return to Pix Xizzix for an Undermine Satchel.",
+    "areaConfidence": "High",
+    "repeatable": true,
+    "notes": "Both factions. Level 60. Offered as part of the weekly dungeon rotation.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96088",
+      "https://foreverdb.net/quest/96088-in-demand-titan-relics",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "minimumLevel": "forever-records",
+      "objective": "wowhead-forever-tooltip",
+      "giver": "forever-player-reports",
+      "pickupLocation": "forever-player-reports",
+      "faction": "warcraft-wiki",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
     "previousQuests": []
@@ -49676,7 +49818,7 @@
     "zone": "Dire Maul East",
     "level": 60,
     "name": "In Demand - Ancient Elven Curiosities",
-    "stage": "",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.5, 75.9",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -49688,7 +49830,9 @@
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverQuestTraces.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverNpcTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Ancient_Elven_Curiosities",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "foreverchanges",
@@ -49697,10 +49841,12 @@
       "objective": "foreverchanges",
       "giver": "community",
       "pickupLocation": "community",
-      "faction": "foreverchanges"
+      "faction": "foreverchanges",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "4701",
@@ -50043,7 +50189,7 @@
     "zone": "Lower Blackrock Spire",
     "level": 60,
     "name": "In Demand - Blackrock Legal Records",
-    "stage": "Cross-dungeon delivery",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.52, 75.86",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -50055,7 +50201,9 @@
       "https://nether.wowhead.com/forever/tooltip/quest/96075",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/generated/foreverBaseQuest.lua",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverQuestTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua"
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Blackrock_Legal_Records",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "wowhead-and-questie-trace",
@@ -50064,10 +50212,12 @@
       "objective": "wowhead-and-questie-trace",
       "giver": "questie-generated-and-trace",
       "pickupLocation": "questie-npc-trace",
-      "faction": "questie-generated"
+      "faction": "questie-generated",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "7482",
@@ -50335,7 +50485,7 @@
     "zone": "Dire Maul West",
     "level": 60,
     "name": "In Demand - Ancient Elven Curiosities",
-    "stage": "",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.5, 75.9",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -50347,7 +50497,9 @@
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverQuestTraces.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverNpcTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Ancient_Elven_Curiosities",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "foreverchanges",
@@ -50356,10 +50508,12 @@
       "objective": "foreverchanges",
       "giver": "community",
       "pickupLocation": "community",
-      "faction": "foreverchanges"
+      "faction": "foreverchanges",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "1193",
@@ -50562,7 +50716,7 @@
     "zone": "Dire Maul North",
     "level": 60,
     "name": "In Demand - Ancient Elven Curiosities",
-    "stage": "",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.5, 75.9",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -50574,7 +50728,9 @@
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverQuestDB.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverQuestTraces.lua",
       "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/src/corrections/Forever/traces/foreverNpcTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Ancient_Elven_Curiosities",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "foreverchanges",
@@ -50583,10 +50739,12 @@
       "objective": "foreverchanges",
       "giver": "community",
       "pickupLocation": "community",
-      "faction": "foreverchanges"
+      "faction": "foreverchanges",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "7482",
@@ -50787,6 +50945,39 @@
       "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua",
       "https://nether.wowhead.com/forever/tooltip/quest/95790"
     ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96088",
+    "zone": "The Shaper's Terrace",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "In Demand - Titan Relics",
+    "stage": "Weekly dungeon rotation",
+    "giver": "Pix Xizzix",
+    "coordinates": "28.5, 75.8",
+    "area": "Booty Bay (Stranglethorn Vale)",
+    "objective": "Collect Ysera's Tear from the Shade of Eranikus in Sunken Temple, the Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in The Shaper's Terrace. Return to Pix Xizzix for an Undermine Satchel.",
+    "areaConfidence": "High",
+    "repeatable": true,
+    "notes": "Both factions. Level 60. Offered as part of the weekly dungeon rotation.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96088",
+      "https://foreverdb.net/quest/96088-in-demand-titan-relics",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "minimumLevel": "forever-records",
+      "objective": "wowhead-forever-tooltip",
+      "giver": "forever-player-reports",
+      "pickupLocation": "forever-player-reports",
+      "faction": "warcraft-wiki",
+      "repeatable": "forever-weekly-rotation"
+    },
     "prerequisites": [],
     "previousQuests": []
   },
@@ -52530,7 +52721,7 @@
     "zone": "Upper Blackrock Spire",
     "level": 60,
     "name": "In Demand - Blackrock Legal Records",
-    "stage": "Cross-dungeon delivery",
+    "stage": "Weekly dungeon rotation",
     "giver": "Pix Xizzix",
     "coordinates": "28.52, 75.86",
     "area": "Booty Bay (Stranglethorn Vale)",
@@ -52542,7 +52733,9 @@
       "https://nether.wowhead.com/forever/tooltip/quest/96075",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/generated/foreverBaseQuest.lua",
       "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverQuestTraces.lua",
-      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua"
+      "https://github.com/Questie/QuestieDB/blob/498734b13f1ed25931566298f6ca119ad058c17f/src/corrections/Forever/traces/foreverNpcTraces.lua",
+      "https://warcraft.wiki.gg/wiki/In_Demand_-_Blackrock_Legal_Records",
+      "https://conquestcapped.com/guides/wow-forever/wow-forever-weekly-quest/"
     ],
     "evidence": {
       "quest": "wowhead-and-questie-trace",
@@ -52551,10 +52744,12 @@
       "objective": "wowhead-and-questie-trace",
       "giver": "questie-generated-and-trace",
       "pickupLocation": "questie-npc-trace",
-      "faction": "questie-generated"
+      "faction": "questie-generated",
+      "repeatable": "forever-weekly-rotation"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "repeatable": true
   },
   {
     "id": "97883",
