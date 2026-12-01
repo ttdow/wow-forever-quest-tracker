@@ -26,7 +26,9 @@ Uldaman has separate dungeon and Badlands approach views with bosses, quest loca
 
 Sunken Temple uses three client minimap images across four indoor views, plus the Swamp of Sorrows approach. It marks the boss encounters, six defender balconies, statue activation order, Morphaz's Azure Key, and seven outdoor Mossy Footlockers. Turn on **Quest materials** for tablet and Atal'ai Haze pins. [Sunken Temple map research](research/sunken-temple-map/README.md)
 
-Progress saves automatically in this browser's local storage. It survives closing the page and restarting the browser, but does not sync across browsers or devices. Clearing site data removes progress. Private browsing saves last only for that private session. Each quest is tracked by its ID, including shared IDs across zones.
+Use the character selector at the top of the tracker to switch between three separate quest and recipe checklists. Character 1 includes your existing saves. Characters 2 and 3 start with empty checklists. The tracker remembers the last character you selected when you reopen it.
+
+Progress saves automatically in this browser's local storage and survives closing the page or restarting the browser. Saves are local to this browser and device. Clearing site data removes progress. Private browsing saves last only for that private session. Each quest is tracked by its ID, including shared IDs across zones for the same character.
 
 ## GitHub Pages
 

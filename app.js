@@ -3,6 +3,8 @@
 const $ = selector => document.querySelector(selector);
 const state = { quests: [], forwardLinks: new Map(), completed: new Set(), expanded: new Set(), zone: 'Teldrassil', view: 'quests', section: 'quests', profession: 'Fishing', storageReady: false, loaded: false };
 const rows = $('#quests');
+const characterSelect = $('#character-select');
+characterSelect.value = CharacterSelection.active;
 const classLists = ['Rogue'];
 const darkmantleTab = $('#darkmantle-tab');
 const darkmantleList = darkmantleTab.dataset.zone;
@@ -493,6 +495,22 @@ function render() {
   $('#result-count').textContent = `${visibleTotal} of ${progress.total} ${countLabel}${repeatables ? ` · ${repeatables} repeatable` : ''}${alternatives ? ` · ${alternatives} alternate versions` : ''}`;
 }
 
+function readQuestProgress() {
+  clearTimeout(saveTimer);
+  try {
+    state.completed = QuestProgress.load();
+    state.storageReady = true;
+    $('#save-state').textContent = 'Saved in this browser';
+    $('#error').hidden = true;
+  } catch {
+    state.completed = new Set();
+    state.storageReady = false;
+    $('#save-state').textContent = 'Progress unavailable';
+    $('#error').textContent = 'Could not read saved quests for this character. Check browser storage or select another character.';
+    $('#error').hidden = false;
+  }
+}
+
 function toggleQuest(id, completed) {
   clearTimeout(saveTimer);
   $('#error').hidden = true;
@@ -512,6 +530,19 @@ function toggleQuest(id, completed) {
   render();
   rows.querySelector(`input[data-id="${id}"]`)?.focus({ preventScroll: true });
 }
+
+characterSelect.addEventListener('change', () => {
+  try {
+    CharacterSelection.select(characterSelect.value);
+    $('#character-error').hidden = true;
+  } catch {
+    characterSelect.value = CharacterSelection.active;
+    $('#character-error').hidden = false;
+    return;
+  }
+  if (state.loaded) readQuestProgress();
+  if (state.loaded || state.section === 'professions') render();
+});
 
 $('#zone-navigation').addEventListener('click', event => {
   const toggle = event.target.closest('[data-zone-group]');
@@ -564,14 +595,7 @@ try {
   state.quests = quests;
   state.forwardLinks = buildForwardLinks(quests);
   state.loaded = true;
-  try {
-    state.completed = QuestProgress.load();
-    state.storageReady = true;
-  } catch {
-    $('#save-state').textContent = 'Progress unavailable';
-    $('#error').textContent = 'Could not read saved progress. Your saved data has not been changed. Allow browser storage for this site and reload.';
-    $('#error').hidden = false;
-  }
+  readQuestProgress();
   if (!revealHashRoute()) {
     restoreHistoryView();
     history.replaceState({ zone: state.zone, view: state.view }, '', location.href);
@@ -589,20 +613,8 @@ try {
 window.addEventListener('storage', event => {
   if (!state.loaded) return;
   if (event.key !== QuestProgress.key && event.key !== null) return;
-  try {
-    state.completed = QuestProgress.load();
-    state.storageReady = true;
-    clearTimeout(saveTimer);
-    $('#save-state').textContent = 'Saved in this browser';
-    $('#error').hidden = true;
-    render();
-  } catch {
-    state.storageReady = false;
-    $('#save-state').textContent = 'Progress unavailable';
-    $('#error').textContent = 'Could not read saved progress. Your saved data has not been changed. Reload the page to try again.';
-    $('#error').hidden = false;
-    render();
-  }
+  readQuestProgress();
+  render();
 });
 
 window.addEventListener('hashchange', () => {

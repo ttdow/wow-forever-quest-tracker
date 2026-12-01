@@ -315,6 +315,7 @@ function createRecipeGuide(profession, slug, progress) {
       progressReady = true;
       saveError.hidden = true;
     } catch {
+      knownRecipes = new Set();
       progressReady = false;
       saveError.textContent = 'Could not read saved recipes. Allow browser storage for this site and reload to try again.';
       saveError.hidden = false;
