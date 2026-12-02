@@ -51,7 +51,7 @@ Gear comparison uses the same expected damage calculation as the main simulation
 
 ## Character inputs
 
-`character.json` records the level 59 screenshot preset, with 650 AP, 10.4% crit before Hack and Slash, 5.7% hit, 3% expertise, and 110 maximum Energy. It selects Rank V Instant Poison on both weapons, Rank VIII Sinister Strike and Eviscerate, and Rank II Slice and Dice and Shank. The target has 1,000 armour and is attacked from behind for 180 seconds.
+`character.json` records the level 59 preset with Bloody Claws of Attack in the main hand. The weapon adds 8 AP and 0.5 percentage points of crit to the screenshot values for a total of 658 AP and 10.9% crit before Hack and Slash. The preset has 5.7% hit, 3% expertise, and 110 maximum Energy. It selects Rank V Instant Poison on both weapons, Rank VIII Sinister Strike and Eviscerate, and Rank II Slice and Dice and Shank. The target has 1,000 armour and is attacked from behind for 180 seconds. [Bloody Claws of Attack](https://www.wowhead.com/forever/item=280068/bloody-claws-of-attack)
 
 The preset uses the sheet stats directly and includes 3/3 Ruthlessness from the rotation discussion. The original level 29 estimates below used 253 AP, 10.4% crit, 3.4% hit and 1.0% expertise.
 
