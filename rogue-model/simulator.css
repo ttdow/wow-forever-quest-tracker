@@ -8,7 +8,9 @@
 .sim-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 16px; }
 .sim-fields label { display: grid; gap: 5px; font-size: 13px; }
 .sim-fields input, .sim-fields select { width: 100%; min-width: 0; padding-left: 10px; font-size: 14px; }
-.sim-weapon-help { margin: 18px 0 10px; font-size: 12px; }
+.sim-gear-link { display: inline-block; margin-top: 8px; color: #adddb9; font-size: 13px; }
+.sim-poisons { margin-top: 16px; }
+.sim-poisons .sim-fields { margin-top: 0; }
 .sim-weapon { min-width: 0; margin: 0; padding: 12px; border: 1px solid #344237; border-radius: 5px; }
 .sim-weapon + .sim-weapon { margin-top: 12px; }
 .sim-weapon legend { padding: 0 5px; font-weight: 650; }
@@ -55,8 +57,6 @@
 .sim-compare-help, .sim-compare-baseline, .sim-hit-value { margin: 8px 0 0; font-size: 12px; }
 .sim-compare-baseline { color: #bdcbbf; }
 .sim-hit-value { margin-top: 14px; }
-.sim-agi-conversion { display: grid; gap: 5px; max-width: 18rem; margin-top: 10px; font-size: 13px; }
-.sim-agi-conversion input { padding-left: 10px; }
 .sim-compare-error { margin-bottom: 0; color: #f4b5ad; }
 .sim-compare-summary { margin: 14px 0 0; color: #adddb9; font-size: 17px; font-weight: 650; }
 #sim-compare-misses { margin: 12px 0; }
@@ -73,8 +73,7 @@
 .sim-tabs button[aria-selected="true"] { color: #dce6dd; border-bottom-color: #8fc69b; font-weight: 650; }
 .sim-gear, .sim-gear-editor { padding: 20px; }
 .sim-gear-context { max-width: 36rem; align-items: end; }
-.sim-gear-context .sim-option, .sim-gear-editor .sim-option { display: flex; align-items: center; }
-.sim-gear-context input[type="checkbox"], .sim-gear-editor input[type="checkbox"] { width: auto; }
+.sim-gear a { color: #adddb9; }
 .sim-gear-results { margin-top: 14px; padding: 0 12px 12px; border: 1px solid #344237; border-radius: 5px; }
 .sim-gear-table-wrap { margin-top: 16px; }
 .sim-page .sim-gear-table { table-layout: fixed; }

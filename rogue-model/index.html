@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=7">
-  <script type="module" src="./page.js?v=23"></script>
+  <link rel="stylesheet" href="./simulator.css?v=8">
+  <script type="module" src="./page.js?v=24"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -27,7 +27,9 @@
     <div id="simulator" class="sim-layout" role="tabpanel" aria-labelledby="simulator-tab">
       <form id="sim-settings" class="quest-panel sim-settings" hidden>
         <h2>Character and target</h2>
-        <p id="sim-preset-note" class="sim-muted"></p>
+        <p id="sim-equipped" class="sim-muted sim-compare-baseline"></p>
+        <p id="sim-equipped-stats" class="sim-muted sim-compare-baseline"></p>
+        <a class="sim-gear-link" href="#gear">Edit equipped gear</a>
         <div class="sim-fields">
           <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" required></label>
           <label>Sinister Strike rank<select name="strikeRank" required></select></label>
@@ -52,72 +54,34 @@
             </select>
           </label>
           <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
-          <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
-          <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.1" required></label>
-          <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.1" required></label>
-          <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.1" required></label>
+          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
+          <label>Target type
+            <select name="target">
+              <option value="other">Other creature</option>
+              <option value="humanoid">Humanoid</option>
+              <option value="dwarf">Dwarf</option>
+              <option value="elemental">Elemental</option>
+              <option value="dragonkin">Dragonkin</option>
+            </select>
+          </label>
+          <label>Area type
+            <select name="area">
+              <option value="other">Other area</option>
+              <option value="forest">Forest or Grassland</option>
+              <option value="swamp">Swamp</option>
+            </select>
+          </label>
           <label>Target armour<input name="armour" type="number" min="0" max="20000" step="1" required></label>
           <label>Attack position<select name="position"><option value="front">In front</option><option value="behind">From behind</option></select></label>
           <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="1" required></label>
-          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
         </div>
-        <p id="sim-weapon-help" class="sim-muted sim-weapon-help">Use base damage and speed from the item tooltip. Use total attack power from your character sheet.</p>
-        <fieldset class="sim-weapon" aria-describedby="sim-weapon-help">
-          <legend>Main hand</legend>
-          <div class="sim-fields sim-weapon-fields">
-            <label class="sim-full-width">Weapon type
-              <select name="mainHandType">
-                <option value="axe">Axe</option>
-                <option value="dagger">Dagger</option>
-                <option value="fist">Fist weapon</option>
-                <option value="mace">Mace</option>
-                <option value="sword">Sword</option>
-                <option value="oneHand">Other one-handed weapon</option>
-              </select>
-            </label>
-            <label>Min. damage<input name="mainHandMin" type="number" min="0" max="10000" step="1" required></label>
-            <label>Max. damage<input name="mainHandMax" type="number" min="0" max="10000" step="1" required></label>
-            <label>Speed (s)<input name="mainHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
-            <label class="sim-full-width">Weapon skill granted by this item
-              <input name="mainHandSkillBonus" type="number" min="0" step="1" required>
-            </label>
-            <label class="sim-full-width">Main-hand Instant Poison
+        <fieldset class="sim-weapon sim-poisons">
+          <legend>Instant Poison</legend>
+          <div class="sim-fields">
+            <label>Main hand
               <select name="mainHandPoisonRank"><option value="" selected>None</option></select>
             </label>
-            <label class="sim-full-width">Main-hand item proc
-              <select name="mainHandItemProc">
-                <option value="" selected>None</option>
-                <option value="frostbolt">Hammer of the Northern Wind · Frostbolt</option>
-              </select>
-            </label>
-            <label class="sim-full-width" hidden>Frostbolt proc chance per eligible hit (%)
-              <input name="frostboltProcPercent" type="number" min="0" max="100" step="0.1" required disabled>
-            </label>
-            <label class="sim-full-width" hidden>Frostbolt crit chance before Elune’s Light (%)
-              <input name="frostboltCritPercent" type="number" min="0" max="100" step="0.1" required disabled>
-            </label>
-          </div>
-        </fieldset>
-        <fieldset class="sim-weapon" aria-describedby="sim-weapon-help">
-          <legend>Off hand</legend>
-          <div class="sim-fields sim-weapon-fields">
-            <label class="sim-full-width">Weapon type
-              <select name="offHandType">
-                <option value="axe">Axe</option>
-                <option value="dagger">Dagger</option>
-                <option value="fist">Fist weapon</option>
-                <option value="mace">Mace</option>
-                <option value="sword">Sword</option>
-                <option value="oneHand">Other one-handed weapon</option>
-              </select>
-            </label>
-            <label>Min. damage<input name="offHandMin" type="number" min="0" max="10000" step="1" required></label>
-            <label>Max. damage<input name="offHandMax" type="number" min="0" max="10000" step="1" required></label>
-            <label>Speed (s)<input name="offHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
-            <label class="sim-full-width">Weapon skill granted by this item
-              <input name="offHandSkillBonus" type="number" min="0" step="1" required>
-            </label>
-            <label class="sim-full-width">Off-hand Instant Poison
+            <label>Off hand
               <select name="offHandPoisonRank"><option value="" selected>None</option></select>
             </label>
           </div>
@@ -129,23 +93,23 @@
               <input name="statsBeforeTalents" type="checkbox">
               Add Precision, Malice and Weapon Expertise to my entered stats
             </label>
-            <p class="sim-muted sim-talent-help">Use this when your hit, crit and expertise values exclude talent bonuses.</p>
+            <p class="sim-muted sim-talent-help">Use this when your character sheet calibration excludes these talent bonuses.</p>
             <fieldset class="sim-weapon sim-talent">
               <legend>Combat</legend>
               <div class="sim-fields sim-talent-ranks" id="sim-combat-talents"></div>
               <label class="sim-armour-option">Off-hand damage override (%)
                 <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
               </label>
-              <label class="sim-option" hidden>
-                <input name="offHandExtraAttacks" type="checkbox" disabled>
+              <label class="sim-option">
+                <input name="offHandExtraAttacks" type="checkbox">
                 Allow off-hand swords or axes to trigger extra main-hand swings (unverified)
               </label>
-              <label class="sim-option" hidden>
-                <input name="offHandMaceArmour" type="checkbox" disabled>
+              <label class="sim-option">
+                <input name="offHandMaceArmour" type="checkbox">
                 Allow an off-hand mace alone to reduce armour for both hands (unverified)
               </label>
-              <label class="sim-armour-option" hidden>Mace armour ignored at 5/5 (%)
-                <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" value="15" required disabled>
+              <label class="sim-armour-option">Mace armour ignored at 5/5 (%)
+                <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" value="15" required>
               </label>
             </fieldset>
             <fieldset class="sim-weapon">
@@ -166,20 +130,11 @@
             </select>
           </label>
         </fieldset>
-        <fieldset class="sim-weapon sim-talent">
-          <legend>Trinket</legend>
-          <label class="sim-option">
-            <input name="handOfJustice" type="checkbox" aria-describedby="sim-hand-of-justice-help">Hand of Justice
-          </label>
-          <label class="sim-option" hidden><input name="targetIsDwarf" type="checkbox" disabled>Target is a Dwarf</label>
-          <p id="sim-hand-of-justice-help" class="sim-muted sim-talent-help" hidden>
-            1% extra-attack chance per eligible hit (3% against Dwarves), with a 2-second cooldown. Include the trinket’s 12 AP in your sheet total.
-          </p>
-        </fieldset>
         <div class="sim-actions">
           <button type="submit">Run simulation</button>
-          <button type="reset">Reset preset</button>
+          <button type="reset">Reset fight settings</button>
         </div>
+        <p id="sim-run-error" class="sim-compare-error" role="status" hidden></p>
       </form>
       <section id="sim-results" class="quest-panel sim-results" aria-labelledby="sim-results-heading" hidden>
         <div class="sim-result-head">
@@ -189,6 +144,7 @@
           <p id="sim-scenario" class="sim-muted"></p>
           <p id="sim-cooldown-summary" class="sim-muted" hidden></p>
           <p id="sim-cooldown-comparison" class="sim-muted" hidden></p>
+          <p id="sim-gear-effects" class="sim-muted sim-compare-help" hidden></p>
           <details class="sim-total-details">
             <summary>Total DPS statistics</summary>
             <dl id="sim-total-stats" class="sim-metrics"></dl>
@@ -202,8 +158,8 @@
         </div>
         <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits.</p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
-          <h2 id="sim-comparison-heading">Gear stat comparison</h2>
-          <p class="sim-muted sim-compare-help">Enter what the new item adds or removes compared with the equipped item. The baseline uses your last simulation.</p>
+          <h2 id="sim-comparison-heading">Stat sensitivity</h2>
+          <p class="sim-muted sim-compare-help">Test stat changes against the equipped loadout from your last simulation.</p>
           <p id="sim-compare-baseline" class="sim-muted sim-compare-baseline"></p>
           <form id="sim-compare" aria-label="Gear stat changes">
             <div class="sim-fields">
@@ -212,13 +168,6 @@
               <label>Agility change<input name="agilityChange" type="number" step="1" value="0" required></label>
               <label>Direct crit change (percentage points)<input name="critChange" type="number" min="-100" max="100" step="0.1" value="0" required></label>
             </div>
-            <details class="sim-total-details">
-              <summary>Agility conversion</summary>
-              <label class="sim-agi-conversion">Agility per 1 percentage point of crit
-                <input name="agilityPerCrit" type="number" min="0.1" max="100" step="0.1" value="25" required>
-              </label>
-              <p class="sim-muted sim-compare-help">One Agility adds one melee AP and a level-dependent amount of crit. The default of 25 Agility per point of crit is an estimate. Enter your conversion if you know it.</p>
-            </details>
           </form>
           <p id="sim-compare-error" class="sim-compare-error" role="status" hidden></p>
           <p id="sim-hit-value" class="sim-muted sim-hit-value"></p>
@@ -238,9 +187,22 @@
       </section>
     </div>
     <section id="gear" class="quest-panel sim-gear" role="tabpanel" aria-labelledby="gear-tab" hidden>
-      <h2>Equipment comparison</h2>
-      <p class="sim-muted sim-compare-help">For each slot you want to change, select the equipped item included in your sheet stats or mark the slot empty. Selected weapons supply their damage, speed and skill, and each hand keeps its poison.</p>
-      <p id="gear-baseline" class="sim-muted sim-compare-baseline"></p>
+      <h2>Equipment</h2>
+      <p class="sim-muted sim-compare-help">The <strong>Equipped</strong> column drives the Simulator. Use <strong>Compare with</strong> to test swaps in the same encounter. <a href="#simulator">Edit encounter</a></p>
+      <details class="sim-total-details">
+        <summary>Character sheet calibration</summary>
+        <p class="sim-muted sim-compare-help">Match the Equipped column to your in-game gear, including trinkets. Then enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash. Saving ties those totals to the loadout so later swaps can apply just the difference.</p>
+        <form id="gear-calibration">
+          <div class="sim-fields sim-gear-context">
+            <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
+            <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.01" required></label>
+          </div>
+          <div class="sim-actions"><button type="submit">Save sheet stats for equipped gear</button></div>
+          <p id="gear-calibration-status" class="sim-muted sim-compare-help" role="status" hidden></p>
+        </form>
+      </details>
       <form id="gear-comparison">
         <div class="sim-fields sim-gear-context">
           <label>Loadout
@@ -252,39 +214,31 @@
           </div>
         </div>
         <p class="sim-muted sim-compare-help">Load a guide or armor set into Compare with, or pick individual pieces below. Item stats use Forever tooltips. Enchants are outside the comparison. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
-        <div class="sim-fields sim-gear-context">
-          <label>Target type
-            <select name="target">
-              <option value="simulator">Use simulator setting</option>
-              <option value="other">Other creature</option>
-              <option value="humanoid">Humanoid</option>
-              <option value="dwarf">Dwarf</option>
-              <option value="elemental">Elemental</option>
-              <option value="dragonkin">Dragonkin</option>
-            </select>
-          </label>
-          <label>Area type
-            <select name="area">
-              <option value="other">Other area</option>
-              <option value="forest">Forest or Grassland</option>
-              <option value="swamp">Swamp</option>
-            </select>
-          </label>
-        </div>
-        <p class="sim-muted sim-compare-help">Use sheet AP measured outside Forest and Grassland areas. Set your equipped trinkets here to include their effects. Agility uses the conversion in the Simulator tab.</p>
         <details class="sim-total-details">
-          <summary>Set proc assumptions</summary>
+          <summary>Gear assumptions</summary>
           <div class="sim-fields sim-gear-context">
+            <label>Agility per 1 percentage point of crit
+              <input name="agilityPerCrit" type="number" min="0.1" max="100" step="0.1" value="25" required>
+            </label>
             <label>Armor Energize procs per minute per weapon
               <input name="armorEnergizePpm" type="number" min="0" step="0.1" required>
             </label>
             <label>Defias Juggernaut chance per landed hit (%)
               <input name="defiasProcPercent" type="number" min="0" max="100" step="0.1">
             </label>
+            <label>Hammer Frostbolt proc chance (%)
+              <input name="frostboltProcPercent" type="number" min="0" max="100" step="0.1" required>
+            </label>
+            <label>Hammer Frostbolt crit chance (%)
+              <input name="frostboltCritPercent" type="number" min="0" max="100" step="0.1" required>
+            </label>
           </div>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
         </details>
-        <div class="sim-actions"><button type="submit">Compare gear</button></div>
+        <div class="sim-actions">
+          <button type="submit">Compare gear</button>
+          <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
+        </div>
         <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
         <div id="gear-results" class="sim-gear-results" hidden>
           <p id="gear-dps" class="sim-compare-summary" role="status"></p>
@@ -299,7 +253,7 @@
           </table>
         </div>
       </form>
-      <p id="gear-storage" class="sim-muted sim-compare-help">Custom items and choices are saved in this browser.</p>
+      <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices, custom items, and calibration are saved in this browser.</p>
     </section>
     <dialog id="gear-editor" class="quest-panel sim-gear-editor" aria-labelledby="gear-editor-title">
       <form id="gear-item-form">
@@ -330,7 +284,7 @@
     </dialog>
     <details id="sim-assumptions" class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
-      <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments.</p>
+      <p>Assumes max weapon skill. The Gear tab applies changes from the loadout used for character sheet calibration, then adds conditional effects for your target. Talent ranks can be set independently for damage experiments.</p>
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>

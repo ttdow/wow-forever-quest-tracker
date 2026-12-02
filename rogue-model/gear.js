@@ -131,7 +131,11 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }) {
   return { stats, conditionalAp, weaponDamage, swordSkill, armorEnergize, defiasJuggernaut, unmodeled };
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp }) {
+export function gearSheetStats(loadout) {
+  return loadoutStats(loadout, {}).stats;
+}
+
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt }) {
   const { weaponDamage, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf };
   for (const hand of ["mainHand", "offHand"]) {
@@ -143,7 +147,7 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergize
       minDamage: weapon.minDamage + weaponDamage,
       maxDamage: weapon.maxDamage + weaponDamage,
       poisonRank: settings[hand].poisonRank,
-      frostbolt: weapon.frostbolt && (settings[hand].frostbolt ?? weapon.frostbolt),
+      frostbolt: weapon.frostbolt && (frostbolt ?? settings[hand].frostbolt ?? weapon.frostbolt),
     };
   }
   if (swordSkill) {
@@ -163,23 +167,24 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergize
 }
 
 export function gearComparison(settings, equipped, proposed, {
-  target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM, defiasProcPercent = 0,
+  target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
+  defiasProcPercent = 0, referenceStats, frostbolt,
 }) {
   const targetIsDwarf = target === "dwarf";
   const context = {
     humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
   };
-  const procSettings = { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp };
+  const procSettings = { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt };
   const before = loadoutStats(equipped, context);
-  const after = loadoutStats(proposed, context);
-  const changes = Object.fromEntries(Object.keys(before.stats).map((key) => [key, after.stats[key] - before.stats[key]]));
-  const baseline = applyLoadout(
-    { ...settings, attackPower: settings.attackPower + before.conditionalAp },
-    equipped, before, procSettings,
-  );
-  const candidate = applyLoadout(withStatChanges(
-    { ...settings, attackPower: settings.attackPower + after.conditionalAp }, changes, agilityPerCrit,
-  ), proposed, after, procSettings);
+  const after = equipped === proposed ? before : loadoutStats(proposed, context);
+  const reference = referenceStats ?? before.stats;
+  function build(loadout, bonuses) {
+    const changes = Object.fromEntries(Object.keys(reference).map((key) => [key, bonuses.stats[key] - reference[key]]));
+    const stats = withStatChanges(settings, changes, agilityPerCrit);
+    return applyLoadout({ ...stats, attackPower: stats.attackPower + bonuses.conditionalAp }, loadout, bonuses, procSettings);
+  }
+  const baseline = build(equipped, before);
+  const candidate = equipped === proposed ? baseline : build(proposed, after);
   const unmodeled = [...new Set([...before.unmodeled, ...after.unmodeled])];
   if ((before.defiasJuggernaut || after.defiasJuggernaut) && !defiasProcPercent) {
     unmodeled.push("Defias Juggernaut (enter a proc chance)");
