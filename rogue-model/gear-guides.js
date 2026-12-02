@@ -14,16 +14,21 @@ export const GUIDE_ITEMS = [
   { id: "13340", name: "Cape of the Black Baron", slot: "back", agility: 15, attackPower: 20 },
   { id: "252483", name: "Dawn Armor", slot: "chest", agility: 37, hit: 1, crit: 1 },
   { id: "252484", name: "Timbermaw Tunic", slot: "chest", strength: 33, agility: 18, crit: 1 },
+  { id: "22009", name: "Darkmantle Tunic", variant: "Quest set", slot: "chest", agility: 31, hit: 2, set: "darkmantleQuest" },
   { id: "226825", name: "Darkmantle Tunic", variant: "Alternate set", slot: "chest", agility: 31, hit: 1.5, set: "darkmantleAlternate" },
   { id: "14637", name: "Cadaverous Armor", slot: "chest", attackPower: 60 },
+  { id: "22004", name: "Darkmantle Bracers", variant: "Quest set", slot: "wrists", strength: 7, agility: 15, set: "darkmantleQuest" },
   { id: "226830", name: "Darkmantle Bracers", variant: "Alternate set", slot: "wrists", agility: 15, weaponDamage: 1, set: "darkmantleAlternate" },
   { id: "18375", name: "Bracers of the Eclipse", slot: "wrists", agility: 10, attackPower: 24 },
   { id: "15063", name: "Devilsaur Gauntlets", slot: "hands", attackPower: 28, crit: 1, set: "devilsaur" },
+  { id: "22006", name: "Darkmantle Gloves", variant: "Quest set", slot: "hands", strength: 12, agility: 22, set: "darkmantleQuest" },
   { id: "226828", name: "Darkmantle Grips", variant: "Alternate set", slot: "hands", strength: 9, agility: 22, set: "darkmantleAlternate" },
   { id: "272395", name: "Assassin’s Waistguard", slot: "waist", agility: 21, hit: 2 },
   { id: "13252", name: "Cloudrunner Girdle", slot: "waist", strength: 13, agility: 14 },
   { id: "22002", name: "Darkmantle Belt", variant: "Quest set", slot: "waist", strength: 10, agility: 17, set: "darkmantleQuest" },
+  { id: "226832", name: "Darkmantle Belt", variant: "Alternate set", slot: "waist", strength: 10, agility: 17, set: "darkmantleAlternate" },
   { id: "15062", name: "Devilsaur Leggings", slot: "legs", attackPower: 46, crit: 1, set: "devilsaur" },
+  { id: "22007", name: "Darkmantle Pants", variant: "Quest set", slot: "legs", strength: 15, agility: 25, set: "darkmantleQuest" },
   { id: "226827", name: "Darkmantle Pants", variant: "Alternate set", slot: "legs", agility: 26, hit: 0.5, set: "darkmantleAlternate" },
   { id: "15065", name: "Warbear Woolies", slot: "legs", strength: 28, agility: 18 },
   { id: "22003", name: "Darkmantle Boots", variant: "Quest set", slot: "feet", agility: 24, set: "darkmantleQuest" },
@@ -101,6 +106,33 @@ export const GUIDE_LOADOUTS = [
       wrists: "16710", hands: "15063", waist: "13252", legs: "15062", feet: "12553",
       ring1: "13098", ring2: "17713", trinket1: "11815", trinket2: "13965",
       mainHand: "12940", offHand: "12939", ranged: "12651",
+    },
+  },
+];
+
+export const ARMOR_LOADOUTS = [
+  {
+    id: "shadowcraft",
+    name: "Shadowcraft (Tier 0)",
+    items: {
+      head: "16707", shoulders: "16708", chest: "16721", wrists: "16710",
+      hands: "16712", waist: "16713", legs: "16709", feet: "16711",
+    },
+  },
+  {
+    id: "darkmantle-quest",
+    name: "Darkmantle (Tier 0.5 quest set)",
+    items: {
+      head: "22005", shoulders: "22008", chest: "22009", wrists: "22004",
+      hands: "22006", waist: "22002", legs: "22007", feet: "22003",
+    },
+  },
+  {
+    id: "darkmantle-alternate",
+    name: "Darkmantle (Tier 0.5 alternate set)",
+    items: {
+      head: "226829", shoulders: "226826", chest: "226825", wrists: "226830",
+      hands: "226828", waist: "226832", legs: "226827", feet: "226831",
     },
   },
 ];

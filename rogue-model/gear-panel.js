@@ -1,6 +1,6 @@
 import { estimateDamage } from "./simulator.js?v=15";
-import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=3";
-import { GUIDE_LOADOUTS } from "./gear-guides.js?v=1";
+import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=4";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=2";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -56,6 +56,9 @@ function itemDetails(item) {
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
   if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
+  if (item.set === "darkmantleQuest" || item.set === "darkmantleAlternate") {
+    details.push("Darkmantle Armor (6 matching pieces grant +40 AP)");
+  }
   if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
   if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
   return details.join(" · ");
@@ -221,7 +224,12 @@ export function mountGearPanel(preset) {
 
   const guideField = form.elements.guideLoadout;
   const loadGuide = document.getElementById("gear-use-guide");
-  for (const guide of GUIDE_LOADOUTS) guideField.add(new Option(guide.name, guide.id));
+  for (const [label, loadouts] of [["Gear guides", GUIDE_LOADOUTS], ["Armor sets", ARMOR_LOADOUTS]]) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const loadout of loadouts) group.append(new Option(loadout.name, loadout.id));
+    guideField.append(group);
+  }
   const syncGuideControl = () => { loadGuide.disabled = !guideField.value; };
   guideField.addEventListener("change", syncGuideControl);
   syncGuideControl();
@@ -236,8 +244,8 @@ export function mountGearPanel(preset) {
   }
 
   loadGuide.addEventListener("click", () => {
-    const guide = GUIDE_LOADOUTS.find(({ id }) => id === guideField.value);
-    if (guide) setReplacements(guide.items);
+    const loadout = [...GUIDE_LOADOUTS, ...ARMOR_LOADOUTS].find(({ id }) => id === guideField.value);
+    if (loadout) setReplacements(loadout.items);
   });
   document.getElementById("gear-clear-swaps").addEventListener("click", () => {
     guideField.value = "";

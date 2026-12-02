@@ -1,4 +1,4 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=1";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=2";
 
 export const GEAR_SLOTS = [
   ["head", "Head"], ["neck", "Neck"], ["shoulders", "Shoulders"], ["back", "Back"],
@@ -15,17 +15,22 @@ export const GEAR_STATS = {
 
 export const GEAR_ITEMS = [
   { id: "287019", name: "Defias Enforcer’s Mask", slot: "head", attackPower: 30, expertise: 1 },
+  { id: "16707", name: "Shadowcraft Cap", slot: "head", strength: 6, agility: 20, set: "shadowcraft" },
   { id: "11933", name: "Imperial Jewel", slot: "neck", attackPower: 32 },
   { id: "276741", name: "Defias Enforcer’s Shoulderpads", slot: "shoulders", attackPower: 28, crit: 0.5 },
+  { id: "16708", name: "Shadowcraft Spaulders", slot: "shoulders", agility: 22, hit: 0.2, set: "shadowcraft" },
   { id: "10249?bonus=12728", name: "Master’s Cloak of Agility", slot: "back", agility: 15 },
   { id: "15433?bonus=12728", name: "Peerless Armor of Agility", slot: "chest", agility: 27 },
+  { id: "16721", name: "Shadowcraft Tunic", slot: "chest", agility: 26, hit: 0.8, set: "shadowcraft" },
   { id: "16710", name: "Shadowcraft Bracers", slot: "wrists", agility: 15, set: "shadowcraft" },
   { id: "274599", name: "Oathbound Bracers", slot: "wrists", agility: 6, hit: 0.9 },
   { id: "10800?bonus=13018", name: "Darkwater Bracers of the Tiger", slot: "wrists", strength: 10, agility: 10 },
   { id: "16712", name: "Shadowcraft Gloves", slot: "hands", strength: 9, agility: 14, set: "shadowcraft" },
   { id: "16713", name: "Shadowcraft Belt", slot: "waist", strength: 9, agility: 14, set: "shadowcraft" },
   { id: "276746", name: "Defias Enforcer’s Legguards", slot: "legs", agility: 20, hit: 1 },
+  { id: "16709", name: "Shadowcraft Pants", slot: "legs", agility: 25, set: "shadowcraft" },
   { id: "280078", name: "Apprentice’s Protective Treads", slot: "feet", agility: 11, crit: 1 },
+  { id: "16711", name: "Shadowcraft Boots", slot: "feet", agility: 21, hit: 0.3, set: "shadowcraft" },
   { id: "9533", name: "Masons Fraternity Ring", slot: "ring", agility: 14 },
   { id: "17713", name: "Blackstone Ring", slot: "ring", unique: true, attackPower: 20, hit: 1 },
   { id: "18465", name: "Royal Seal of Eldre’Thalas", slot: "trinket", unique: true, hit: 1, humanoidAp: 45 },
