@@ -43,6 +43,7 @@ export const INSTANT_POISON_RANKS = [
 ];
 
 export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
+export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 0.4, critPercent: 0 };
 
 export const ROGUE_TALENTS = {
   coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
@@ -356,6 +357,9 @@ function recordAttack(attack, random, damageBySource, extraSwing, procs, light =
   if (landed && attack.triggersFrostbolt) {
     recordAttack(procs.frostbolt, procs.frostboltRandom, damageBySource, undefined, undefined, light);
   }
+  if (landed && attack.flameLashChance && procs.flameLashRandom() < attack.flameLashChance) {
+    recordAttack(procs.flameLash, procs.flameLashRandom, damageBySource, undefined, undefined, light);
+  }
   if (extraSwing && attack.procChance && landed && random() < attack.procChance) {
     recordAttack(extraSwing, random, damageBySource, undefined, procs, light);
   }
@@ -398,7 +402,7 @@ function meleeCritOutcomes(outcomes, bonus, uptime = 1) {
 
 function eluneOutcomes(outcomes, type) {
   const bonus = DAMAGE_COOLDOWNS.elunesLight.crit / 100;
-  if (type !== "poison" && type !== "frostbolt") return meleeCritOutcomes(outcomes, bonus);
+  if (type !== "poison" && type !== "frostbolt" && type !== "flameLash") return meleeCritOutcomes(outcomes, bonus);
   const [noProc, proc, critical = { name: "Critical poison proc", probability: 0, multiplier: 1.5 }] = outcomes;
   const extraCrit = Math.min(proc.probability, bonus * (proc.probability + critical.probability));
   return [noProc, { ...proc, probability: proc.probability - extraCrit },
@@ -406,7 +410,7 @@ function eluneOutcomes(outcomes, type) {
 }
 
 function summarizeAttack(source, index, duration, damageAfterArmour) {
-  const { name, range, variants, outcomes: baseOutcomes, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt,
+  const { name, range, variants, outcomes: baseOutcomes, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt, flameLashChance,
     damageMultiplier = damageAfterArmour } = source;
   const lightOutcomes = eluneOutcomes(baseOutcomes, type);
   const attempts = variants.reduce((sum, { count }) => sum + count, 0);
@@ -435,6 +439,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   return {
     index, name, min, max, attempts, outcomes, procChance, type, coating, poisonRank, damageMultiplier,
     baseRange: range, baseOutcomes, lightOutcomes, finisherRanges, triggersFrostbolt,
+    ...(flameLashChance && { flameLashChance }),
     averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
     expectedDps: attempts > 0 ? damage / duration : 0,
     meanDamagePerLandedHit: landedChance > 0 ? damage / (attempts || 1) / landedChance : 0,
@@ -511,6 +516,13 @@ export function estimateDamage(settings) {
     .some((value) => !Number.isFinite(value) || value < 0 || value > 100)) {
     throw new RangeError("Set Frostbolt proc and crit chances to 0–100%.");
   }
+  const flameLash = settings.heartOfWyrmthalak && { ...FLAME_LASH, ...settings.heartOfWyrmthalak };
+  if (flameLash && (!Number.isFinite(flameLash.ppm) || flameLash.ppm < 0 ||
+      !Number.isFinite(flameLash.critPercent) || flameLash.critPercent < 0 || flameLash.critPercent > 100)) {
+    throw new RangeError("Enter a nonnegative Flame Lash proc rate and a 0–100% crit chance.");
+  }
+  const mainFlameLashChance = flameLash && Math.min(1, flameLash.ppm * mainHand.speed / 60);
+  const offFlameLashChance = flameLash && Math.min(1, flameLash.ppm * offHand.speed / 60);
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
   const mainTableOptions = { critBonus: effects.mainCrit, weaponSkill: mainSkill };
@@ -577,6 +589,7 @@ export function estimateDamage(settings) {
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
     triggersFrostbolt: Boolean(frostbolt),
+    flameLashChance: mainFlameLashChance,
   };
   const offSwing = {
     name: "Off-hand swings",
@@ -585,6 +598,7 @@ export function estimateDamage(settings) {
     outcomes: withDefias(offSwingTable),
     procChance: effects.offProc,
     coating: offPoison?.rank,
+    flameLashChance: offFlameLashChance,
   };
   const sinisterStrike = {
     name: `Sinister Strike ${strike.rank}`,
@@ -595,6 +609,7 @@ export function estimateDamage(settings) {
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
     triggersFrostbolt: Boolean(frostbolt),
+    flameLashChance: mainFlameLashChance,
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
@@ -614,6 +629,7 @@ export function estimateDamage(settings) {
       procChance: effects.mainProc,
       coating: mainPoison?.rank,
       triggersFrostbolt: Boolean(frostbolt),
+      flameLashChance: mainFlameLashChance,
     });
   }
   if (shank) {
@@ -651,6 +667,24 @@ export function estimateDamage(settings) {
         { name: "No proc", probability: 1 - proc, multiplier: 0 },
         { name: "Frostbolt proc", probability: proc * (1 - crit), multiplier: 1 },
         { name: "Critical Frostbolt proc", probability: proc * crit, multiplier: 1.5 },
+      ],
+      procChance: 0,
+      damageMultiplier: 1,
+    });
+  }
+  if (flameLash) {
+    const crit = flameLash.critPercent / 100;
+    const orcMultiplier = settings.targetIsOrc ? 3 : 1;
+    const expectedProcs = landedCounts(sources, (attack) => attack.flameLashChance ?? 0);
+    sources.push({
+      type: "flameLash",
+      name: "Heart of Wyrmthalak · Flame Lash",
+      range: [FLAME_LASH.minDamage * orcMultiplier, FLAME_LASH.maxDamage * orcMultiplier],
+      variants: attackCounts(expectedProcs),
+      outcomes: [
+        { name: "No proc", probability: 0, multiplier: 0 },
+        { name: "Flame Lash hit", probability: 1 - crit, multiplier: 1 },
+        { name: "Critical Flame Lash", probability: crit, multiplier: 1.5 },
       ],
       procChance: 0,
       damageMultiplier: 1,
@@ -859,6 +893,7 @@ export function simulate(settings, seed = 29) {
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
     crusaderUptime, crusaderAp } = estimateDamage(settings);
   const random = seededRandom(seed);
+  const flameLash = attacks.find((attack) => attack.type === "flameLash");
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
     glanceRandom: seededRandom(seed ^ 0xc2b2ae35 ^ 0x85ebca6b),
@@ -866,6 +901,8 @@ export function simulate(settings, seed = 29) {
     poisonByRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
     frostboltRandom: seededRandom(seed ^ 0x85ebca6b),
     frostbolt: attacks.find((attack) => attack.type === "frostbolt"),
+    flameLash,
+    flameLashRandom: flameLash && seededRandom(seed ^ 0x94d049bb),
   };
   const [mainAttack, offAttack, strikeAttack] = attacks;
   const abilityAttacks = {

@@ -39,7 +39,7 @@ export const GUIDE_ITEMS = [
   { id: "13098", icon: "inv_jewelry_ring_18", name: "Painweaver Band", slot: "ring", attackPower: 12, crit: 1 },
   { id: "18500", icon: "inv_jewelry_ring_13", name: "Tarnished Elven Ring", slot: "ring", unique: true, agility: 10, hit: 1 },
   { id: "13965", icon: "inv_misc_armorkit_09", name: "Blackhand’s Breadth", slot: "trinket", unique: true, crit: 1, unmodeled: "target mark" },
-  { id: "22321", icon: "inv_misc_gem_bloodstone_01", name: "Heart of Wyrmthalak", slot: "trinket", unique: true, unmodeled: "Fire damage proc" },
+  { id: "22321", icon: "inv_misc_gem_bloodstone_01", name: "Heart of Wyrmthalak", slot: "trinket", unique: true, heartOfWyrmthalak: true },
   { id: "280065", icon: "inv_misc_bone_01", name: "Behemoth Bones", slot: "trinket", unique: true, attackPower: 34 },
   { id: "272437", icon: "inv_engineering_90_lightningbox", name: "Adaptive Combat Assistant", slot: "trinket", unique: true, expertise: 1.1, unmodeled: "shield burst" },
   {

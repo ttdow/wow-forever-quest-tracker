@@ -1,9 +1,9 @@
-import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=21";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT } from "./simulator.js?v=22";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=10";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=4";
+} from "./gear.js?v=11";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=5";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -32,6 +32,7 @@ function itemDetails(item) {
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
+  if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
   if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
   if (item.set === "darkmantleQuest" || item.set === "darkmantleAlternate") {
     details.push("Darkmantle Armor (6 matching pieces grant +40 AP)");
@@ -95,6 +96,8 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     defiasProcPercent: "",
     frostboltProcPercent: HAMMER_FROSTBOLT.procPercent,
     frostboltCritPercent: HAMMER_FROSTBOLT.critPercent,
+    flameLashPpm: FLAME_LASH.ppm,
+    flameLashCritPercent: FLAME_LASH.critPercent,
   };
   for (const [key, value] of Object.entries(assumptionDefaults)) {
     const field = form.elements.namedItem(key);
@@ -354,6 +357,10 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       frostbolt: {
         procPercent: form.elements.frostboltProcPercent.valueAsNumber,
         critPercent: form.elements.frostboltCritPercent.valueAsNumber,
+      },
+      flameLash: {
+        ppm: form.elements.flameLashPpm.valueAsNumber,
+        critPercent: form.elements.flameLashCritPercent.valueAsNumber,
       },
     });
     for (const build of [comparison.baseline, comparison.candidate]) {

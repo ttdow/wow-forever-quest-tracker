@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=14">
-  <script type="module" src="./page.js?v=34"></script>
+  <script type="module" src="./page.js?v=35"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -66,6 +66,7 @@
               <option value="other">Other creature</option>
               <option value="humanoid">Humanoid</option>
               <option value="dwarf">Dwarf</option>
+              <option value="orc">Orc</option>
               <option value="elemental">Elemental</option>
               <option value="dragonkin">Dragonkin</option>
             </select>
@@ -163,7 +164,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits. <a href="#mechanics">How to read attack chances</a></p>
+        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits. Flame Lash attempts count expected procs. <a href="#mechanics">How to read attack chances</a></p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Stat sensitivity</h2>
           <p class="sim-muted sim-compare-help">Test stat changes against the equipped loadout from your last simulation.</p>
@@ -254,7 +255,14 @@
             <label>Hammer Frostbolt crit chance (%)
               <input name="frostboltCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
+            <label>Heart of Wyrmthalak proc rate (PPM)
+              <input name="flameLashPpm" type="number" min="0" step="0.01" required aria-describedby="heart-proc-help">
+            </label>
+            <label>Flame Lash crit chance (%)
+              <input name="flameLashCritPercent" type="number" min="0" max="100" step="0.1" required aria-describedby="heart-proc-help">
+            </label>
           </div>
+          <p id="heart-proc-help" class="sim-muted sim-compare-help">Heart starts at an unverified Classic estimate of 0.40 procs per minute per weapon and 0% base spell crit. Flame Lash damage is before Fire resistance and spell misses.</p>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
           <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
         </details>
@@ -450,6 +458,7 @@
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
       <p>Both hands share skill bonuses for a matching weapon type. Glancing chance uses Weapon Skill capped at 5 × Rogue level. Glancing damage uses full Weapon Skill. See <a href="#mechanics">Combat Mechanics</a> for an interactive breakdown.</p>
       <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
+      <p>Heart of Wyrmthalak rolls Flame Lash on eligible landed melee attacks. It deals 112–168 Fire damage, or 336–504 against Orcs. Select Orc as the target type to apply the bonus. The rate is editable under Gear assumptions.</p>
       <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>

@@ -1,4 +1,4 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=4";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=5";
 import { slotEnchant } from "./enchants.js?v=2";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
@@ -156,9 +156,9 @@ export function gearSetSummary(loadout) {
   }));
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt }) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
-  const result = { ...settings, targetIsDwarf };
+  const result = { ...settings, targetIsDwarf, targetIsOrc };
   if (meleeHaste > 0) result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
     const selected = loadout[hand]?.weapon;
@@ -187,19 +187,21 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergize
   const trinkets = [loadout.trinket1, loadout.trinket2];
   if (trinkets.some((item) => item !== undefined)) {
     result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
+    result.heartOfWyrmthalak = trinkets.some((item) => item?.heartOfWyrmthalak) ? flameLash ?? {} : undefined;
   }
   return result;
 }
 
 export function gearComparison(settings, equipped, proposed, {
   target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
-  defiasProcPercent = 0, referenceStats, frostbolt,
+  defiasProcPercent = 0, referenceStats, frostbolt, flameLash,
 }) {
   const targetIsDwarf = target === "dwarf";
+  const targetIsOrc = target === "orc";
   const context = {
-    humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
+    humanoid: targetIsDwarf || targetIsOrc || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
   };
-  const procSettings = { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt };
+  const procSettings = { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash };
   const before = loadoutStats(equipped, context, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
   const reference = referenceStats ?? before.stats;

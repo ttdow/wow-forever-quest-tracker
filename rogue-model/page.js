@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=21";
-import { withStatChanges } from "./gear.js?v=10";
-import { mountGearPanel } from "./gear-panel.js?v=14";
-import { mountTalentPanel } from "./talent-panel.js?v=5";
+} from "./simulator.js?v=22";
+import { withStatChanges } from "./gear.js?v=11";
+import { mountGearPanel } from "./gear-panel.js?v=15";
+import { mountTalentPanel } from "./talent-panel.js?v=6";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -132,7 +132,8 @@ function glancingDamageLabel({ damageRange, multiplier, probability }) {
 
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
-  const isProc = type === "poison" || type === "frostbolt";
+  const isFlameLash = type === "flameLash";
+  const isProc = type === "poison" || type === "frostbolt" || isFlameLash;
   const expansionKey = isProc ? name : type ?? index;
   const row = document.createElement("tr");
   const heading = document.createElement("th");
@@ -173,10 +174,11 @@ function attackRows(attack) {
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
+  outcomeLabel.textContent = isFlameLash ? "Damage outcomes per proc" : isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
-  chances.append(...outcomes.map(({ name, probability }) =>
+  const visibleOutcomes = isFlameLash ? outcomes.filter(({ multiplier }) => multiplier > 0) : outcomes;
+  chances.append(...visibleOutcomes.map(({ name, probability }) =>
     metric({ label: name, value: formatOutcomeProbability.format(probability) })
   ));
   cell.append(stats, outcomeLabel, chances);
