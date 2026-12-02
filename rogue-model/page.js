@@ -28,6 +28,63 @@ let gearPanel;
 let talentPanel;
 let simulationNeedsRun = true;
 
+function rememberFormSettings(settingsForm) {
+  const key = `forever-rogue-${settingsForm.id}-v1`;
+  const controls = Array.from(settingsForm.elements).filter((field) =>
+    field.name && ["number", "checkbox", "select-one"].includes(field.type));
+  const read = (field) => field.type === "checkbox" ? field.checked : field.value;
+  function apply(field, value) {
+    if (field.type === "checkbox") field.checked = value;
+    else field.value = value;
+  }
+  function valid(field) {
+    if (!field.validity.valid) return false;
+    if (field.type !== "number" || field.value === "") return true;
+    return Number.isFinite(field.valueAsNumber) && (field.step !== "1" || Number.isSafeInteger(field.valueAsNumber));
+  }
+
+  settingsForm.reset();
+  const defaults = new Map(controls.map((field) => [field, read(field)]));
+  let edits = {};
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(key));
+  } catch {
+    saved = null;
+  }
+  for (const [field, original] of defaults) {
+    const value = saved?.[field.name];
+    if (typeof value !== typeof original) continue;
+    if (field.type === "select-one" && !Array.from(field.options).some((option) => option.value === value)) continue;
+    apply(field, value);
+    if (!valid(field)) apply(field, original);
+    else if (read(field) !== original) edits[field.name] = read(field);
+  }
+
+  function save() {
+    try {
+      if (Object.keys(edits).length) localStorage.setItem(key, JSON.stringify(edits));
+      else localStorage.removeItem(key);
+    } catch {
+      document.getElementById("sim-storage-status").hidden = false;
+    }
+  }
+
+  settingsForm.addEventListener("input", () => {
+    for (const [field, original] of defaults) {
+      if (!valid(field)) continue;
+      const value = read(field);
+      if (value === original) delete edits[field.name];
+      else edits[field.name] = value;
+    }
+    save();
+  });
+  settingsForm.addEventListener("reset", () => {
+    edits = {};
+    save();
+  });
+}
+
 function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
@@ -338,6 +395,7 @@ function invalidateSimulation() {
 
 function mountMechanicsExample() {
   const example = document.getElementById("mechanics-example");
+  rememberFormSettings(example);
   const { hit, crit, expertise, position, level, targetDefense, mainSkill, offSkill } = example.elements;
   const table = document.getElementById("mechanics-table");
   const error = document.getElementById("mechanics-error");
@@ -390,6 +448,7 @@ function mountMechanicsExample() {
 
   example.addEventListener("input", update);
   example.addEventListener("submit", (event) => event.preventDefault());
+  example.addEventListener("reset", () => requestAnimationFrame(update));
   update();
 }
 
@@ -444,7 +503,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=8", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=9", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -494,12 +553,14 @@ async function loadPreset() {
     }
     setDefaultOption(field, weapon.poison_rank ?? "");
   }
+  rememberFormSettings(form);
+  rememberFormSettings(comparisonForm);
   talentPanel = mountTalentPanel(character.talents ?? {}, () => {
     syncCooldownTiming();
     invalidateSimulation();
     gearPanel?.clearResults();
   });
-  talentPanel.setLevel(character.level);
+  talentPanel.setLevel(fields.level.valueAsNumber);
   syncRanks();
   syncCooldownTiming();
   form.addEventListener("input", () => {
@@ -551,6 +612,7 @@ loadPreset().catch((error) => {
 });
 
 comparisonForm.addEventListener("input", renderComparison);
+comparisonForm.addEventListener("reset", () => requestAnimationFrame(renderComparison));
 comparisonForm.addEventListener("submit", (event) => {
   event.preventDefault();
   renderComparison();

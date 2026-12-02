@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=13">
-  <script type="module" src="./page.js?v=31"></script>
+  <script type="module" src="./page.js?v=32"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -20,6 +20,7 @@
     </header>
     <noscript>Enable JavaScript to run the simulator.</noscript>
     <p id="sim-error" role="alert" hidden>Could not load the Rogue preset. Reload the page to try again.</p>
+    <p id="sim-storage-status" class="sim-muted sim-compare-help" role="status" hidden>Browser storage is unavailable. Changes apply until you reload.</p>
     <div id="sim-tabs" class="sim-tabs" role="tablist" aria-label="Rogue simulator views" hidden>
       <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
       <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
@@ -138,6 +139,7 @@
           <button type="submit">Run simulation</button>
           <button type="reset">Reset fight settings</button>
         </div>
+        <p class="sim-muted sim-compare-help">Fight settings are saved in this browser.</p>
       </form>
       <section id="sim-results" class="quest-panel sim-results" aria-labelledby="sim-results-heading" hidden>
         <div class="sim-result-head">
@@ -171,6 +173,7 @@
               <label>Agility change<input name="agilityChange" type="number" step="1" value="0" required></label>
               <label>Direct crit change (percentage points)<input name="critChange" type="number" min="-100" max="100" step="0.1" value="0" required></label>
             </div>
+            <div class="sim-actions"><button type="reset">Reset stat changes</button></div>
           </form>
           <p id="sim-compare-error" class="sim-compare-error" role="status" hidden></p>
           <p id="sim-hit-value" class="sim-muted sim-hit-value"></p>
@@ -320,6 +323,7 @@
                 <select name="position"><option value="behind">From behind</option><option value="front">From the front</option></select>
               </label>
             </div>
+            <div class="sim-actions"><button type="reset">Reset calculator</button></div>
           </form>
           <p id="mechanics-error" class="sim-compare-error" role="status" hidden>Check the level, whole-number skills, and percentages from 0 to 100.</p>
           <table id="mechanics-table" class="sim-table sim-mechanics-table">
