@@ -36,6 +36,7 @@ export const GEAR_ITEMS = [
   { id: "276746", icon: "inv_pants_06", name: "Defias Enforcer’s Legguards", slot: "legs", agility: 20, hit: 1, set: "defias" },
   { id: "16709", icon: "inv_pants_02", name: "Shadowcraft Pants", slot: "legs", agility: 25, set: "shadowcraft" },
   { id: "280078", icon: "inv_boots_08", name: "Apprentice’s Protective Treads", slot: "feet", agility: 11, crit: 1 },
+  { id: "13210", icon: "inv_boots_wolf", name: "Pads of the Dread Wolf", slot: "feet", attackPower: 40 },
   { id: "17728", icon: "inv_boots_05", name: "Albino Crocscale Boots", slot: "feet", agility: 20 },
   { id: "287021", icon: "inv_boots_05", name: "Defias Enforcer’s Prowlers", slot: "feet", attackPower: 28, set: "defias" },
   { id: "16711", icon: "inv_boots_08", name: "Shadowcraft Boots", slot: "feet", agility: 21, hit: 0.3, set: "shadowcraft" },
@@ -49,6 +50,10 @@ export const GEAR_ITEMS = [
   {
     id: "280068", icon: "inv_misc_monsterclaw_01", name: "Bloody Claws of Attack", slot: "weapon", attackPower: 8, crit: 0.5,
     weapon: { type: "fist", minDamage: 73, maxDamage: 136, speed: 2.6, skillBonus: 1 },
+  },
+  {
+    id: "13198", icon: "inv_gauntlets_11", name: "Hurd Smasher", slot: "weapon", unmodeled: "1s stun, 2s against Orcs and Ogres",
+    weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8 },
   },
   {
     id: "24222", icon: "inv_weapon_shortblade_18", name: "The Shadowfoot Stabber", slot: "weapon", attackPower: 18,
