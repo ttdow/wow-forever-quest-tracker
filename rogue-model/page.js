@@ -1,7 +1,7 @@
 import {
-  effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, isSwordOrAxe,
+  effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, HAMMER_FROSTBOLT, INSTANT_POISON_RANKS, isSwordOrAxe,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=13";
+} from "./simulator.js?v=14";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -91,6 +91,7 @@ function readWeapon(hand) {
     minDamage: fields.namedItem(`${hand}Min`).valueAsNumber,
     maxDamage: fields.namedItem(`${hand}Max`).valueAsNumber,
     speed: fields.namedItem(`${hand}Speed`).valueAsNumber,
+    skillBonus: fields.namedItem(`${hand}SkillBonus`).valueAsNumber,
     poisonRank: fields.namedItem(`${hand}PoisonRank`).value,
   };
 }
@@ -114,8 +115,8 @@ function dpsMetrics({ meanDps, dpsStandardDeviation }) {
 
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
-  const isPoison = type === "poison";
-  const expansionKey = isPoison ? name : type ?? index;
+  const isProc = type === "poison" || type === "frostbolt";
+  const expansionKey = isProc ? name : type ?? index;
   const row = document.createElement("tr");
   const heading = document.createElement("th");
   heading.scope = "row";
@@ -138,10 +139,10 @@ function attackRows(attack) {
   const stats = document.createElement("dl");
   stats.className = "sim-metrics";
   stats.append(...dpsMetrics(attack), metric({
-    label: isPoison ? "Mean damage per proc" : "Mean damage per landed hit",
+    label: isProc ? "Mean damage per proc" : "Mean damage per landed hit",
     value: formatDps.format(meanDamagePerLandedHit),
   }));
-  if (isPoison) {
+  if (isProc) {
     const procChance = outcomes.reduce((sum, outcome) => sum + (outcome.multiplier > 0 ? outcome.probability : 0), 0);
     stats.append(metric({ label: "Expected procs per fight", value: formatDamage.format(attempts * procChance) }));
   }
@@ -151,7 +152,7 @@ function attackRows(attack) {
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = isPoison ? "Proc chances per eligible hit" : "Attack chances per attempt";
+  outcomeLabel.textContent = isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
   chances.append(...outcomes.map(({ name, probability }) =>
@@ -219,7 +220,7 @@ function renderComparison() {
 
   const missRate = (source) => formatProbability.format(source.outcomes.find(({ name }) => name === "Miss").probability);
   document.getElementById("sim-compare-misses").replaceChildren(
-    ...[[0, "Auto-attack miss"], [2, "Sinister Strike miss"]].map(([index, label]) => metric({
+    ...[[0, "Main-hand swing miss"], [1, "Off-hand swing miss"], [2, "Sinister Strike miss"]].map(([index, label]) => metric({
       label,
       value: `${missRate(baseline.attacks[index])} → ${missRate(result.attacks[index])}`,
     }))
@@ -252,6 +253,13 @@ function compareAgainst(settings, result) {
 }
 
 function render() {
+  const mainHand = readWeapon("mainHand");
+  if (fields.mainHandItemProc.value === "frostbolt") {
+    mainHand.frostbolt = {
+      procPercent: fields.frostboltProcPercent.valueAsNumber,
+      critPercent: fields.frostboltCritPercent.valueAsNumber,
+    };
+  }
   const settings = {
     level: fields.level.valueAsNumber,
     strikeRank: fields.strikeRank.value,
@@ -276,7 +284,7 @@ function render() {
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
-    mainHand: readWeapon("mainHand"),
+    mainHand,
     offHand: readWeapon("offHand"),
     offHandExtraAttacks: !fields.offHandExtraAttacks.disabled && fields.offHandExtraAttacks.checked,
     offHandMaceArmour: !fields.offHandMaceArmour.disabled && fields.offHandMaceArmour.checked,
@@ -321,6 +329,12 @@ function syncCooldownTiming() {
     || (!fields.bladeFlurry.checked && !fields.adrenalineRush.checked);
 }
 
+function syncWeaponProc() {
+  const enabled = fields.mainHandItemProc.value === "frostbolt";
+  showOption(fields.frostboltProcPercent, enabled);
+  showOption(fields.frostboltCritPercent, enabled);
+}
+
 function setDefaultOption(field, value) {
   const selected = String(value);
   for (const option of field.options) option.defaultSelected = option.value === selected;
@@ -328,7 +342,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=3", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=4", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -345,9 +359,13 @@ async function loadPreset() {
     mainHandMin: character.main_hand.base_damage_min,
     mainHandMax: character.main_hand.base_damage_max,
     mainHandSpeed: character.main_hand.speed_seconds,
+    mainHandSkillBonus: character.main_hand.weapon_skill_bonus ?? 0,
     offHandMin: character.off_hand.base_damage_min,
     offHandMax: character.off_hand.base_damage_max,
     offHandSpeed: character.off_hand.speed_seconds,
+    offHandSkillBonus: character.off_hand.weapon_skill_bonus ?? 0,
+    frostboltProcPercent: HAMMER_FROSTBOLT.procPercent,
+    frostboltCritPercent: HAMMER_FROSTBOLT.critPercent,
   };
   for (const [name, value] of Object.entries(defaults)) {
     const field = form.elements.namedItem(name);
@@ -402,6 +420,7 @@ async function loadPreset() {
   }
   syncRanks();
   syncCooldownTiming();
+  syncWeaponProc();
   document.getElementById("sim-preset-note").textContent =
     `Rogue preset · Level ${character.level}`;
   form.addEventListener("input", validateDamageRanges);
@@ -409,6 +428,7 @@ async function loadPreset() {
   fields.eviscerateRank.addEventListener("change", syncRanks);
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
+  fields.mainHandItemProc.addEventListener("change", syncWeaponProc);
   for (const field of [fields.bladeFlurry, fields.adrenalineRush, fields.elunesLight]) {
     field.addEventListener("change", syncCooldownTiming);
   }
@@ -427,6 +447,7 @@ async function loadPreset() {
     requestAnimationFrame(() => {
       syncRanks();
       syncCooldownTiming();
+      syncWeaponProc();
       syncHackAndSlash();
       syncSheetTalents();
       validateDamageRanges();

@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=15"></script>
+  <script type="module" src="./page.js?v=16"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -74,8 +74,23 @@
             <label>Min. damage<input name="mainHandMin" type="number" min="0" max="10000" step="1" required></label>
             <label>Max. damage<input name="mainHandMax" type="number" min="0" max="10000" step="1" required></label>
             <label>Speed (s)<input name="mainHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
+            <label class="sim-full-width">Weapon skill granted by this item
+              <input name="mainHandSkillBonus" type="number" min="0" step="1" required>
+            </label>
             <label class="sim-full-width">Main-hand Instant Poison
               <select name="mainHandPoisonRank"><option value="" selected>None</option></select>
+            </label>
+            <label class="sim-full-width">Main-hand item proc
+              <select name="mainHandItemProc">
+                <option value="" selected>None</option>
+                <option value="frostbolt">Hammer of the Northern Wind · Frostbolt</option>
+              </select>
+            </label>
+            <label class="sim-full-width" hidden>Frostbolt proc chance per eligible hit (%)
+              <input name="frostboltProcPercent" type="number" min="0" max="100" step="0.1" required disabled>
+            </label>
+            <label class="sim-full-width" hidden>Frostbolt crit chance before Elune’s Light (%)
+              <input name="frostboltCritPercent" type="number" min="0" max="100" step="0.1" required disabled>
             </label>
           </div>
         </fieldset>
@@ -95,6 +110,9 @@
             <label>Min. damage<input name="offHandMin" type="number" min="0" max="10000" step="1" required></label>
             <label>Max. damage<input name="offHandMax" type="number" min="0" max="10000" step="1" required></label>
             <label>Speed (s)<input name="offHandSpeed" type="number" min="0.5" max="10" step="0.01" required></label>
+            <label class="sim-full-width">Weapon skill granted by this item
+              <input name="offHandSkillBonus" type="number" min="0" step="1" required>
+            </label>
             <label class="sim-full-width">Off-hand Instant Poison
               <select name="offHandPoisonRank"><option value="" selected>None</option></select>
             </label>
@@ -168,7 +186,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison attempts count eligible hits.</p>
+        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Proc attempts count eligible hits.</p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Gear stat comparison</h2>
           <p class="sim-muted sim-compare-help">Enter what the new item adds or removes compared with the equipped item. The baseline uses your last simulation.</p>
@@ -201,7 +219,7 @@
               </table>
             </div>
           </div>
-          <p class="sim-muted sim-compare-help">In this equal-level target model, Sinister Strike stops missing at 5% hit and dual-wield swings at 24%. Hit does not reduce dodges or parries.</p>
+          <p class="sim-muted sim-compare-help">In this equal-level target model, base miss chance is 5% for Sinister Strike and 24% for dual-wield swings. Hit reduces misses. Bonus weapon skill also reduces dodges for its weapon type.</p>
         </section>
       </section>
     </div>
@@ -219,6 +237,8 @@
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
+      <p>With the equal-level Classic reference, each point of bonus weapon skill adds 0.04 percentage points of crit and removes 0.10 points of miss and dodge chance. Both hands share bonuses for a matching weapon type. Glancing blows already use the equal-level cap.</p>
+      <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
       <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>

@@ -42,6 +42,8 @@ export const INSTANT_POISON_RANKS = [
   { rank: "VI", level: 60, minDamage: 76, maxDamage: 100 },
 ];
 
+export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
+
 export const ROGUE_TALENTS = {
   coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
   efficientStrikes: { name: "Efficient Strikes", tree: "combat", maxRank: 2, defaultRank: 2 },
@@ -261,14 +263,14 @@ function expectedCasts(end, rotation) {
   return casts;
 }
 
-function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true } = {}) {
-  // Equal-level NPC estimates with both weapon skills capped.
-  const miss = canMiss ? Math.max(0, (isSwing ? 24 : 5) - hit) : 0;
-  const dodge = Math.max(0, 5 - expertise);
+function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true, skillBonus = 0 } = {}) {
+  // Equal-level NPC reference with bonus skill applied to the relevant weapon type.
+  const miss = canMiss ? Math.max(0, (isSwing ? 24 : 5) - hit - skillBonus * 0.10) : 0;
+  const dodge = Math.max(0, 5 - expertise - skillBonus * 0.10);
   const parry = position === "front" ? Math.max(0, 5 - expertise) : 0;
   const glance = isSwing ? 10 : 0;
   const avoid = miss + dodge + parry;
-  const critical = Math.min(crit + critBonus, 100 - avoid - glance);
+  const critical = Math.min(crit + critBonus + skillBonus * 0.04, 100 - avoid - glance);
   return [
     { name: "Miss", probability: miss / 100, multiplier: 0 },
     { name: "Dodge", probability: dodge / 100, multiplier: 0 },
@@ -306,17 +308,20 @@ function rollOutcome(outcomes, roll) {
   return outcomes.at(-1);
 }
 
-function recordAttack(attack, random, damageBySource, extraSwing, poisons, light = false, points = 0) {
+function recordAttack(attack, random, damageBySource, extraSwing, procs, light = false, points = 0) {
   const outcome = rollOutcome(light ? attack.lightOutcomes : attack.baseOutcomes, random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
   const damage = (min + random() * (max - min)) * outcome.multiplier;
   damageBySource[attack.index] += damage;
   const landed = outcome.multiplier > 0;
   if (landed && attack.coating) {
-    recordAttack(poisons.byRank.get(attack.coating), poisons.random, damageBySource, undefined, undefined, light);
+    recordAttack(procs.poisonByRank.get(attack.coating), procs.poisonRandom, damageBySource, undefined, undefined, light);
+  }
+  if (landed && attack.triggersFrostbolt) {
+    recordAttack(procs.frostbolt, procs.frostboltRandom, damageBySource, undefined, undefined, light);
   }
   if (extraSwing && attack.procChance && landed && random() < attack.procChance) {
-    recordAttack(extraSwing, random, damageBySource, undefined, poisons, light);
+    recordAttack(extraSwing, random, damageBySource, undefined, procs, light);
   }
   return landed;
 }
@@ -347,10 +352,11 @@ function landedCounts(sources, chance) {
 
 function eluneOutcomes(outcomes, type) {
   const bonus = DAMAGE_COOLDOWNS.elunesLight.crit / 100;
-  if (type === "poison") {
-    const [noProc, proc] = outcomes;
-    return [noProc, { ...proc, probability: proc.probability * (1 - bonus) },
-      { name: "Critical poison proc", probability: proc.probability * bonus, multiplier: 1.5 }];
+  if (type === "poison" || type === "frostbolt") {
+    const [noProc, proc, critical = { name: "Critical poison proc", probability: 0, multiplier: 1.5 }] = outcomes;
+    const extraCrit = Math.min(proc.probability, bonus * (proc.probability + critical.probability));
+    return [noProc, { ...proc, probability: proc.probability - extraCrit },
+      { ...critical, probability: critical.probability + extraCrit }];
   }
   const extraCrit = Math.min(bonus, outcomes.at(-1).probability);
   return outcomes.map((outcome) => {
@@ -361,7 +367,7 @@ function eluneOutcomes(outcomes, type) {
 }
 
 function summarizeAttack(source, index, duration, damageAfterArmour) {
-  const { name, range, variants, outcomes: baseOutcomes, procChance, type, coating, poisonRank, finisherRanges,
+  const { name, range, variants, outcomes: baseOutcomes, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt,
     damageMultiplier = damageAfterArmour } = source;
   const lightOutcomes = eluneOutcomes(baseOutcomes, type);
   const attempts = variants.reduce((sum, { count }) => sum + count, 0);
@@ -386,12 +392,13 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
     }
   }
   const outcomes = [...mixedOutcomes.values()];
+  const landedChance = 1 - avoidChance(baseOutcomes);
   return {
     index, name, min, max, attempts, outcomes, procChance, type, coating, poisonRank, damageMultiplier,
-    baseRange: range, baseOutcomes, lightOutcomes, finisherRanges,
+    baseRange: range, baseOutcomes, lightOutcomes, finisherRanges, triggersFrostbolt,
     averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
     expectedDps: attempts > 0 ? damage / duration : 0,
-    meanDamagePerLandedHit: damage / (attempts || 1) / (1 - avoidChance(baseOutcomes)),
+    meanDamagePerLandedHit: landedChance > 0 ? damage / (attempts || 1) / landedChance : 0,
   };
 }
 
@@ -430,20 +437,33 @@ export function estimateDamage(settings) {
   }
   const mainPoison = getPoisonRank(mainHand.poisonRank, level);
   const offPoison = getPoisonRank(offHand.poisonRank, level);
+  const mainSkill = mainHand.skillBonus ?? 0;
+  const offSkill = offHand.skillBonus ?? 0;
+  if ([mainSkill, offSkill].some((skill) => !Number.isInteger(skill) || skill < 0)) {
+    throw new RangeError("Enter whole, nonnegative weapon skill bonuses.");
+  }
+  const sameWeaponType = mainHand.type === offHand.type;
+  const frostbolt = mainHand.frostbolt && { ...HAMMER_FROSTBOLT, ...mainHand.frostbolt };
+  if (frostbolt && [frostbolt.procPercent, frostbolt.critPercent]
+    .some((value) => !Number.isFinite(value) || value < 0 || value > 100)) {
+    throw new RangeError("Set Frostbolt proc and crit chances to 0–100%.");
+  }
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const apDps = attackPower / 14;
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
+  const mainTableOptions = { critBonus: effects.mainCrit, skillBonus: mainSkill + (sameWeaponType ? offSkill : 0) };
+  const offTableOptions = { critBonus: effects.offCrit, skillBonus: offSkill + (sameWeaponType ? mainSkill : 0) };
   const effectiveArmour = armour * (1 - effects.armourIgnored / 100);
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
   const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position };
-  const mainSwingTable = attackTable(combatStats, true, { critBonus: effects.mainCrit });
-  const offSwingTable = attackTable(combatStats, true, { critBonus: effects.offCrit });
-  const specialTable = attackTable(combatStats, false, { critBonus: effects.mainCrit });
+  const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
+  const offSwingTable = attackTable(combatStats, true, offTableOptions);
+  const specialTable = attackTable(combatStats, false, mainTableOptions);
   const strikeTable = talents.lethality > 0 ? specialTable.map((outcome) =>
     outcome.name === "Critical hit" ? { ...outcome, multiplier: 2 + 0.10 * talents.lethality } : outcome
   ) : specialTable;
-  const shankTable = shank ? attackTable(combatStats, false, { critBonus: effects.offCrit, canMiss: false }) : undefined;
+  const shankTable = shank ? attackTable(combatStats, false, { ...offTableOptions, canMiss: false }) : undefined;
   const aggressionMultiplier = 1 + 0.05 * talents.aggression;
   const durationTicks = duration * ENERGY_PER_SECOND;
   const fightEnd = Math.floor(durationTicks + 1e-9);
@@ -471,6 +491,7 @@ export function estimateDamage(settings) {
     outcomes: mainSwingTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
+    triggersFrostbolt: Boolean(frostbolt),
   };
   const offSwing = {
     name: "Off-hand swings",
@@ -488,6 +509,7 @@ export function estimateDamage(settings) {
     outcomes: strikeTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
+    triggersFrostbolt: Boolean(frostbolt),
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
@@ -506,6 +528,7 @@ export function estimateDamage(settings) {
       outcomes: specialTable,
       procChance: effects.mainProc,
       coating: mainPoison?.rank,
+      triggersFrostbolt: Boolean(frostbolt),
     });
   }
   if (shank) {
@@ -523,6 +546,23 @@ export function estimateDamage(settings) {
     sources.push({
       ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings",
       variants: attackCounts(extraAttempts), procChance: 0,
+    });
+  }
+  if (frostbolt) {
+    const proc = frostbolt.procPercent / 100;
+    const crit = frostbolt.critPercent / 100;
+    sources.push({
+      type: "frostbolt",
+      name: "Hammer Frostbolt",
+      range: [HAMMER_FROSTBOLT.minDamage, HAMMER_FROSTBOLT.maxDamage],
+      variants: attackCounts(landedCounts(sources, (attack) => Number(attack.triggersFrostbolt ?? false))),
+      outcomes: [
+        { name: "No proc", probability: 1 - proc, multiplier: 0 },
+        { name: "Frostbolt proc", probability: proc * (1 - crit), multiplier: 1 },
+        { name: "Critical Frostbolt proc", probability: proc * crit, multiplier: 1.5 },
+      ],
+      procChance: 0,
+      damageMultiplier: 1,
     });
   }
   const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
@@ -636,10 +676,12 @@ export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
     cooldownResults } = estimateDamage(settings);
   const random = seededRandom(seed);
-  // Poison rolls use their own stream so enabling a coating preserves physical rolls.
-  const poisons = {
-    random: seededRandom(seed ^ 0x9e3779b9),
-    byRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
+  // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
+  const procs = {
+    poisonRandom: seededRandom(seed ^ 0x9e3779b9),
+    poisonByRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
+    frostboltRandom: seededRandom(seed ^ 0x85ebca6b),
+    frostbolt: attacks.find((attack) => attack.type === "frostbolt"),
   };
   const [mainAttack, offAttack, strikeAttack] = attacks;
   const abilityAttacks = {
@@ -653,7 +695,7 @@ export function simulate(settings, seed = 29) {
   const sourceDps = attacks.map(() => []);
   const trialDps = [];
   const cast = (action, light, points) =>
-    recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, poisons, light, points);
+    recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, light, points);
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
     const timeline = encounter ? runEncounter(encounter, random, cast) : undefined;
@@ -661,7 +703,7 @@ export function simulate(settings, seed = 29) {
       const counts = timeline?.swings[index] ?? [attack.attempts, 0];
       for (const [light, attempts] of counts.entries()) {
         for (let attempt = 0; attempt < attempts; attempt++) {
-          recordAttack(attack, random, damageBySource, extraSwing, poisons, light === 1);
+          recordAttack(attack, random, damageBySource, extraSwing, procs, light === 1);
         }
       }
     }

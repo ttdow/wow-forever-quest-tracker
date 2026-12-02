@@ -51,6 +51,10 @@ Gear comparison uses the same expected damage calculation as the main simulation
 
 ## Character inputs
 
+The weapon skill fields are skill granted by each equipped item. With a matching weapon type, both hands use the combined bonus. The equal-level Classic reference reduces miss and dodge chances by 0.10 percentage points per skill point and raises crit by 0.04 points. The equal-level glancing chance and damage are already at the reference cap. The Claws preset supplies +1 fist weapon skill. [Classic attack table reference](https://github.com/magey/classic-warrior/wiki/Attack-table)
+
+The optional Hammer Frostbolt proc rolls on eligible landed main-hand swings, Sinister Strike and Eviscerate, and uses the tooltip's 40–60 Frost damage. The default 17% proc chance is an estimate from the turtle, Sunken Temple and Blackrock Depths logs. Those logs put the rate at roughly 15–18% using the estimated number of eligible hits. The default 12% spell crit is based on 105 crits across 860 damage events outside Elune’s Light in the two dungeon logs. Both inputs are editable. The proc’s Frost damage bypasses armour and is estimated before Frost resistance or immunity. [Hammer tooltip](https://www.wowhead.com/forever/item=810/hammer-of-the-northern-wind) · [Frostbolt tooltip](https://www.wowhead.com/forever/spell=13439/frostbolt)
+
 `character.json` records the level 59 preset with Bloody Claws of Attack in the main hand. The weapon adds 8 AP and 0.5 percentage points of crit to the screenshot values for a total of 658 AP and 10.9% crit before Hack and Slash. The preset has 5.7% hit, 3% expertise, and 110 maximum Energy. It selects Rank V Instant Poison on both weapons, Rank VIII Sinister Strike and Eviscerate, and Rank II Slice and Dice and Shank. The target has 1,000 armour and is attacked from behind for 180 seconds. [Bloody Claws of Attack](https://www.wowhead.com/forever/item=280068/bloody-claws-of-attack)
 
 The preset uses the sheet stats directly and includes 3/3 Ruthlessness from the rotation discussion. The original level 29 estimates below used 253 AP, 10.4% crit, 3.4% hit and 1.0% expertise.
