@@ -283,6 +283,7 @@ export function attackTable({ hit, crit, expertise, position, level = 60, target
   isSwing, { critBonus = 0, canMiss = true, weaponSkill = level * 5 } = {}) {
   const skillGap = targetDefense - weaponSkill;
   const levelSkill = level * 5;
+  const defenseGap = targetDefense - levelSkill;
   const cappedSkill = Math.min(levelSkill, weaponSkill);
   const cappedGap = targetDefense - cappedSkill;
   const hitSuppression = Math.max(0, (skillGap - 10) * 0.20);
@@ -290,12 +291,14 @@ export function attackTable({ hit, crit, expertise, position, level = 60, target
   const effectiveHit = Math.max(0, hit - hitSuppression);
   const miss = canMiss ? Math.min(100, Math.max(0, baseMiss + (isSwing ? 19 : 0) - effectiveHit)) : 0;
   const dodge = Math.min(100 - miss, Math.max(0, 5 + skillGap * 0.10 - expertise));
-  const parry = position === "front" ? Math.min(100 - miss - dodge, Math.max(0, 5 - expertise)) : 0;
+  // The Classic parry reference uses the level-based skill cap, independent of weapon bonuses.
+  const baseParry = 5 + defenseGap * (defenseGap > 10 ? 0.6 : 0.1);
+  const parry = position === "front" ? Math.min(100 - miss - dodge, Math.max(0, baseParry - expertise)) : 0;
   const remaining = 100 - miss - dodge - parry;
   const glance = isSwing ? Math.min(remaining, Math.max(0, 10 + cappedGap * 2)) : 0;
   const low = Math.max(0.01, Math.min(0.91, 1.3 - 0.05 * skillGap));
   const high = Math.max(0.20, Math.min(0.99, 1.2 - 0.03 * skillGap));
-  const critGap = targetDefense > levelSkill ? cappedGap : skillGap;
+  const critGap = defenseGap > 0 ? cappedGap : skillGap;
   const attackCrit = Math.max(0, crit + critBonus - critGap * (critGap > 0 ? 0.20 : 0.04));
   const critical = Math.min(attackCrit, remaining - glance);
   return [

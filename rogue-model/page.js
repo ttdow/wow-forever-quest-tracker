@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=19";
+} from "./simulator.js?v=20";
 import { withStatChanges } from "./gear.js?v=8";
-import { mountGearPanel } from "./gear-panel.js?v=11";
-import { mountTalentPanel } from "./talent-panel.js?v=3";
+import { mountGearPanel } from "./gear-panel.js?v=12";
+import { mountTalentPanel } from "./talent-panel.js?v=4";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;

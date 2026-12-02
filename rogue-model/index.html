@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=13">
-  <script type="module" src="./page.js?v=30"></script>
+  <script type="module" src="./page.js?v=31"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -334,6 +334,7 @@
             <h3>Hit and avoidance</h3>
             <p>Each melee attempt rolls one outcome. Miss, dodge, parry, and glancing take their share of the table first. Crit takes up as much of the remaining space as it can, and normal hits fill the rest.</p>
             <p>When weapon skill matches Defense, base miss is 24% for dual-wield autos and 5% for typical specials against targets level 10 and up. When the skill gap exceeds 10, some bonus hit is suppressed. Shank has zero ordinary miss in the model. Expertise reduces dodge and parry. Attacking from behind removes parry, while NPCs can still dodge.</p>
+            <p>From the front, the Classic estimate starts at 5% parry for an equal-level target and rises to 5.5%, 6%, or 14% for targets one, two, or three levels higher. At 6.5% expertise, a level-63 target still has 7.5% frontal parry against a level-60 Rogue. These rates are provisional for Forever.</p>
           </section>
           <section>
             <h3>Glancing blows</h3>
@@ -347,12 +348,12 @@
           </section>
           <section>
             <h3>Weapon skill, armour, and procs</h3>
-            <p>Weapon Skill and Defense also affect miss, dodge, and crit. The table uses 5% base frontal parry and skill-based crit adjustments. Boss aura-based crit suppression and blocking are outside the table.</p>
+            <p>Weapon Skill and Defense also affect miss, dodge, and crit. The frontal parry estimate compares Defense with 5 × Rogue level. Boss aura-based crit suppression and blocking are outside the table.</p>
             <p>Armour reduces physical damage after the outcome roll. Instant Poison rolls on eligible landed attacks. For example, a 20% proc chance on an attack with a 79% landed rate gives a 15.8% chance to proc per attempt, before resists.</p>
           </section>
         </div>
       </div>
-      <p class="sim-mechanics-sources sim-muted"><a href="https://github.com/magey/classic-warrior/wiki/Attack-table">Classic attack-table reference</a> · <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Simulator research and assumptions</a></p>
+      <p class="sim-mechanics-sources sim-muted"><a href="https://github.com/magey/classic-warrior/wiki/Attack-table">Classic attack-table testing</a> · <a href="https://github.com/wowsims/classic/blob/master/sim/core/target.go#L318-L322">WoWSims Classic parry model</a> · <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Simulator research and assumptions</a></p>
     </section>
     <template id="talent-node-template">
       <button type="button" class="sim-talent-node">
