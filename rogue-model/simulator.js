@@ -47,7 +47,7 @@ export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17,
 export const ROGUE_TALENTS = {
   coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
   efficientStrikes: { name: "Efficient Strikes", tree: "combat", maxRank: 2, defaultRank: 2 },
-  improvedSliceAndDice: { name: "Improved Slice and Dice", tree: "combat", maxRank: 3, defaultRank: 3 },
+  improvedSliceAndDice: { name: "Improved Slice and Dice", tree: "assassination", maxRank: 3, defaultRank: 3 },
   precision: { name: "Precision", tree: "combat", maxRank: 3, defaultRank: 3, sheetStat: true },
   aggression: { name: "Aggression", tree: "combat", maxRank: 3, defaultRank: 3 },
   flawlessExecution: { name: "Flawless Execution", tree: "combat", maxRank: 1, defaultRank: 1 },
@@ -55,11 +55,14 @@ export const ROGUE_TALENTS = {
   dualWieldSpecialization: { name: "Dual Wield Specialization", tree: "combat", maxRank: 2, defaultRank: 2 },
   hackAndSlashRank: { name: "Hack and Slash", tree: "combat", maxRank: 5, defaultRank: 5 },
   flashOfSteel: { name: "Flash of Steel", tree: "combat", maxRank: 5, defaultRank: 5 },
+  bladeFlurry: { name: "Blade Flurry", tree: "combat", maxRank: 1, defaultRank: 1 },
+  adrenalineRush: { name: "Adrenaline Rush", tree: "combat", maxRank: 1, defaultRank: 1 },
   malice: { name: "Malice", tree: "assassination", maxRank: 5, defaultRank: 0, sheetStat: true },
   ruthlessness: { name: "Ruthlessness", tree: "assassination", maxRank: 3, defaultRank: 2 },
   lethality: { name: "Lethality", tree: "assassination", maxRank: 2, defaultRank: 0 },
   vilePoisons: { name: "Vile Poisons", tree: "assassination", maxRank: 5, defaultRank: 0 },
   improvedPoisons: { name: "Improved Poisons", tree: "assassination", maxRank: 5, defaultRank: 0 },
+  vigor: { name: "Vigor", tree: "assassination", maxRank: 2, defaultRank: 0 },
 };
 
 const INSTANT_POISON_PROC_CHANCE = 0.20;
@@ -95,13 +98,24 @@ function getTalentRanks(settings) {
   }));
 }
 
+export function sheetTalentRanks(talents = {}) {
+  return Object.fromEntries(Object.entries(ROGUE_TALENTS).flatMap(([key, talent]) => (
+    talent.sheetStat ? [[key, talents[key] ?? talent.defaultRank]] : []
+  )));
+}
+
 export function effectiveMeleeStats(settings, talents = settings.talents) {
   const { hit, crit, expertise } = settings;
-  if (!settings.statsBeforeTalents) return { hit, crit, expertise };
+  const reference = settings.statsBeforeTalents ? {} : settings.talentReference;
+  if (!reference) return { hit, crit, expertise };
+  const adjust = (value, key) => {
+    const rank = talents?.[key] ?? ROGUE_TALENTS[key].defaultRank;
+    return Math.max(0, Math.min(100, value + (rank - (reference[key] ?? 0))));
+  };
   return {
-    hit: Math.min(100, hit + (talents?.precision ?? ROGUE_TALENTS.precision.defaultRank)),
-    crit: Math.min(100, crit + (talents?.malice ?? ROGUE_TALENTS.malice.defaultRank)),
-    expertise: Math.min(100, expertise + (talents?.weaponExpertise ?? ROGUE_TALENTS.weaponExpertise.defaultRank)),
+    hit: adjust(hit, "precision"),
+    crit: adjust(crit, "malice"),
+    expertise: adjust(expertise, "weaponExpertise"),
   };
 }
 
@@ -411,10 +425,11 @@ export function estimateDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand,
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
-    energyCap = ENERGY_CAP, cooldowns = {}, cooldownTiming = "immediate", armorEnergizePpm = 0, defiasJuggernaut,
+    energyCap: baseEnergyCap = ENERGY_CAP, cooldowns: requestedCooldowns = {}, cooldownTiming = "immediate",
+    armorEnergizePpm = 0, defiasJuggernaut,
   } = settings;
-  if (!Number.isInteger(energyCap) || energyCap < 100 || energyCap > 200) {
-    throw new RangeError("Set maximum Energy to 100–200.");
+  if (!Number.isInteger(baseEnergyCap) || baseEnergyCap < 100 || baseEnergyCap > 200) {
+    throw new RangeError("Set maximum Energy before Vigor to 100–200.");
   }
   if (!Number.isFinite(armorEnergizePpm) || armorEnergizePpm < 0) {
     throw new RangeError("Enter a nonnegative Armor Energize rate.");
@@ -424,6 +439,12 @@ export function estimateDamage(settings) {
     throw new RangeError("Set the Defias Juggernaut proc chance to 0–100%.");
   }
   const talents = getTalentRanks(settings);
+  const energyCap = baseEnergyCap + 5 * talents.vigor;
+  const cooldowns = {
+    ...requestedCooldowns,
+    ...(talents.bladeFlurry === 0 && { bladeFlurry: false }),
+    ...(talents.adrenalineRush === 0 && { adrenalineRush: false }),
+  };
   const offHandDamagePercent = settings.offHandDamagePercent ?? 50 * (1 + 0.25 * talents.dualWieldSpecialization);
   const strike = SINISTER_STRIKE_RANKS.find(({ rank }) => rank === strikeRank);
   if (!strike || strike.level > level) {
@@ -599,10 +620,12 @@ export function estimateDamage(settings) {
   }
   const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
   const poisonDamageMultiplier = 1 + 0.04 * talents.vilePoisons;
+  const poisonCrit = poisonChance * talents.malice / 100;
   const poisonOutcomes = [
     { name: "No proc", probability: 1 - poisonChance, multiplier: 0 },
-    { name: "Poison proc", probability: poisonChance, multiplier: 1 },
+    { name: "Poison proc", probability: poisonChance - poisonCrit, multiplier: 1 },
   ];
+  if (poisonCrit) poisonOutcomes.push({ name: "Critical poison proc", probability: poisonCrit, multiplier: 1.5 });
   for (const poison of new Set([mainPoison, offPoison].filter(Boolean))) {
     const eligibleHits = landedCounts(sources, (attack) => Number(attack.coating === poison.rank));
     sources.push({

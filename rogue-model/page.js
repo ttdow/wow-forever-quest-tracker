@@ -1,9 +1,10 @@
 import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
-  ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=16";
+  SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
+} from "./simulator.js?v=17";
 import { withStatChanges } from "./gear.js?v=8";
-import { mountGearPanel } from "./gear-panel.js?v=8";
+import { mountGearPanel } from "./gear-panel.js?v=9";
+import { mountTalentPanel } from "./talent-panel.js?v=1";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -15,13 +16,13 @@ const comparisonForm = document.getElementById("sim-compare");
 const comparisonResults = document.getElementById("sim-compare-results");
 const comparisonError = document.getElementById("sim-compare-error");
 const expandedAttacks = new Set();
-const talentEntries = Object.entries(ROGUE_TALENTS);
 const formatDamage = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatDpsChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatProbability = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
 let comparisonBaseline;
 let gearPanel;
+let talentPanel;
 let simulationNeedsRun = true;
 
 function syncRanks() {
@@ -41,28 +42,6 @@ function syncRanks() {
   }
   fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
   fields.sliceAndDicePoints.disabled = !fields.sliceAndDiceRank.value;
-  fields.improvedSliceAndDice.disabled = !fields.sliceAndDiceRank.value;
-  fields.flashOfSteel.disabled = !fields.shankRank.value;
-}
-
-function mountTalentRanks(savedTalents = {}) {
-  for (const [key, { name, tree, maxRank, defaultRank }] of talentEntries) {
-    const label = document.createElement("label");
-    const select = document.createElement("select");
-    select.name = key;
-    for (let rank = 0; rank <= maxRank; rank++) {
-      const selected = rank === (savedTalents[key] ?? defaultRank);
-      select.add(new Option(`${rank}/${maxRank}`, rank, selected, selected));
-    }
-    label.append(name, select);
-    document.getElementById(`sim-${tree}-talents`).append(label);
-  }
-}
-
-function syncSheetTalents() {
-  for (const [key, { sheetStat }] of talentEntries) {
-    if (sheetStat) fields.namedItem(key).disabled = !fields.statsBeforeTalents.checked;
-  }
 }
 
 function metric({ label, value }) {
@@ -243,13 +222,12 @@ function readScenario({ focusInvalid = false } = {}) {
     shankRank: fields.shankRank.value,
     energyCap: fields.energyCap.valueAsNumber,
     cooldowns: {
-      bladeFlurry: fields.bladeFlurry.checked,
-      adrenalineRush: fields.adrenalineRush.checked,
+      bladeFlurry: !fields.bladeFlurry.disabled && fields.bladeFlurry.checked,
+      adrenalineRush: !fields.adrenalineRush.disabled && fields.adrenalineRush.checked,
       elunesLight: fields.elunesLight.checked,
     },
     cooldownTiming: fields.cooldownTiming.disabled ? "immediate" : fields.cooldownTiming.value,
-    talents: Object.fromEntries(talentEntries.map(([key]) => [key, Number(fields.namedItem(key).value)])),
-    statsBeforeTalents: fields.statsBeforeTalents.checked,
+    ...talentPanel.getSettings(),
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
@@ -323,8 +301,65 @@ function runSimulation({ focusInvalid = false } = {}) {
 }
 
 function syncCooldownTiming() {
+  const { talents } = talentPanel.getSettings();
+  for (const key of ["bladeFlurry", "adrenalineRush"]) {
+    fields.namedItem(key).disabled = talents[key] === 0;
+  }
   fields.cooldownTiming.disabled = !fields.elunesLight.checked
-    || (!fields.bladeFlurry.checked && !fields.adrenalineRush.checked);
+    || !["bladeFlurry", "adrenalineRush"].some((key) => {
+      const field = fields.namedItem(key);
+      return !field.disabled && field.checked;
+    });
+}
+
+function invalidateSimulation() {
+  simulationNeedsRun = true;
+  results.hidden = true;
+  runError.hidden = true;
+}
+
+function mountTabs() {
+  const tabList = document.getElementById("sim-tabs");
+  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const assumptions = document.getElementById("sim-assumptions");
+  function select(index, updateUrl = true) {
+    tabs.forEach((tab, slot) => {
+      const active = slot === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[slot].hidden = !active;
+    });
+    const panel = panels[index].id;
+    assumptions.hidden = panel !== "simulator";
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.hash = panel === "simulator" ? "" : panel;
+      history.replaceState(null, "", url);
+    }
+    if (panel === "gear") gearPanel.refreshEquipmentStats();
+    if (panel === "talents" && fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
+    if (panel === "simulator" && simulationNeedsRun) runSimulation();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+  const selectFromHash = () => select(Math.max(0, panels.findIndex((panel) => `#${panel.id}` === location.hash)), false);
+  window.addEventListener("hashchange", selectFromHash);
+  selectFromHash();
+  tabList.hidden = false;
 }
 
 function setDefaultOption(field, value) {
@@ -353,8 +388,6 @@ async function loadPreset() {
   setDefaultOption(fields.position, encounter.position ?? "front");
   setDefaultOption(fields.evisceratePoints, abilities.eviscerate_points ?? 5);
   setDefaultOption(fields.sliceAndDicePoints, abilities.slice_and_dice_points ?? 1);
-  mountTalentRanks(character.talents);
-  syncSheetTalents();
 
   const defaultRank = abilities.sinister_strike
     ?? SINISTER_STRIKE_RANKS.findLast(({ level }) => level <= character.level).rank;
@@ -386,20 +419,28 @@ async function loadPreset() {
     }
     setDefaultOption(field, weapon.poison_rank ?? "");
   }
+  talentPanel = mountTalentPanel(character.talents ?? {}, () => {
+    syncCooldownTiming();
+    invalidateSimulation();
+    gearPanel?.clearResults();
+  });
+  talentPanel.setLevel(character.level);
   syncRanks();
   syncCooldownTiming();
   form.addEventListener("input", () => {
     simulationNeedsRun = true;
     gearPanel.clearResults();
   });
-  fields.level.addEventListener("input", syncRanks);
+  fields.level.addEventListener("input", () => {
+    syncRanks();
+    if (fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
+  });
   fields.eviscerateRank.addEventListener("change", syncRanks);
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
   for (const field of [fields.bladeFlurry, fields.adrenalineRush, fields.elunesLight]) {
     field.addEventListener("change", syncCooldownTiming);
   }
-  fields.statsBeforeTalents.addEventListener("change", syncSheetTalents);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     runSimulation({ focusInvalid: true });
@@ -407,7 +448,7 @@ async function loadPreset() {
   form.addEventListener("reset", () => {
     // The browser applies form defaults after the reset event.
     requestAnimationFrame(() => {
-      syncSheetTalents();
+      talentPanel.setLevel(fields.level.valueAsNumber);
       gearPanel.clearResults();
       runSimulation();
     });
@@ -419,17 +460,12 @@ async function loadPreset() {
     expertise: character.expertise_avoidance_reduction_percentage_points,
   }, {
     readScenario,
-    onEquippedChange() {
-      simulationNeedsRun = true;
-      results.hidden = true;
-      runError.hidden = true;
-    },
-    onSimulatorOpen() {
-      if (gearPanel && simulationNeedsRun) runSimulation();
-    },
+    onEquippedChange: invalidateSimulation,
+    presetTalentReference: sheetTalentRanks(character.talents),
+    readTalentReference: () => sheetTalentRanks(talentPanel.getSettings().talents),
   });
   form.hidden = false;
-  runSimulation();
+  mountTabs();
 }
 
 loadPreset().catch((error) => {

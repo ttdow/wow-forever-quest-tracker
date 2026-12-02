@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=10">
-  <script type="module" src="./page.js?v=27"></script>
+  <link rel="stylesheet" href="./simulator.css?v=11">
+  <script type="module" src="./page.js?v=28"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -23,6 +23,7 @@
     <div id="sim-tabs" class="sim-tabs" role="tablist" aria-label="Rogue simulator views" hidden>
       <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
       <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
+      <button id="talents-tab" type="button" role="tab" aria-controls="talents" aria-selected="false" tabindex="-1">Talents</button>
     </div>
     <div id="simulator" class="sim-layout" role="tabpanel" aria-labelledby="simulator-tab">
       <form id="sim-settings" class="quest-panel sim-settings" hidden novalidate>
@@ -55,7 +56,7 @@
             </select>
           </label>
           <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
-          <label>Maximum Energy<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
+          <label>Maximum Energy before Vigor<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
           <label>Target type
             <select name="target">
               <option value="other">Other creature</option>
@@ -88,35 +89,22 @@
           </div>
         </fieldset>
         <details class="sim-weapon sim-rogue-talents">
-          <summary>Rogue talents</summary>
+          <summary>Weapon assumptions</summary>
           <div class="sim-talent-groups">
-            <label class="sim-option">
-              <input name="statsBeforeTalents" type="checkbox">
-              Add Precision, Malice and Weapon Expertise to my entered stats
+            <label class="sim-armour-option">Off-hand damage override (%)
+              <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
             </label>
-            <p class="sim-muted sim-talent-help">Use this when your character sheet calibration excludes these talent bonuses.</p>
-            <fieldset class="sim-weapon sim-talent">
-              <legend>Combat</legend>
-              <div class="sim-fields sim-talent-ranks" id="sim-combat-talents"></div>
-              <label class="sim-armour-option">Off-hand damage override (%)
-                <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
-              </label>
-              <label class="sim-option">
-                <input name="offHandExtraAttacks" type="checkbox">
-                Allow off-hand swords or axes to trigger extra main-hand swings (unverified)
-              </label>
-              <label class="sim-option">
-                <input name="offHandMaceArmour" type="checkbox">
-                Allow an off-hand mace alone to reduce armour for both hands (unverified)
-              </label>
-              <label class="sim-armour-option">Mace armour ignored at 5/5 (%)
-                <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" placeholder="15">
-              </label>
-            </fieldset>
-            <fieldset class="sim-weapon">
-              <legend>Assassination</legend>
-              <div class="sim-fields sim-talent-ranks" id="sim-assassination-talents"></div>
-            </fieldset>
+            <label class="sim-option">
+              <input name="offHandExtraAttacks" type="checkbox">
+              Allow off-hand swords or axes to trigger extra main-hand swings (unverified)
+            </label>
+            <label class="sim-option">
+              <input name="offHandMaceArmour" type="checkbox">
+              Allow an off-hand mace alone to reduce armour for both hands (unverified)
+            </label>
+            <label class="sim-armour-option">Mace armour ignored at 5/5 (%)
+              <input name="maceArmourIgnored" type="number" min="0" max="100" step="0.1" placeholder="15">
+            </label>
           </div>
         </details>
         <fieldset class="sim-weapon sim-talent">
@@ -253,7 +241,7 @@
       </form>
       <details class="sim-total-details">
         <summary>Character sheet calibration</summary>
-        <p class="sim-muted sim-compare-help">Equip the items you’re wearing in-game, including trinkets. Enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash. Saving ties those totals to the equipped loadout.</p>
+        <p class="sim-muted sim-compare-help">Match your equipped gear and talent ranks to the game, then enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash.</p>
         <form id="gear-calibration">
           <div class="sim-fields sim-gear-context">
             <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
@@ -267,6 +255,43 @@
       </details>
       <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices, custom items, and calibration are saved in this browser.</p>
     </section>
+    <section id="talents" class="quest-panel sim-talents" role="tabpanel" aria-labelledby="talents-tab" hidden>
+      <div class="sim-talents-heading">
+        <h2>Rogue talents</h2>
+        <output id="talent-points"></output>
+      </div>
+      <p class="sim-muted sim-compare-help">Click to add a rank. Right-click or use the minus button to remove one. Ranks can be tested independently.</p>
+      <section class="sim-talent-detail" aria-labelledby="talent-name">
+        <div>
+          <h3 id="talent-name"></h3>
+          <p id="talent-effect" class="sim-muted sim-compare-help"></p>
+          <p id="talent-requirements" class="sim-muted sim-compare-help" hidden></p>
+          <a id="talent-spell" class="sim-gear-link" target="_blank" rel="noopener">Spell details</a>
+        </div>
+        <div class="sim-talent-stepper">
+          <button type="button" id="talent-remove" aria-label="Remove one rank">−</button>
+          <output id="talent-rank" aria-label="Selected talent rank"></output>
+          <button type="button" id="talent-add" aria-label="Add one rank">+</button>
+        </div>
+      </section>
+      <div id="talent-trees" class="sim-talent-trees"></div>
+      <label class="sim-option sim-talent-calibration">
+        <input type="checkbox" id="talents-before-sheet">
+        My calibrated sheet stats exclude talent bonuses
+      </label>
+      <div class="sim-actions">
+        <button id="talent-clear" type="button">Clear points</button>
+        <button id="talent-reset" type="button">Reset talent preset</button>
+      </div>
+      <p id="talent-storage-status" class="sim-muted sim-compare-help" hidden>Talent changes will last until you reload.</p>
+    </section>
+    <template id="talent-node-template">
+      <button type="button" class="sim-talent-node">
+        <span class="sim-talent-initials" aria-hidden="true"></span>
+        <img alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <span class="sim-talent-node-rank" aria-hidden="true"></span>
+      </button>
+    </template>
     <template id="gear-slot-template">
       <button class="sim-gear-slot" type="button" aria-haspopup="dialog" aria-controls="gear-slot-dialog">
         <span class="sim-gear-slot-icon" aria-hidden="true">
@@ -322,7 +347,7 @@
       <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
       <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
       <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
-      <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison models only Elune’s Light’s added crit chance, at 1.5× damage on a crit.</p>
+      <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison can crit for 1.5× damage with Malice or Elune’s Light.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>

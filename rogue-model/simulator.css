@@ -20,8 +20,6 @@
 .sim-rogue-talents > summary { cursor: pointer; font-weight: 650; }
 .sim-talent-groups { display: grid; gap: 10px; margin-top: 12px; }
 .sim-talent-groups .sim-weapon + .sim-weapon { margin-top: 0; }
-.sim-talent-help { margin: -4px 0 2px; font-size: 12px; }
-.sim-talent-ranks { margin-top: 0; align-items: end; }
 .sim-option { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
 .sim-option input[type="checkbox"] { flex-shrink: 0; }
 .sim-armour-option { display: grid; gap: 5px; max-width: 13rem; }
@@ -163,6 +161,76 @@
 .sim-gear-editor { width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; color: #dce6dd; }
 .sim-gear-editor::backdrop { background: #0d120fcc; }
 .sim-gear-editor fieldset { margin-top: 16px; }
+.sim-talents { padding: 20px; overflow: visible; }
+.sim-talents-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+#talent-points { color: #adddb9; font-size: 13px; font-variant-numeric: tabular-nums; }
+#talent-points[data-over-budget] { color: #f0c280; }
+.sim-talent-trees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.sim-talent-tree { min-width: 0; padding: 10px; border: 1px solid #39493d; border-radius: 6px; background: #111813; }
+.sim-talent-tree-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 3px 3px 9px; border-bottom: 1px solid #344237; }
+.sim-talent-tree-head h3, .sim-talent-detail h3 { margin: 0; font-size: 15px; }
+.sim-talent-tree-head span { color: #adddb9; font-size: 12px; }
+.sim-talent-grid {
+  --talent-step: clamp(47px, 5.4vw, 61px);
+  --talent-size: 40px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, var(--talent-step));
+  grid-template-rows: repeat(7, var(--talent-step));
+  width: max-content;
+  margin: 6px auto 0;
+}
+.sim-talent-path {
+  position: absolute;
+  left: calc(var(--path-column) * var(--talent-step));
+  top: calc(var(--path-row) * var(--talent-step));
+  width: calc(var(--path-length) * var(--talent-step));
+  height: 2px;
+  transform: translateY(-50%) rotate(var(--path-angle));
+  transform-origin: left center;
+  background: #637362;
+  pointer-events: none;
+}
+.sim-talent-path::after { position: absolute; right: calc(var(--talent-size) / 2 + 1px); top: -3px; width: 6px; height: 6px; border: solid #637362; border-width: 2px 2px 0 0; transform: rotate(45deg); content: ""; }
+.sim-talent-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  place-self: center;
+  width: var(--talent-size);
+  height: var(--talent-size);
+  padding: 0;
+  border: 1px solid #57645a;
+  border-radius: 5px;
+  background: #202a22;
+  color: #dce6dd;
+  cursor: pointer;
+}
+.sim-talent-node img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; opacity: 0; }
+.sim-talent-node[data-icon] img { opacity: .62; filter: saturate(.57); }
+.sim-talent-node[data-icon] .sim-talent-initials { visibility: hidden; }
+.sim-talent-node[data-learned] { border-color: #af9055; }
+.sim-talent-node[data-learned] img, .sim-talent-node:hover img { opacity: 1; filter: none; }
+.sim-talent-node[data-selected], .sim-talent-node:focus-visible { outline: 2px solid #abd7b6; outline-offset: 2px; }
+.sim-talent-initials { font-size: 12px; }
+.sim-talent-node-rank { position: absolute; right: -4px; bottom: -4px; min-width: 22px; padding: 1px 3px; border: 1px solid #46544a; border-radius: 4px; background: #0e1510; color: #dce6dd; font-size: 10px; font-variant-numeric: tabular-nums; }
+.sim-talent-node[data-learned] .sim-talent-node-rank { border-color: #927543; color: #ebc785; }
+.sim-talent-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 12px; padding: 10px 12px; border: 1px solid #435848; border-radius: 6px; background: #1a251d; }
+.sim-talent-stepper { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.sim-talent-stepper output { min-width: 2.2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.sim-talent-stepper button { width: 33px; height: 33px; border: 1px solid #567662; border-radius: 5px; background: #263d2e; color: #dce6dd; cursor: pointer; }
+.sim-talent-stepper button:disabled { opacity: .5; cursor: default; }
+.sim-talent-calibration { margin-top: 14px; font-size: 13px; }
+@media (max-width: 780px) {
+  .sim-talent-trees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .sim-talents { padding: 12px; }
+  .sim-talent-trees { grid-template-columns: minmax(0, 1fr); }
+  .sim-talent-grid { --talent-step: 55px; }
+  .sim-talent-detail { position: sticky; top: 5px; z-index: 2; }
+}
 @media (max-width: 740px) {
   .sim-layout { grid-template-columns: minmax(0, 1fr); }
   .sim-equipment { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "stats stats" "left right" "weapons weapons"; }

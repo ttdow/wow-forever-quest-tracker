@@ -1,4 +1,4 @@
-import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=16";
+import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=17";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
@@ -12,43 +12,6 @@ const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maxim
 const formatAttackPower = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
 const WOW_ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
-
-function mountTabs(onSimulatorOpen, onGearOpen) {
-  const tabList = document.getElementById("sim-tabs");
-  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-  const assumptions = document.getElementById("sim-assumptions");
-  function select(selected, updateUrl = true) {
-    for (const tab of tabs) {
-      const active = tab === selected;
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
-    }
-    const showGear = selected.id === "gear-tab";
-    assumptions.hidden = showGear;
-    if (updateUrl) {
-      const url = new URL(location.href);
-      url.hash = showGear ? "gear" : "";
-      history.replaceState(null, "", url);
-    }
-    if (showGear) onGearOpen();
-    else onSimulatorOpen();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", (event) => {
-      const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: tabs.length - 1 }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      select(tabs[next]);
-      tabs[next].focus();
-    });
-  });
-  const selectFromHash = () => select(location.hash === "#gear" ? tabs[1] : tabs[0], false);
-  window.addEventListener("hashchange", selectFromHash);
-  selectFromHash();
-  tabList.hidden = false;
-}
 
 function itemLabel(item) {
   return item.variant ? `${item.name} · ${item.variant}` : item.name;
@@ -79,7 +42,7 @@ function itemDetails(item) {
   return details.join(" · ");
 }
 
-export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedChange, onSimulatorOpen }) {
+export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedChange, presetTalentReference, readTalentReference }) {
   const form = document.getElementById("gear-comparison");
   const calibrationForm = document.getElementById("gear-calibration");
   const calibrationStatus = document.getElementById("gear-calibration-status");
@@ -379,7 +342,8 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     }
     const anchor = calibration ?? defaultCalibration;
     const agilityPerCrit = form.elements.agilityPerCrit.valueAsNumber;
-    const comparison = gearComparison({ ...settings, ...anchor.sheet }, equipped, proposed, {
+    const talentReference = anchor.talentReference ?? presetTalentReference;
+    const comparison = gearComparison({ ...settings, ...anchor.sheet, talentReference }, equipped, proposed, {
       target,
       forest: area === "forest",
       swamp: area === "swamp",
@@ -455,7 +419,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     try {
       const referenceStats = gearSheetStats(readEquipped());
       const sheet = Object.fromEntries(sheetFields.map((key) => [key, calibrationForm.elements.namedItem(key).valueAsNumber]));
-      calibration = { sheet, referenceStats };
+      calibration = { sheet, referenceStats, talentReference: readTalentReference() };
       saveChoices();
       equippedChanged();
       calibrationStatus.textContent = "Sheet stats saved for the equipped loadout.";
@@ -533,6 +497,5 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   });
 
   refreshChoices();
-  mountTabs(onSimulatorOpen, refreshEquipmentStats);
-  return { readComparison, clearResults };
+  return { readComparison, clearResults, refreshEquipmentStats };
 }
