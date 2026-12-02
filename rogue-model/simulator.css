@@ -68,6 +68,26 @@
 .sim-assumptions p:last-child { margin-bottom: 0; }
 .sim-assumptions a { color: #adddb9; text-underline-offset: 3px; }
 #sim-error { color: #f4b5ad; }
+.sim-tabs { display: flex; gap: 4px; border-bottom: 1px solid #344237; margin-bottom: 16px; }
+.sim-tabs button { padding: 9px 16px; background: transparent; color: #a3b3a5; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.sim-tabs button[aria-selected="true"] { color: #dce6dd; border-bottom-color: #8fc69b; font-weight: 650; }
+.sim-gear, .sim-gear-editor { padding: 20px; }
+.sim-gear-context { max-width: 36rem; align-items: end; }
+.sim-gear-context .sim-option, .sim-gear-editor .sim-option { display: flex; align-items: center; }
+.sim-gear-context input[type="checkbox"], .sim-gear-editor input[type="checkbox"] { width: auto; }
+.sim-gear-results { margin-top: 14px; padding: 0 12px 12px; border: 1px solid #344237; border-radius: 5px; }
+.sim-gear-table-wrap { margin-top: 16px; }
+.sim-page .sim-gear-table { table-layout: fixed; }
+.sim-page .sim-gear-table th:first-child { width: 15%; }
+.sim-page .sim-gear-table th, .sim-page .sim-gear-table td { text-align: left; vertical-align: top; }
+.sim-gear-table select { width: 100%; min-width: 0; font-size: 13px; }
+.sim-gear-item-note { display: block; margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
+.sim-gear-edit { margin-top: 4px; padding: 0; border: 0; background: none; color: #adddb9; text-decoration: underline; cursor: pointer; }
+.sim-gear-editor { width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; color: #dce6dd; }
+.sim-gear-editor::backdrop { background: #0d120fcc; }
+.sim-gear-editor fieldset { margin-top: 16px; }
 @media (max-width: 740px) {
   .sim-layout { grid-template-columns: minmax(0, 1fr); }
+  .sim-page .sim-gear-table th:first-child { width: 22%; }
+  .sim-page .sim-gear-table th, .sim-page .sim-gear-table td { padding-inline: 5px; }
 }

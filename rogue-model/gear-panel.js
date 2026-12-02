@@ -1,0 +1,262 @@
+import { estimateDamage } from "./simulator.js?v=15";
+import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=1";
+
+const STORAGE_KEY = "forever-rogue-gear-v1";
+const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
+
+function mountTabs() {
+  const tabList = document.getElementById("sim-tabs");
+  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  const assumptions = document.getElementById("sim-assumptions");
+  function select(selected, updateUrl = true) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+    const showGear = selected.id === "gear-tab";
+    assumptions.hidden = showGear;
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.hash = showGear ? "gear" : "";
+      history.replaceState(null, "", url);
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    });
+  });
+  const selectFromHash = () => select(location.hash === "#gear" ? tabs[1] : tabs[0], false);
+  window.addEventListener("hashchange", selectFromHash);
+  selectFromHash();
+  tabList.hidden = false;
+}
+
+function itemDetails(item) {
+  if (!item) return "";
+  const details = Object.entries(GEAR_STATS).filter(([key]) => item[key]).map(([key, label]) => {
+    const percent = label.endsWith(" (%)");
+    return `+${item[key]}${percent ? "%" : ""} ${percent ? label.slice(0, -4) : label}`;
+  });
+  if (item.weapon) details.push(`${item.weapon.minDamage}–${item.weapon.maxDamage} damage · ${item.weapon.speed}s`);
+  if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
+  if (item.weapon?.frostbolt) details.push("Frostbolt");
+  if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
+  if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
+  if (item.handOfJustice) details.push("Extra melee attack proc");
+  return details.join(" · ");
+}
+
+export function mountGearPanel(preset) {
+  const form = document.getElementById("gear-comparison");
+  const slots = document.getElementById("gear-slots");
+  const status = document.getElementById("gear-message");
+  const results = document.getElementById("gear-results");
+  const dialog = document.getElementById("gear-editor");
+  const editor = document.getElementById("gear-item-form");
+  const fields = editor.elements;
+  const name = fields.namedItem("name");
+  const lastSimulation = document.getElementById("gear-baseline");
+  const storageNotice = document.getElementById("gear-storage");
+  let baseline;
+  let activeEdit;
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    saved = null;
+  }
+  const customItems = new Map((Array.isArray(saved?.items) ? saved.items : []).map((item) => [item.id, item]));
+  const choices = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [id, {
+    equipped: preset[id] ?? "", proposed: "", ...saved?.choices?.[id],
+  }]));
+  const columns = [];
+
+  for (const [key, text] of Object.entries(GEAR_STATS)) {
+    const label = document.createElement("label");
+    label.textContent = text;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.name = key;
+    input.min = "0";
+    input.step = text.endsWith(" (%)") ? "0.01" : "1";
+    input.placeholder = "0";
+    label.append(input);
+    document.getElementById("gear-item-stats").append(label);
+  }
+
+  function saveChoices() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ choices, items: [...customItems.values()] }));
+    } catch {
+      storageNotice.textContent = "This browser blocked gear storage. Your changes are available until you reload.";
+    }
+  }
+
+  function clearResults() {
+    status.hidden = results.hidden = true;
+  }
+
+  function refreshChoices() {
+    const items = [...GEAR_ITEMS, ...customItems.values()];
+    for (const { slot, side, select, edit, note } of columns) {
+      const equipped = side === "equipped";
+      const eligible = items.filter((item) => fitsGearSlot(item, slot));
+      const blank = equipped ? (slot.slot === "weapon" ? "Simulator weapon" : "Unspecified") : "Keep equipped";
+      select.replaceChildren(new Option(blank, ""));
+      if (slot.slot !== "weapon") select.add(new Option("Empty slot", "empty"));
+      for (const item of eligible) select.add(new Option(item.name, item.id));
+      select.add(new Option("Add custom item…", "add"));
+      const value = choices[slot.id][side];
+      select.value = Array.from(select.options).some((option) => option.value === value && value !== "add") ? value : "";
+      choices[slot.id][side] = select.value;
+      const item = eligible.find(({ id }) => id === select.value);
+      note.textContent = itemDetails(item);
+      edit.hidden = !customItems.has(select.value);
+    }
+  }
+
+  function openEditor(column, item) {
+    activeEdit = { column, item };
+    const { slot } = column;
+    editor.reset();
+    name.setCustomValidity("");
+    fields.maxDamage.setCustomValidity("");
+    name.value = item?.name ?? "";
+    for (const key of Object.keys(GEAR_STATS)) fields.namedItem(key).value = item?.[key] ?? "";
+    const weaponFields = document.getElementById("gear-item-weapon");
+    weaponFields.hidden = weaponFields.disabled = slot.slot !== "weapon";
+    if (item?.weapon) {
+      for (const [key, value] of Object.entries(item.weapon)) fields.namedItem(key).value = value;
+    }
+    document.getElementById("gear-editor-title").textContent = `${item ? "Edit" : "Add"} ${slot.name.toLowerCase()} item`;
+    dialog.showModal();
+    name.focus();
+  }
+
+  for (const slot of GEAR_SLOTS) {
+    const row = document.createElement("tr");
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = slot.name;
+    row.append(label);
+    for (const side of ["equipped", "proposed"]) {
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", `${slot.name} ${side === "equipped" ? "equipped item" : "replacement item"}`);
+      const note = document.createElement("span");
+      note.className = "sim-muted sim-gear-item-note";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "sim-gear-edit";
+      edit.textContent = "Edit item";
+      edit.setAttribute("aria-label", `Edit ${select.getAttribute("aria-label")}`);
+      const column = { slot, side, select, note, edit };
+      columns.push(column);
+      select.addEventListener("change", () => {
+        if (select.value === "add") {
+          select.value = choices[slot.id][side];
+          openEditor(column);
+          return;
+        }
+        choices[slot.id][side] = select.value;
+        refreshChoices();
+        saveChoices();
+        clearResults();
+      });
+      edit.addEventListener("click", () => openEditor(column, customItems.get(select.value)));
+      row.insertCell().append(select, note, edit);
+    }
+    slots.append(row);
+  }
+
+  editor.addEventListener("input", () => {
+    name.setCustomValidity(name.value.trim() ? "" : "Enter an item name.");
+    fields.maxDamage.setCustomValidity(fields.maxDamage.valueAsNumber < fields.minDamage.valueAsNumber
+      ? "Maximum damage must be at least the minimum damage." : "");
+  });
+  editor.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { column, item } = activeEdit;
+    const { slot, side } = column;
+    const entry = { id: item?.id ?? crypto.randomUUID(), slot: slot.slot, name: name.value.trim() };
+    for (const key of Object.keys(GEAR_STATS)) entry[key] = fields.namedItem(key).valueAsNumber || 0;
+    if (slot.slot === "weapon") {
+      entry.weapon = {
+        type: fields.type.value,
+        minDamage: fields.minDamage.valueAsNumber,
+        maxDamage: fields.maxDamage.valueAsNumber,
+        speed: fields.speed.valueAsNumber,
+        skillBonus: fields.skillBonus.valueAsNumber,
+      };
+    }
+    customItems.set(entry.id, entry);
+    choices[slot.id][side] = entry.id;
+    refreshChoices();
+    saveChoices();
+    clearResults();
+    dialog.close();
+  });
+  document.getElementById("gear-editor-cancel").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => activeEdit?.column.select.focus());
+
+  form.addEventListener("change", clearResults);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearResults();
+    if (!baseline) return;
+    try {
+      const agility = document.forms["sim-compare"].elements.agilityPerCrit;
+      if (!agility.validity.valid) throw new RangeError("Enter a valid Agility conversion in the Simulator tab.");
+      const missing = GEAR_SLOTS.find(({ id }) => choices[id].proposed && !choices[id].equipped);
+      if (missing) throw new RangeError(`Choose an equipped item for ${missing.name.toLowerCase()} before comparing that slot.`);
+      const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
+      const equipped = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [id, assignedItem(choices[id].equipped)]));
+      const proposed = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [
+        id, choices[id].proposed ? assignedItem(choices[id].proposed) : equipped[id],
+      ]));
+      const target = form.elements.target.value;
+      const comparison = gearComparison(baseline, equipped, proposed, {
+        target: target === "simulator" ? (baseline.targetIsDwarf ? "dwarf" : "other") : target,
+        forest: form.elements.forest.checked,
+        agilityPerCrit: agility.valueAsNumber,
+      });
+      for (const settings of Object.values(comparison)) {
+        if (settings.attackPower < 0 || settings.attackPower > 10000
+            || ["hit", "crit", "expertise"].some((key) => settings[key] < 0 || settings[key] > 100)) {
+          throw new RangeError("The gear choices result in invalid sheet stats. Check the equipped items and your simulator inputs.");
+        }
+      }
+      const before = estimateDamage(comparison.baseline).expectedDps;
+      const after = estimateDamage(comparison.candidate).expectedDps;
+      document.getElementById("gear-dps").textContent =
+        `${formatDps.format(before)} → ${formatDps.format(after)} expected DPS (${formatChange.format(after - before)} DPS)`;
+      const stats = [["attackPower", "AP"], ["hit", "hit"], ["crit", "crit"], ["expertise", "expertise"]];
+      const changes = stats.flatMap(([key, label]) => {
+        const change = comparison.candidate[key] - comparison.baseline[key];
+        return Math.abs(change) < 0.005 ? [] : [`${formatChange.format(change)}${key === "attackPower" ? "" : " pp"} ${label}`];
+      });
+      document.getElementById("gear-stats").textContent = changes.join(" · ");
+      results.hidden = false;
+    } catch (error) {
+      status.textContent = error.message;
+      status.hidden = false;
+    }
+  });
+
+  refreshChoices();
+  mountTabs();
+  return (settings) => {
+    baseline = settings;
+    lastSimulation.textContent =
+      `Last run · Level ${settings.level} · ${settings.duration}s · ${settings.attackPower} AP · ${settings.hit}% hit · ${settings.crit}% base crit`;
+    clearResults();
+  };
+}

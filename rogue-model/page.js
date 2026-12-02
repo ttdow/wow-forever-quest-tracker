@@ -2,6 +2,8 @@ import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, HAMMER_FROSTBOLT, INSTANT_POISON_RANKS, isSwordOrAxe,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=15";
+import { withStatChanges } from "./gear.js?v=1";
+import { mountGearPanel } from "./gear-panel.js?v=1";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -18,6 +20,7 @@ const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, m
 const formatDpsChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatProbability = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
 let comparisonBaseline;
+let updateGearBaseline;
 
 function syncRanks() {
   if (!fields.level.validity.valid) return;
@@ -199,13 +202,12 @@ function renderComparison() {
 
   const { settings, result: baseline } = comparisonBaseline;
   const inputs = comparisonForm.elements;
-  const agility = inputs.agilityChange.valueAsNumber;
-  const candidate = {
-    ...settings,
-    hit: settings.hit + inputs.hitChange.valueAsNumber,
-    crit: settings.crit + inputs.critChange.valueAsNumber + agility / inputs.agilityPerCrit.valueAsNumber,
-    attackPower: settings.attackPower + inputs.apChange.valueAsNumber + agility,
-  };
+  const candidate = withStatChanges(settings, {
+    hit: inputs.hitChange.valueAsNumber,
+    crit: inputs.critChange.valueAsNumber,
+    attackPower: inputs.apChange.valueAsNumber,
+    agility: inputs.agilityChange.valueAsNumber,
+  }, inputs.agilityPerCrit.valueAsNumber);
   if (candidate.hit < 0 || candidate.hit > 100 || candidate.crit < 0 || candidate.crit > 100
       || candidate.attackPower < 0 || candidate.attackPower > 10000) {
     setComparisonError("After the swap, hit and crit must be between 0% and 100% and AP between 0 and 10,000.");
@@ -254,6 +256,7 @@ function compareAgainst(settings, result) {
 
 function render() {
   const mainHand = readWeapon("mainHand");
+  const maceArmourIgnored = fields.maceArmourIgnored.valueAsNumber;
   if (fields.mainHandItemProc.value === "frostbolt") {
     mainHand.frostbolt = {
       procPercent: fields.frostboltProcPercent.valueAsNumber,
@@ -290,7 +293,7 @@ function render() {
     offHand: readWeapon("offHand"),
     offHandExtraAttacks: !fields.offHandExtraAttacks.disabled && fields.offHandExtraAttacks.checked,
     offHandMaceArmour: !fields.offHandMaceArmour.disabled && fields.offHandMaceArmour.checked,
-    maceArmourIgnored: fields.maceArmourIgnored.disabled ? 0 : fields.maceArmourIgnored.valueAsNumber,
+    maceArmourIgnored: maceArmourIgnored >= 0 && maceArmourIgnored <= 100 ? maceArmourIgnored : undefined,
     offHandDamagePercent: fields.offHandDamagePercent.value === "" ? undefined : fields.offHandDamagePercent.valueAsNumber,
   };
   const result = simulate(settings);
@@ -323,6 +326,7 @@ function render() {
   totalStats.replaceChildren(...dpsMetrics(result));
   breakdown.replaceChildren(...result.attacks.flatMap(attackRows));
   compareAgainst(settings, result);
+  updateGearBaseline(settings);
   results.hidden = false;
 }
 
@@ -350,7 +354,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=5", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=6", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -465,6 +469,7 @@ async function loadPreset() {
       render();
     });
   });
+  updateGearBaseline = mountGearPanel(character.gear ?? {});
   render();
   form.hidden = false;
 }

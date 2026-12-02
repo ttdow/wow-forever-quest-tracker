@@ -1,0 +1,92 @@
+export const GEAR_SLOTS = [
+  ["head", "Head"], ["neck", "Neck"], ["shoulders", "Shoulders"], ["back", "Back"],
+  ["chest", "Chest"], ["wrists", "Wrists"], ["hands", "Hands"], ["waist", "Waist"],
+  ["legs", "Legs"], ["feet", "Feet"], ["ring1", "Ring 1", "ring"], ["ring2", "Ring 2", "ring"],
+  ["trinket1", "Trinket 1", "trinket"], ["trinket2", "Trinket 2", "trinket"],
+  ["mainHand", "Main hand", "weapon"], ["offHand", "Off hand", "weapon"], ["ranged", "Ranged"],
+].map(([id, name, slot = id]) => ({ id, name, slot }));
+
+export const GEAR_STATS = {
+  strength: "Strength", agility: "Agility", attackPower: "Attack power",
+  hit: "Hit (%)", crit: "Crit (%)", expertise: "Expertise (%)",
+};
+
+export const GEAR_ITEMS = [
+  { id: "274599", name: "Oathbound Bracers", slot: "wrists", agility: 6, hit: 0.9 },
+  { id: "10800?bonus=13018", name: "Darkwater Bracers of the Tiger", slot: "wrists", strength: 10, agility: 10 },
+  { id: "18465", name: "Royal Seal of Eldre’Thalas", slot: "trinket", unique: true, hit: 1, humanoidAp: 45 },
+  { id: "11815", name: "Hand of Justice", slot: "trinket", unique: true, attackPower: 12, handOfJustice: true },
+  { id: "270275", name: "Cleansed Vilebranch Medallion", slot: "trinket", unique: true, attackPower: 14, hit: 0.7, forestAp: 28 },
+  {
+    id: "280068", name: "Bloody Claws of Attack", slot: "weapon", attackPower: 8, crit: 0.5,
+    weapon: { type: "fist", minDamage: 73, maxDamage: 136, speed: 2.6, skillBonus: 1 },
+  },
+  {
+    id: "24222", name: "The Shadowfoot Stabber", slot: "weapon", attackPower: 18,
+    weapon: { type: "dagger", minDamage: 47, maxDamage: 88, speed: 1.8 },
+  },
+  {
+    id: "810", name: "Hammer of the Northern Wind", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
+  },
+];
+
+export function fitsGearSlot(item, slot) {
+  return item.slot === slot.slot && (!item.mainHandOnly || slot.id === "mainHand");
+}
+
+export function withStatChanges(settings, changes, agilityPerCrit) {
+  return {
+    ...settings,
+    attackPower: settings.attackPower + changes.attackPower + (changes.strength ?? 0) + changes.agility,
+    hit: settings.hit + changes.hit,
+    crit: settings.crit + changes.crit + changes.agility / agilityPerCrit,
+    expertise: settings.expertise + (changes.expertise ?? 0),
+  };
+}
+
+function loadoutStats(loadout, { humanoid, forest }) {
+  const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
+  let conditionalAp = 0;
+  const seen = new Set();
+  for (const item of Object.values(loadout)) {
+    if (!item) continue;
+    if (item.unique && seen.has(item.id)) throw new RangeError(`Equip only one ${item.name} in each set.`);
+    seen.add(item.id);
+    for (const key of Object.keys(stats)) stats[key] += item[key] ?? 0;
+    if (humanoid) conditionalAp += item.humanoidAp ?? 0;
+    if (forest) conditionalAp += item.forestAp ?? 0;
+  }
+  return { stats, conditionalAp };
+}
+
+function applyLoadout(settings, loadout, targetIsDwarf) {
+  const result = { ...settings, targetIsDwarf };
+  for (const hand of ["mainHand", "offHand"]) {
+    const weapon = loadout[hand]?.weapon;
+    if (!weapon) continue;
+    result[hand] = {
+      ...weapon,
+      poisonRank: settings[hand].poisonRank,
+      frostbolt: weapon.frostbolt && (settings[hand].frostbolt ?? weapon.frostbolt),
+    };
+  }
+  const trinkets = [loadout.trinket1, loadout.trinket2];
+  if (trinkets.some((item) => item !== undefined)) {
+    result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
+  }
+  return result;
+}
+
+export function gearComparison(settings, equipped, proposed, { target, forest, agilityPerCrit }) {
+  const targetIsDwarf = target === "dwarf";
+  const context = { humanoid: targetIsDwarf || target === "humanoid", forest };
+  const before = loadoutStats(equipped, context);
+  const after = loadoutStats(proposed, context);
+  const changes = Object.fromEntries(Object.keys(before.stats).map((key) => [key, after.stats[key] - before.stats[key]]));
+  const baseline = applyLoadout({ ...settings, attackPower: settings.attackPower + before.conditionalAp }, equipped, targetIsDwarf);
+  const candidate = applyLoadout(withStatChanges(
+    { ...settings, attackPower: settings.attackPower + after.conditionalAp }, changes, agilityPerCrit,
+  ), proposed, targetIsDwarf);
+  return { baseline, candidate };
+}

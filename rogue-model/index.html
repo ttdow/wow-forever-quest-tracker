@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=18"></script>
+  <link rel="stylesheet" href="./simulator.css?v=7">
+  <script type="module" src="./page.js?v=19"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -20,7 +20,11 @@
     </header>
     <noscript>Enable JavaScript to run the simulator.</noscript>
     <p id="sim-error" role="alert" hidden>Could not load the Rogue preset. Reload the page to try again.</p>
-    <div class="sim-layout">
+    <div id="sim-tabs" class="sim-tabs" role="tablist" aria-label="Rogue simulator views" hidden>
+      <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
+      <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
+    </div>
+    <div id="simulator" class="sim-layout" role="tabpanel" aria-labelledby="simulator-tab">
       <form id="sim-settings" class="quest-panel sim-settings" hidden>
         <h2>Character and target</h2>
         <p id="sim-preset-note" class="sim-muted"></p>
@@ -233,7 +237,66 @@
         </section>
       </section>
     </div>
-    <details class="sim-assumptions quest-panel">
+    <section id="gear" class="quest-panel sim-gear" role="tabpanel" aria-labelledby="gear-tab" hidden>
+      <h2>Equipment comparison</h2>
+      <p class="sim-muted sim-compare-help">For each slot you want to change, select the equipped item included in your sheet stats or mark the slot empty. Selected weapons supply their damage, speed and skill, and each hand keeps its poison.</p>
+      <p id="gear-baseline" class="sim-muted sim-compare-baseline"></p>
+      <form id="gear-comparison">
+        <div class="sim-fields sim-gear-context">
+          <label>Target type
+            <select name="target">
+              <option value="simulator">Use simulator setting</option>
+              <option value="other">Other creature</option>
+              <option value="humanoid">Humanoid</option>
+              <option value="dwarf">Dwarf</option>
+            </select>
+          </label>
+          <label class="sim-option"><input name="forest" type="checkbox">Forest or Grassland area</label>
+        </div>
+        <p class="sim-muted sim-compare-help">Use sheet AP measured outside Forest and Grassland areas. Set your equipped trinkets here to include their effects. Agility uses the conversion in the Simulator tab.</p>
+        <div class="sim-actions"><button type="submit">Compare gear</button></div>
+        <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
+        <div id="gear-results" class="sim-gear-results" hidden>
+          <p id="gear-dps" class="sim-compare-summary" role="status"></p>
+          <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
+        </div>
+        <div class="table-wrap sim-gear-table-wrap">
+          <table class="sim-table sim-gear-table">
+            <thead><tr><th scope="col">Slot</th><th scope="col">Equipped</th><th scope="col">Compare with</th></tr></thead>
+            <tbody id="gear-slots"></tbody>
+          </table>
+        </div>
+      </form>
+      <p id="gear-storage" class="sim-muted sim-compare-help">Custom items and choices are saved in this browser.</p>
+    </section>
+    <dialog id="gear-editor" class="quest-panel sim-gear-editor" aria-labelledby="gear-editor-title">
+      <form id="gear-item-form">
+        <h2 id="gear-editor-title">Custom item</h2>
+        <div class="sim-fields" id="gear-item-stats">
+          <label class="sim-full-width">Item name<input name="name" maxlength="100" required></label>
+        </div>
+        <fieldset id="gear-item-weapon" class="sim-weapon" hidden disabled>
+          <legend>Weapon</legend>
+          <div class="sim-fields sim-weapon-fields">
+            <label class="sim-full-width">Weapon type
+              <select name="type">
+                <option value="axe">Axe</option><option value="dagger">Dagger</option><option value="fist">Fist weapon</option>
+                <option value="mace">Mace</option><option value="sword">Sword</option><option value="oneHand">Other one-handed weapon</option>
+              </select>
+            </label>
+            <label>Min. damage<input name="minDamage" type="number" min="0" max="10000" step="1" required></label>
+            <label>Max. damage<input name="maxDamage" type="number" min="0" max="10000" step="1" required></label>
+            <label>Speed (s)<input name="speed" type="number" min="0.5" max="10" step="0.01" required></label>
+            <label class="sim-full-width">Weapon skill bonus<input name="skillBonus" type="number" min="0" step="1" value="0" required></label>
+          </div>
+        </fieldset>
+        <div class="sim-actions">
+          <button type="submit">Save item</button>
+          <button type="button" id="gear-editor-cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <details id="sim-assumptions" class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
       <p>Assumes max weapon skill. Enter your sheet AP and your crit before the weapon-specific Hack and Slash bonus. Talent ranks can be set independently for damage experiments.</p>
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
