@@ -1,4 +1,4 @@
-import { DAMAGE_COOLDOWNS, runEncounter } from "./encounter.js?v=1";
+import { DAMAGE_COOLDOWNS, runEncounter } from "./encounter.js?v=2";
 
 export const SINISTER_STRIKE_RANKS = [
   { rank: "I", level: 1, bonusDamage: 3 },
@@ -72,6 +72,7 @@ const SLICE_AND_DICE_ENERGY_COST = 25;
 const SHANK_WEAPON_MULTIPLIER = 0.50;
 const ENERGY_CAP = 100;
 const ENERGY_PER_SECOND = 10;
+const HAND_OF_JUSTICE_COOLDOWN = 2 * ENERGY_PER_SECOND;
 const GLOBAL_COOLDOWN_TICKS = ENERGY_PER_SECOND;
 const TRIALS = 1000;
 const ROTATION_SAMPLES = 4096;
@@ -459,6 +460,10 @@ export function estimateDamage(settings) {
   const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position };
   const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
   const offSwingTable = attackTable(combatStats, true, offTableOptions);
+  const handOfJustice = settings.handOfJustice && {
+    chance: settings.targetIsDwarf ? 0.03 : 0.01,
+    swingAvoidance: [avoidChance(mainSwingTable), avoidChance(offSwingTable)],
+  };
   const specialTable = attackTable(combatStats, false, mainTableOptions);
   const strikeTable = talents.lethality > 0 ? specialTable.map((outcome) =>
     outcome.name === "Critical hit" ? { ...outcome, multiplier: 2 + 0.10 * talents.lethality } : outcome
@@ -481,13 +486,17 @@ export function estimateDamage(settings) {
       builders: rotation.slice?.builders ?? rotationActions(0, pointCap, specialTable, talents),
       finishers: eviscerate ? rotationActions(1, pointCap, specialTable, talents) : undefined,
     } : undefined;
-  const timing = encounter ? sampleEncounter(encounter) : undefined;
-  const casts = timing?.counts ?? expectedCasts(fightEnd, rotation);
+  const timing = encounter || handOfJustice
+    ? sampleEncounter(encounter ?? {
+      legacy: true, rotation, end: fightEnd, durationTicks, speeds: [mainHand.speed, offHand.speed],
+    }, handOfJustice)
+    : undefined;
+  const casts = encounter ? timing.counts : expectedCasts(fightEnd, rotation);
 
   const mainSwing = {
     name: "Main-hand swings",
     range: rawRange(mainHand, apDps * mainHand.speed),
-    variants: attackCounts(timing?.counts.main ?? swingAttempts(duration, mainHand.speed)),
+    variants: attackCounts(encounter ? timing.counts.main : swingAttempts(duration, mainHand.speed)),
     outcomes: mainSwingTable,
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
@@ -496,7 +505,7 @@ export function estimateDamage(settings) {
   const offSwing = {
     name: "Off-hand swings",
     range: rawRange(offHand, apDps * offHand.speed, 0, offHandDamagePercent / 100),
-    variants: attackCounts(timing?.counts.off ?? swingAttempts(duration, offHand.speed)),
+    variants: attackCounts(encounter ? timing.counts.off : swingAttempts(duration, offHand.speed)),
     outcomes: offSwingTable,
     procChance: effects.offProc,
     coating: offPoison?.rank,
@@ -519,10 +528,10 @@ export function estimateDamage(settings) {
     );
     sources.push({
       type: "finisher",
-      name: timing ? `Eviscerate ${eviscerate.rank}` : `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
+      name: encounter ? `Eviscerate ${eviscerate.rank}` : `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
       range: finisherRanges[evisceratePoints],
       finisherRanges,
-      variants: timing
+      variants: encounter
         ? finisherRanges.slice(1).flatMap((_, index) => attackCounts(casts[`finisher${index + 1}`], index + 1))
         : attackCounts(casts.finisher, evisceratePoints),
       outcomes: specialTable,
@@ -546,6 +555,12 @@ export function estimateDamage(settings) {
     sources.push({
       ...mainSwing, type: "extraSwing", name: "Hack and Slash extra swings",
       variants: attackCounts(extraAttempts), procChance: 0,
+    });
+  }
+  if (handOfJustice) {
+    sources.push({
+      ...mainSwing, type: "handOfJustice", name: "Hand of Justice extra swings",
+      variants: attackCounts(timing.counts.handOfJustice), procChance: 0,
     });
   }
   if (frostbolt) {
@@ -595,6 +610,7 @@ export function estimateDamage(settings) {
     damageAfterArmour,
     rotation,
     encounter,
+    ...(handOfJustice && { handOfJustice }),
     ...(slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
     ...(encounter && { cooldownResults: Object.entries(DAMAGE_COOLDOWNS)
       .filter(([key]) => cooldowns[key])
@@ -621,7 +637,7 @@ function runRotation(rotation, fightEnd, random, cast) {
   let cooldown = 0;
   while (time <= fightEnd) {
     const action = selectAction(rotation, energy, points, cooldown);
-    const landed = cast(action);
+    const landed = cast(action, false, points, time);
     let outcome = landed ? action.landed : action.avoided;
     if (landed && action.comboPointReturn && random() < action.returnChance) {
       outcome = action.comboPointReturn;
@@ -634,28 +650,67 @@ function runRotation(rotation, fightEnd, random, cast) {
   }
 }
 
-function sampleEncounter(encounter) {
-  // Only avoidance and resources affect this schedule, so AP and crit swaps reuse it.
-  const key = JSON.stringify(encounter);
+function countHandOfJusticeProcs(hits, chance, counts) {
+  hits.sort((a, b) => a.time - b.time);
+  let firstActive = 0;
+  let blocked = 0;
+  for (const hit of hits) {
+    while (hits[firstActive].time + HAND_OF_JUSTICE_COOLDOWN <= hit.time + 1e-8) {
+      blocked -= hits[firstActive++].procProbability;
+    }
+    // Successful procs within the cooldown are mutually exclusive.
+    hit.procProbability = chance * (1 - blocked);
+    blocked += hit.procProbability;
+    counts[Number(hit.light)] += hit.procProbability;
+  }
+}
+
+function sampleEncounter(encounter, handOfJustice) {
+  // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
+  const key = JSON.stringify([encounter, handOfJustice]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
   const counts = { main: [0, 0], off: [0, 0], strike: [0, 0], shank: [0, 0] };
+  if (handOfJustice) counts.handOfJustice = [0, 0];
   for (let points = 1; points <= 5; points++) counts[`finisher${points}`] = [0, 0];
   const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const uptime = { ...casts };
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
-    const result = runEncounter(encounter, random, (action, light, points) => {
-      const name = action.type === "finisher" ? `finisher${points}` : action.type;
-      counts[name][Number(light)]++;
-      return random() >= action.outcomes[0][1];
+    const hits = handOfJustice && [];
+    const swingRandom = handOfJustice && seededRandom(43 + trial * 0x85ebca6b);
+    const swing = handOfJustice && ((hand, light, time) => {
+      if (swingRandom() >= handOfJustice.swingAvoidance[hand]) hits.push({ time, light });
     });
-    for (const buff of Object.keys(casts)) {
-      casts[buff] += result.casts[buff];
-      uptime[buff] += result.uptime[buff];
+    const cast = (action, light, points, time) => {
+      if (!encounter.legacy) {
+        const name = action.type === "finisher" ? `finisher${points}` : action.type;
+        counts[name][Number(light)]++;
+      }
+      const landed = random() >= action.outcomes[0][1];
+      if (hits && landed && action.type !== "shank") hits.push({ time, light });
+      return landed;
+    };
+    if (encounter.legacy) {
+      runRotation(encounter.rotation, encounter.end, random, cast);
+      for (const [hand, speed] of encounter.speeds.entries()) {
+        const attempts = swingAttempts(encounter.durationTicks / ENERGY_PER_SECOND, speed);
+        for (let attempt = 1; attempt <= attempts; attempt++) {
+          swing(hand, false, attempt * speed * ENERGY_PER_SECOND);
+        }
+      }
+    } else {
+      const result = runEncounter(encounter, random, cast, swing);
+      for (const buff of Object.keys(casts)) {
+        casts[buff] += result.casts[buff];
+        uptime[buff] += result.uptime[buff];
+      }
+      for (let light = 0; light <= 1; light++) {
+        counts.main[light] += result.swings[0][light];
+        counts.off[light] += result.swings[1][light];
+      }
     }
-    for (let light = 0; light <= 1; light++) {
-      counts.main[light] += result.swings[0][light];
-      counts.off[light] += result.swings[1][light];
+    if (hits) {
+      countHandOfJusticeProcs(hits, handOfJustice.chance, counts.handOfJustice);
     }
   }
   for (const buff of Object.keys(casts)) {
@@ -674,7 +729,7 @@ function sampleEncounter(encounter) {
 
 export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
-    cooldownResults } = estimateDamage(settings);
+    cooldownResults, handOfJustice } = estimateDamage(settings);
   const random = seededRandom(seed);
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
@@ -690,24 +745,50 @@ export function simulate(settings, seed = 29) {
     shank: attacks.find((attack) => attack.type === "shank"),
   };
   const extraSwing = attacks.find((attack) => attack.type === "extraSwing");
+  const trinketSwing = attacks.find((attack) => attack.type === "handOfJustice");
+  const trinketRandom = handOfJustice && seededRandom(seed ^ 0x27d4eb2f);
+  const trinketDamageRandom = handOfJustice && seededRandom(seed ^ 0x165667b1);
+  const swingRandom = handOfJustice && seededRandom(seed ^ 0xc2b2ae35);
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
   const trialDps = [];
-  const cast = (action, light, points) =>
-    recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, light, points);
+  const hits = handOfJustice && [];
+  const cast = (action, light, points, time) => {
+    const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, light, points);
+    if (hits && landed && action.type !== "shank") hits.push({ time, light });
+    return landed;
+  };
+  const swing = handOfJustice && ((hand, light, time) => {
+    const landed = recordAttack(swingAttacks[hand], swingRandom, damageBySource, extraSwing, procs, light);
+    if (landed) hits.push({ time, light });
+  });
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
-    const timeline = encounter ? runEncounter(encounter, random, cast) : undefined;
-    for (const [index, attack] of swingAttacks.entries()) {
-      const counts = timeline?.swings[index] ?? [attack.attempts, 0];
-      for (const [light, attempts] of counts.entries()) {
-        for (let attempt = 0; attempt < attempts; attempt++) {
-          recordAttack(attack, random, damageBySource, extraSwing, procs, light === 1);
+    if (hits) hits.length = 0;
+    const timeline = encounter ? runEncounter(encounter, random, cast, swing) : undefined;
+    if (!encounter || !swing) {
+      for (const [index, attack] of swingAttacks.entries()) {
+        const counts = timeline?.swings[index] ?? [attack.attempts, 0];
+        const weapon = index === 0 ? settings.mainHand : settings.offHand;
+        for (const [light, attempts] of counts.entries()) {
+          for (let attempt = 0; attempt < attempts; attempt++) {
+            const landed = recordAttack(attack, random, damageBySource, extraSwing, procs, light === 1);
+            if (hits && landed) hits.push({ time: (attempt + 1) * weapon.speed * ENERGY_PER_SECOND, light: false });
+          }
         }
       }
     }
     if (!encounter) runRotation(rotation, fightEnd, random, cast);
+    if (hits) {
+      hits.sort((a, b) => a.time - b.time);
+      let readyAt = 0;
+      for (const { time, light } of hits) {
+        if (time + 1e-8 < readyAt || trinketRandom() >= handOfJustice.chance) continue;
+        readyAt = time + HAND_OF_JUSTICE_COOLDOWN;
+        recordAttack(trinketSwing, trinketDamageRandom, damageBySource, undefined, procs, light);
+      }
+    }
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
       const dps = damage * attacks[index].damageMultiplier / settings.duration;

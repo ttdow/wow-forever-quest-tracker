@@ -87,7 +87,7 @@ function shouldUseElune(state, encounter) {
   return partnerReady > deadline;
 }
 
-export function runEncounter(encounter, random, attack) {
+export function runEncounter(encounter, random, attack, swing) {
   const { rotation, durationTicks, end, energyCap, speeds } = encounter;
   const state = {
     time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
@@ -99,6 +99,8 @@ export function runEncounter(encounter, random, attack) {
   const lightWindows = [];
   let progress = 0;
   let lightStart = 0;
+  const swingPeriods = swing && speeds.map((speed) => speed * TICKS_PER_SECOND);
+  const nextSwing = [1, 1];
 
   for (let time = 0; time <= end; time++) {
     state.time = time;
@@ -125,7 +127,7 @@ export function runEncounter(encounter, random, attack) {
     }
     if (action) state.gcdUntil = time + GCD;
     if (action?.type) {
-      const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points);
+      const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points, time);
       let outcome = landed ? action.landed : action.avoided;
       if (landed && action.comboPointReturn && random() < action.returnChance) outcome = action.comboPointReturn;
       state.energy -= outcome.cost;
@@ -143,8 +145,24 @@ export function runEncounter(encounter, random, attack) {
     if (flurry) uptime.bladeFlurry += step;
     if (time < state.rushUntil) uptime.adrenalineRush += step;
     if (time < state.lightUntil) uptime.elunesLight += step;
-    progress += (step + sliceStep * (rotation.slice?.haste ?? 0))
-      * (flurry ? 1 + DAMAGE_COOLDOWNS.bladeFlurry.haste : 1);
+    const sliceHaste = rotation.slice?.haste ?? 0;
+    const flurryHaste = flurry ? 1 + DAMAGE_COOLDOWNS.bladeFlurry.haste : 1;
+    const nextProgress = progress + (step + sliceStep * sliceHaste) * flurryHaste;
+    if (swing) {
+      const buffedRate = (1 + sliceHaste) * flurryHaste;
+      const sliceProgress = sliceStep * buffedRate;
+      for (const [hand, period] of swingPeriods.entries()) {
+        while (nextSwing[hand] <= Math.floor(nextProgress / period + 1e-9)) {
+          const distance = nextSwing[hand] * period - progress;
+          const delay = distance <= sliceProgress
+            ? distance / buffedRate
+            : sliceStep + (distance - sliceProgress) / flurryHaste;
+          swing(hand, time < state.lightUntil, time + delay);
+          nextSwing[hand]++;
+        }
+      }
+    }
+    progress = nextProgress;
   }
   if (durationTicks < state.lightUntil) lightWindows.push([lightStart, progress]);
   const swings = speeds.map((speed) => {

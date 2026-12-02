@@ -1,7 +1,7 @@
 import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, HAMMER_FROSTBOLT, INSTANT_POISON_RANKS, isSwordOrAxe,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=14";
+} from "./simulator.js?v=15";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -275,6 +275,8 @@ function render() {
       elunesLight: fields.elunesLight.checked,
     },
     cooldownTiming: fields.cooldownTiming.disabled ? "immediate" : fields.cooldownTiming.value,
+    handOfJustice: fields.handOfJustice.checked,
+    targetIsDwarf: !fields.targetIsDwarf.disabled && fields.targetIsDwarf.checked,
     talents: Object.fromEntries(talentEntries.map(([key]) => [key, Number(fields.namedItem(key).value)])),
     statsBeforeTalents: fields.statsBeforeTalents.checked,
     attackPower: fields.attackPower.valueAsNumber,
@@ -333,6 +335,12 @@ function syncWeaponProc() {
   const enabled = fields.mainHandItemProc.value === "frostbolt";
   showOption(fields.frostboltProcPercent, enabled);
   showOption(fields.frostboltCritPercent, enabled);
+}
+
+function syncHandOfJustice() {
+  const enabled = fields.handOfJustice.checked;
+  showOption(fields.targetIsDwarf, enabled);
+  document.getElementById("sim-hand-of-justice-help").hidden = !enabled;
 }
 
 function setDefaultOption(field, value) {
@@ -421,6 +429,7 @@ async function loadPreset() {
   syncRanks();
   syncCooldownTiming();
   syncWeaponProc();
+  syncHandOfJustice();
   document.getElementById("sim-preset-note").textContent =
     `Rogue preset · Level ${character.level}`;
   form.addEventListener("input", validateDamageRanges);
@@ -429,6 +438,7 @@ async function loadPreset() {
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
   fields.mainHandItemProc.addEventListener("change", syncWeaponProc);
+  fields.handOfJustice.addEventListener("change", syncHandOfJustice);
   for (const field of [fields.bladeFlurry, fields.adrenalineRush, fields.elunesLight]) {
     field.addEventListener("change", syncCooldownTiming);
   }
@@ -448,6 +458,7 @@ async function loadPreset() {
       syncRanks();
       syncCooldownTiming();
       syncWeaponProc();
+      syncHandOfJustice();
       syncHackAndSlash();
       syncSheetTalents();
       validateDamageRanges();

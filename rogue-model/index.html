@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=6">
-  <script type="module" src="./page.js?v=17"></script>
+  <script type="module" src="./page.js?v=18"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -162,6 +162,16 @@
             </select>
           </label>
         </fieldset>
+        <fieldset class="sim-weapon sim-talent">
+          <legend>Trinket</legend>
+          <label class="sim-option">
+            <input name="handOfJustice" type="checkbox" aria-describedby="sim-hand-of-justice-help">Hand of Justice
+          </label>
+          <label class="sim-option" hidden><input name="targetIsDwarf" type="checkbox" disabled>Target is a Dwarf</label>
+          <p id="sim-hand-of-justice-help" class="sim-muted sim-talent-help" hidden>
+            1% extra-attack chance per eligible hit (3% against Dwarves), with a 2-second cooldown. Include the trinket’s 12 AP in your sheet total.
+          </p>
+        </fieldset>
         <div class="sim-actions">
           <button type="submit">Run simulation</button>
           <button type="reset">Reset preset</button>
@@ -186,7 +196,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Proc attempts count eligible hits.</p>
+        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits.</p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Gear stat comparison</h2>
           <p class="sim-muted sim-compare-help">Enter what the new item adds or removes compared with the equipped item. The baseline uses your last simulation.</p>
