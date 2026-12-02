@@ -220,10 +220,19 @@ function compareAgainst(settings, result, agilityPerCrit) {
   renderComparison();
 }
 
-function readScenario() {
+function readScenario({ focusInvalid = false } = {}) {
   syncRanks();
   syncCooldownTiming();
-  if (!form.checkValidity()) throw new RangeError("Check the fight settings in the Simulator tab.");
+  const invalid = Array.from(fields).find((field) => field.willValidate && !field.validity.valid);
+  if (invalid) {
+    if (focusInvalid) {
+      const details = invalid.closest("details");
+      if (details) details.open = true;
+      invalid.reportValidity();
+    }
+    const label = invalid.labels?.[0]?.firstChild?.textContent.trim() || invalid.name;
+    throw new RangeError(`${label} needs attention in Simulator. ${invalid.validationMessage}`);
+  }
   const settings = {
     level: fields.level.valueAsNumber,
     strikeRank: fields.strikeRank.value,
@@ -248,7 +257,7 @@ function readScenario() {
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandExtraAttacks: fields.offHandExtraAttacks.checked,
     offHandMaceArmour: fields.offHandMaceArmour.checked,
-    maceArmourIgnored: fields.maceArmourIgnored.valueAsNumber,
+    maceArmourIgnored: fields.maceArmourIgnored.value === "" ? undefined : fields.maceArmourIgnored.valueAsNumber,
     offHandDamagePercent: fields.offHandDamagePercent.value === "" ? undefined : fields.offHandDamagePercent.valueAsNumber,
   };
   return { settings, target: fields.target.value, area: fields.area.value };
@@ -300,12 +309,13 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   results.hidden = false;
 }
 
-function runSimulation() {
+function runSimulation({ focusInvalid = false } = {}) {
   try {
-    render(gearPanel.readComparison(readScenario()));
+    render(gearPanel.readComparison(readScenario({ focusInvalid })));
     simulationNeedsRun = false;
     runError.hidden = true;
   } catch (error) {
+    simulationNeedsRun = true;
     results.hidden = true;
     runError.textContent = error.message;
     runError.hidden = false;
@@ -392,7 +402,7 @@ async function loadPreset() {
   fields.statsBeforeTalents.addEventListener("change", syncSheetTalents);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    runSimulation();
+    runSimulation({ focusInvalid: true });
   });
   form.addEventListener("reset", () => {
     // The browser applies form defaults after the reset event.
