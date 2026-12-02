@@ -1,10 +1,11 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=20";
-import { withStatChanges } from "./gear.js?v=8";
-import { mountGearPanel } from "./gear-panel.js?v=12";
-import { mountTalentPanel } from "./talent-panel.js?v=4";
+} from "./simulator.js?v=21";
+import { withStatChanges } from "./gear.js?v=9";
+import { mountGearPanel } from "./gear-panel.js?v=13";
+import { mountTalentPanel } from "./talent-panel.js?v=5";
+import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=1";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -17,6 +18,7 @@ const runError = document.getElementById("sim-run-error");
 const comparisonForm = document.getElementById("sim-compare");
 const comparisonResults = document.getElementById("sim-compare-results");
 const comparisonError = document.getElementById("sim-compare-error");
+const enchantForm = document.getElementById("enchant-settings");
 const expandedAttacks = new Set();
 const formatDamage = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -284,6 +286,7 @@ function readScenario({ focusInvalid = false } = {}) {
     throw new RangeError(`${label} needs attention in Simulator. ${invalid.validationMessage}`);
   }
   const settings = {
+    enchants: readEnchants(),
     level: fields.level.valueAsNumber,
     targetDefense: fields.targetDefense.value === "" ? undefined : fields.targetDefense.valueAsNumber,
     weaponSkills: Object.fromEntries(Object.entries(skillInputs)
@@ -337,6 +340,11 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   document.getElementById("sim-scenario").textContent =
     `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
   const gearEffects = [];
+  if (settings.meleeHaste) gearEffects.push(`Enchant haste · ${formatProbability.format(settings.meleeHaste)}`);
+  if (result.crusaderUptime) {
+    const [main, off] = result.crusaderUptime;
+    gearEffects.push(`Crusader · ${formatProbability.format(main)} main-hand uptime · ${formatProbability.format(off)} off-hand uptime · +${formatDamage.format(result.crusaderAp)} average AP`);
+  }
   if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.restored)} Energy restored`);
   if (result.defiasUptime !== undefined) gearEffects.push(`Defias Juggernaut · ${formatProbability.format(result.defiasUptime)} estimated uptime`);
   if (unmodeled.length) gearEffects.push(`Effects outside the DPS estimate · ${unmodeled.join(" · ")}`);
@@ -391,6 +399,68 @@ function invalidateSimulation() {
   simulationNeedsRun = true;
   results.hidden = true;
   runError.hidden = true;
+}
+
+function readEnchants() {
+  return Object.fromEntries(ENCHANT_SLOTS.map(({ id }) => [id, enchantForm.elements.namedItem(id).value]));
+}
+
+function renderEnchantComparison() {
+  const summary = document.getElementById("enchant-summary");
+  try {
+    const scenario = readScenario();
+    const base = gearPanel.readComparison({ ...scenario, settings: { ...scenario.settings, enchants: {} } }).baseline;
+    const before = estimateDamage(base).expectedDps;
+    const selected = Object.values(scenario.settings.enchants).some(Boolean);
+    const after = selected ? estimateDamage(gearPanel.readComparison(scenario).baseline).expectedDps : before;
+    summary.textContent = `${formatDps.format(before)} → ${formatDps.format(after)} expected DPS (${formatDpsChange.format(after - before)} with enchants)`;
+  } catch (error) {
+    summary.textContent = error.message;
+  }
+}
+
+function mountEnchantPanel() {
+  const grid = document.getElementById("enchant-slots");
+  const template = document.getElementById("enchant-template");
+  const rows = ENCHANT_SLOTS.map(({ id, name, options }) => {
+    const row = template.content.firstElementChild.cloneNode(true);
+    const label = row.querySelector("label");
+    const select = row.querySelector("select");
+    label.prepend(name);
+    select.name = id;
+    for (const enchant of options) select.add(new Option(enchant.name, enchant.key));
+    grid.append(row);
+    return { id, options, select, detail: row.querySelector("p"), link: row.querySelector("a") };
+  });
+  rememberFormSettings(enchantForm);
+
+  function renderChoices() {
+    for (const { id, options, select, detail, link } of rows) {
+      const enchant = slotEnchant(id, select.value) ?? options[0];
+      detail.textContent = `${select.value ? "" : `${enchant.name} · `}${enchant.stats}`;
+      link.textContent = enchant.source;
+      link.href = `https://www.wowhead.com/forever/${enchant.item ? `item=${enchant.item}` : `spell=${enchant.spell}`}`;
+    }
+  }
+
+  function changed() {
+    renderChoices();
+    invalidateSimulation();
+    gearPanel.clearResults();
+    renderEnchantComparison();
+  }
+
+  const preRaid = { head: "voracity", shoulders: "", hands: "greaterAgility", legs: "voracity" };
+  for (const [button, overrides] of [["enchant-pre-raid", preRaid], ["enchant-endgame", {}]]) {
+    document.getElementById(button).addEventListener("click", () => {
+      for (const { id, options, select } of rows) select.value = overrides[id] ?? options[0].key;
+      enchantForm.dispatchEvent(new Event("input"));
+    });
+  }
+  enchantForm.addEventListener("input", changed);
+  enchantForm.addEventListener("reset", () => requestAnimationFrame(changed));
+  enchantForm.addEventListener("submit", (event) => event.preventDefault());
+  renderChoices();
 }
 
 function mountMechanicsExample() {
@@ -472,6 +542,7 @@ function mountTabs() {
       history.replaceState(null, "", url);
     }
     if (panel === "gear") gearPanel.refreshEquipmentStats();
+    if (panel === "enchants") renderEnchantComparison();
     if (panel === "talents" && fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
     if (panel === "simulator" && simulationNeedsRun) runSimulation();
   }
@@ -555,6 +626,7 @@ async function loadPreset() {
   }
   rememberFormSettings(form);
   rememberFormSettings(comparisonForm);
+  mountEnchantPanel();
   talentPanel = mountTalentPanel(character.talents ?? {}, () => {
     syncCooldownTiming();
     invalidateSimulation();
@@ -597,6 +669,7 @@ async function loadPreset() {
     expertise: character.expertise_avoidance_reduction_percentage_points,
   }, {
     readScenario,
+    readEnchants,
     onEquippedChange: invalidateSimulation,
     presetTalentReference: sheetTalentRanks(character.talents),
     readTalentReference: () => sheetTalentRanks(talentPanel.getSettings().talents),

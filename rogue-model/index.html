@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=13">
-  <script type="module" src="./page.js?v=32"></script>
+  <link rel="stylesheet" href="./simulator.css?v=14">
+  <script type="module" src="./page.js?v=33"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -24,6 +24,7 @@
     <div id="sim-tabs" class="sim-tabs" role="tablist" aria-label="Rogue simulator views" hidden>
       <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
       <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
+      <button id="enchants-tab" type="button" role="tab" aria-controls="enchants" aria-selected="false" tabindex="-1">Enchantments</button>
       <button id="talents-tab" type="button" role="tab" aria-controls="talents" aria-selected="false" tabindex="-1">Talents</button>
       <button id="mechanics-tab" type="button" role="tab" aria-controls="mechanics" aria-selected="false" tabindex="-1">Mechanics</button>
     </div>
@@ -33,6 +34,7 @@
         <p id="sim-equipped" class="sim-muted sim-compare-baseline"></p>
         <p id="sim-equipped-stats" class="sim-muted sim-compare-baseline"></p>
         <a class="sim-gear-link" href="#gear">Edit equipped gear</a>
+        <a class="sim-gear-link" href="#enchants">Edit enchantments</a>
         <p id="sim-run-error" class="sim-compare-error" role="status" hidden></p>
         <div class="sim-fields">
           <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" required></label>
@@ -254,12 +256,12 @@
             </label>
           </div>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
-          <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Enchants are outside the comparison. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
+          <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
         </details>
       </form>
       <details class="sim-total-details">
         <summary>Character sheet calibration</summary>
-        <p class="sim-muted sim-compare-help">Match your equipped gear and talent ranks to the game, then enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash.</p>
+        <p class="sim-muted sim-compare-help">Match your equipped gear, enchantments, and talent ranks to the game, then enter your unbuffed sheet totals outside Forest and Grassland areas, with crit before Hack and Slash.</p>
         <form id="gear-calibration">
           <div class="sim-fields sim-gear-context">
             <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
@@ -273,6 +275,28 @@
       </details>
       <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices, custom items, and calibration are saved in this browser.</p>
     </section>
+    <section id="enchants" class="quest-panel sim-enchants" role="tabpanel" aria-labelledby="enchants-tab" hidden>
+      <h2>Endgame Rogue enchantments</h2>
+      <p class="sim-muted sim-compare-help">Start from the pre-raid or raid-reward picks, then change any slot to compare. Raid enchants are listed by source for planning as content unlocks.</p>
+      <form id="enchant-settings">
+        <div class="sim-actions">
+          <button id="enchant-pre-raid" type="button">Load pre-raid picks</button>
+          <button id="enchant-endgame" type="button">Load raid-endgame picks</button>
+          <button type="reset">Clear enchantments</button>
+        </div>
+        <p id="enchant-summary" class="sim-compare-summary" role="status"></p>
+        <div id="enchant-slots" class="sim-enchant-slots"></div>
+      </form>
+      <p class="sim-muted sim-compare-help">DPS assumes a stationary melee fight. Dodge, movement speed, resistances, healing, threat, and ranged scopes are outside this estimate. Crusader uses Classic proc assumptions and reports its average AP over the fight.</p>
+      <p class="sim-muted sim-compare-help">Selections save in this browser. If your in-game sheet stats already include enchants, match them here before <a href="#gear">saving calibration in Gear</a>.</p>
+    </section>
+    <template id="enchant-template">
+      <div class="sim-enchant-slot">
+        <label><select><option value="">None</option></select></label>
+        <p class="sim-muted sim-compare-help"></p>
+        <a class="sim-gear-link" target="_blank" rel="noopener"></a>
+      </div>
+    </template>
     <section id="talents" class="quest-panel sim-talents" role="tabpanel" aria-labelledby="talents-tab" hidden>
       <div class="sim-talents-heading">
         <h2>Rogue talents</h2>

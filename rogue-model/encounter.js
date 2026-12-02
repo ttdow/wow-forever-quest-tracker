@@ -93,7 +93,7 @@ function shouldUseElune(state, encounter) {
 }
 
 export function runEncounter(encounter, random, attack, swing, armorProcRandom = random) {
-  const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm } = encounter;
+  const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm, meleeHaste = 0 } = encounter;
   const state = {
     time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
     flurryUntil: 0, rushUntil: 0, lightUntil: 0, sliceUntil: 0,
@@ -104,7 +104,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
   const lightWindows = [];
   let progress = 0;
   let lightStart = 0;
-  const swingPeriods = swing && speeds.map((speed) => speed * TICKS_PER_SECOND);
+  const swingPeriods = speeds.map((speed) => speed * TICKS_PER_SECOND / (1 + meleeHaste));
   const nextSwing = [1, 1];
   const armorProcChance = armorEnergizePpm && speeds.map((speed) => Math.min(1, armorEnergizePpm * speed / 60));
   const armorEnergize = { procs: 0, restored: 0 };
@@ -187,8 +187,8 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     armorEnergize.restored += Math.min(pendingArmorEnergy, energyCap - finalEnergy);
   }
   if (durationTicks < state.lightUntil) lightWindows.push([lightStart, progress]);
-  const swings = speeds.map((speed) => {
-    const count = (ticks) => Math.floor(ticks / (speed * TICKS_PER_SECOND) + 1e-9);
+  const swings = swingPeriods.map((period) => {
+    const count = (ticks) => Math.floor(ticks / period + 1e-9);
     const buffed = lightWindows.reduce((sum, [start, stop]) => sum + count(stop) - count(start), 0);
     return [count(progress) - buffed, buffed];
   });

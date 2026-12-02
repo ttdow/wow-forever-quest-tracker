@@ -1,8 +1,8 @@
-import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=20";
+import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=21";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=8";
+} from "./gear.js?v=9";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=4";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
@@ -42,7 +42,7 @@ function itemDetails(item) {
   return details.join(" · ");
 }
 
-export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedChange, presetTalentReference, readTalentReference }) {
+export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedChange, presetTalentReference, readTalentReference, readEnchants }) {
   const form = document.getElementById("gear-comparison");
   const calibrationForm = document.getElementById("gear-calibration");
   const calibrationStatus = document.getElementById("gear-calibration-status");
@@ -417,7 +417,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   calibrationForm.addEventListener("submit", (event) => {
     event.preventDefault();
     try {
-      const referenceStats = gearSheetStats(readEquipped());
+      const referenceStats = gearSheetStats(readEquipped(), readEnchants());
       const sheet = Object.fromEntries(sheetFields.map((key) => [key, calibrationForm.elements.namedItem(key).valueAsNumber]));
       calibration = { sheet, referenceStats, talentReference: readTalentReference() };
       saveChoices();

@@ -1,4 +1,4 @@
-import { DAMAGE_COOLDOWNS, runEncounter } from "./encounter.js?v=3";
+import { DAMAGE_COOLDOWNS, runEncounter } from "./encounter.js?v=4";
 
 export const SINISTER_STRIKE_RANKS = [
   { rank: "I", level: 1, bonusDamage: 3 },
@@ -77,6 +77,8 @@ const ENERGY_CAP = 100;
 const ENERGY_PER_SECOND = 10;
 const HAND_OF_JUSTICE_COOLDOWN = 2 * ENERGY_PER_SECOND;
 const DEFIAS_CRIT_DURATION = 20 * ENERGY_PER_SECOND;
+const CRUSADER_DURATION = 15 * ENERGY_PER_SECOND;
+const CRUSADER_STRENGTH = 100;
 const GLOBAL_COOLDOWN_TICKS = ENERGY_PER_SECOND;
 const TRIALS = 1000;
 const ROTATION_SAMPLES = 4096;
@@ -444,7 +446,7 @@ export function estimateDamage(settings) {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand, targetDefense = level * 5, weaponSkills = {},
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
     energyCap: baseEnergyCap = ENERGY_CAP, cooldowns: requestedCooldowns = {}, cooldownTiming = "immediate",
-    armorEnergizePpm = 0, defiasJuggernaut,
+    armorEnergizePpm = 0, defiasJuggernaut, meleeHaste = 0,
   } = settings;
   if (!Number.isSafeInteger(targetDefense) || targetDefense < 5) {
     throw new RangeError("Set target Defense to a whole number of at least 5.");
@@ -510,7 +512,6 @@ export function estimateDamage(settings) {
     throw new RangeError("Set Frostbolt proc and crit chances to 0–100%.");
   }
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
-  const apDps = attackPower / 14;
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
   const mainTableOptions = { critBonus: effects.mainCrit, weaponSkill: mainSkill };
   const offTableOptions = { critBonus: effects.offCrit, weaponSkill: offSkill };
@@ -521,6 +522,9 @@ export function estimateDamage(settings) {
   const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
   const offSwingTable = attackTable(combatStats, true, offTableOptions);
   const swingAvoidance = [avoidChance(mainSwingTable), avoidChance(offSwingTable)];
+  // At the Classic reference of one proc per minute, each hand uses its unhasted speed.
+  const crusaderChances = [mainHand, offHand].map((weapon) => weapon.crusader ? Math.min(1, weapon.speed / 60) : 0);
+  const hasCrusader = crusaderChances.some(Boolean);
   const handOfJustice = settings.handOfJustice && {
     chance: settings.targetIsDwarf ? 0.03 : 0.01,
   };
@@ -546,14 +550,20 @@ export function estimateDamage(settings) {
       selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
       builders: rotation.slice?.builders ?? rotationActions(0, pointCap, specialTable, talents),
       finishers: eviscerate ? rotationActions(1, pointCap, specialTable, talents) : undefined,
+      ...(meleeHaste > 0 && { meleeHaste }),
       ...(armorEnergizePpm > 0 && { armorEnergizePpm, legacyPolicy: !usesEncounterPolicy }),
     } : undefined;
-  const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice ? swingAvoidance : undefined;
-  const timing = encounter || handOfJustice || defiasChance
+  const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || hasCrusader ? swingAvoidance : undefined;
+  const timing = encounter || handOfJustice || defiasChance || hasCrusader
     ? sampleEncounter(encounter ?? {
       legacy: true, rotation, end: fightEnd, durationTicks, speeds: [mainHand.speed, offHand.speed],
-    }, handOfJustice, swingAvoidanceForProcs, defiasChance)
+      ...(meleeHaste > 0 && { meleeHaste }),
+    }, handOfJustice, swingAvoidanceForProcs, defiasChance, hasCrusader ? crusaderChances : undefined)
     : undefined;
+  const crusaderUptime = timing?.crusaderUptime;
+  const crusaderAp = crusaderUptime ? CRUSADER_STRENGTH * (crusaderUptime[0] + crusaderUptime[1]) : 0;
+  const averageAttackPower = attackPower + crusaderAp;
+  const apDps = averageAttackPower / 14;
   const casts = encounter ? timing.counts : expectedCasts(fightEnd, rotation);
   const defiasUptime = timing?.defiasUptime ?? 0;
   const defiasCrit = defiasJuggernaut?.swamp ? 0.04 : 0.02;
@@ -562,7 +572,7 @@ export function estimateDamage(settings) {
   const mainSwing = {
     name: "Main-hand swings",
     range: rawRange(mainHand, apDps * mainHand.speed),
-    variants: attackCounts(encounter ? timing.counts.main : swingAttempts(duration, mainHand.speed)),
+    variants: attackCounts(encounter ? timing.counts.main : swingAttempts(duration, mainHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(mainSwingTable),
     procChance: effects.mainProc,
     coating: mainPoison?.rank,
@@ -571,7 +581,7 @@ export function estimateDamage(settings) {
   const offSwing = {
     name: "Off-hand swings",
     range: rawRange(offHand, apDps * offHand.speed, 0, offHandDamagePercent / 100),
-    variants: attackCounts(encounter ? timing.counts.off : swingAttempts(duration, offHand.speed)),
+    variants: attackCounts(encounter ? timing.counts.off : swingAttempts(duration, offHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(offSwingTable),
     procChance: effects.offProc,
     coating: offPoison?.rank,
@@ -588,7 +598,7 @@ export function estimateDamage(settings) {
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
-    const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE_AP_PER_POINT;
+    const damagePerPoint = eviscerate.damagePerPoint + averageAttackPower * EVISCERATE_AP_PER_POINT;
     const finisherRanges = Array.from({ length: 6 }, (_, points) =>
       rawRange(eviscerate, damagePerPoint * points, 0, aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace])
     );
@@ -660,7 +670,7 @@ export function estimateDamage(settings) {
       type: "poison",
       poisonRank: poison.rank,
       name: `Instant Poison ${poison.rank}`,
-      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
+      range: rawRange(poison, averageAttackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
       variants: attackCounts(eligibleHits),
       outcomes: poisonOutcomes,
       procChance: 0,
@@ -683,6 +693,7 @@ export function estimateDamage(settings) {
     ...(handOfJustice && { handOfJustice }),
     ...(armorEnergizePpm > 0 && { armorEnergize: timing.armorEnergize }),
     ...(defiasChance > 0 && { defiasUptime }),
+    ...(crusaderUptime && { crusaderUptime, crusaderAp }),
     ...(slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
     ...(encounter && { cooldownResults: Object.entries(DAMAGE_COOLDOWNS)
       .filter(([key]) => cooldowns[key])
@@ -736,16 +747,16 @@ function countHandOfJusticeProcs(hits, chance, counts) {
   }
 }
 
-function expectedDefiasUptime(hits, chance, duration) {
+function expectedProcUptime(hits, chance, duration, buffLength) {
   let entered = 0;
   let expired = 0;
   let time = 0;
   let activeTicks = 0;
   while (time < duration) {
     const nextHit = hits[entered]?.time ?? Infinity;
-    const nextExpiry = entered > expired ? hits[expired].time + DEFIAS_CRIT_DURATION : Infinity;
+    const nextExpiry = entered > expired ? hits[expired].time + buffLength : Infinity;
     const next = Math.min(nextHit, nextExpiry, duration);
-    // The buff is active if at least one eligible hit in the past 20 seconds procced.
+    // At least one eligible hit during the buff window must have procced.
     activeTicks += (next - time) * (1 - (1 - chance) ** (entered - expired));
     time = next;
     if (time === duration) break;
@@ -755,9 +766,9 @@ function expectedDefiasUptime(hits, chance, duration) {
   return activeTicks / duration;
 }
 
-function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance) {
+function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances) {
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
-  const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance]);
+  const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
   const counts = { main: [0, 0], off: [0, 0], strike: [0, 0], shank: [0, 0] };
   if (handOfJustice) counts.handOfJustice = [0, 0];
@@ -766,14 +777,17 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
   const uptime = { ...casts };
   const armorEnergize = { procs: 0, restored: 0 };
   let defiasUptime = 0;
+  const crusaderUptime = crusaderChances?.map(() => 0);
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
     const hits = (handOfJustice || defiasChance) && [];
+    const crusaderHits = crusaderChances?.map((chance) => chance ? [] : null);
     const swingRandom = swingAvoidance && seededRandom(43 + trial * 0x85ebca6b);
     const armorProcRandom = encounter.armorEnergizePpm && seededRandom(57 + trial * 0x165667b1);
     const swing = swingAvoidance && ((hand, light, time) => {
       const landed = swingRandom() >= swingAvoidance[hand];
       if (hits && landed) hits.push({ time, light });
+      if (landed) crusaderHits?.[hand]?.push({ time });
       return landed;
     });
     const cast = (action, light, points, time) => {
@@ -783,14 +797,16 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
       }
       const landed = random() >= action.outcomes[0][1];
       if (hits && landed && action.type !== "shank") hits.push({ time, light });
+      if (landed && action.type !== "shank") crusaderHits?.[0]?.push({ time });
       return landed;
     };
     if (encounter.legacy) {
       runRotation(encounter.rotation, encounter.end, random, cast);
       for (const [hand, speed] of encounter.speeds.entries()) {
-        const attempts = swingAttempts(encounter.durationTicks / ENERGY_PER_SECOND, speed);
+        const interval = speed / (1 + (encounter.meleeHaste ?? 0));
+        const attempts = swingAttempts(encounter.durationTicks / ENERGY_PER_SECOND, interval);
         for (let attempt = 1; attempt <= attempts; attempt++) {
-          swing(hand, false, attempt * speed * ENERGY_PER_SECOND);
+          swing(hand, false, attempt * interval * ENERGY_PER_SECOND);
         }
       }
     } else {
@@ -809,7 +825,14 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
     if (hits) {
       hits.sort((a, b) => a.time - b.time);
       if (handOfJustice) countHandOfJusticeProcs(hits, handOfJustice.chance, counts.handOfJustice);
-      if (defiasChance) defiasUptime += expectedDefiasUptime(hits, defiasChance, encounter.durationTicks);
+      if (defiasChance) defiasUptime += expectedProcUptime(hits, defiasChance, encounter.durationTicks, DEFIAS_CRIT_DURATION);
+    }
+    if (crusaderHits) {
+      for (const [hand, triggers] of crusaderHits.entries()) {
+        if (!triggers) continue;
+        triggers.sort((first, second) => first.time - second.time);
+        crusaderUptime[hand] += expectedProcUptime(triggers, crusaderChances[hand], encounter.durationTicks, CRUSADER_DURATION);
+      }
     }
   }
   for (const buff of Object.keys(casts)) {
@@ -822,7 +845,10 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
   }
   armorEnergize.procs /= ROTATION_SAMPLES;
   armorEnergize.restored /= ROTATION_SAMPLES;
-  const timing = { casts, uptime, counts, armorEnergize, defiasUptime: defiasUptime / ROTATION_SAMPLES };
+  const timing = {
+    casts, uptime, counts, armorEnergize, defiasUptime: defiasUptime / ROTATION_SAMPLES,
+    crusaderUptime: crusaderUptime?.map((total) => total / ROTATION_SAMPLES),
+  };
   if (encounterTimingCache.size >= 12) encounterTimingCache.delete(encounterTimingCache.keys().next().value);
   encounterTimingCache.set(key, timing);
   return timing;
@@ -830,7 +856,8 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
 
 export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
-    cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills } = estimateDamage(settings);
+    cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
+    crusaderUptime, crusaderAp } = estimateDamage(settings);
   const random = seededRandom(seed);
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
@@ -878,7 +905,9 @@ export function simulate(settings, seed = 29) {
         for (const [light, attempts] of counts.entries()) {
           for (let attempt = 0; attempt < attempts; attempt++) {
             const landed = recordAttack(attack, random, damageBySource, extraSwing, procs, light === 1);
-            if (hits && landed) hits.push({ time: (attempt + 1) * weapon.speed * ENERGY_PER_SECOND, light: false });
+            if (hits && landed) hits.push({
+              time: (attempt + 1) * weapon.speed * ENERGY_PER_SECOND / (1 + (settings.meleeHaste ?? 0)), light: false,
+            });
           }
         }
       }
@@ -913,6 +942,7 @@ export function simulate(settings, seed = 29) {
     ...(cooldownResults?.length && { cooldownResults }),
     ...(armorEnergize && { armorEnergize }),
     ...(defiasUptime !== undefined && { defiasUptime }),
+    ...(crusaderUptime && { crusaderUptime, crusaderAp }),
     attacks: attacks.map((attack, index) => ({ ...attack, ...summarizeDps(sourceDps[index]) })),
     ...totalStats,
     lowDps: trialDps[Math.floor(TRIALS * 0.05)],

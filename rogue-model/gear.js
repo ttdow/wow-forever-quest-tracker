@@ -1,4 +1,5 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=4";
+import { slotEnchant } from "./enchants.js?v=1";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
@@ -95,21 +96,26 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
   };
 }
 
-function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }) {
+function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }, enchants = {}) {
   const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
   let conditionalAp = 0;
   let weaponDamage = 0;
+  let meleeHaste = 0;
+  const weaponEnchants = {};
   let swordSkill = 0;
   let armorEnergize = false;
   let defiasJuggernaut = false;
   const seen = new Set();
   const setCounts = new Map();
   const unmodeled = [];
-  for (const item of Object.values(loadout)) {
+  for (const [slot, item] of Object.entries(loadout)) {
     if (!item) continue;
     if (item.unique && seen.has(item.id)) throw new RangeError(`Equip only one ${item.name} in each set.`);
     seen.add(item.id);
-    for (const key of Object.keys(stats)) stats[key] += item[key] ?? 0;
+    const enchant = slotEnchant(slot, enchants[slot]);
+    for (const key of Object.keys(stats)) stats[key] += (item[key] ?? 0) + (enchant?.[key] ?? 0);
+    meleeHaste += enchant?.meleeHaste ?? 0;
+    if (enchant && item.weapon) weaponEnchants[slot] = enchant;
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
     if (elemental) conditionalAp += item.elementalAp ?? 0;
     if (dragonkin) conditionalAp += item.dragonkinAp ?? 0;
@@ -128,11 +134,11 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }) {
       defiasJuggernaut ||= Boolean(bonus.defiasJuggernaut);
     }
   }
-  return { stats, conditionalAp, weaponDamage, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
+  return { stats, conditionalAp, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
 }
 
-export function gearSheetStats(loadout) {
-  return loadoutStats(loadout, {}).stats;
+export function gearSheetStats(loadout, enchants) {
+  return loadoutStats(loadout, {}, enchants).stats;
 }
 
 export function gearSetSummary(loadout) {
@@ -151,16 +157,20 @@ export function gearSetSummary(loadout) {
 }
 
 function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt }) {
-  const { weaponDamage, swordSkill } = bonuses;
+  const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf };
+  if (meleeHaste > 0) result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
     const selected = loadout[hand]?.weapon;
     if (!selected && !weaponDamage) continue;
     const weapon = selected ?? settings[hand];
+    const enchant = weaponEnchants[hand];
+    const bonusDamage = weaponDamage + (enchant?.weaponDamage ?? 0);
     result[hand] = {
       ...weapon,
-      minDamage: weapon.minDamage + weaponDamage,
-      maxDamage: weapon.maxDamage + weaponDamage,
+      minDamage: weapon.minDamage + bonusDamage,
+      maxDamage: weapon.maxDamage + bonusDamage,
+      ...(enchant?.crusader && { crusader: true }),
       poisonRank: settings[hand].poisonRank,
       frostbolt: weapon.frostbolt && (frostbolt ?? settings[hand].frostbolt ?? weapon.frostbolt),
     };
@@ -190,8 +200,8 @@ export function gearComparison(settings, equipped, proposed, {
     humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
   };
   const procSettings = { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt };
-  const before = loadoutStats(equipped, context);
-  const after = equipped === proposed ? before : loadoutStats(proposed, context);
+  const before = loadoutStats(equipped, context, settings.enchants);
+  const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
   const reference = referenceStats ?? before.stats;
   function build(loadout, bonuses) {
     const changes = Object.fromEntries(Object.keys(reference).map((key) => [key, bonuses.stats[key] - reference[key]]));
