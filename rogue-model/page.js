@@ -267,11 +267,15 @@ function compareAgainst(settings, result, agilityPerCrit) {
   comparisonBaseline = { settings, result, agilityPerCrit };
   document.getElementById("sim-compare-baseline").textContent = `Baseline: ${formatSheetStats(settings)}`;
   const hitDps = estimateDamage({ ...settings, hit: Math.min(100, settings.hit + 1) }).expectedDps - result.expectedDps;
-  const apDps = estimateDamage({ ...settings, attackPower: settings.attackPower + 1 }).expectedDps - result.expectedDps;
+  const apDps = dpsPerAttackPower(settings, result.expectedDps);
   const equivalent = apDps > 0 ? ` · about ${formatDamage.format(hitDps / apDps)} AP` : "";
   document.getElementById("sim-hit-value").textContent =
     `At baseline, +1 percentage point of hit is worth ${formatDpsChange.format(hitDps)} DPS${equivalent}.`;
   renderComparison();
+}
+
+function dpsPerAttackPower(settings, baselineDps) {
+  return estimateDamage({ ...settings, attackPower: settings.attackPower + 1 }).expectedDps - baselineDps;
 }
 
 function readScenario({ focusInvalid = false } = {}) {
@@ -463,6 +467,19 @@ function mountEnchantPanel() {
   renderChoices();
 }
 
+function renderStatConversions() {
+  const summary = document.getElementById("mechanics-stat-baseline");
+  try {
+    const { baseline, agilityPerCrit } = gearPanel.readComparison(readScenario());
+    const apDps = dpsPerAttackPower(baseline, estimateDamage(baseline).expectedDps);
+    const apConversion = apDps > 0 ? `about ${formatDamage.format(1 / apDps)} AP per +1 expected DPS` : "0 expected DPS per AP";
+    summary.textContent = `Current build · ${apConversion} · ${formatDamage.format(agilityPerCrit)} Agility per +1 percentage point of crit`;
+    summary.hidden = false;
+  } catch {
+    summary.hidden = true;
+  }
+}
+
 function mountMechanicsExample() {
   const example = document.getElementById("mechanics-example");
   rememberFormSettings(example);
@@ -544,6 +561,7 @@ function mountTabs() {
     if (panel === "gear") gearPanel.refreshEquipmentStats();
     if (panel === "enchants") renderEnchantComparison();
     if (panel === "talents" && fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
+    if (panel === "mechanics") renderStatConversions();
     if (panel === "simulator" && simulationNeedsRun) runSimulation();
   }
   tabs.forEach((tab, index) => {

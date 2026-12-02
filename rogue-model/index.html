@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=14">
-  <script type="module" src="./page.js?v=36"></script>
+  <link rel="stylesheet" href="./simulator.css?v=15">
+  <script type="module" src="./page.js?v=37"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -336,11 +336,22 @@
     </section>
     <section id="mechanics" class="quest-panel sim-mechanics" role="tabpanel" aria-labelledby="mechanics-tab" hidden>
       <h2>Combat mechanics</h2>
-      <p class="sim-muted">The calculator uses the same Classic-style NPC attack table as the Simulator.</p>
+      <section class="sim-stat-guide" aria-labelledby="mechanics-stats-heading">
+        <h3 id="mechanics-stats-heading">Stat conversions</h3>
+        <ul class="sim-muted">
+          <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. A 75% off hand needs about 18.67 AP for +1 raw off-hand DPS.</li>
+          <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 75% off-hand damage, a 1.80-speed weapon needs about 10.37 AP for +1 damage. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
+          <li><strong>Sinister Strike.</strong> The AP term uses a normalized speed of 1.70 for daggers and 2.40 for other one-handers. Before talents and armour, that’s about 8.24 or 5.83 AP per +1 damage, respectively.</li>
+          <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. Agility also adds crit. The model starts at 25 Agility per +1 percentage point of crit, an estimate you can edit in <a href="#gear">Gear assumptions</a>.</li>
+          <li><strong>Hit and expertise.</strong> Each effective percentage point of hit removes 1 point of miss chance. Each +1% expertise subtracts 1 percentage point from dodge and from frontal parry, until each chance reaches zero.</li>
+          <li><strong>Total expected DPS.</strong> The AP needed for +1 total DPS depends on your weapons, rotation, and target. The current build estimate includes both hands, abilities, and procs.</li>
+        </ul>
+        <p id="mechanics-stat-baseline" class="sim-muted" hidden></p>
+      </section>
       <div class="sim-mechanics-grid">
         <section aria-labelledby="mechanics-example-heading">
           <h3 id="mechanics-example-heading">Attack table calculator</h3>
-          <p class="sim-muted">Enter total Weapon Skill for each hand, including bonuses. Attack crit can include bonuses you want to test.</p>
+          <p class="sim-muted">This uses the Simulator’s Classic-style NPC attack table. Enter total Weapon Skill for each hand, including bonuses. Attack crit can include bonuses you want to test.</p>
           <form id="mechanics-example" aria-labelledby="mechanics-example-heading">
             <div class="sim-fields">
               <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" value="60" required></label>
