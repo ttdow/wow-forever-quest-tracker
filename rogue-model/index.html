@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=37"></script>
+  <script type="module" src="./page.js?v=38"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -241,7 +241,7 @@
           <summary>Gear assumptions</summary>
           <div class="sim-fields sim-gear-context">
             <label>Agility per 1 percentage point of crit
-              <input name="agilityPerCrit" type="number" min="0.1" max="100" step="0.1" value="25" required>
+              <input name="agilityPerCrit" type="number" min="0.1" max="100" step="any" value="28.9855" required>
             </label>
             <label>Armor Energize procs per minute per weapon
               <input name="armorEnergizePpm" type="number" min="0" step="0.1" required>
@@ -342,7 +342,7 @@
           <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. A 75% off hand needs about 18.67 AP for +1 raw off-hand DPS.</li>
           <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 75% off-hand damage, a 1.80-speed weapon needs about 10.37 AP for +1 damage. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
           <li><strong>Sinister Strike.</strong> The AP term uses a normalized speed of 1.70 for daggers and 2.40 for other one-handers. Before talents and armour, that’s about 8.24 or 5.83 AP per +1 damage, respectively.</li>
-          <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. Agility also adds crit. The model starts at 25 Agility per +1 percentage point of crit, an estimate you can edit in <a href="#gear">Gear assumptions</a>.</li>
+          <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. At level 60, 1 Agility gives a Rogue +0.0345 percentage points of melee crit, so it takes about 28.99 Agility for +1 percentage point. You can change the conversion for other levels in <a href="#gear">Gear assumptions</a>.</li>
           <li><strong>Hit and expertise.</strong> Each effective percentage point of hit removes 1 point of miss chance. Each +1% expertise subtracts 1 percentage point from dodge and from frontal parry, until each chance reaches zero.</li>
           <li><strong>Total expected DPS.</strong> The AP needed for +1 total DPS depends on your weapons, rotation, and target. The current build estimate includes both hands, abilities, and procs.</li>
         </ul>
@@ -399,7 +399,7 @@
           </section>
         </div>
       </div>
-      <p class="sim-mechanics-sources sim-muted"><a href="https://github.com/magey/classic-warrior/wiki/Attack-table">Classic attack-table testing</a> · <a href="https://github.com/wowsims/classic/blob/master/sim/core/target.go#L318-L322">WoWSims Classic parry model</a> · <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Simulator research and assumptions</a></p>
+      <p class="sim-mechanics-sources sim-muted"><a href="https://wago.tools/db2/PlayerExpectedStat?build=1.60.1.71139">Forever client stat table</a> · <a href="https://github.com/magey/classic-warrior/wiki/Attack-table">Classic attack-table testing</a> · <a href="https://github.com/wowsims/classic/blob/master/sim/core/target.go#L318-L322">WoWSims Classic parry model</a> · <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Simulator research and assumptions</a></p>
     </section>
     <template id="talent-node-template">
       <button type="button" class="sim-talent-node">

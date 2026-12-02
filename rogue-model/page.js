@@ -3,7 +3,7 @@ import {
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=22";
 import { withStatChanges } from "./gear.js?v=12";
-import { mountGearPanel } from "./gear-panel.js?v=16";
+import { mountGearPanel } from "./gear-panel.js?v=17";
 import { mountTalentPanel } from "./talent-panel.js?v=6";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
@@ -473,7 +473,7 @@ function renderStatConversions() {
     const { baseline, agilityPerCrit } = gearPanel.readComparison(readScenario());
     const apDps = dpsPerAttackPower(baseline, estimateDamage(baseline).expectedDps);
     const apConversion = apDps > 0 ? `about ${formatDamage.format(1 / apDps)} AP per +1 expected DPS` : "0 expected DPS per AP";
-    summary.textContent = `Current build · ${apConversion} · ${formatDamage.format(agilityPerCrit)} Agility per +1 percentage point of crit`;
+    summary.textContent = `Current build · ${apConversion} · about ${formatDamage.format(agilityPerCrit)} Agility per +1 percentage point of crit`;
     summary.hidden = false;
   } catch {
     summary.hidden = true;

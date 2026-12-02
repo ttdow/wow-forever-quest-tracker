@@ -6,6 +6,7 @@ import {
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=5";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
+const LEVEL_60_AGILITY_PER_CRIT = 28.9855;
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
 const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
@@ -91,7 +92,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     calibrationForm.elements.namedItem(key).value = (calibration ?? defaultCalibration).sheet[key];
   }
   const assumptionDefaults = {
-    agilityPerCrit: 25,
+    agilityPerCrit: LEVEL_60_AGILITY_PER_CRIT,
     armorEnergizePpm: ARMOR_ENERGIZE_REFERENCE_PPM,
     defiasProcPercent: "",
     frostboltProcPercent: HAMMER_FROSTBOLT.procPercent,
@@ -99,9 +100,12 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     flameLashPpm: FLAME_LASH.ppm,
     flameLashCritPercent: FLAME_LASH.critPercent,
   };
+  const previousAgilityDefault = saved?.agilityPerCritDefault ?? 25;
   for (const [key, value] of Object.entries(assumptionDefaults)) {
     const field = form.elements.namedItem(key);
-    field.value = saved?.assumptions?.[key] ?? value;
+    const stored = saved?.assumptions?.[key];
+    const usedPreviousDefault = key === "agilityPerCrit" && Number(stored) === previousAgilityDefault;
+    field.value = usedPreviousDefault ? value : stored ?? value;
     if (!field.validity.valid) field.value = value;
   }
 
@@ -126,6 +130,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         preset, choices, items: [...customItems.values()], calibration, assumptions,
+        agilityPerCritDefault: LEVEL_60_AGILITY_PER_CRIT,
       }));
     } catch {
       storageNotice.textContent = "This browser blocked gear storage. Your changes are available until you reload.";
