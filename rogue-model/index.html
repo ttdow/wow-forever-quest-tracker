@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=7">
-  <script type="module" src="./page.js?v=22"></script>
+  <script type="module" src="./page.js?v=23"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -260,16 +260,36 @@
               <option value="humanoid">Humanoid</option>
               <option value="dwarf">Dwarf</option>
               <option value="elemental">Elemental</option>
+              <option value="dragonkin">Dragonkin</option>
             </select>
           </label>
-          <label class="sim-option"><input name="forest" type="checkbox">Forest or Grassland area</label>
+          <label>Area type
+            <select name="area">
+              <option value="other">Other area</option>
+              <option value="forest">Forest or Grassland</option>
+              <option value="swamp">Swamp</option>
+            </select>
+          </label>
         </div>
         <p class="sim-muted sim-compare-help">Use sheet AP measured outside Forest and Grassland areas. Set your equipped trinkets here to include their effects. Agility uses the conversion in the Simulator tab.</p>
+        <details class="sim-total-details">
+          <summary>Set proc assumptions</summary>
+          <div class="sim-fields sim-gear-context">
+            <label>Armor Energize procs per minute per weapon
+              <input name="armorEnergizePpm" type="number" min="0" step="0.1" required>
+            </label>
+            <label>Defias Juggernaut chance per landed hit (%)
+              <input name="defiasProcPercent" type="number" min="0" max="100" step="0.1">
+            </label>
+          </div>
+          <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
+        </details>
         <div class="sim-actions"><button type="submit">Compare gear</button></div>
         <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
         <div id="gear-results" class="sim-gear-results" hidden>
           <p id="gear-dps" class="sim-compare-summary" role="status"></p>
           <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
+          <p id="gear-set-procs" class="sim-muted sim-compare-help" hidden></p>
           <p id="gear-effects" class="sim-muted sim-compare-help" hidden></p>
         </div>
         <div class="table-wrap sim-gear-table-wrap">

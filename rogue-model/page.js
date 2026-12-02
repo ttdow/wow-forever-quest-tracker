@@ -1,9 +1,9 @@
 import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, HAMMER_FROSTBOLT, INSTANT_POISON_RANKS, isSwordOrAxe,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=15";
-import { withStatChanges } from "./gear.js?v=4";
-import { mountGearPanel } from "./gear-panel.js?v=4";
+} from "./simulator.js?v=16";
+import { withStatChanges } from "./gear.js?v=5";
+import { mountGearPanel } from "./gear-panel.js?v=5";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;

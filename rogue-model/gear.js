@@ -1,4 +1,6 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=2";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=3";
+
+export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
 export const GEAR_SLOTS = [
   ["head", "Head"], ["neck", "Neck"], ["shoulders", "Shoulders"], ["back", "Back"],
@@ -14,25 +16,32 @@ export const GEAR_STATS = {
 };
 
 export const GEAR_ITEMS = [
-  { id: "287019", name: "Defias Enforcer’s Mask", slot: "head", attackPower: 30, expertise: 1 },
+  { id: "287019", name: "Defias Enforcer’s Mask", slot: "head", attackPower: 30, expertise: 1, set: "defias" },
+  { id: "280076", name: "Horns of Varrox", slot: "head", attackPower: 48 },
   { id: "16707", name: "Shadowcraft Cap", slot: "head", strength: 6, agility: 20, set: "shadowcraft" },
   { id: "11933", name: "Imperial Jewel", slot: "neck", attackPower: 32 },
-  { id: "276741", name: "Defias Enforcer’s Shoulderpads", slot: "shoulders", attackPower: 28, crit: 0.5 },
+  { id: "276741", name: "Defias Enforcer’s Shoulderpads", slot: "shoulders", attackPower: 28, crit: 0.5, set: "defias" },
+  { id: "12082", name: "Wyrmhide Spaulders", slot: "shoulders", attackPower: 12, hit: 1.5, dragonkinAp: 18 },
   { id: "16708", name: "Shadowcraft Spaulders", slot: "shoulders", agility: 22, hit: 0.2, set: "shadowcraft" },
   { id: "10249?bonus=12728", name: "Master’s Cloak of Agility", slot: "back", agility: 15 },
   { id: "15433?bonus=12728", name: "Peerless Armor of Agility", slot: "chest", agility: 27 },
+  { id: "287020", name: "Defias Enforcer’s Chest", slot: "chest", strength: 14, agility: 22, set: "defias" },
   { id: "16721", name: "Shadowcraft Tunic", slot: "chest", agility: 26, hit: 0.8, set: "shadowcraft" },
   { id: "16710", name: "Shadowcraft Bracers", slot: "wrists", agility: 15, set: "shadowcraft" },
   { id: "274599", name: "Oathbound Bracers", slot: "wrists", agility: 6, hit: 0.9 },
   { id: "10800?bonus=13018", name: "Darkwater Bracers of the Tiger", slot: "wrists", strength: 10, agility: 10 },
   { id: "16712", name: "Shadowcraft Gloves", slot: "hands", strength: 9, agility: 14, set: "shadowcraft" },
   { id: "16713", name: "Shadowcraft Belt", slot: "waist", strength: 9, agility: 14, set: "shadowcraft" },
-  { id: "276746", name: "Defias Enforcer’s Legguards", slot: "legs", agility: 20, hit: 1 },
+  { id: "276746", name: "Defias Enforcer’s Legguards", slot: "legs", agility: 20, hit: 1, set: "defias" },
   { id: "16709", name: "Shadowcraft Pants", slot: "legs", agility: 25, set: "shadowcraft" },
   { id: "280078", name: "Apprentice’s Protective Treads", slot: "feet", agility: 11, crit: 1 },
+  { id: "17728", name: "Albino Crocscale Boots", slot: "feet", agility: 20 },
+  { id: "287021", name: "Defias Enforcer’s Prowlers", slot: "feet", attackPower: 28, set: "defias" },
   { id: "16711", name: "Shadowcraft Boots", slot: "feet", agility: 21, hit: 0.3, set: "shadowcraft" },
   { id: "9533", name: "Masons Fraternity Ring", slot: "ring", agility: 14 },
   { id: "17713", name: "Blackstone Ring", slot: "ring", unique: true, attackPower: 20, hit: 1 },
+  { id: "12548", name: "Magni’s Will", slot: "ring", strength: 7, crit: 1 },
+  { id: "260219", name: "Engraved Band", slot: "ring", unique: true, strength: 14, crit: 0.5 },
   { id: "18465", name: "Royal Seal of Eldre’Thalas", slot: "trinket", unique: true, hit: 1, humanoidAp: 45 },
   { id: "11815", name: "Hand of Justice", slot: "trinket", unique: true, attackPower: 12, handOfJustice: true },
   { id: "270275", name: "Cleansed Vilebranch Medallion", slot: "trinket", unique: true, attackPower: 14, hit: 0.7, forestAp: 28 },
@@ -55,18 +64,19 @@ export const GEAR_ITEMS = [
 const SET_BONUSES = {
   shadowcraft: [
     { pieces: 3, attackPower: 30 },
-    { pieces: 5, unmodeled: "Shadowcraft Armor’s five-piece energy proc" },
+    { pieces: 5, armorEnergize: true },
   ],
   devilsaur: [{ pieces: 2, hit: 2 }],
   dalRend: [{ pieces: 2, attackPower: 50 }],
   darkmantleQuest: [
-    { pieces: 4, unmodeled: "Darkmantle Armor’s four-piece energy proc (quest set)" },
+    { pieces: 4, armorEnergize: true },
     { pieces: 6, attackPower: 40 },
   ],
   darkmantleAlternate: [
-    { pieces: 4, unmodeled: "Darkmantle Armor’s four-piece energy proc (alternate set)" },
+    { pieces: 4, armorEnergize: true },
     { pieces: 6, attackPower: 40 },
   ],
+  defias: [{ pieces: 4, swordSkill: 1 }, { pieces: 5, defiasJuggernaut: true }],
 };
 
 export function fitsGearSlot(item, slot) {
@@ -85,10 +95,13 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
   };
 }
 
-function loadoutStats(loadout, { humanoid, elemental, forest }) {
+function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }) {
   const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
   let conditionalAp = 0;
   let weaponDamage = 0;
+  let swordSkill = 0;
+  let armorEnergize = false;
+  let defiasJuggernaut = false;
   const seen = new Set();
   const setCounts = new Map();
   const unmodeled = [];
@@ -99,6 +112,7 @@ function loadoutStats(loadout, { humanoid, elemental, forest }) {
     for (const key of Object.keys(stats)) stats[key] += item[key] ?? 0;
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
     if (elemental) conditionalAp += item.elementalAp ?? 0;
+    if (dragonkin) conditionalAp += item.dragonkinAp ?? 0;
     if (forest) conditionalAp += item.forestAp ?? 0;
     weaponDamage += item.weaponDamage ?? 0;
     if (item.unmodeled) unmodeled.push(`${item.name} (${item.unmodeled})`);
@@ -109,13 +123,16 @@ function loadoutStats(loadout, { humanoid, elemental, forest }) {
       if (count < bonus.pieces) continue;
       stats.attackPower += bonus.attackPower ?? 0;
       stats.hit += bonus.hit ?? 0;
-      if (bonus.unmodeled) unmodeled.push(bonus.unmodeled);
+      swordSkill += bonus.swordSkill ?? 0;
+      armorEnergize ||= Boolean(bonus.armorEnergize);
+      defiasJuggernaut ||= Boolean(bonus.defiasJuggernaut);
     }
   }
-  return { stats, conditionalAp, weaponDamage, unmodeled };
+  return { stats, conditionalAp, weaponDamage, swordSkill, armorEnergize, defiasJuggernaut, unmodeled };
 }
 
-function applyLoadout(settings, loadout, targetIsDwarf, weaponDamage) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp }) {
+  const { weaponDamage, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf };
   for (const hand of ["mainHand", "offHand"]) {
     const selected = loadout[hand]?.weapon;
@@ -129,6 +146,15 @@ function applyLoadout(settings, loadout, targetIsDwarf, weaponDamage) {
       frostbolt: weapon.frostbolt && (settings[hand].frostbolt ?? weapon.frostbolt),
     };
   }
+  if (swordSkill) {
+    const hand = ["mainHand", "offHand"].find((hand) => result[hand].type === "sword");
+    // The attack tables share item skill bonuses when both weapons have the same type.
+    if (hand) result[hand] = { ...result[hand], skillBonus: (result[hand].skillBonus ?? 0) + swordSkill };
+  }
+  if (bonuses.armorEnergize) result.armorEnergizePpm = armorEnergizePpm;
+  if (bonuses.defiasJuggernaut && defiasProcPercent > 0) {
+    result.defiasJuggernaut = { chance: defiasProcPercent / 100, swamp };
+  }
   const trinkets = [loadout.trinket1, loadout.trinket2];
   if (trinkets.some((item) => item !== undefined)) {
     result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
@@ -136,18 +162,27 @@ function applyLoadout(settings, loadout, targetIsDwarf, weaponDamage) {
   return result;
 }
 
-export function gearComparison(settings, equipped, proposed, { target, forest, agilityPerCrit }) {
+export function gearComparison(settings, equipped, proposed, {
+  target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM, defiasProcPercent = 0,
+}) {
   const targetIsDwarf = target === "dwarf";
-  const context = { humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", forest };
+  const context = {
+    humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
+  };
+  const procSettings = { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp };
   const before = loadoutStats(equipped, context);
   const after = loadoutStats(proposed, context);
   const changes = Object.fromEntries(Object.keys(before.stats).map((key) => [key, after.stats[key] - before.stats[key]]));
   const baseline = applyLoadout(
     { ...settings, attackPower: settings.attackPower + before.conditionalAp },
-    equipped, targetIsDwarf, before.weaponDamage,
+    equipped, before, procSettings,
   );
   const candidate = applyLoadout(withStatChanges(
     { ...settings, attackPower: settings.attackPower + after.conditionalAp }, changes, agilityPerCrit,
-  ), proposed, targetIsDwarf, after.weaponDamage);
-  return { baseline, candidate, unmodeled: [...new Set([...before.unmodeled, ...after.unmodeled])] };
+  ), proposed, after, procSettings);
+  const unmodeled = [...new Set([...before.unmodeled, ...after.unmodeled])];
+  if ((before.defiasJuggernaut || after.defiasJuggernaut) && !defiasProcPercent) {
+    unmodeled.push("Defias Juggernaut (enter a proc chance)");
+  }
+  return { baseline, candidate, unmodeled };
 }

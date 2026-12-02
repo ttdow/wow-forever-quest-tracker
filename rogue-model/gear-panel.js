@@ -1,10 +1,11 @@
-import { estimateDamage } from "./simulator.js?v=15";
-import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=4";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=2";
+import { estimateDamage } from "./simulator.js?v=16";
+import { ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=5";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=3";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
+const formatUptime = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
 
 function mountTabs() {
   const tabList = document.getElementById("sim-tabs");
@@ -53,6 +54,7 @@ function itemDetails(item) {
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
+  if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
   if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
@@ -61,11 +63,13 @@ function itemDetails(item) {
   }
   if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
   if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
+  if (item.set === "defias") details.push("Defias Enforcer’s Garb (4 pieces grant +1 Swords)");
   return details.join(" · ");
 }
 
 export function mountGearPanel(preset) {
   const form = document.getElementById("gear-comparison");
+  form.elements.armorEnergizePpm.defaultValue = ARMOR_ENERGIZE_REFERENCE_PPM;
   const slots = document.getElementById("gear-slots");
   const status = document.getElementById("gear-message");
   const results = document.getElementById("gear-results");
@@ -271,10 +275,14 @@ export function mountGearPanel(preset) {
         id, choices[id].proposed ? assignedItem(choices[id].proposed) : equipped[id],
       ]));
       const target = form.elements.target.value;
+      const area = form.elements.area.value;
       const comparison = gearComparison(baseline, equipped, proposed, {
         target: target === "simulator" ? (baseline.targetIsDwarf ? "dwarf" : "other") : target,
-        forest: form.elements.forest.checked,
+        forest: area === "forest",
+        swamp: area === "swamp",
         agilityPerCrit: agility.valueAsNumber,
+        armorEnergizePpm: form.elements.armorEnergizePpm.valueAsNumber,
+        defiasProcPercent: form.elements.defiasProcPercent.valueAsNumber || 0,
       });
       for (const settings of [comparison.baseline, comparison.candidate]) {
         if (settings.attackPower < 0 || settings.attackPower > 10000
@@ -282,16 +290,28 @@ export function mountGearPanel(preset) {
           throw new RangeError("The gear choices result in invalid sheet stats. Check the equipped items and your simulator inputs.");
         }
       }
-      const before = estimateDamage(comparison.baseline).expectedDps;
-      const after = estimateDamage(comparison.candidate).expectedDps;
+      const before = estimateDamage(comparison.baseline);
+      const after = estimateDamage(comparison.candidate);
       document.getElementById("gear-dps").textContent =
-        `${formatDps.format(before)} → ${formatDps.format(after)} expected DPS (${formatChange.format(after - before)} DPS)`;
+        `${formatDps.format(before.expectedDps)} → ${formatDps.format(after.expectedDps)} expected DPS (${formatChange.format(after.expectedDps - before.expectedDps)} DPS)`;
       const stats = [["attackPower", "AP"], ["hit", "hit"], ["crit", "crit"], ["expertise", "expertise"]];
       const changes = stats.flatMap(([key, label]) => {
         const change = comparison.candidate[key] - comparison.baseline[key];
         return Math.abs(change) < 0.005 ? [] : [`${formatChange.format(change)}${key === "attackPower" ? "" : " pp"} ${label}`];
       });
       document.getElementById("gear-stats").textContent = changes.join(" · ");
+      const procNotes = [];
+      if (before.armorEnergize || after.armorEnergize) {
+        const restored = (result) => Math.round(result.armorEnergize?.restored ?? 0);
+        procNotes.push(`Armor Energize ${restored(before)} → ${restored(after)} Energy per fight`);
+      }
+      if (before.defiasUptime !== undefined || after.defiasUptime !== undefined) {
+        const uptime = (result) => formatUptime.format(result.defiasUptime ?? 0);
+        procNotes.push(`Defias Juggernaut ${uptime(before)} → ${uptime(after)} estimated uptime`);
+      }
+      const setProcs = document.getElementById("gear-set-procs");
+      setProcs.textContent = procNotes.join(" · ");
+      setProcs.hidden = !procNotes.length;
       const effects = document.getElementById("gear-effects");
       effects.textContent = comparison.unmodeled.length
         ? `Effects outside the DPS estimate · ${comparison.unmodeled.join(" · ")}` : "";

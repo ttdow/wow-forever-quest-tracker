@@ -2,6 +2,7 @@ const TICKS_PER_SECOND = 10;
 const GCD = 10;
 const REFRESH_WINDOW = 10;
 const FINISHER_WINDOW = 30;
+const ARMOR_ENERGY_PER_PROC = 20;
 
 export const DAMAGE_COOLDOWNS = {
   bladeFlurry: { name: "Blade Flurry", cooldown: 1200, duration: 150, cost: 25, haste: 0.20 },
@@ -38,7 +39,7 @@ function chooseAction(state, encounter) {
   const slice = rotation.slice?.finishers[points];
   const builder = encounter.builders[points];
   const finisher = points > 0 ? encounter.finishers?.[points] : undefined;
-  if (finisher && time + GCD > end && energy >= finisher.energyCost) return finisher;
+  if (!encounter.legacyPolicy && finisher && time + GCD > end && energy >= finisher.energyCost) return finisher;
   if (slice && remaining <= REFRESH_WINDOW && energy >= slice.energyCost) return slice;
 
   const reserveGcd = rotation.slice && remaining > 0
@@ -49,6 +50,10 @@ function chooseAction(state, encounter) {
   if (shank && time >= shankReady && energy >= shank.energyCost
       && energy <= energyCap - (shank.energyCost - shank.landed.cost)
       && (!reserveGcd || needsEnergyToRefresh)) return shank;
+  if (encounter.legacyPolicy) {
+    const planned = rotation.actions[points];
+    return energy >= planned.energyCost ? planned : undefined;
+  }
   if (slice && remaining <= REFRESH_WINDOW) return undefined;
   if (!reserveGcd && selected.adrenalineRush && time >= next.adrenalineRush && energy <= energyCap - 20 && time < end) {
     return DAMAGE_COOLDOWNS.adrenalineRush;
@@ -87,8 +92,8 @@ function shouldUseElune(state, encounter) {
   return partnerReady > deadline;
 }
 
-export function runEncounter(encounter, random, attack, swing) {
-  const { rotation, durationTicks, end, energyCap, speeds } = encounter;
+export function runEncounter(encounter, random, attack, swing, armorProcRandom = random) {
+  const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm } = encounter;
   const state = {
     time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
     flurryUntil: 0, rushUntil: 0, lightUntil: 0, sliceUntil: 0,
@@ -101,10 +106,19 @@ export function runEncounter(encounter, random, attack, swing) {
   let lightStart = 0;
   const swingPeriods = swing && speeds.map((speed) => speed * TICKS_PER_SECOND);
   const nextSwing = [1, 1];
+  const armorProcChance = armorEnergizePpm && speeds.map((speed) => Math.min(1, armorEnergizePpm * speed / 60));
+  const armorEnergize = { procs: 0, restored: 0 };
+  let pendingArmorEnergy = 0;
 
   for (let time = 0; time <= end; time++) {
     state.time = time;
     if (time > 0) state.energy = forecastEnergy(state.energy, time - 1, time, state.rushUntil, energyCap);
+    if (pendingArmorEnergy) {
+      const restored = Math.min(pendingArmorEnergy, energyCap - state.energy);
+      state.energy += restored;
+      armorEnergize.restored += restored;
+      pendingArmorEnergy = 0;
+    }
     if (time > 0 && time === state.lightUntil) lightWindows.push([lightStart, progress]);
     const action = time >= state.gcdUntil ? chooseAction(state, encounter) : undefined;
     if (action === DAMAGE_COOLDOWNS.adrenalineRush) {
@@ -157,12 +171,20 @@ export function runEncounter(encounter, random, attack, swing) {
           const delay = distance <= sliceProgress
             ? distance / buffedRate
             : sliceStep + (distance - sliceProgress) / flurryHaste;
-          swing(hand, time < state.lightUntil, time + delay);
+          const landed = swing(hand, time < state.lightUntil, time + delay);
+          if (landed && armorProcChance && armorProcRandom() < armorProcChance[hand]) {
+            armorEnergize.procs++;
+            pendingArmorEnergy += ARMOR_ENERGY_PER_PROC;
+          }
           nextSwing[hand]++;
         }
       }
     }
     progress = nextProgress;
+  }
+  if (pendingArmorEnergy) {
+    const finalEnergy = forecastEnergy(state.energy, end, durationTicks, state.rushUntil, energyCap);
+    armorEnergize.restored += Math.min(pendingArmorEnergy, energyCap - finalEnergy);
   }
   if (durationTicks < state.lightUntil) lightWindows.push([lightStart, progress]);
   const swings = speeds.map((speed) => {
@@ -170,5 +192,5 @@ export function runEncounter(encounter, random, attack, swing) {
     const buffed = lightWindows.reduce((sum, [start, stop]) => sum + count(stop) - count(start), 0);
     return [count(progress) - buffed, buffed];
   });
-  return { swings, casts, uptime };
+  return { swings, casts, uptime, armorEnergize };
 }

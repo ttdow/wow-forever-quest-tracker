@@ -135,4 +135,9 @@ export const ARMOR_LOADOUTS = [
       hands: "226828", waist: "226832", legs: "226827", feet: "226831",
     },
   },
+  {
+    id: "defias-enforcer",
+    name: "Defias Enforcer’s Garb",
+    items: { head: "287019", shoulders: "276741", chest: "287020", legs: "276746", feet: "287021" },
+  },
 ];
