@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=14">
-  <script type="module" src="./page.js?v=33"></script>
+  <script type="module" src="./page.js?v=34"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -277,11 +277,10 @@
     </section>
     <section id="enchants" class="quest-panel sim-enchants" role="tabpanel" aria-labelledby="enchants-tab" hidden>
       <h2>Endgame Rogue enchantments</h2>
-      <p class="sim-muted sim-compare-help">Start from the pre-raid or raid-reward picks, then change any slot to compare. Raid enchants are listed by source for planning as content unlocks.</p>
+      <p class="sim-muted sim-compare-help">Load the WoW Forever endgame picks, then change any slot to compare. The shoulder slot has a resistance option and is left empty in the damage preset.</p>
       <form id="enchant-settings">
         <div class="sim-actions">
-          <button id="enchant-pre-raid" type="button">Load pre-raid picks</button>
-          <button id="enchant-endgame" type="button">Load raid-endgame picks</button>
+          <button id="enchant-endgame" type="button">Load endgame picks</button>
           <button type="reset">Clear enchantments</button>
         </div>
         <p id="enchant-summary" class="sim-compare-summary" role="status"></p>

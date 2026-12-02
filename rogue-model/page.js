@@ -2,10 +2,10 @@ import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=21";
-import { withStatChanges } from "./gear.js?v=9";
-import { mountGearPanel } from "./gear-panel.js?v=13";
+import { withStatChanges } from "./gear.js?v=10";
+import { mountGearPanel } from "./gear-panel.js?v=14";
 import { mountTalentPanel } from "./talent-panel.js?v=5";
-import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=1";
+import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -437,7 +437,8 @@ function mountEnchantPanel() {
   function renderChoices() {
     for (const { id, options, select, detail, link } of rows) {
       const enchant = slotEnchant(id, select.value) ?? options[0];
-      detail.textContent = `${select.value ? "" : `${enchant.name} · `}${enchant.stats}`;
+      const optionName = select.value ? "" : `${enchant.name} · `;
+      detail.textContent = `${enchant.utility ? "Utility · " : ""}${optionName}${enchant.stats}`;
       link.textContent = enchant.source;
       link.href = `https://www.wowhead.com/forever/${enchant.item ? `item=${enchant.item}` : `spell=${enchant.spell}`}`;
     }
@@ -450,13 +451,10 @@ function mountEnchantPanel() {
     renderEnchantComparison();
   }
 
-  const preRaid = { head: "voracity", shoulders: "", hands: "greaterAgility", legs: "voracity" };
-  for (const [button, overrides] of [["enchant-pre-raid", preRaid], ["enchant-endgame", {}]]) {
-    document.getElementById(button).addEventListener("click", () => {
-      for (const { id, options, select } of rows) select.value = overrides[id] ?? options[0].key;
-      enchantForm.dispatchEvent(new Event("input"));
-    });
-  }
+  document.getElementById("enchant-endgame").addEventListener("click", () => {
+    for (const { options, select } of rows) select.value = options.find((enchant) => !enchant.utility)?.key ?? "";
+    enchantForm.dispatchEvent(new Event("input"));
+  });
   enchantForm.addEventListener("input", changed);
   enchantForm.addEventListener("reset", () => requestAnimationFrame(changed));
   enchantForm.addEventListener("submit", (event) => event.preventDefault());

@@ -2,7 +2,7 @@ import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulat
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=9";
+} from "./gear.js?v=10";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=4";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
