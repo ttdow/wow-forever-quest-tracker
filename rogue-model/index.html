@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=9">
-  <script type="module" src="./page.js?v=26"></script>
+  <link rel="stylesheet" href="./simulator.css?v=10">
+  <script type="module" src="./page.js?v=27"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -269,7 +269,10 @@
     </section>
     <template id="gear-slot-template">
       <button class="sim-gear-slot" type="button" aria-haspopup="dialog" aria-controls="gear-slot-dialog">
-        <span class="sim-gear-slot-icon" aria-hidden="true"></span>
+        <span class="sim-gear-slot-icon" aria-hidden="true">
+          <span>—</span>
+          <img alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </span>
         <span>
           <span class="sim-gear-slot-label"></span>
           <strong class="sim-gear-slot-name"></strong>

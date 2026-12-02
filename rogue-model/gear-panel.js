@@ -2,8 +2,8 @@ import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulat
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=7";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=3";
+} from "./gear.js?v=8";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=4";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -11,10 +11,7 @@ const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero
 const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
 const formatAttackPower = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
-const iconTiles = {
-  head: 0, neck: 1, shoulders: 2, back: 3, chest: 4, wrists: 5, hands: 6, waist: 7,
-  legs: 8, feet: 9, ring: 10, trinket: 11, weapon: 12, fist: 13, mace: 14, ranged: 15,
-};
+const WOW_ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
 
 function mountTabs(onSimulatorOpen, onGearOpen) {
   const tabList = document.getElementById("sim-tabs");
@@ -199,12 +196,16 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       edit.hidden = !customItems.has(select.value);
     }
     let swapCount = 0;
-    for (const { slot, button, icon, equippedName, proposedName } of slotCards) {
+    for (const { slot, button, icon, image, equippedName, proposedName } of slotCards) {
       const row = choices[slot.id];
       const current = assignedItem(row.equipped);
       const proposed = assignedItem(row.proposed);
-      const tile = iconTiles[current?.weapon?.type] ?? iconTiles[slot.slot];
-      icon.style.backgroundPosition = `${(tile % 4) * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
+      const source = current?.icon ? `${WOW_ICON_BASE}${encodeURIComponent(current.icon)}.jpg` : null;
+      if (source !== image.getAttribute("src")) {
+        icon.removeAttribute("data-loaded");
+        if (source) image.src = source;
+        else image.removeAttribute("src");
+      }
       equippedName.textContent = current ? itemLabel(current) : (row.equipped === "empty" ? "Empty slot" : "Unspecified");
       proposedName.textContent = row.proposed ? `→ ${proposed ? itemLabel(proposed) : "Empty slot"}` : "";
       proposedName.hidden = !row.proposed;
@@ -239,10 +240,13 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     const button = slotTemplate.content.firstElementChild.cloneNode(true);
     button.dataset.slot = slot.id;
     button.querySelector(".sim-gear-slot-label").textContent = slot.name;
+    const icon = button.querySelector(".sim-gear-slot-icon");
+    const image = icon.querySelector("img");
+    image.addEventListener("load", () => icon.setAttribute("data-loaded", ""));
+    image.addEventListener("error", () => icon.removeAttribute("data-loaded"));
     const controls = [];
     slotCards.push({
-      slot, button,
-      icon: button.querySelector(".sim-gear-slot-icon"),
+      slot, button, icon, image,
       equippedName: button.querySelector(".sim-gear-slot-name"),
       proposedName: button.querySelector(".sim-gear-slot-swap"),
     });

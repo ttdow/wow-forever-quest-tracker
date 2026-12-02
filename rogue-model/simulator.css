@@ -115,14 +115,20 @@
 .sim-gear-slot:focus-visible { outline: 2px solid #adddb9; outline-offset: 2px; }
 .sim-gear-slot[data-swap] { border-color: #927543; }
 .sim-gear-slot-icon {
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #5e5b3f;
+  overflow: hidden;
+  border: 1px solid #3b4b3e;
   border-radius: 4px;
-  background: #211e15 url("../assets/rogue-equipment.webp") no-repeat;
-  background-size: 400% 400%;
+  background: #101712;
+  color: #a3b3a5;
 }
-.sim-gear-slot[data-empty] .sim-gear-slot-icon { opacity: .55; }
+.sim-gear-slot-icon > * { grid-area: 1 / 1; }
+.sim-gear-slot-icon img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.sim-gear-slot-icon[data-loaded] img { opacity: 1; }
+.sim-gear-slot-icon[data-loaded] span { visibility: hidden; }
 .sim-gear-slot-label, .sim-gear-slot-name, .sim-gear-slot-swap { display: block; overflow-wrap: anywhere; }
 .sim-gear-slot-label { color: #a3b3a5; font-size: 11px; }
 .sim-gear-slot-name { margin-top: 2px; font-size: 13px; font-weight: 650; line-height: 1.25; }

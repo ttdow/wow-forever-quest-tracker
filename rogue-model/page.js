@@ -2,8 +2,8 @@ import {
   effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   ROGUE_TALENTS, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=16";
-import { withStatChanges } from "./gear.js?v=7";
-import { mountGearPanel } from "./gear-panel.js?v=7";
+import { withStatChanges } from "./gear.js?v=8";
+import { mountGearPanel } from "./gear-panel.js?v=8";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
