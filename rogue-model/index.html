@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=12">
-  <script type="module" src="./page.js?v=29"></script>
+  <link rel="stylesheet" href="./simulator.css?v=13">
+  <script type="module" src="./page.js?v=30"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -16,7 +16,7 @@
     <header class="sim-heading">
       <p class="eyebrow">WOW: FOREVER</p>
       <h1>Rogue damage simulator</h1>
-      <p>Compare weapons, ability ranks, and Instant Poison against a single target of your level.</p>
+      <p>Compare weapons, ability ranks, and Instant Poison against a single target.</p>
     </header>
     <noscript>Enable JavaScript to run the simulator.</noscript>
     <p id="sim-error" role="alert" hidden>Could not load the Rogue preset. Reload the page to try again.</p>
@@ -75,9 +75,23 @@
             </select>
           </label>
           <label>Target armour<input name="armour" type="number" min="0" max="20000" step="1" required></label>
+          <label>Target Defense<input name="targetDefense" type="number" min="5" step="1" aria-describedby="target-defense-help"></label>
+          <p id="target-defense-help" class="sim-muted sim-full-width sim-field-help">Uses 5 × Rogue level when blank. Enter 315 for a standard level 63 target.</p>
           <label>Attack position<select name="position"><option value="front">In front</option><option value="behind">From behind</option></select></label>
           <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="any" required></label>
         </div>
+        <details class="sim-weapon sim-rogue-talents">
+          <summary>Weapon skills</summary>
+          <p id="weapon-skills-help" class="sim-muted sim-compare-help">Base skills before item and set bonuses. Blank uses 5 × Rogue level. Equipped bonuses apply automatically, and weapons of the same type share a skill.</p>
+          <div class="sim-fields" aria-describedby="weapon-skills-help" role="group" aria-label="Base weapon skills">
+            <label>Axe<input name="axeSkill" type="number" min="0" step="1"></label>
+            <label>Dagger<input name="daggerSkill" type="number" min="0" step="1"></label>
+            <label>Fist weapon<input name="fistSkill" type="number" min="0" step="1"></label>
+            <label>Mace<input name="maceSkill" type="number" min="0" step="1"></label>
+            <label>Sword<input name="swordSkill" type="number" min="0" step="1"></label>
+            <label>Other one-handed<input name="oneHandSkill" type="number" min="0" step="1"></label>
+          </div>
+        </details>
         <fieldset class="sim-weapon sim-poisons">
           <legend>Instant Poison</legend>
           <div class="sim-fields">
@@ -171,7 +185,7 @@
               </table>
             </div>
           </div>
-          <p class="sim-muted sim-compare-help">In this equal-level target model, base miss chance is 5% for Sinister Strike and 24% for dual-wield swings. Hit reduces misses. Bonus weapon skill also reduces dodges for its weapon type.</p>
+          <p class="sim-muted sim-compare-help">Hit reduces misses. Base miss chance depends on weapon skill and target Defense, with an extra 19 percentage points for dual-wield swings.</p>
         </section>
       </section>
     </div>
@@ -288,13 +302,17 @@
     </section>
     <section id="mechanics" class="quest-panel sim-mechanics" role="tabpanel" aria-labelledby="mechanics-tab" hidden>
       <h2>Combat mechanics</h2>
-      <p class="sim-muted">The calculator uses the simulator’s Classic-style table for an equal-level NPC. Higher-level targets can have different miss, avoidance, and glancing rates.</p>
+      <p class="sim-muted">The calculator uses the same Classic-style NPC attack table as the Simulator.</p>
       <div class="sim-mechanics-grid">
         <section aria-labelledby="mechanics-example-heading">
           <h3 id="mechanics-example-heading">Attack table calculator</h3>
-          <p class="sim-muted">Try a set of example stats. Attack crit includes any bonuses you want to test for that weapon or ability.</p>
+          <p class="sim-muted">Enter total Weapon Skill for each hand, including bonuses. Attack crit can include bonuses you want to test.</p>
           <form id="mechanics-example" aria-labelledby="mechanics-example-heading">
             <div class="sim-fields">
+              <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" value="60" required></label>
+              <label>Target Defense<input name="targetDefense" type="number" min="5" step="1"></label>
+              <label>Main-hand Weapon Skill<input name="mainSkill" type="number" min="0" step="1"></label>
+              <label>Off-hand Weapon Skill<input name="offSkill" type="number" min="0" step="1"></label>
               <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="any" value="8" required></label>
               <label>Attack crit (%)<input name="crit" type="number" min="0" max="100" step="any" value="20" required></label>
               <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="any" value="0" required></label>
@@ -303,10 +321,10 @@
               </label>
             </div>
           </form>
-          <p id="mechanics-error" class="sim-compare-error" role="status" hidden>Enter a percentage from 0 to 100 for hit, crit, and expertise.</p>
+          <p id="mechanics-error" class="sim-compare-error" role="status" hidden>Check the level, whole-number skills, and percentages from 0 to 100.</p>
           <table id="mechanics-table" class="sim-table sim-mechanics-table">
-            <caption class="sim-muted">Chances for dual-wield auto-attacks and typical melee specials</caption>
-            <thead><tr><th scope="col">Outcome</th><th scope="col">Auto-attacks</th><th scope="col">Specials</th></tr></thead>
+            <caption class="sim-muted">Dual-wield auto-attacks and main-hand melee specials. Blank skills use 5 × Rogue level.</caption>
+            <thead><tr><th scope="col">Outcome</th><th scope="col">Main hand</th><th scope="col">Off hand</th><th scope="col">Specials</th></tr></thead>
             <tbody id="mechanics-outcomes"></tbody>
             <tbody id="mechanics-rates"></tbody>
           </table>
@@ -315,11 +333,12 @@
           <section>
             <h3>Hit and avoidance</h3>
             <p>Each melee attempt rolls one outcome. Miss, dodge, parry, and glancing take their share of the table first. Crit takes up as much of the remaining space as it can, and normal hits fill the rest.</p>
-            <p>With zero bonus weapon skill, bonus hit reduces base miss from 24% for dual-wield autos and 5% for typical specials. Those are the respective hit caps for this target. Shank has zero ordinary miss in the model. Expertise reduces dodge and parry. Attacking from behind removes parry, while NPCs can still dodge.</p>
+            <p>When weapon skill matches Defense, base miss is 24% for dual-wield autos and 5% for typical specials against targets level 10 and up. When the skill gap exceeds 10, some bonus hit is suppressed. Shank has zero ordinary miss in the model. Expertise reduces dodge and parry. Attacking from behind removes parry, while NPCs can still dodge.</p>
           </section>
           <section>
             <h3>Glancing blows</h3>
-            <p>Glancing blows are landed auto-attacks that deal reduced damage. They take up 10% of auto-attack attempts and deal 95% of normal damage in this equal-level reference. A glancing blow and a critical hit are separate outcomes.</p>
+            <p>Glancing blows are landed auto-attacks that deal reduced damage. Chance starts at 10%, then changes by 2 percentage points per point of Defense above Weapon Skill. For this roll, Weapon Skill is capped at 5 × Rogue level. The damage roll uses full Weapon Skill, including bonuses.</p>
+            <p>Against 315 Defense, a level 60 Rogue glances on 40% of auto-attacks at either 300 or 305 Weapon Skill. The average damage rises from 65% to 85% of a normal hit.</p>
           </section>
           <section>
             <h3>Crit per attempt and per landed hit</h3>
@@ -328,7 +347,7 @@
           </section>
           <section>
             <h3>Weapon skill, armour, and procs</h3>
-            <p>At equal level, each bonus weapon skill point in the model reduces miss and dodge by 0.10 percentage points and adds 0.04 points of attack crit for that weapon type.</p>
+            <p>Weapon Skill and Defense also affect miss, dodge, and crit. The table uses 5% base frontal parry and skill-based crit adjustments. Boss aura-based crit suppression and blocking are outside the table.</p>
             <p>Armour reduces physical damage after the outcome roll. Instant Poison rolls on eligible landed attacks. For example, a 20% proc chance on an attack with a 79% landed rate gives a 15.8% chance to proc per attempt, before resists.</p>
           </section>
         </div>
@@ -389,7 +408,7 @@
     </dialog>
     <details id="sim-assumptions" class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
-      <p>Assumes max weapon skill. The Gear tab applies changes from the loadout used for character sheet calibration, then adds conditional effects for your target. Talent ranks can be set independently for damage experiments.</p>
+      <p>Base weapon skills default to 5 × Rogue level. The Gear tab applies changes from the loadout used for character sheet calibration, then adds conditional effects for your target. Talent ranks can be set independently for damage experiments.</p>
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
@@ -398,10 +417,10 @@
       <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. It assumes no combo points, poison, or extra attacks from Shank.</p>
       <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
       <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison can crit for 1.5× damage with Malice or Elune’s Light.</p>
-      <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against an equal-level target. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
+      <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against the selected target Defense. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
-      <p>With the equal-level Classic reference, each point of bonus weapon skill adds 0.04 percentage points of crit and removes 0.10 points of miss and dodge chance. Both hands share bonuses for a matching weapon type. Glancing blows already use the equal-level cap.</p>
+      <p>Both hands share skill bonuses for a matching weapon type. Glancing chance uses Weapon Skill capped at 5 × Rogue level. Glancing damage uses full Weapon Skill. See <a href="#mechanics">Combat Mechanics</a> for an interactive breakdown.</p>
       <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
       <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>

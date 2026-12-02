@@ -279,21 +279,32 @@ function expectedCasts(end, rotation) {
   return casts;
 }
 
-export function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true, skillBonus = 0 } = {}) {
-  // Equal-level NPC reference with bonus skill applied to the relevant weapon type.
-  const miss = canMiss ? Math.max(0, (isSwing ? 24 : 5) - hit - skillBonus * 0.10) : 0;
-  const dodge = Math.max(0, 5 - expertise - skillBonus * 0.10);
-  const parry = position === "front" ? Math.max(0, 5 - expertise) : 0;
-  const glance = isSwing ? 10 : 0;
-  const avoid = miss + dodge + parry;
-  const critical = Math.min(crit + critBonus + skillBonus * 0.04, 100 - avoid - glance);
+export function attackTable({ hit, crit, expertise, position, level = 60, targetDefense = level * 5 },
+  isSwing, { critBonus = 0, canMiss = true, weaponSkill = level * 5 } = {}) {
+  const skillGap = targetDefense - weaponSkill;
+  const levelSkill = level * 5;
+  const cappedSkill = Math.min(levelSkill, weaponSkill);
+  const cappedGap = targetDefense - cappedSkill;
+  const hitSuppression = Math.max(0, (skillGap - 10) * 0.20);
+  const baseMiss = (5 + skillGap * (skillGap > 10 ? 0.20 : 0.10)) * Math.min(1, targetDefense / 50);
+  const effectiveHit = Math.max(0, hit - hitSuppression);
+  const miss = canMiss ? Math.min(100, Math.max(0, baseMiss + (isSwing ? 19 : 0) - effectiveHit)) : 0;
+  const dodge = Math.min(100 - miss, Math.max(0, 5 + skillGap * 0.10 - expertise));
+  const parry = position === "front" ? Math.min(100 - miss - dodge, Math.max(0, 5 - expertise)) : 0;
+  const remaining = 100 - miss - dodge - parry;
+  const glance = isSwing ? Math.min(remaining, Math.max(0, 10 + cappedGap * 2)) : 0;
+  const low = Math.max(0.01, Math.min(0.91, 1.3 - 0.05 * skillGap));
+  const high = Math.max(0.20, Math.min(0.99, 1.2 - 0.03 * skillGap));
+  const critGap = targetDefense > levelSkill ? cappedGap : skillGap;
+  const attackCrit = Math.max(0, crit + critBonus - critGap * (critGap > 0 ? 0.20 : 0.04));
+  const critical = Math.min(attackCrit, remaining - glance);
   return [
     { name: "Miss", probability: miss / 100, multiplier: 0 },
     { name: "Dodge", probability: dodge / 100, multiplier: 0 },
     { name: "Parry", probability: parry / 100, multiplier: 0 },
-    { name: "Glancing blow", probability: glance / 100, multiplier: 0.95 },
+    { name: "Glancing blow", probability: glance / 100, multiplier: (low + high) / 2, damageRange: [low, high] },
     { name: "Critical hit", probability: critical / 100, multiplier: 2 },
-    { name: "Normal hit", probability: (100 - avoid - glance - critical) / 100, multiplier: 1 },
+    { name: "Normal hit", probability: (remaining - glance - critical) / 100, multiplier: 1 },
   ];
 }
 
@@ -327,7 +338,11 @@ function rollOutcome(outcomes, roll) {
 function recordAttack(attack, random, damageBySource, extraSwing, procs, light = false, points = 0) {
   const outcome = rollOutcome(light ? attack.lightOutcomes : attack.baseOutcomes, random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
-  const damage = (min + random() * (max - min)) * outcome.multiplier;
+  const rolledDamage = min + random() * (max - min);
+  const damageScale = outcome.damageRange
+    ? outcome.damageRange[0] + procs.glanceRandom() * (outcome.damageRange[1] - outcome.damageRange[0])
+    : outcome.multiplier;
+  const damage = rolledDamage * damageScale;
   damageBySource[attack.index] += damage;
   const landed = outcome.multiplier > 0;
   if (landed && attack.coating) {
@@ -423,11 +438,14 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
 
 export function estimateDamage(settings) {
   const {
-    attackPower, armour, duration, level, strikeRank, mainHand, offHand,
+    attackPower, armour, duration, level, strikeRank, mainHand, offHand, targetDefense = level * 5, weaponSkills = {},
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
     energyCap: baseEnergyCap = ENERGY_CAP, cooldowns: requestedCooldowns = {}, cooldownTiming = "immediate",
     armorEnergizePpm = 0, defiasJuggernaut,
   } = settings;
+  if (!Number.isSafeInteger(targetDefense) || targetDefense < 5) {
+    throw new RangeError("Set target Defense to a whole number of at least 5.");
+  }
   if (!Number.isInteger(baseEnergyCap) || baseEnergyCap < 100 || baseEnergyCap > 200) {
     throw new RangeError("Set maximum Energy before Vigor to 100–200.");
   }
@@ -470,12 +488,19 @@ export function estimateDamage(settings) {
   }
   const mainPoison = getPoisonRank(mainHand.poisonRank, level);
   const offPoison = getPoisonRank(offHand.poisonRank, level);
-  const mainSkill = mainHand.skillBonus ?? 0;
-  const offSkill = offHand.skillBonus ?? 0;
-  if ([mainSkill, offSkill].some((skill) => !Number.isInteger(skill) || skill < 0)) {
+  const mainBonus = mainHand.skillBonus ?? 0;
+  const offBonus = offHand.skillBonus ?? 0;
+  if ([mainBonus, offBonus].some((skill) => !Number.isSafeInteger(skill) || skill < 0)) {
     throw new RangeError("Enter whole, nonnegative weapon skill bonuses.");
   }
+  const mainBase = weaponSkills[mainHand.type] ?? level * 5;
+  const offBase = weaponSkills[offHand.type] ?? level * 5;
+  if ([mainBase, offBase].some((skill) => !Number.isSafeInteger(skill) || skill < 0)) {
+    throw new RangeError("Enter whole, nonnegative base weapon skills.");
+  }
   const sameWeaponType = mainHand.type === offHand.type;
+  const mainSkill = mainBase + mainBonus + (sameWeaponType ? offBonus : 0);
+  const offSkill = offBase + offBonus + (sameWeaponType ? mainBonus : 0);
   const frostbolt = mainHand.frostbolt && { ...HAMMER_FROSTBOLT, ...mainHand.frostbolt };
   if (frostbolt && [frostbolt.procPercent, frostbolt.critPercent]
     .some((value) => !Number.isFinite(value) || value < 0 || value > 100)) {
@@ -484,12 +509,12 @@ export function estimateDamage(settings) {
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const apDps = attackPower / 14;
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
-  const mainTableOptions = { critBonus: effects.mainCrit, skillBonus: mainSkill + (sameWeaponType ? offSkill : 0) };
-  const offTableOptions = { critBonus: effects.offCrit, skillBonus: offSkill + (sameWeaponType ? mainSkill : 0) };
+  const mainTableOptions = { critBonus: effects.mainCrit, weaponSkill: mainSkill };
+  const offTableOptions = { critBonus: effects.offCrit, weaponSkill: offSkill };
   const effectiveArmour = armour * (1 - effects.armourIgnored / 100);
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
-  const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position };
+  const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position, level, targetDefense };
   const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
   const offSwingTable = attackTable(combatStats, true, offTableOptions);
   const swingAvoidance = [avoidChance(mainSwingTable), avoidChance(offSwingTable)];
@@ -643,6 +668,8 @@ export function estimateDamage(settings) {
 
   return {
     attacks,
+    targetDefense,
+    effectiveWeaponSkills: [mainSkill, offSkill],
     effectiveArmour,
     armourReduction,
     expectedDps: attacks.reduce((sum, attack) => sum + attack.expectedDps, 0),
@@ -800,10 +827,11 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance)
 
 export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
-    cooldownResults, handOfJustice, armorEnergize, defiasUptime } = estimateDamage(settings);
+    cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills } = estimateDamage(settings);
   const random = seededRandom(seed);
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
+    glanceRandom: seededRandom(seed ^ 0xc2b2ae35 ^ 0x85ebca6b),
     poisonRandom: seededRandom(seed ^ 0x9e3779b9),
     poisonByRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
     frostboltRandom: seededRandom(seed ^ 0x85ebca6b),
@@ -873,6 +901,8 @@ export function simulate(settings, seed = 29) {
   const totalStats = summarizeDps(trialDps);
   trialDps.sort((a, b) => a - b);
   return {
+    targetDefense,
+    effectiveWeaponSkills,
     effectiveArmour,
     armourReduction,
     expectedDps,

@@ -1,13 +1,15 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=18";
+} from "./simulator.js?v=19";
 import { withStatChanges } from "./gear.js?v=8";
-import { mountGearPanel } from "./gear-panel.js?v=10";
-import { mountTalentPanel } from "./talent-panel.js?v=2";
+import { mountGearPanel } from "./gear-panel.js?v=11";
+import { mountTalentPanel } from "./talent-panel.js?v=3";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
+const skillInputs = Object.fromEntries(["axe", "dagger", "fist", "mace", "sword", "oneHand"]
+  .map((type) => [type, fields.namedItem(`${type}Skill`)]));
 const results = document.getElementById("sim-results");
 const breakdown = document.getElementById("sim-breakdown");
 const totalStats = document.getElementById("sim-total-stats");
@@ -20,6 +22,7 @@ const formatDamage = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatDpsChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatProbability = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
+const formatOutcomeProbability = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
 let comparisonBaseline;
 let gearPanel;
 let talentPanel;
@@ -28,6 +31,7 @@ let simulationNeedsRun = true;
 function syncRanks() {
   if (!fields.level.validity.valid) return;
   const level = fields.level.valueAsNumber;
+  for (const field of [fields.targetDefense, ...Object.values(skillInputs)]) field.placeholder = String(level * 5);
   for (const field of [
     fields.strikeRank, fields.eviscerateRank, fields.sliceAndDiceRank, fields.shankRank,
     fields.mainHandPoisonRank, fields.offHandPoisonRank,
@@ -59,6 +63,12 @@ function dpsMetrics({ meanDps, dpsStandardDeviation }) {
     { label: "Mean simulated DPS", value: formatDps.format(meanDps) },
     { label: "DPS standard deviation", value: formatDps.format(dpsStandardDeviation) },
   ].map(metric);
+}
+
+function glancingDamageLabel({ damageRange, multiplier, probability }) {
+  if (!probability) return "—";
+  const [low, high] = damageRange.map((value) => formatOutcomeProbability.format(value));
+  return `${low}–${high} (${formatOutcomeProbability.format(multiplier)} avg)`;
 }
 
 function attackRows(attack) {
@@ -97,6 +107,10 @@ function attackRows(attack) {
   if (attack.averageComboPoints !== undefined) {
     stats.append(metric({ label: "Mean combo points per cast", value: formatDamage.format(attack.averageComboPoints) }));
   }
+  const glance = outcomes.find(({ name }) => name === "Glancing blow");
+  if (glance?.probability) {
+    stats.append(metric({ label: "Glancing damage (% of normal)", value: glancingDamageLabel(glance) }));
+  }
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
@@ -104,7 +118,7 @@ function attackRows(attack) {
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
   chances.append(...outcomes.map(({ name, probability }) =>
-    metric({ label: name, value: formatProbability.format(probability) })
+    metric({ label: name, value: formatOutcomeProbability.format(probability) })
   ));
   cell.append(stats, outcomeLabel, chances);
 
@@ -214,6 +228,9 @@ function readScenario({ focusInvalid = false } = {}) {
   }
   const settings = {
     level: fields.level.valueAsNumber,
+    targetDefense: fields.targetDefense.value === "" ? undefined : fields.targetDefense.valueAsNumber,
+    weaponSkills: Object.fromEntries(Object.entries(skillInputs)
+      .map(([type, field]) => [type, field.value === "" ? undefined : field.valueAsNumber])),
     strikeRank: fields.strikeRank.value,
     eviscerateRank: fields.eviscerateRank.value,
     evisceratePoints: Number(fields.evisceratePoints.value),
@@ -259,8 +276,9 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
     : "";
   const targetType = fields.target.value === "other" ? "" : ` · ${fields.target.selectedOptions[0].textContent}`;
   const area = fields.area.value === "other" ? "" : ` · ${fields.area.selectedOptions[0].textContent}`;
+  const [mainSkill, offSkill] = result.effectiveWeaponSkills;
   document.getElementById("sim-scenario").textContent =
-    `Level ${settings.level} target${targetType}${area} · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
+    `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
   const gearEffects = [];
   if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.restored)} Energy restored`);
   if (result.defiasUptime !== undefined) gearEffects.push(`Defias Juggernaut · ${formatProbability.format(result.defiasUptime)} estimated uptime`);
@@ -320,41 +338,50 @@ function invalidateSimulation() {
 
 function mountMechanicsExample() {
   const example = document.getElementById("mechanics-example");
-  const { hit, crit, expertise, position } = example.elements;
+  const { hit, crit, expertise, position, level, targetDefense, mainSkill, offSkill } = example.elements;
   const table = document.getElementById("mechanics-table");
   const error = document.getElementById("mechanics-error");
   const outcomeRows = document.getElementById("mechanics-outcomes");
   const rateRows = document.getElementById("mechanics-rates");
 
-  function row(label, ...rates) {
+  function row(label, ...values) {
     const tr = document.createElement("tr");
     const heading = document.createElement("th");
     heading.scope = "row";
     heading.textContent = label;
     tr.append(heading);
-    for (const rate of rates) {
-      tr.insertCell().textContent = formatProbability.format(rate);
+    for (const value of values) {
+      tr.insertCell().textContent = typeof value === "number" ? formatOutcomeProbability.format(value) : value;
     }
     return tr;
   }
 
   function update() {
+    const cappedSkill = level.valueAsNumber * 5;
+    for (const field of [targetDefense, mainSkill, offSkill]) field.placeholder = level.validity.valid ? String(cappedSkill) : "";
     const valid = example.checkValidity();
     table.hidden = !valid;
     error.hidden = valid;
     if (!valid) return;
-    const stats = { hit: hit.valueAsNumber, crit: crit.valueAsNumber, expertise: expertise.valueAsNumber, position: position.value };
-    const autos = attackTable(stats, true);
-    const specials = attackTable(stats, false);
-    outcomeRows.replaceChildren(...autos.map(({ name, probability }, index) => row(name, probability, specials[index].probability)));
+    const stats = {
+      hit: hit.valueAsNumber, crit: crit.valueAsNumber, expertise: expertise.valueAsNumber, position: position.value,
+      level: level.valueAsNumber,
+      targetDefense: targetDefense.value === "" ? cappedSkill : targetDefense.valueAsNumber,
+    };
+    const main = { weaponSkill: mainSkill.value === "" ? cappedSkill : mainSkill.valueAsNumber };
+    const off = { weaponSkill: offSkill.value === "" ? cappedSkill : offSkill.valueAsNumber };
+    const tables = [attackTable(stats, true, main), attackTable(stats, true, off), attackTable(stats, false, main)];
+    outcomeRows.replaceChildren(...tables[0].map(({ name }, index) => row(name, ...tables.map((outcomes) => outcomes[index].probability))));
 
-    const summaries = [autos, specials].map((outcomes) => {
+    const summaries = tables.map((outcomes) => {
       const landed = outcomes.reduce((total, { multiplier, probability }) => total + (multiplier > 0 ? probability : 0), 0);
       const critical = outcomes.find(({ name }) => name === "Critical hit").probability;
       const normal = outcomes.find(({ name }) => name === "Normal hit").probability;
-      return { landed, critOnHit: critical / landed, cap: critical + normal };
+      return { landed, critOnHit: landed > 0 ? critical / landed : "—", cap: critical + normal };
     });
     rateRows.replaceChildren(
+      row("Glancing damage (% of normal)", ...tables.map((outcomes) =>
+        glancingDamageLabel(outcomes.find(({ name }) => name === "Glancing blow")))),
       row("Landed per attempt", ...summaries.map(({ landed }) => landed)),
       row("Crit among landed hits", ...summaries.map(({ critOnHit }) => critOnHit)),
       row("Crit cap per attempt", ...summaries.map(({ cap }) => cap)),
@@ -496,6 +523,7 @@ async function loadPreset() {
   form.addEventListener("reset", () => {
     // The browser applies form defaults after the reset event.
     requestAnimationFrame(() => {
+      syncRanks();
       talentPanel.setLevel(fields.level.valueAsNumber);
       gearPanel.clearResults();
       runSimulation();

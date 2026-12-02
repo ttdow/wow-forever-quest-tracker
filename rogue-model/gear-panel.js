@@ -1,4 +1,4 @@
-import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=18";
+import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=19";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
