@@ -1,15 +1,22 @@
-import { estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=16";
+import { effectiveMeleeStats, estimateDamage, HAMMER_FROSTBOLT } from "./simulator.js?v=16";
 import {
-  ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSheetStats, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=6";
+  ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
+  GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
+} from "./gear.js?v=7";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=3";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
-const formatUptime = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
+const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
+const formatAttackPower = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
+const iconTiles = {
+  head: 0, neck: 1, shoulders: 2, back: 3, chest: 4, wrists: 5, hands: 6, waist: 7,
+  legs: 8, feet: 9, ring: 10, trinket: 11, weapon: 12, fist: 13, mace: 14, ranged: 15,
+};
 
-function mountTabs(onSimulatorOpen) {
+function mountTabs(onSimulatorOpen, onGearOpen) {
   const tabList = document.getElementById("sim-tabs");
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
   const assumptions = document.getElementById("sim-assumptions");
@@ -27,7 +34,8 @@ function mountTabs(onSimulatorOpen) {
       url.hash = showGear ? "gear" : "";
       history.replaceState(null, "", url);
     }
-    if (!showGear) onSimulatorOpen();
+    if (showGear) onGearOpen();
+    else onSimulatorOpen();
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => select(tab));
@@ -43,6 +51,10 @@ function mountTabs(onSimulatorOpen) {
   window.addEventListener("hashchange", selectFromHash);
   selectFromHash();
   tabList.hidden = false;
+}
+
+function itemLabel(item) {
+  return item.variant ? `${item.name} · ${item.variant}` : item.name;
 }
 
 function itemDetails(item) {
@@ -75,7 +87,10 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   const calibrationForm = document.getElementById("gear-calibration");
   const calibrationStatus = document.getElementById("gear-calibration-status");
   const equipSwaps = document.getElementById("gear-equip-swaps");
-  const slots = document.getElementById("gear-slots");
+  const slotTemplate = document.getElementById("gear-slot-template");
+  const slotDialog = document.getElementById("gear-slot-dialog");
+  const slotFields = document.getElementById("gear-slot-fields");
+  const swapStatus = document.getElementById("gear-swap-count");
   const status = document.getElementById("gear-message");
   const results = document.getElementById("gear-results");
   const dialog = document.getElementById("gear-editor");
@@ -84,6 +99,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   const name = fields.namedItem("name");
   const storageNotice = document.getElementById("gear-storage");
   let activeEdit;
+  let activeSlotButton;
   let saved;
   try {
     saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -99,6 +115,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     return [id, { equipped: fallback ?? preset[id] ?? "", proposed: previous?.proposed ?? "" }];
   }));
   const columns = [];
+  const slotCards = [];
   const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
   const sheetFields = Object.keys(presetSheet);
   const storedCalibration = saved?.calibration;
@@ -159,6 +176,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   function equippedChanged() {
     calibrationStatus.hidden = true;
     clearResults();
+    refreshEquipmentStats();
     onEquippedChange();
   }
 
@@ -170,19 +188,33 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       const blank = equipped ? (slot.slot === "weapon" ? "Choose a weapon" : "Unspecified") : "Keep equipped";
       select.replaceChildren(new Option(blank, ""));
       if (slot.slot !== "weapon") select.add(new Option("Empty slot", "empty"));
-      for (const item of eligible) {
-        const label = item.variant ? `${item.name} · ${item.variant}` : item.name;
-        select.add(new Option(label, item.id));
-      }
+      for (const item of eligible) select.add(new Option(itemLabel(item), item.id));
       select.add(new Option("Add custom item…", "add"));
-      const value = choices[slot.id][side];
+      const row = choices[slot.id];
+      const value = !equipped && row.proposed === row.equipped ? "" : row[side];
       select.value = Array.from(select.options).some((option) => option.value === value && value !== "add") ? value : "";
       choices[slot.id][side] = select.value;
       const item = eligible.find(({ id }) => id === select.value);
       note.textContent = itemDetails(item);
       edit.hidden = !customItems.has(select.value);
     }
-    equipSwaps.disabled = !Object.values(choices).some(({ proposed }) => proposed);
+    let swapCount = 0;
+    for (const { slot, button, icon, equippedName, proposedName } of slotCards) {
+      const row = choices[slot.id];
+      const current = assignedItem(row.equipped);
+      const proposed = assignedItem(row.proposed);
+      const tile = iconTiles[current?.weapon?.type] ?? iconTiles[slot.slot];
+      icon.style.backgroundPosition = `${(tile % 4) * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%`;
+      equippedName.textContent = current ? itemLabel(current) : (row.equipped === "empty" ? "Empty slot" : "Unspecified");
+      proposedName.textContent = row.proposed ? `→ ${proposed ? itemLabel(proposed) : "Empty slot"}` : "";
+      proposedName.hidden = !row.proposed;
+      button.toggleAttribute("data-swap", Boolean(row.proposed));
+      button.toggleAttribute("data-empty", !current);
+      if (row.proposed) swapCount++;
+    }
+    swapStatus.textContent = `${swapCount} ${swapCount === 1 ? "swap" : "swaps"} staged`;
+    swapStatus.hidden = swapCount === 0;
+    equipSwaps.disabled = swapCount === 0;
   }
 
   function openEditor(column, item) {
@@ -204,14 +236,22 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   }
 
   for (const slot of GEAR_SLOTS) {
-    const row = document.createElement("tr");
-    const label = document.createElement("th");
-    label.scope = "row";
-    label.textContent = slot.name;
-    row.append(label);
+    const button = slotTemplate.content.firstElementChild.cloneNode(true);
+    button.dataset.slot = slot.id;
+    button.querySelector(".sim-gear-slot-label").textContent = slot.name;
+    const controls = [];
+    slotCards.push({
+      slot, button,
+      icon: button.querySelector(".sim-gear-slot-icon"),
+      equippedName: button.querySelector(".sim-gear-slot-name"),
+      proposedName: button.querySelector(".sim-gear-slot-swap"),
+    });
     for (const side of ["equipped", "proposed"]) {
       const select = document.createElement("select");
       select.setAttribute("aria-label", `${slot.name} ${side === "equipped" ? "equipped item" : "replacement item"}`);
+      const label = document.createElement("label");
+      label.textContent = side === "equipped" ? "Equipped" : "Compare with";
+      label.append(select);
       const note = document.createElement("span");
       note.className = "sim-muted sim-gear-item-note";
       const edit = document.createElement("button");
@@ -234,10 +274,22 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
         else clearResults();
       });
       edit.addEventListener("click", () => openEditor(column, customItems.get(select.value)));
-      row.insertCell().append(select, note, edit);
+      const control = document.createElement("div");
+      control.append(label, note, edit);
+      controls.push(control);
     }
-    slots.append(row);
+    const group = slot.slot === "weapon" || slot.id === "ranged" ? "weapons"
+      : (upperBodySlots.has(slot.id) ? "left" : "right");
+    document.getElementById(`gear-slots-${group}`).append(button);
+    button.addEventListener("click", () => {
+      activeSlotButton = button;
+      document.getElementById("gear-slot-title").textContent = slot.name;
+      slotFields.replaceChildren(...controls);
+      slotDialog.showModal();
+    });
   }
+  document.getElementById("gear-slot-done").addEventListener("click", () => slotDialog.close());
+  slotDialog.addEventListener("close", () => activeSlotButton?.focus());
 
   editor.addEventListener("input", () => {
     name.setCustomValidity(name.value.trim() ? "" : "Enter an item name.");
@@ -315,7 +367,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     if (includeReplacements) {
       const missing = GEAR_SLOTS.filter(({ id }) => choices[id].proposed && !choices[id].equipped);
       if (missing.length) {
-        throw new RangeError(`Fill the equipped column for ${missing.map(({ name }) => name).join(", ")} before comparing.`);
+        throw new RangeError(`Choose the equipped item for ${missing.map(({ name }) => name).join(", ")} before comparing.`);
       }
       proposed = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [
         id, choices[id].proposed ? assignedItem(choices[id].proposed) : equipped[id],
@@ -343,6 +395,54 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       }
     }
     return { ...comparison, equipped, agilityPerCrit };
+  }
+
+  function refreshEquipmentStats() {
+    const error = document.getElementById("gear-equipped-error");
+    const setsPanel = document.getElementById("gear-equipped-sets");
+    const list = document.getElementById("gear-sets-list");
+    const totalFields = {
+      attackPower: document.getElementById("gear-equipped-ap"),
+      hit: document.getElementById("gear-equipped-hit"),
+      crit: document.getElementById("gear-equipped-crit"),
+      expertise: document.getElementById("gear-equipped-expertise"),
+    };
+    try {
+      const { baseline, equipped } = readComparison(readScenario());
+      const stats = { ...effectiveMeleeStats(baseline), attackPower: baseline.attackPower };
+      for (const [key, field] of Object.entries(totalFields)) {
+        field.textContent = key === "attackPower" ? formatAttackPower.format(stats[key]) : formatPercent.format(stats[key] / 100);
+      }
+      const sets = gearSetSummary(equipped);
+      list.replaceChildren(...sets.map(({ name, pieces, active }) => {
+        const row = document.createElement("li");
+        const count = document.createElement("span");
+        count.className = "sim-equipment-set-count";
+        count.textContent = `${pieces} ${pieces === 1 ? "piece" : "pieces"}`;
+        row.append(name, count);
+        const effects = active.flatMap((bonus) => [
+          bonus.attackPower && `+${bonus.attackPower} AP`,
+          bonus.hit && `+${bonus.hit}% hit`,
+          bonus.swordSkill && `+${bonus.swordSkill} Sword skill`,
+          bonus.armorEnergize && "Armor Energize",
+          bonus.defiasJuggernaut && "Defias Juggernaut",
+        ].filter(Boolean));
+        if (effects.length) {
+          const effect = document.createElement("span");
+          effect.className = "sim-equipment-set-effect";
+          effect.textContent = effects.join(" · ");
+          row.append(effect);
+        }
+        return row;
+      }));
+      setsPanel.hidden = sets.length === 0;
+      error.hidden = true;
+    } catch (failure) {
+      for (const field of Object.values(totalFields)) field.textContent = "—";
+      setsPanel.hidden = true;
+      error.textContent = failure.message;
+      error.hidden = false;
+    }
   }
 
   calibrationForm.addEventListener("input", () => { calibrationStatus.hidden = true; });
@@ -412,7 +512,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
         procNotes.push(`Armor Energize ${restored(before)} → ${restored(after)} Energy per fight`);
       }
       if (before.defiasUptime !== undefined || after.defiasUptime !== undefined) {
-        const uptime = (result) => formatUptime.format(result.defiasUptime ?? 0);
+        const uptime = (result) => formatPercent.format(result.defiasUptime ?? 0);
         procNotes.push(`Defias Juggernaut ${uptime(before)} → ${uptime(after)} estimated uptime`);
       }
       const setProcs = document.getElementById("gear-set-procs");
@@ -429,6 +529,6 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   });
 
   refreshChoices();
-  mountTabs(onSimulatorOpen);
+  mountTabs(onSimulatorOpen, refreshEquipmentStats);
   return { readComparison, clearResults };
 }

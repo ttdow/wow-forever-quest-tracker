@@ -128,11 +128,26 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }) {
       defiasJuggernaut ||= Boolean(bonus.defiasJuggernaut);
     }
   }
-  return { stats, conditionalAp, weaponDamage, swordSkill, armorEnergize, defiasJuggernaut, unmodeled };
+  return { stats, conditionalAp, weaponDamage, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
 }
 
 export function gearSheetStats(loadout) {
   return loadoutStats(loadout, {}).stats;
+}
+
+export function gearSetSummary(loadout) {
+  const names = {
+    shadowcraft: "Shadowcraft Armor",
+    devilsaur: "Devilsaur Armor",
+    dalRend: "Dal’Rend’s Arms",
+    darkmantleQuest: "Darkmantle (quest)",
+    darkmantleAlternate: "Darkmantle (alternate)",
+    defias: "Defias Enforcer’s Garb",
+  };
+  const { setCounts } = loadoutStats(loadout, {});
+  return [...setCounts].map(([set, pieces]) => ({
+    name: names[set], pieces, active: SET_BONUSES[set].filter((bonus) => pieces >= bonus.pieces),
+  }));
 }
 
 function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, armorEnergizePpm, defiasProcPercent, swamp, frostbolt }) {

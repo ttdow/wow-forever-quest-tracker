@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=8">
-  <script type="module" src="./page.js?v=25"></script>
+  <link rel="stylesheet" href="./simulator.css?v=9">
+  <script type="module" src="./page.js?v=26"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -188,32 +188,46 @@
     </div>
     <section id="gear" class="quest-panel sim-gear" role="tabpanel" aria-labelledby="gear-tab" hidden>
       <h2>Equipment</h2>
-      <p class="sim-muted sim-compare-help">The <strong>Equipped</strong> column drives the Simulator. Use <strong>Compare with</strong> to test swaps in the same encounter. <a href="#simulator">Edit encounter</a></p>
-      <details class="sim-total-details">
-        <summary>Character sheet calibration</summary>
-        <p class="sim-muted sim-compare-help">Match the Equipped column to your in-game gear, including trinkets. Then enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash. Saving ties those totals to the loadout so later swaps can apply just the difference.</p>
-        <form id="gear-calibration">
-          <div class="sim-fields sim-gear-context">
-            <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
-            <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.01" required></label>
-            <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.01" required></label>
-            <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.01" required></label>
-          </div>
-          <div class="sim-actions"><button type="submit">Save sheet stats for equipped gear</button></div>
-          <p id="gear-calibration-status" class="sim-muted sim-compare-help" role="status" hidden></p>
-        </form>
-      </details>
+      <p class="sim-muted sim-compare-help">Select a slot to change equipped gear or stage a swap. <a href="#simulator">Edit encounter</a></p>
       <form id="gear-comparison">
-        <div class="sim-fields sim-gear-context">
+        <div class="sim-gear-toolbar">
           <label>Loadout
             <select name="guideLoadout"><option value="">Choose a guide or armor set</option></select>
           </label>
           <div class="sim-actions">
             <button type="button" id="gear-use-guide" disabled>Load list</button>
             <button type="button" id="gear-clear-swaps">Clear swaps</button>
+            <button type="submit">Compare gear</button>
+            <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
           </div>
         </div>
-        <p class="sim-muted sim-compare-help">Load a guide or armor set into Compare with, or pick individual pieces below. Item stats use Forever tooltips. Enchants are outside the comparison. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
+        <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
+        <div class="sim-equipment">
+          <div id="gear-slots-left" class="sim-equipment-left" role="group" aria-label="Head and upper body"></div>
+          <section class="sim-equipment-stats" aria-labelledby="gear-stats-heading">
+            <h3 id="gear-stats-heading">Equipped stats</h3>
+            <dl class="sim-equipment-metrics">
+              <div><dt>Attack power</dt><dd id="gear-equipped-ap">—</dd></div>
+              <div><dt>Hit</dt><dd id="gear-equipped-hit">—</dd></div>
+              <div><dt>Base crit</dt><dd id="gear-equipped-crit">—</dd></div>
+              <div><dt>Expertise</dt><dd id="gear-equipped-expertise">—</dd></div>
+            </dl>
+            <p id="gear-equipped-error" class="sim-muted sim-compare-help" hidden></p>
+            <section id="gear-equipped-sets" class="sim-equipment-sets" aria-labelledby="gear-sets-heading" hidden>
+              <h4 id="gear-sets-heading">Set bonuses</h4>
+              <ul id="gear-sets-list"></ul>
+            </section>
+            <p id="gear-swap-count" class="sim-equipment-swap-count" hidden></p>
+            <div id="gear-results" class="sim-gear-results" hidden>
+              <p id="gear-dps" class="sim-compare-summary" role="status"></p>
+              <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
+              <p id="gear-set-procs" class="sim-muted sim-compare-help" hidden></p>
+              <p id="gear-effects" class="sim-muted sim-compare-help" hidden></p>
+            </div>
+          </section>
+          <div id="gear-slots-right" class="sim-equipment-right" role="group" aria-label="Armor and accessories"></div>
+          <div id="gear-slots-weapons" class="sim-equipment-weapons" role="group" aria-label="Weapons"></div>
+        </div>
         <details class="sim-total-details">
           <summary>Gear assumptions</summary>
           <div class="sim-fields sim-gear-context">
@@ -234,27 +248,40 @@
             </label>
           </div>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
+          <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Enchants are outside the comparison. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
         </details>
-        <div class="sim-actions">
-          <button type="submit">Compare gear</button>
-          <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
-        </div>
-        <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
-        <div id="gear-results" class="sim-gear-results" hidden>
-          <p id="gear-dps" class="sim-compare-summary" role="status"></p>
-          <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
-          <p id="gear-set-procs" class="sim-muted sim-compare-help" hidden></p>
-          <p id="gear-effects" class="sim-muted sim-compare-help" hidden></p>
-        </div>
-        <div class="table-wrap sim-gear-table-wrap">
-          <table class="sim-table sim-gear-table">
-            <thead><tr><th scope="col">Slot</th><th scope="col">Equipped</th><th scope="col">Compare with</th></tr></thead>
-            <tbody id="gear-slots"></tbody>
-          </table>
-        </div>
       </form>
+      <details class="sim-total-details">
+        <summary>Character sheet calibration</summary>
+        <p class="sim-muted sim-compare-help">Equip the items you’re wearing in-game, including trinkets. Enter your sheet totals outside Forest and Grassland areas, with crit before Hack and Slash. Saving ties those totals to the equipped loadout.</p>
+        <form id="gear-calibration">
+          <div class="sim-fields sim-gear-context">
+            <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
+            <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.01" required></label>
+          </div>
+          <div class="sim-actions"><button type="submit">Save sheet stats for equipped gear</button></div>
+          <p id="gear-calibration-status" class="sim-muted sim-compare-help" role="status" hidden></p>
+        </form>
+      </details>
       <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices, custom items, and calibration are saved in this browser.</p>
     </section>
+    <template id="gear-slot-template">
+      <button class="sim-gear-slot" type="button" aria-haspopup="dialog" aria-controls="gear-slot-dialog">
+        <span class="sim-gear-slot-icon" aria-hidden="true"></span>
+        <span>
+          <span class="sim-gear-slot-label"></span>
+          <strong class="sim-gear-slot-name"></strong>
+          <span class="sim-gear-slot-swap" hidden></span>
+        </span>
+      </button>
+    </template>
+    <dialog id="gear-slot-dialog" class="quest-panel sim-gear-editor" aria-labelledby="gear-slot-title">
+      <h2 id="gear-slot-title"></h2>
+      <div id="gear-slot-fields" class="sim-gear-slot-fields"></div>
+      <div class="sim-actions"><button type="button" id="gear-slot-done">Done</button></div>
+    </dialog>
     <dialog id="gear-editor" class="quest-panel sim-gear-editor" aria-labelledby="gear-editor-title">
       <form id="gear-item-form">
         <h2 id="gear-editor-title">Custom item</h2>

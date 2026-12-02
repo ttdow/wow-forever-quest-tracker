@@ -74,12 +74,84 @@
 .sim-gear, .sim-gear-editor { padding: 20px; }
 .sim-gear-context { max-width: 36rem; align-items: end; }
 .sim-gear a { color: #adddb9; }
-.sim-gear-results { margin-top: 14px; padding: 0 12px 12px; border: 1px solid #344237; border-radius: 5px; }
-.sim-gear-table-wrap { margin-top: 16px; }
-.sim-page .sim-gear-table { table-layout: fixed; }
-.sim-page .sim-gear-table th:first-child { width: 15%; }
-.sim-page .sim-gear-table th, .sim-page .sim-gear-table td { text-align: left; vertical-align: top; }
-.sim-gear-table select { width: 100%; min-width: 0; font-size: 13px; }
+.sim-gear-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin-top: 16px; }
+.sim-gear-toolbar > label { display: grid; gap: 5px; flex: 1 1 220px; max-width: 320px; min-width: 0; font-size: 13px; }
+.sim-gear-toolbar select { width: 100%; min-width: 0; }
+.sim-gear-toolbar .sim-actions { margin-top: 0; }
+.sim-gear-toolbar button:disabled { opacity: .55; cursor: default; }
+.sim-gear-toolbar button[type="submit"] { background: #365941; }
+.sim-gear-toolbar button[type="submit"]:hover { background: #416d4f; }
+.sim-equipment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(232px, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "left stats right" "weapons weapons weapons";
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid #344237;
+  border-radius: 8px;
+  background: #101512;
+}
+.sim-equipment-left { grid-area: left; }
+.sim-equipment-right { grid-area: right; }
+.sim-equipment-left, .sim-equipment-right { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.sim-equipment-weapons { grid-area: weapons; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sim-gear-slot {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #354437;
+  border-radius: 6px;
+  background: #171e19;
+  color: #dce6dd;
+  text-align: left;
+  cursor: pointer;
+}
+.sim-gear-slot:hover { border-color: #70947a; background: #202b22; }
+.sim-gear-slot:focus-visible { outline: 2px solid #adddb9; outline-offset: 2px; }
+.sim-gear-slot[data-swap] { border-color: #927543; }
+.sim-gear-slot-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #5e5b3f;
+  border-radius: 4px;
+  background: #211e15 url("../assets/rogue-equipment.webp") no-repeat;
+  background-size: 400% 400%;
+}
+.sim-gear-slot[data-empty] .sim-gear-slot-icon { opacity: .55; }
+.sim-gear-slot-label, .sim-gear-slot-name, .sim-gear-slot-swap { display: block; overflow-wrap: anywhere; }
+.sim-gear-slot-label { color: #a3b3a5; font-size: 11px; }
+.sim-gear-slot-name { margin-top: 2px; font-size: 13px; font-weight: 650; line-height: 1.25; }
+.sim-gear-slot[data-empty] .sim-gear-slot-name { color: #a3b3a5; font-weight: 400; }
+.sim-gear-slot-swap { margin-top: 3px; color: #ebc785; font-size: 11px; line-height: 1.3; }
+.sim-equipment-stats {
+  grid-area: stats;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #3b4b3e;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #1f2b22, #141b16 58%);
+}
+.sim-equipment-stats h3, .sim-equipment-stats h4 { margin: 0; font-size: 15px; }
+.sim-equipment-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 12px 0 0; }
+.sim-equipment-metrics > div { padding: 8px; background: #101712; border: 1px solid #334136; border-radius: 5px; }
+.sim-equipment-metrics dt { color: #a3b3a5; font-size: 11px; }
+.sim-equipment-metrics dd { margin: 3px 0 0; color: #b9e0c2; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sim-equipment-sets { margin-top: 16px; }
+.sim-equipment-sets ul { display: grid; gap: 7px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sim-equipment-sets li { padding: 7px 0; border-top: 1px solid #344237; font-size: 12px; }
+.sim-equipment-set-count { margin-left: 6px; color: #a3b3a5; }
+.sim-equipment-set-effect { display: block; margin-top: 3px; color: #b9e0c2; }
+.sim-equipment-swap-count { margin: 13px 0 0; color: #ebc785; font-size: 12px; }
+.sim-gear-results { margin-top: 12px; padding-top: 10px; border-top: 1px solid #3b4b3e; }
+.sim-gear-results .sim-compare-summary { margin-top: 0; font-size: 15px; }
+.sim-gear-slot-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.sim-gear-slot-fields label { display: grid; gap: 5px; font-size: 13px; }
+.sim-gear-slot-fields select { width: 100%; min-width: 0; }
 .sim-gear-item-note { display: block; margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
 .sim-gear-edit { margin-top: 4px; padding: 0; border: 0; background: none; color: #adddb9; text-decoration: underline; cursor: pointer; }
 .sim-gear-editor { width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; color: #dce6dd; }
@@ -87,6 +159,13 @@
 .sim-gear-editor fieldset { margin-top: 16px; }
 @media (max-width: 740px) {
   .sim-layout { grid-template-columns: minmax(0, 1fr); }
-  .sim-page .sim-gear-table th:first-child { width: 22%; }
-  .sim-page .sim-gear-table th, .sim-page .sim-gear-table td { padding-inline: 5px; }
+  .sim-equipment { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "stats stats" "left right" "weapons weapons"; }
+}
+@media (max-width: 470px) {
+  .sim-gear { padding: 12px; }
+  .sim-equipment { gap: 6px; padding: 6px; }
+  .sim-equipment-stats { padding: 12px; }
+  .sim-equipment-weapons, .sim-gear-slot-fields { grid-template-columns: minmax(0, 1fr); }
+  .sim-gear-slot { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; padding: 5px; }
+  .sim-gear-slot-icon { width: 30px; height: 30px; }
 }
