@@ -1,5 +1,6 @@
 import { estimateDamage } from "./simulator.js?v=15";
-import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=2";
+import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=3";
+import { GUIDE_LOADOUTS } from "./gear-guides.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -48,12 +49,15 @@ function itemDetails(item) {
   });
   if (item.weapon) details.push(`${item.weapon.minDamage}–${item.weapon.maxDamage} damage · ${item.weapon.speed}s`);
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
+  if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
   if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
+  if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
+  if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
   return details.join(" · ");
 }
 
@@ -118,7 +122,10 @@ export function mountGearPanel(preset) {
       const blank = equipped ? (slot.slot === "weapon" ? "Simulator weapon" : "Unspecified") : "Keep equipped";
       select.replaceChildren(new Option(blank, ""));
       if (slot.slot !== "weapon") select.add(new Option("Empty slot", "empty"));
-      for (const item of eligible) select.add(new Option(item.name, item.id));
+      for (const item of eligible) {
+        const label = item.variant ? `${item.name} · ${item.variant}` : item.name;
+        select.add(new Option(label, item.id));
+      }
       select.add(new Option("Add custom item…", "add"));
       const value = choices[slot.id][side];
       select.value = Array.from(select.options).some((option) => option.value === value && value !== "add") ? value : "";
@@ -212,6 +219,32 @@ export function mountGearPanel(preset) {
   document.getElementById("gear-editor-cancel").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => activeEdit?.column.select.focus());
 
+  const guideField = form.elements.guideLoadout;
+  const loadGuide = document.getElementById("gear-use-guide");
+  for (const guide of GUIDE_LOADOUTS) guideField.add(new Option(guide.name, guide.id));
+  const syncGuideControl = () => { loadGuide.disabled = !guideField.value; };
+  guideField.addEventListener("change", syncGuideControl);
+  syncGuideControl();
+
+  function setReplacements(items = {}) {
+    for (const { id } of GEAR_SLOTS) {
+      choices[id].proposed = items[id] === choices[id].equipped ? "" : items[id] ?? "";
+    }
+    refreshChoices();
+    saveChoices();
+    clearResults();
+  }
+
+  loadGuide.addEventListener("click", () => {
+    const guide = GUIDE_LOADOUTS.find(({ id }) => id === guideField.value);
+    if (guide) setReplacements(guide.items);
+  });
+  document.getElementById("gear-clear-swaps").addEventListener("click", () => {
+    guideField.value = "";
+    syncGuideControl();
+    setReplacements();
+  });
+
   form.addEventListener("change", clearResults);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -220,8 +253,10 @@ export function mountGearPanel(preset) {
     try {
       const agility = document.forms["sim-compare"].elements.agilityPerCrit;
       if (!agility.validity.valid) throw new RangeError("Enter a valid Agility conversion in the Simulator tab.");
-      const missing = GEAR_SLOTS.find(({ id }) => choices[id].proposed && !choices[id].equipped);
-      if (missing) throw new RangeError(`Choose an equipped item for ${missing.name.toLowerCase()} before comparing that slot.`);
+      const missing = GEAR_SLOTS.filter(({ id }) => choices[id].proposed && !choices[id].equipped);
+      if (missing.length) {
+        throw new RangeError(`Fill the equipped column for ${missing.map(({ name }) => name).join(", ")} before comparing.`);
+      }
       const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
       const equipped = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [id, assignedItem(choices[id].equipped)]));
       const proposed = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [
@@ -233,7 +268,7 @@ export function mountGearPanel(preset) {
         forest: form.elements.forest.checked,
         agilityPerCrit: agility.valueAsNumber,
       });
-      for (const settings of Object.values(comparison)) {
+      for (const settings of [comparison.baseline, comparison.candidate]) {
         if (settings.attackPower < 0 || settings.attackPower > 10000
             || ["hit", "crit", "expertise"].some((key) => settings[key] < 0 || settings[key] > 100)) {
           throw new RangeError("The gear choices result in invalid sheet stats. Check the equipped items and your simulator inputs.");
@@ -249,6 +284,10 @@ export function mountGearPanel(preset) {
         return Math.abs(change) < 0.005 ? [] : [`${formatChange.format(change)}${key === "attackPower" ? "" : " pp"} ${label}`];
       });
       document.getElementById("gear-stats").textContent = changes.join(" · ");
+      const effects = document.getElementById("gear-effects");
+      effects.textContent = comparison.unmodeled.length
+        ? `Effects outside the DPS estimate · ${comparison.unmodeled.join(" · ")}` : "";
+      effects.hidden = !comparison.unmodeled.length;
       results.hidden = false;
     } catch (error) {
       status.textContent = error.message;

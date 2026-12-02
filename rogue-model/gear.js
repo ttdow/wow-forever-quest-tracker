@@ -1,3 +1,5 @@
+import { GUIDE_ITEMS } from "./gear-guides.js?v=1";
+
 export const GEAR_SLOTS = [
   ["head", "Head"], ["neck", "Neck"], ["shoulders", "Shoulders"], ["back", "Back"],
   ["chest", "Chest"], ["wrists", "Wrists"], ["hands", "Hands"], ["waist", "Waist"],
@@ -42,10 +44,30 @@ export const GEAR_ITEMS = [
     weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
   },
   { id: "18323", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
+  ...GUIDE_ITEMS,
 ];
 
+const SET_BONUSES = {
+  shadowcraft: [
+    { pieces: 3, attackPower: 30 },
+    { pieces: 5, unmodeled: "Shadowcraft Armor’s five-piece energy proc" },
+  ],
+  devilsaur: [{ pieces: 2, hit: 2 }],
+  dalRend: [{ pieces: 2, attackPower: 50 }],
+  darkmantleQuest: [
+    { pieces: 4, unmodeled: "Darkmantle Armor’s four-piece energy proc (quest set)" },
+    { pieces: 6, attackPower: 40 },
+  ],
+  darkmantleAlternate: [
+    { pieces: 4, unmodeled: "Darkmantle Armor’s four-piece energy proc (alternate set)" },
+    { pieces: 6, attackPower: 40 },
+  ],
+};
+
 export function fitsGearSlot(item, slot) {
-  return item.slot === slot.slot && (!item.mainHandOnly || slot.id === "mainHand");
+  return item.slot === slot.slot
+    && (!item.mainHandOnly || slot.id === "mainHand")
+    && (!item.offHandOnly || slot.id === "offHand");
 }
 
 export function withStatChanges(settings, changes, agilityPerCrit) {
@@ -61,8 +83,10 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
 function loadoutStats(loadout, { humanoid, elemental, forest }) {
   const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
   let conditionalAp = 0;
-  let shadowcraftPieces = 0;
+  let weaponDamage = 0;
   const seen = new Set();
+  const setCounts = new Map();
+  const unmodeled = [];
   for (const item of Object.values(loadout)) {
     if (!item) continue;
     if (item.unique && seen.has(item.id)) throw new RangeError(`Equip only one ${item.name} in each set.`);
@@ -71,19 +95,31 @@ function loadoutStats(loadout, { humanoid, elemental, forest }) {
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
     if (elemental) conditionalAp += item.elementalAp ?? 0;
     if (forest) conditionalAp += item.forestAp ?? 0;
-    if (item.set === "shadowcraft") shadowcraftPieces++;
+    weaponDamage += item.weaponDamage ?? 0;
+    if (item.unmodeled) unmodeled.push(`${item.name} (${item.unmodeled})`);
+    if (item.set) setCounts.set(item.set, (setCounts.get(item.set) ?? 0) + 1);
   }
-  if (shadowcraftPieces >= 3) stats.attackPower += 30;
-  return { stats, conditionalAp };
+  for (const [set, count] of setCounts) {
+    for (const bonus of SET_BONUSES[set]) {
+      if (count < bonus.pieces) continue;
+      stats.attackPower += bonus.attackPower ?? 0;
+      stats.hit += bonus.hit ?? 0;
+      if (bonus.unmodeled) unmodeled.push(bonus.unmodeled);
+    }
+  }
+  return { stats, conditionalAp, weaponDamage, unmodeled };
 }
 
-function applyLoadout(settings, loadout, targetIsDwarf) {
+function applyLoadout(settings, loadout, targetIsDwarf, weaponDamage) {
   const result = { ...settings, targetIsDwarf };
   for (const hand of ["mainHand", "offHand"]) {
-    const weapon = loadout[hand]?.weapon;
-    if (!weapon) continue;
+    const selected = loadout[hand]?.weapon;
+    if (!selected && !weaponDamage) continue;
+    const weapon = selected ?? settings[hand];
     result[hand] = {
       ...weapon,
+      minDamage: weapon.minDamage + weaponDamage,
+      maxDamage: weapon.maxDamage + weaponDamage,
       poisonRank: settings[hand].poisonRank,
       frostbolt: weapon.frostbolt && (settings[hand].frostbolt ?? weapon.frostbolt),
     };
@@ -101,9 +137,12 @@ export function gearComparison(settings, equipped, proposed, { target, forest, a
   const before = loadoutStats(equipped, context);
   const after = loadoutStats(proposed, context);
   const changes = Object.fromEntries(Object.keys(before.stats).map((key) => [key, after.stats[key] - before.stats[key]]));
-  const baseline = applyLoadout({ ...settings, attackPower: settings.attackPower + before.conditionalAp }, equipped, targetIsDwarf);
+  const baseline = applyLoadout(
+    { ...settings, attackPower: settings.attackPower + before.conditionalAp },
+    equipped, targetIsDwarf, before.weaponDamage,
+  );
   const candidate = applyLoadout(withStatChanges(
     { ...settings, attackPower: settings.attackPower + after.conditionalAp }, changes, agilityPerCrit,
-  ), proposed, targetIsDwarf);
-  return { baseline, candidate };
+  ), proposed, targetIsDwarf, after.weaponDamage);
+  return { baseline, candidate, unmodeled: [...new Set([...before.unmodeled, ...after.unmodeled])] };
 }
