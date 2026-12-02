@@ -342,7 +342,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=4", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=5", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
