@@ -12,8 +12,20 @@ export const GEAR_STATS = {
 };
 
 export const GEAR_ITEMS = [
+  { id: "287019", name: "Defias Enforcer’s Mask", slot: "head", attackPower: 30, expertise: 1 },
+  { id: "11933", name: "Imperial Jewel", slot: "neck", attackPower: 32 },
+  { id: "276741", name: "Defias Enforcer’s Shoulderpads", slot: "shoulders", attackPower: 28, crit: 0.5 },
+  { id: "10249?bonus=12728", name: "Master’s Cloak of Agility", slot: "back", agility: 15 },
+  { id: "15433?bonus=12728", name: "Peerless Armor of Agility", slot: "chest", agility: 27 },
+  { id: "16710", name: "Shadowcraft Bracers", slot: "wrists", agility: 15, set: "shadowcraft" },
   { id: "274599", name: "Oathbound Bracers", slot: "wrists", agility: 6, hit: 0.9 },
   { id: "10800?bonus=13018", name: "Darkwater Bracers of the Tiger", slot: "wrists", strength: 10, agility: 10 },
+  { id: "16712", name: "Shadowcraft Gloves", slot: "hands", strength: 9, agility: 14, set: "shadowcraft" },
+  { id: "16713", name: "Shadowcraft Belt", slot: "waist", strength: 9, agility: 14, set: "shadowcraft" },
+  { id: "276746", name: "Defias Enforcer’s Legguards", slot: "legs", agility: 20, hit: 1 },
+  { id: "280078", name: "Apprentice’s Protective Treads", slot: "feet", agility: 11, crit: 1 },
+  { id: "9533", name: "Masons Fraternity Ring", slot: "ring", agility: 14 },
+  { id: "17713", name: "Blackstone Ring", slot: "ring", unique: true, attackPower: 20, hit: 1 },
   { id: "18465", name: "Royal Seal of Eldre’Thalas", slot: "trinket", unique: true, hit: 1, humanoidAp: 45 },
   { id: "11815", name: "Hand of Justice", slot: "trinket", unique: true, attackPower: 12, handOfJustice: true },
   { id: "270275", name: "Cleansed Vilebranch Medallion", slot: "trinket", unique: true, attackPower: 14, hit: 0.7, forestAp: 28 },
@@ -29,6 +41,7 @@ export const GEAR_ITEMS = [
     id: "810", name: "Hammer of the Northern Wind", slot: "weapon", mainHandOnly: true,
     weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
   },
+  { id: "18323", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
 ];
 
 export function fitsGearSlot(item, slot) {
@@ -45,9 +58,10 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
   };
 }
 
-function loadoutStats(loadout, { humanoid, forest }) {
+function loadoutStats(loadout, { humanoid, elemental, forest }) {
   const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
   let conditionalAp = 0;
+  let shadowcraftPieces = 0;
   const seen = new Set();
   for (const item of Object.values(loadout)) {
     if (!item) continue;
@@ -55,8 +69,11 @@ function loadoutStats(loadout, { humanoid, forest }) {
     seen.add(item.id);
     for (const key of Object.keys(stats)) stats[key] += item[key] ?? 0;
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
+    if (elemental) conditionalAp += item.elementalAp ?? 0;
     if (forest) conditionalAp += item.forestAp ?? 0;
+    if (item.set === "shadowcraft") shadowcraftPieces++;
   }
+  if (shadowcraftPieces >= 3) stats.attackPower += 30;
   return { stats, conditionalAp };
 }
 
@@ -80,7 +97,7 @@ function applyLoadout(settings, loadout, targetIsDwarf) {
 
 export function gearComparison(settings, equipped, proposed, { target, forest, agilityPerCrit }) {
   const targetIsDwarf = target === "dwarf";
-  const context = { humanoid: targetIsDwarf || target === "humanoid", forest };
+  const context = { humanoid: targetIsDwarf || target === "humanoid", elemental: target === "elemental", forest };
   const before = loadoutStats(equipped, context);
   const after = loadoutStats(proposed, context);
   const changes = Object.fromEntries(Object.keys(before.stats).map((key) => [key, after.stats[key] - before.stats[key]]));

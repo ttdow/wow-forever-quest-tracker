@@ -1,5 +1,5 @@
 import { estimateDamage } from "./simulator.js?v=15";
-import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=1";
+import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS } from "./gear.js?v=2";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -50,8 +50,10 @@ function itemDetails(item) {
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
+  if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
+  if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
   return details.join(" · ");
 }
 
@@ -75,9 +77,12 @@ export function mountGearPanel(preset) {
     saved = null;
   }
   const customItems = new Map((Array.isArray(saved?.items) ? saved.items : []).map((item) => [item.id, item]));
-  const choices = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [id, {
-    equipped: preset[id] ?? "", proposed: "", ...saved?.choices?.[id],
-  }]));
+  const choices = Object.fromEntries(GEAR_SLOTS.map(({ id }) => {
+    const previous = saved?.choices?.[id];
+    const previousDefault = saved?.preset?.[id] ?? "";
+    const equipped = previous?.equipped === previousDefault ? undefined : previous?.equipped;
+    return [id, { equipped: equipped ?? preset[id] ?? "", proposed: previous?.proposed ?? "" }];
+  }));
   const columns = [];
 
   for (const [key, text] of Object.entries(GEAR_STATS)) {
@@ -95,7 +100,7 @@ export function mountGearPanel(preset) {
 
   function saveChoices() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ choices, items: [...customItems.values()] }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ preset, choices, items: [...customItems.values()] }));
     } catch {
       storageNotice.textContent = "This browser blocked gear storage. Your changes are available until you reload.";
     }
