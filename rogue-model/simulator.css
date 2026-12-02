@@ -66,7 +66,7 @@
 .sim-assumptions p:last-child { margin-bottom: 0; }
 .sim-assumptions a { color: #adddb9; text-underline-offset: 3px; }
 #sim-error { color: #f4b5ad; }
-.sim-tabs { display: flex; gap: 4px; border-bottom: 1px solid #344237; margin-bottom: 16px; }
+.sim-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #344237; margin-bottom: 16px; }
 .sim-tabs button { padding: 9px 16px; background: transparent; color: #a3b3a5; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
 .sim-tabs button[aria-selected="true"] { color: #dce6dd; border-bottom-color: #8fc69b; font-weight: 650; }
 .sim-gear, .sim-gear-editor { padding: 20px; }
@@ -222,6 +222,20 @@
 .sim-talent-stepper button { width: 33px; height: 33px; border: 1px solid #567662; border-radius: 5px; background: #263d2e; color: #dce6dd; cursor: pointer; }
 .sim-talent-stepper button:disabled { opacity: .5; cursor: default; }
 .sim-talent-calibration { margin-top: 14px; font-size: 13px; }
+.sim-mechanics { padding: 20px; }
+.sim-mechanics-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 20px; }
+.sim-mechanics-grid > section { padding: 14px; border: 1px solid #344237; border-radius: 6px; background: #141c16; }
+.sim-mechanics h3 { margin: 0; font-size: 14px; }
+.sim-mechanics p { margin: 7px 0 0; font-size: 13px; }
+.sim-mechanics-notes { display: grid; gap: 16px; }
+.sim-mechanics-notes p { color: #bdcbbf; line-height: 1.55; }
+.sim-mechanics-table { margin-top: 14px; }
+.sim-mechanics-table caption { padding-bottom: 8px; text-align: left; }
+.sim-page .sim-mechanics-table th, .sim-page .sim-mechanics-table td { padding-inline: 6px; }
+.sim-mechanics-table tbody + tbody { background: #1e2c22; }
+.sim-mechanics-table tbody + tbody td { color: #adddb9; }
+.sim-mechanics p.sim-mechanics-sources { margin-top: 20px; }
+.sim-mechanics a, .sim-result-note a { color: #adddb9; text-underline-offset: 3px; }
 @media (max-width: 780px) {
   .sim-talent-trees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -233,10 +247,13 @@
 }
 @media (max-width: 740px) {
   .sim-layout { grid-template-columns: minmax(0, 1fr); }
+  .sim-mechanics-grid { grid-template-columns: minmax(0, 1fr); }
   .sim-equipment { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "stats stats" "left right" "weapons weapons"; }
 }
 @media (max-width: 470px) {
   .sim-gear { padding: 12px; }
+  .sim-tabs button { padding-inline: 8px; }
+  .sim-mechanics { padding: 12px; }
   .sim-equipment { gap: 6px; padding: 6px; }
   .sim-equipment-stats { padding: 12px; }
   .sim-equipment-weapons, .sim-gear-slot-fields { grid-template-columns: minmax(0, 1fr); }

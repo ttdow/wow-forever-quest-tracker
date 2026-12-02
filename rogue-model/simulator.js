@@ -279,7 +279,7 @@ function expectedCasts(end, rotation) {
   return casts;
 }
 
-function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true, skillBonus = 0 } = {}) {
+export function attackTable({ hit, crit, expertise, position }, isSwing, { critBonus = 0, canMiss = true, skillBonus = 0 } = {}) {
   // Equal-level NPC reference with bonus skill applied to the relevant weapon type.
   const miss = canMiss ? Math.max(0, (isSwing ? 24 : 5) - hit - skillBonus * 0.10) : 0;
   const dodge = Math.max(0, 5 - expertise - skillBonus * 0.10);

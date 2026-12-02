@@ -1,10 +1,10 @@
 import {
-  effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
+  attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=17";
+} from "./simulator.js?v=18";
 import { withStatChanges } from "./gear.js?v=8";
-import { mountGearPanel } from "./gear-panel.js?v=9";
-import { mountTalentPanel } from "./talent-panel.js?v=1";
+import { mountGearPanel } from "./gear-panel.js?v=10";
+import { mountTalentPanel } from "./talent-panel.js?v=2";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -318,6 +318,54 @@ function invalidateSimulation() {
   runError.hidden = true;
 }
 
+function mountMechanicsExample() {
+  const example = document.getElementById("mechanics-example");
+  const { hit, crit, expertise, position } = example.elements;
+  const table = document.getElementById("mechanics-table");
+  const error = document.getElementById("mechanics-error");
+  const outcomeRows = document.getElementById("mechanics-outcomes");
+  const rateRows = document.getElementById("mechanics-rates");
+
+  function row(label, ...rates) {
+    const tr = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = label;
+    tr.append(heading);
+    for (const rate of rates) {
+      tr.insertCell().textContent = formatProbability.format(rate);
+    }
+    return tr;
+  }
+
+  function update() {
+    const valid = example.checkValidity();
+    table.hidden = !valid;
+    error.hidden = valid;
+    if (!valid) return;
+    const stats = { hit: hit.valueAsNumber, crit: crit.valueAsNumber, expertise: expertise.valueAsNumber, position: position.value };
+    const autos = attackTable(stats, true);
+    const specials = attackTable(stats, false);
+    outcomeRows.replaceChildren(...autos.map(({ name, probability }, index) => row(name, probability, specials[index].probability)));
+
+    const summaries = [autos, specials].map((outcomes) => {
+      const landed = outcomes.reduce((total, { multiplier, probability }) => total + (multiplier > 0 ? probability : 0), 0);
+      const critical = outcomes.find(({ name }) => name === "Critical hit").probability;
+      const normal = outcomes.find(({ name }) => name === "Normal hit").probability;
+      return { landed, critOnHit: critical / landed, cap: critical + normal };
+    });
+    rateRows.replaceChildren(
+      row("Landed per attempt", ...summaries.map(({ landed }) => landed)),
+      row("Crit among landed hits", ...summaries.map(({ critOnHit }) => critOnHit)),
+      row("Crit cap per attempt", ...summaries.map(({ cap }) => cap)),
+    );
+  }
+
+  example.addEventListener("input", update);
+  example.addEventListener("submit", (event) => event.preventDefault());
+  update();
+}
+
 function mountTabs() {
   const tabList = document.getElementById("sim-tabs");
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
@@ -465,6 +513,7 @@ async function loadPreset() {
     readTalentReference: () => sheetTalentRanks(talentPanel.getSettings().talents),
   });
   form.hidden = false;
+  mountMechanicsExample();
   mountTabs();
 }
 

@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=11">
-  <script type="module" src="./page.js?v=28"></script>
+  <link rel="stylesheet" href="./simulator.css?v=12">
+  <script type="module" src="./page.js?v=29"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -24,6 +24,7 @@
       <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
       <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
       <button id="talents-tab" type="button" role="tab" aria-controls="talents" aria-selected="false" tabindex="-1">Talents</button>
+      <button id="mechanics-tab" type="button" role="tab" aria-controls="mechanics" aria-selected="false" tabindex="-1">Mechanics</button>
     </div>
     <div id="simulator" class="sim-layout" role="tabpanel" aria-labelledby="simulator-tab">
       <form id="sim-settings" class="quest-panel sim-settings" hidden novalidate>
@@ -144,7 +145,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits.</p>
+        <p class="sim-result-note sim-muted">Expand a row for simulated DPS statistics and outcome chances. Raw hit ranges show noncritical damage before mitigation. Poison and Frostbolt attempts count eligible hits. <a href="#mechanics">How to read attack chances</a></p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Stat sensitivity</h2>
           <p class="sim-muted sim-compare-help">Test stat changes against the equipped loadout from your last simulation.</p>
@@ -284,6 +285,55 @@
         <button id="talent-reset" type="button">Reset talent preset</button>
       </div>
       <p id="talent-storage-status" class="sim-muted sim-compare-help" hidden>Talent changes will last until you reload.</p>
+    </section>
+    <section id="mechanics" class="quest-panel sim-mechanics" role="tabpanel" aria-labelledby="mechanics-tab" hidden>
+      <h2>Combat mechanics</h2>
+      <p class="sim-muted">The calculator uses the simulator’s Classic-style table for an equal-level NPC. Higher-level targets can have different miss, avoidance, and glancing rates.</p>
+      <div class="sim-mechanics-grid">
+        <section aria-labelledby="mechanics-example-heading">
+          <h3 id="mechanics-example-heading">Attack table calculator</h3>
+          <p class="sim-muted">Try a set of example stats. Attack crit includes any bonuses you want to test for that weapon or ability.</p>
+          <form id="mechanics-example" aria-labelledby="mechanics-example-heading">
+            <div class="sim-fields">
+              <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="any" value="8" required></label>
+              <label>Attack crit (%)<input name="crit" type="number" min="0" max="100" step="any" value="20" required></label>
+              <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="any" value="0" required></label>
+              <label>Attack position
+                <select name="position"><option value="behind">From behind</option><option value="front">From the front</option></select>
+              </label>
+            </div>
+          </form>
+          <p id="mechanics-error" class="sim-compare-error" role="status" hidden>Enter a percentage from 0 to 100 for hit, crit, and expertise.</p>
+          <table id="mechanics-table" class="sim-table sim-mechanics-table">
+            <caption class="sim-muted">Chances for dual-wield auto-attacks and typical melee specials</caption>
+            <thead><tr><th scope="col">Outcome</th><th scope="col">Auto-attacks</th><th scope="col">Specials</th></tr></thead>
+            <tbody id="mechanics-outcomes"></tbody>
+            <tbody id="mechanics-rates"></tbody>
+          </table>
+        </section>
+        <div class="sim-mechanics-notes">
+          <section>
+            <h3>Hit and avoidance</h3>
+            <p>Each melee attempt rolls one outcome. Miss, dodge, parry, and glancing take their share of the table first. Crit takes up as much of the remaining space as it can, and normal hits fill the rest.</p>
+            <p>With zero bonus weapon skill, bonus hit reduces base miss from 24% for dual-wield autos and 5% for typical specials. Those are the respective hit caps for this target. Shank has zero ordinary miss in the model. Expertise reduces dodge and parry. Attacking from behind removes parry, while NPCs can still dodge.</p>
+          </section>
+          <section>
+            <h3>Glancing blows</h3>
+            <p>Glancing blows are landed auto-attacks that deal reduced damage. They take up 10% of auto-attack attempts and deal 95% of normal damage in this equal-level reference. A glancing blow and a critical hit are separate outcomes.</p>
+          </section>
+          <section>
+            <h3>Crit per attempt and per landed hit</h3>
+            <p>Simulator rows show crit chance per attempt. If you count only damage events in a log, divide that chance by the landed rate to get crit among landed hits. For example, 20% crit per attempt with a 79% landed rate is about 25.3% crit among hits, including glances.</p>
+            <p>The crit cap is the space left after misses, dodges, parries, and glances. More hit frees room for crit if you’re capped. Below the cap, more hit adds normal hits while your crit chance per attempt stays the same.</p>
+          </section>
+          <section>
+            <h3>Weapon skill, armour, and procs</h3>
+            <p>At equal level, each bonus weapon skill point in the model reduces miss and dodge by 0.10 percentage points and adds 0.04 points of attack crit for that weapon type.</p>
+            <p>Armour reduces physical damage after the outcome roll. Instant Poison rolls on eligible landed attacks. For example, a 20% proc chance on an attack with a 79% landed rate gives a 15.8% chance to proc per attempt, before resists.</p>
+          </section>
+        </div>
+      </div>
+      <p class="sim-mechanics-sources sim-muted"><a href="https://github.com/magey/classic-warrior/wiki/Attack-table">Classic attack-table reference</a> · <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Simulator research and assumptions</a></p>
     </section>
     <template id="talent-node-template">
       <button type="button" class="sim-talent-node">
