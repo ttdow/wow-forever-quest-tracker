@@ -1,9 +1,9 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT } from "./simulator.js?v=22";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT } from "./simulator.js?v=23";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=12";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=5";
+} from "./gear.js?v=13";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=6";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const LEVEL_60_AGILITY_PER_CRIT = 28.9855;
@@ -28,6 +28,7 @@ function itemDetails(item) {
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
   if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
+  if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% proc · 12% vs. Orcs");
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);

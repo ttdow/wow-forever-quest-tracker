@@ -77,6 +77,8 @@ const SHANK_WEAPON_MULTIPLIER = 0.50;
 const ENERGY_CAP = 100;
 const ENERGY_PER_SECOND = 10;
 const HAND_OF_JUSTICE_COOLDOWN = 2 * ENERGY_PER_SECOND;
+const IRONFOE_COOLDOWN = 0.1 * ENERGY_PER_SECOND;
+const IRONFOE_EXTRA_SWINGS = 2;
 const DEFIAS_CRIT_DURATION = 20 * ENERGY_PER_SECOND;
 const CRUSADER_DURATION = 15 * ENERGY_PER_SECOND;
 const CRUSADER_STRENGTH = 100;
@@ -540,6 +542,7 @@ export function estimateDamage(settings) {
   const handOfJustice = settings.handOfJustice && {
     chance: settings.targetIsDwarf ? 0.03 : 0.01,
   };
+  const ironfoeChance = mainHand.ironfoe ? (settings.targetIsOrc ? 0.12 : 0.06) : 0;
   const specialTable = attackTable(combatStats, false, mainTableOptions);
   const strikeTable = talents.lethality > 0 ? specialTable.map((outcome) =>
     outcome.name === "Critical hit" ? { ...outcome, multiplier: 2 + 0.10 * talents.lethality } : outcome
@@ -565,12 +568,12 @@ export function estimateDamage(settings) {
       ...(meleeHaste > 0 && { meleeHaste }),
       ...(armorEnergizePpm > 0 && { armorEnergizePpm, legacyPolicy: !usesEncounterPolicy }),
     } : undefined;
-  const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || hasCrusader ? swingAvoidance : undefined;
-  const timing = encounter || handOfJustice || defiasChance || hasCrusader
+  const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || hasCrusader || ironfoeChance ? swingAvoidance : undefined;
+  const timing = encounter || handOfJustice || defiasChance || hasCrusader || ironfoeChance
     ? sampleEncounter(encounter ?? {
       legacy: true, rotation, end: fightEnd, durationTicks, speeds: [mainHand.speed, offHand.speed],
       ...(meleeHaste > 0 && { meleeHaste }),
-    }, handOfJustice, swingAvoidanceForProcs, defiasChance, hasCrusader ? crusaderChances : undefined)
+    }, handOfJustice, swingAvoidanceForProcs, defiasChance, hasCrusader ? crusaderChances : undefined, ironfoeChance)
     : undefined;
   const crusaderUptime = timing?.crusaderUptime;
   const crusaderAp = crusaderUptime ? CRUSADER_STRENGTH * (crusaderUptime[0] + crusaderUptime[1]) : 0;
@@ -655,6 +658,12 @@ export function estimateDamage(settings) {
       variants: attackCounts(timing.counts.handOfJustice), procChance: 0,
     });
   }
+  if (ironfoeChance) {
+    sources.push({
+      ...mainSwing, type: "ironfoe", name: "Ironfoe extra swings",
+      variants: attackCounts(timing.counts.ironfoe), procChance: 0,
+    });
+  }
   if (frostbolt) {
     const proc = frostbolt.procPercent / 100;
     const crit = frostbolt.critPercent / 100;
@@ -725,6 +734,7 @@ export function estimateDamage(settings) {
     rotation,
     encounter,
     ...(handOfJustice && { handOfJustice }),
+    ...(ironfoeChance && { ironfoeChance }),
     ...(armorEnergizePpm > 0 && { armorEnergize: timing.armorEnergize }),
     ...(defiasChance > 0 && { defiasUptime }),
     ...(crusaderUptime && { crusaderUptime, crusaderAp }),
@@ -800,12 +810,29 @@ function expectedProcUptime(hits, chance, duration, buffLength) {
   return activeTicks / duration;
 }
 
-function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances) {
+function resolveIronfoe(events, chance, random, fire) {
+  events.sort((first, second) => first.time - second.time || Number(second.mainSwing) - Number(first.mainSwing));
+  let queued = false;
+  let readyAt = 0;
+  for (const { time, mainSwing, landed, light } of events) {
+    if (mainSwing && queued) {
+      queued = false;
+      fire(light);
+    }
+    if (landed && !queued && time + 1e-8 >= readyAt && random() < chance) {
+      queued = true;
+      readyAt = time + IRONFOE_COOLDOWN;
+    }
+  }
+}
+
+function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, ironfoeChance) {
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
-  const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances]);
+  const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, ironfoeChance]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
   const counts = { main: [0, 0], off: [0, 0], strike: [0, 0], shank: [0, 0] };
   if (handOfJustice) counts.handOfJustice = [0, 0];
+  if (ironfoeChance) counts.ironfoe = [0, 0];
   for (let points = 1; points <= 5; points++) counts[`finisher${points}`] = [0, 0];
   const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const uptime = { ...casts };
@@ -815,6 +842,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
     const hits = (handOfJustice || defiasChance) && [];
+    const ironfoeEvents = ironfoeChance ? [] : null;
     const crusaderHits = crusaderChances?.map((chance) => chance ? [] : null);
     const swingRandom = swingAvoidance && seededRandom(43 + trial * 0x85ebca6b);
     const armorProcRandom = encounter.armorEnergizePpm && seededRandom(57 + trial * 0x165667b1);
@@ -822,6 +850,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       const landed = swingRandom() >= swingAvoidance[hand];
       if (hits && landed) hits.push({ time, light });
       if (landed) crusaderHits?.[hand]?.push({ time });
+      if (landed || hand === 0) ironfoeEvents?.push({ time, light, landed, mainSwing: hand === 0 });
       return landed;
     });
     const cast = (action, light, points, time) => {
@@ -832,6 +861,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       const landed = random() >= action.outcomes[0][1];
       if (hits && landed && action.type !== "shank") hits.push({ time, light });
       if (landed && action.type !== "shank") crusaderHits?.[0]?.push({ time });
+      if (landed && action.type !== "shank") ironfoeEvents?.push({ time, light, landed, mainSwing: false });
       return landed;
     };
     if (encounter.legacy) {
@@ -860,6 +890,12 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       hits.sort((a, b) => a.time - b.time);
       if (handOfJustice) countHandOfJusticeProcs(hits, handOfJustice.chance, counts.handOfJustice);
       if (defiasChance) defiasUptime += expectedProcUptime(hits, defiasChance, encounter.durationTicks, DEFIAS_CRIT_DURATION);
+    }
+    if (ironfoeEvents) {
+      const procRandom = seededRandom(71 + trial * 0x27d4eb2f);
+      resolveIronfoe(ironfoeEvents, ironfoeChance, procRandom, (light) => {
+        counts.ironfoe[Number(light)] += IRONFOE_EXTRA_SWINGS;
+      });
     }
     if (crusaderHits) {
       for (const [hand, triggers] of crusaderHits.entries()) {
@@ -891,7 +927,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
 export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice,
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
-    crusaderUptime, crusaderAp } = estimateDamage(settings);
+    crusaderUptime, crusaderAp, ironfoeChance } = estimateDamage(settings);
   const random = seededRandom(seed);
   const flameLash = attacks.find((attack) => attack.type === "flameLash");
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
@@ -914,26 +950,33 @@ export function simulate(settings, seed = 29) {
   const trinketSwing = attacks.find((attack) => attack.type === "handOfJustice");
   const trinketRandom = handOfJustice && seededRandom(seed ^ 0x27d4eb2f);
   const trinketDamageRandom = handOfJustice && seededRandom(seed ^ 0x165667b1);
-  const swingRandom = (handOfJustice || armorEnergize) && seededRandom(seed ^ 0xc2b2ae35);
+  const ironfoeSwing = attacks.find((attack) => attack.type === "ironfoe");
+  const ironfoeProcRandom = ironfoeSwing && seededRandom(seed ^ 0x63d83595);
+  const ironfoeDamageRandom = ironfoeSwing && seededRandom(seed ^ 0x4a9f81d7);
+  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing) && seededRandom(seed ^ 0xc2b2ae35);
   const armorProcRandom = armorEnergize && seededRandom(seed ^ 0x4cf5ad43);
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
   const trialDps = [];
   const hits = handOfJustice && [];
+  const ironfoeEvents = ironfoeSwing ? [] : null;
   const cast = (action, light, points, time) => {
     const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, light, points);
     if (hits && landed && action.type !== "shank") hits.push({ time, light });
+    if (landed && action.type !== "shank") ironfoeEvents?.push({ time, light, landed, mainSwing: false });
     return landed;
   };
   const swing = swingRandom && ((hand, light, time) => {
     const landed = recordAttack(swingAttacks[hand], swingRandom, damageBySource, extraSwing, procs, light);
     if (hits && landed) hits.push({ time, light });
+    if (landed || hand === 0) ironfoeEvents?.push({ time, light, landed, mainSwing: hand === 0 });
     return landed;
   });
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
     if (hits) hits.length = 0;
+    if (ironfoeEvents) ironfoeEvents.length = 0;
     const timeline = encounter ? runEncounter(encounter, random, cast, swing, armorProcRandom) : undefined;
     if (!encounter || !swing) {
       for (const [index, attack] of swingAttacks.entries()) {
@@ -942,9 +985,9 @@ export function simulate(settings, seed = 29) {
         for (const [light, attempts] of counts.entries()) {
           for (let attempt = 0; attempt < attempts; attempt++) {
             const landed = recordAttack(attack, random, damageBySource, extraSwing, procs, light === 1);
-            if (hits && landed) hits.push({
-              time: (attempt + 1) * weapon.speed * ENERGY_PER_SECOND / (1 + (settings.meleeHaste ?? 0)), light: false,
-            });
+            const time = (attempt + 1) * weapon.speed * ENERGY_PER_SECOND / (1 + (settings.meleeHaste ?? 0));
+            if (hits && landed) hits.push({ time, light: false });
+            if (landed || index === 0) ironfoeEvents?.push({ time, light: light === 1, landed, mainSwing: index === 0 });
           }
         }
       }
@@ -958,6 +1001,13 @@ export function simulate(settings, seed = 29) {
         readyAt = time + HAND_OF_JUSTICE_COOLDOWN;
         recordAttack(trinketSwing, trinketDamageRandom, damageBySource, undefined, procs, light);
       }
+    }
+    if (ironfoeEvents) {
+      resolveIronfoe(ironfoeEvents, ironfoeChance, ironfoeProcRandom, (light) => {
+        for (let index = 0; index < IRONFOE_EXTRA_SWINGS; index++) {
+          recordAttack(ironfoeSwing, ironfoeDamageRandom, damageBySource, undefined, procs, light);
+        }
+      });
     }
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {

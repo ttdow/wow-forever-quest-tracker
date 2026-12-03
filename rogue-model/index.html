@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=38"></script>
+  <script type="module" src="./page.js?v=39"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -470,6 +470,7 @@
       <p>Both hands share skill bonuses for a matching weapon type. Glancing chance uses Weapon Skill capped at 5 × Rogue level. Glancing damage uses full Weapon Skill. See <a href="#mechanics">Combat Mechanics</a> for an interactive breakdown.</p>
       <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
       <p>Heart of Wyrmthalak rolls Flame Lash on eligible landed melee attacks. It deals 112–168 Fire damage, or 336–504 against Orcs. Select Orc as the target type to apply the bonus. The rate is editable under Gear assumptions.</p>
+      <p>Ironfoe rolls at 6%, or 12% against Orcs, with a 100 ms internal cooldown. The model rolls on landed autos from either hand, Sinister Strike, and Eviscerate. A proc queues two extra attacks for the next regular main-hand swing. The extra attacks use the main-hand auto-attack table.</p>
       <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>

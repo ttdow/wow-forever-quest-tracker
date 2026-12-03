@@ -59,8 +59,8 @@ export const GUIDE_ITEMS = [
     weapon: { type: "sword", minDamage: 52, maxDamage: 97, speed: 1.8 },
   },
   {
-    id: "11684", icon: "spell_frost_frostbrand", name: "Ironfoe", slot: "weapon", unique: true, mainHandOnly: true, unmodeled: "extra attack proc",
-    weapon: { type: "mace", minDamage: 73, maxDamage: 136, speed: 2.4 },
+    id: "11684", icon: "spell_frost_frostbrand", name: "Ironfoe", slot: "weapon", unique: true, mainHandOnly: true,
+    weapon: { type: "mace", minDamage: 73, maxDamage: 136, speed: 2.4, ironfoe: true },
   },
   {
     id: "12590", icon: "inv_weapon_shortblade_25", name: "Felstriker", slot: "weapon", unique: true, unmodeled: "guaranteed-hit and crit proc",
