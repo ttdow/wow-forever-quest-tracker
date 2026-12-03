@@ -68,6 +68,40 @@ export const GEAR_ITEMS = [
     weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
   },
   { id: "18323", icon: "inv_weapon_bow_03", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
+  // Stratholme Live
+  { id: "13408", icon: "inv_weapon_halberd_05", name: "Soul Breaker", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "axe", minDamage: 42, maxDamage: 78, speed: 1.6, itemProc: "soulBreaker" } },
+  { id: "13401", icon: "inv_misc_bone_elfskull_01", name: "The Cruel Hand of Timmy", slot: "weapon",
+    weapon: { type: "mace", minDamage: 49, maxDamage: 93, speed: 1.8, itemProc: "handOfTimmy" } },
+  { id: "276398", icon: "inv_hammer_11", name: "Scarlet Malice", slot: "weapon", attackPower: 16, undeadAp: 15,
+    weapon: { type: "mace", minDamage: 63, maxDamage: 118, speed: 2.3 } },
+  { id: "276419", icon: "inv_hammer_23", name: "Lightcrest Hammer", slot: "weapon",
+    weapon: { type: "mace", minDamage: 66, maxDamage: 123, speed: 2.4, itemProc: "lightcrestSmite" } },
+  { id: "276404", icon: "inv_hammer_02", name: "Masterwork Crimson Hammer", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "mace", minDamage: 44, maxDamage: 82, speed: 2.4 } },
+  { id: "22404", icon: "inv_weapon_shortblade_16", name: "Willey’s Back Scratcher", slot: "weapon", mainHandOnly: true, attackPower: 16,
+    weapon: { type: "fist", minDamage: 73, maxDamage: 136, speed: 2.6 } },
+  { id: "13380", icon: "inv_weapon_rifle_07", name: "Willey’s Portable Howitzer", slot: "ranged", attackPower: 10,
+    weapon: { type: "gun", minDamage: 63, maxDamage: 118, speed: 2.9 } },
+  { id: "13360", icon: "inv_weapon_shortblade_15", name: "Gift of the Elven Magi", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "dagger", minDamage: 29, maxDamage: 54, speed: 1.5 } },
+  // Stratholme Undead
+  { id: "13399", icon: "inv_gauntlets_11", name: "Gargoyle Shredder Talons", slot: "weapon", offHandOnly: true,
+    weapon: { type: "fist", minDamage: 51, maxDamage: 96, speed: 1.8, itemProc: "gargoyleRend" } },
+  { id: "18729", icon: "inv_weapon_bow_12", name: "Screeching Bow", slot: "ranged",
+    weapon: { type: "bow", minDamage: 70, maxDamage: 71, speed: 2.3 } },
+  { id: "18738", icon: "inv_weapon_crossbow_04", name: "Carapace Spine Crossbow", slot: "ranged", agility: 5,
+    weapon: { type: "crossbow", minDamage: 82, maxDamage: 124, speed: 3.3 } },
+  { id: "18737", icon: "inv_axe_11", name: "Bone Slicing Hatchet", slot: "weapon", agility: 13, undeadAp: 9,
+    weapon: { type: "axe", minDamage: 48, maxDamage: 90, speed: 1.7 } },
+  { id: "13368", icon: "inv_weapon_shortblade_12", name: "Bonescraper", slot: "weapon", attackPower: 30,
+    weapon: { type: "dagger", minDamage: 40, maxDamage: 74, speed: 1.4 } },
+  { id: "13349", icon: "inv_mace_07", name: "Scepter of the Unholy", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "mace", minDamage: 46, maxDamage: 86, speed: 2.4 } },
+  { id: "13361", icon: "inv_sword_12", name: "Skullforge Reaver", slot: "weapon",
+    weapon: { type: "sword", minDamage: 72, maxDamage: 135, speed: 2.5, itemProc: "skullforgeBrand" } },
+  { id: "13246", icon: "inv_sword_05", name: "Argent Avenger", slot: "weapon", unique: true, attackPower: 14, undeadAp: 12,
+    weapon: { type: "sword", minDamage: 62, maxDamage: 117, speed: 2.2, itemProc: "argentAvenger" } },
   ...GUIDE_ITEMS,
 ];
 
@@ -105,7 +139,7 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
   };
 }
 
-function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }, enchants = {}) {
+function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest }, enchants = {}) {
   const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
   let conditionalAp = 0;
   let weaponDamage = 0;
@@ -128,6 +162,7 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, forest }, encha
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
     if (elemental) conditionalAp += item.elementalAp ?? 0;
     if (dragonkin) conditionalAp += item.dragonkinAp ?? 0;
+    if (undead) conditionalAp += item.undeadAp ?? 0;
     if (forest) conditionalAp += item.forestAp ?? 0;
     weaponDamage += item.weaponDamage ?? 0;
     if (item.unmodeled) unmodeled.push(`${item.name} (${item.unmodeled})`);
@@ -165,9 +200,9 @@ export function gearSetSummary(loadout) {
   }));
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
-  const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre };
+  const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead };
   if (meleeHaste > 0) result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
     const selected = loadout[hand]?.weapon;
@@ -211,10 +246,12 @@ export function gearComparison(settings, equipped, proposed, {
   const targetIsDwarf = target === "dwarf";
   const targetIsOrc = target === "orc";
   const targetIsOgre = target === "ogre";
+  const targetIsUndead = target === "undead";
   const context = {
-    humanoid: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
+    humanoid: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid", elemental: target === "elemental",
+    dragonkin: target === "dragonkin", undead: targetIsUndead, forest,
   };
-  const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
+  const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
   const before = loadoutStats(equipped, context, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
   const reference = referenceStats ?? before.stats;

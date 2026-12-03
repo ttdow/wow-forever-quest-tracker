@@ -87,6 +87,23 @@ Forever’s Numbing Pain spell (16528) deals 10 Nature damage every second for 1
 
 These weapon procs roll from landed regular auto-attacks by the equipped weapon. Main-hand copies can also roll on landed Sinister Strike and Eviscerate. Shank and extra attacks do not trigger these item effects in the model. A PPM input converts from unhasted weapon speed. Adjust any starting rate in **Gear assumptions**.
 
+## Stratholme weapons
+
+Gear includes all 15 Rogue-usable weapons with a Stratholme-specific loot source and Argent Avenger from **The Argent Hold**. This covers Live, Undead, the summoned Crimson Hammersmith and rare Stonespine. Guns, bows and crossbows contribute their equipped stats to the melee encounter. The spell-power weapons are selectable with their Forever weapon damage and speed. The modeled damage procs have no listed spell-power coefficient in the Forever client. [Loot inventory](../research/stratholme/README.md) · [The Argent Hold rewards](https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua) · [Client spell effects](https://wago.tools/db2/SpellEffect/csv?build=1.60.1.71139)
+
+| Weapon effect | Forever damage or buff | Starting rate |
+| --- | --- | --- |
+| [Soul Breaker](https://www.wowhead.com/forever/spell=17506) | 10 Shadow damage every second for 10 seconds | 1 PPM, provisional |
+| [The Cruel Hand of Timmy](https://www.wowhead.com/forever/spell=17505) | 85 Shadow damage from life steal | 0.65 PPM, Classic reference |
+| [Lightcrest Hammer](https://www.wowhead.com/forever/spell=1299631) | 105 Holy damage, or 210 against Undead | 1 PPM, provisional |
+| [Gargoyle Shredder Talons](https://www.wowhead.com/forever/spell=1320824) | 20 bleed damage every 2 seconds for 14 seconds | 1 PPM, provisional |
+| [Skullforge Reaver](https://www.wowhead.com/forever/spell=17484) | 21 Shadow damage every second for 10 seconds | 1.7 PPM, Classic reference |
+| [Argent Avenger](https://www.wowhead.com/forever/spell=17352) | +100 AP for 10 seconds, or +200 against Undead | 1 PPM, Classic reference |
+
+Select **Undead** to apply the target bonuses on Lightcrest Hammer, Argent Avenger, Scarlet Malice, and Bone Slicing Hatchet. Argent Avenger refreshes one buff and adds AP to subsequent attacks during the active window, including finishers and poison scaling. Its static +14 AP and conditional +12 AP are modeled separately. [Argent Avenger](https://www.wowhead.com/forever/item=13246) · [Scarlet Malice](https://www.wowhead.com/forever/item=276398) · [Bone Slicing Hatchet](https://www.wowhead.com/forever/item=18737)
+
+Periodic damage assumes one aura per effect. A refresh restarts its tick timer and ticks stop at fight end. In the December 2 log, Skullforge Brand refreshed on the target and its next tick occurred about one second later, supporting this behavior. Gargoyle Rend bypasses armour and checks the separate **Target is immune to bleeds** option. The model counts successful applications and damage before spell resistance or immunity. The default base spell crit for the two direct effects is zero, with situational crit buffs applied. All six proc rates are editable in **Gear assumptions → Stratholme weapon proc rates**. [WoWSims Classic rate reference](https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go)
+
 ## Item sets
 
 Shadowcraft’s five-piece and either Darkmantle four-piece bonus enable the same Armor Energize effect. Forever restores 20 Energy, capped by the Rogue’s Energy limit. The editable starting rate is the Classic reference of one proc per minute per weapon on landed auto-attacks, with a per-swing probability based on unbuffed weapon speed. The encounter credits it before choosing the next action, so it can change the rotation. [Forever Armor Energize](https://www.wowhead.com/forever/spell=27787/rogue-armor-energize) · [Classic proc reference](https://github.com/wowsims/classic/blob/master/sim/rogue/items_sets_pve.go)

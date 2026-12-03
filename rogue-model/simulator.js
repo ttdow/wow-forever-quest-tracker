@@ -46,11 +46,29 @@ export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17,
 export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 0.4, critPercent: 0 };
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
 export const WEAPON_PROCS = {
-  firebolt: { name: "Teebu’s · Firebolt", rate: 1, description: "Firebolt · 140 Fire damage" },
-  flurryAxe: { name: "Flurry Axe extra swings", rate: 1.9, description: "One extra main-hand attack" },
-  thrashBlade: { name: "Thrash Blade extra swings", rate: 3, percent: true, description: "One extra main-hand attack" },
+  firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
+  flurryAxe: { name: "Flurry Axe extra swings", rate: 1.9, extraSwing: true, description: "One extra main-hand attack" },
+  thrashBlade: { name: "Thrash Blade extra swings", rate: 3, percent: true, extraSwing: true, description: "One extra main-hand attack" },
   felstriker: { name: "Felstriker", rate: 1, description: "3s · +100 percentage points to melee hit and crit" },
+  soulBreaker: { name: "Soul Breaker", rate: 1, school: "Shadow", damage: 10, interval: 1, duration: 10,
+    description: "10 Shadow damage per second for 10s" },
+  handOfTimmy: { name: "Hand of Timmy", rate: 0.65, school: "Shadow", damage: 85,
+    description: "85 Shadow damage from life steal" },
+  lightcrestSmite: { name: "Lightcrest Hammer · Smite", rate: 1, school: "Holy", damage: 105, undeadMultiplier: 2,
+    description: "Smite · 105 Holy damage · double against Undead" },
+  gargoyleRend: { name: "Gargoyle Shredder Talons · Rend", rate: 1, school: "Bleed", damage: 20, interval: 2, duration: 14,
+    description: "Rend · 20 bleed damage every 2s for 14s" },
+  skullforgeBrand: { name: "Skullforge Reaver · Skullforge Brand", rate: 1.7, school: "Shadow", damage: 21, interval: 1, duration: 10,
+    description: "Skullforge Brand · 21 Shadow damage per second for 10s" },
+  argentAvenger: { name: "Argent Avenger", rate: 1, duration: 10, attackPower: 100, undeadMultiplier: 2,
+    description: "10s · +100 AP · double against Undead" },
 };
+
+const DAMAGE_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.damage && !effect.interval);
+const PERIODIC_PROCS = { numbingPain: { ...NUMBING_PAIN, school: "Nature", name: "Keris · Numbing Pain" },
+  ...Object.fromEntries(Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.interval)) };
+const EXTRA_SWING_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.extraSwing);
+const INSTANT_WEAPON_PROCS = new Set([...DAMAGE_PROCS, ...EXTRA_SWING_PROCS].map(([type]) => type));
 
 export const ROGUE_TALENTS = {
   coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
@@ -86,10 +104,11 @@ const ENERGY_PER_SECOND = 10;
 const ELUNES_LIGHT = 1;
 const BLACKHAND_MARK = 2;
 const FELSTRIKER = 4;
+const ARGENT_AVENGER = 8;
 const TRINKET_COOLDOWN = 300 * ENERGY_PER_SECOND;
 const BLACKHAND_DURATION = 20 * ENERGY_PER_SECOND;
 const FELSTRIKER_DURATION = 3 * ENERGY_PER_SECOND;
-const PROC_ATTACK_TYPES = ["poison", "frostbolt", "flameLash", "firebolt", "adaptiveBurst"];
+const PROC_ATTACK_TYPES = ["poison", "frostbolt", "flameLash", ...DAMAGE_PROCS.map(([type]) => type)];
 const HAND_OF_JUSTICE_COOLDOWN = 2 * ENERGY_PER_SECOND;
 const IRONFOE_COOLDOWN = 0.1 * ENERGY_PER_SECOND;
 const IRONFOE_EXTRA_SWINGS = 2;
@@ -360,7 +379,8 @@ function rollOutcome(outcomes, roll) {
 function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0) {
   const outcome = rollOutcome(attack.outcomeTables[buffs], random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
-  const rolledDamage = min + random() * (max - min);
+  const argentDamage = buffs & ARGENT_AVENGER ? attack.argentDamage * (attack.finisherRanges ? points : 1) : 0;
+  const rolledDamage = min + random() * (max - min) + argentDamage;
   const damageScale = outcome.damageRange
     ? outcome.damageRange[0] + procs.glanceRandom() * (outcome.damageRange[1] - outcome.damageRange[0])
     : outcome.multiplier;
@@ -424,7 +444,7 @@ function meleeCritOutcomes(outcomes, bonus, uptime = 1) {
 }
 
 function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
-  if (type === "numbingPain" || type === "adaptiveBurst") return outcomes;
+  if (PERIODIC_PROCS[type] || type === "adaptiveBurst") return outcomes;
   const bonus = (buffs & ELUNES_LIGHT ? DAMAGE_COOLDOWNS.elunesLight.crit / 100 : 0)
     + (buffs & BLACKHAND_MARK ? blackhandCrit : 0);
   if (!PROC_ATTACK_TYPES.includes(type)) {
@@ -439,7 +459,7 @@ function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
 
 function summarizeAttack(source, index, duration, damageAfterArmour) {
   const { name, range, variants, outcomeTables, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt, flameLashChance, itemProc,
-    damageMultiplier = damageAfterArmour } = source;
+    argentDamage = 0, countKind, periodic, damageMultiplier = damageAfterArmour } = source;
   const attempts = variants.reduce((sum, { count }) => sum + count, 0);
   // A zero-attempt row still shows the default damage range and outcomes.
   const active = attempts > 0 ? variants.filter(({ count }) => count > 0) : attackCounts(1);
@@ -449,7 +469,10 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   let max = -Infinity;
   let totalPoints = 0;
   for (const { count, buffs, points } of active) {
-    const [low, high] = (points > 0 ? finisherRanges?.[points] : undefined) ?? range;
+    const [baseLow, baseHigh] = (points > 0 ? finisherRanges?.[points] : undefined) ?? range;
+    const bonus = buffs & ARGENT_AVENGER ? argentDamage * (finisherRanges ? points : 1) : 0;
+    const low = baseLow + bonus;
+    const high = baseHigh + bonus;
     min = Math.min(min, low);
     max = Math.max(max, high);
     totalPoints += count * points;
@@ -465,7 +488,8 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   const landedChance = 1 - avoidChance(outcomes);
   return {
     index, name, min, max, attempts, outcomes, procChance, type, coating, poisonRank, damageMultiplier,
-    baseRange: range, baseOutcomes: outcomeTables[0], lightOutcomes: outcomeTables[1], outcomeTables, finisherRanges, triggersFrostbolt, itemProc,
+    baseRange: range, baseOutcomes: outcomeTables[0], lightOutcomes: outcomeTables[1], outcomeTables, finisherRanges,
+    triggersFrostbolt, itemProc, argentDamage, countKind, periodic,
     ...(flameLashChance && { flameLashChance }),
     averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
     expectedDps: attempts > 0 ? damage / duration : 0,
@@ -591,6 +615,15 @@ export function estimateDamage(settings) {
     return effect.percent ? rate / 100 : Math.min(1, rate * speed / 60);
   });
   const chancesFor = (type) => weapons.map((weapon, hand) => weapon.itemProc === type ? itemChances[hand] : 0);
+  const periodicChances = numbingChances ? { numbingPain: numbingChances } : {};
+  for (const weapon of weapons) {
+    const type = weapon.itemProc;
+    if (!PERIODIC_PROCS[type]) continue;
+    periodicChances[type] = type === "gargoyleRend" && settings.targetBleedImmune ? [0, 0] : chancesFor(type);
+  }
+  const argentChances = chancesFor("argentAvenger");
+  const { attackPower: argentBuff, undeadMultiplier } = WEAPON_PROCS.argentAvenger;
+  const argentAp = argentChances.some(Boolean) ? argentBuff * (settings.targetIsUndead ? undeadMultiplier : 1) : 0;
   const felstrikerChances = chancesFor("felstriker");
   const hasFelstriker = felstrikerChances.some(Boolean);
   const felstrikerStats = { ...combatStats, hit: combatStats.hit + 100, crit: combatStats.crit + 100 };
@@ -600,8 +633,8 @@ export function estimateDamage(settings) {
   const felstrikerSpecial = felstrikerTable(false, mainTableOptions);
   const doubledRacialEffect = settings.targetIsOrc || settings.targetIsOgre;
   const blackhandCrit = settings.blackhandsBreadth ? (doubledRacialEffect ? 0.10 : 0.05) : 0;
-  const timedBuffs = hasFelstriker || blackhandCrit > 0;
-  const gearEffects = { ironfoeChance, numbingChances };
+  const timedBuffs = hasFelstriker || blackhandCrit > 0 || argentAp > 0;
+  const gearEffects = { ironfoeChance, periodicChances };
   const aggressionMultiplier = 1 + 0.05 * talents.aggression;
   const durationTicks = duration * ENERGY_PER_SECOND;
   const fightEnd = Math.floor(durationTicks + 1e-9);
@@ -622,10 +655,10 @@ export function estimateDamage(settings) {
       ...(meleeHaste > 0 && { meleeHaste }),
       ...(armorEnergizePpm > 0 && { armorEnergizePpm }),
       legacyPolicy: !usesEncounterPolicy,
-      ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances }),
+      ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances, argentChances, argentAp }),
       ...(hasFelstriker && { felstrikerAvoidance: [felstrikerMainSwing, felstrikerOffSwing, felstrikerSpecial].map(avoidChance) }),
     } : undefined;
-  const tracksMeleeEvents = ironfoeChance || numbingChances;
+  const tracksMeleeEvents = ironfoeChance || Object.keys(periodicChances).length;
   const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || hasCrusader || tracksMeleeEvents || timedBuffs
     ? swingAvoidance : undefined;
   const timing = encounter || handOfJustice || defiasChance || hasCrusader || tracksMeleeEvents
@@ -644,13 +677,13 @@ export function estimateDamage(settings) {
   const withDefias = (outcomes) => meleeCritOutcomes(outcomes, defiasCrit, defiasUptime);
   const procFor = (hand) => {
     const type = weapons[hand].itemProc;
-    return itemChances[hand] && ["firebolt", "flurryAxe", "thrashBlade"].includes(type)
-      ? { type, chance: itemChances[hand] } : undefined;
+    if (itemChances[hand] && INSTANT_WEAPON_PROCS.has(type)) return { type, chance: itemChances[hand] };
   };
 
   const mainSwing = {
     name: "Main-hand swings",
     range: rawRange(mainHand, apDps * mainHand.speed),
+    argentDamage: argentAp * mainHand.speed / 14,
     variants: attackCounts(encounter ? timing.counts.main : swingAttempts(duration, mainHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(mainSwingTable),
     felstrikerTable: felstrikerMainSwing,
@@ -663,6 +696,7 @@ export function estimateDamage(settings) {
   const offSwing = {
     name: "Off-hand swings",
     range: rawRange(offHand, apDps * offHand.speed, 0, offHandDamagePercent / 100),
+    argentDamage: argentAp * offHand.speed / 14 * offHandDamagePercent / 100,
     variants: attackCounts(encounter ? timing.counts.off : swingAttempts(duration, offHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(offSwingTable),
     felstrikerTable: felstrikerOffSwing,
@@ -675,6 +709,7 @@ export function estimateDamage(settings) {
     name: `Sinister Strike ${strike.rank}`,
     range: rawRange(mainHand, apDps * normalizedSpeed,
       strike.bonusDamage, aggressionMultiplier),
+    argentDamage: argentAp * normalizedSpeed / 14 * aggressionMultiplier,
     variants: attackCounts(casts.strike),
     outcomes: withDefias(strikeTable),
     felstrikerTable: felstrikerSpecial?.map((outcome, index) => ({ ...outcome, multiplier: strikeTable[index].multiplier })),
@@ -687,14 +722,14 @@ export function estimateDamage(settings) {
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
     const damagePerPoint = eviscerate.damagePerPoint + averageAttackPower * EVISCERATE_AP_PER_POINT;
-    const finisherRanges = Array.from({ length: 6 }, (_, points) =>
-      rawRange(eviscerate, damagePerPoint * points, 0, aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace])
-    );
+    const finisherMultiplier = aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace];
+    const finisherRanges = Array.from({ length: 6 }, (_, points) => rawRange(eviscerate, damagePerPoint * points, 0, finisherMultiplier));
     sources.push({
       type: "finisher",
       name: encounter ? `Eviscerate ${eviscerate.rank}` : `Eviscerate ${eviscerate.rank} (${evisceratePoints} CP)`,
       range: finisherRanges[evisceratePoints],
       finisherRanges,
+      argentDamage: argentAp * EVISCERATE_AP_PER_POINT * finisherMultiplier,
       variants: encounter
         ? finisherRanges.slice(1).flatMap((_, index) => attackCounts(casts[`finisher${index + 1}`], index + 1))
         : attackCounts(casts.finisher, evisceratePoints),
@@ -712,6 +747,7 @@ export function estimateDamage(settings) {
       type: "shank",
       name: `Shank ${shank.rank}`,
       range: rawRange(offHand, apDps * offHand.speed, 0, SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100),
+      argentDamage: argentAp * offHand.speed / 14 * SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100,
       variants: attackCounts(casts.shank),
       outcomes: withDefias(shankTable),
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
@@ -719,18 +755,16 @@ export function estimateDamage(settings) {
     });
   }
   const setOutcomeTables = (source) => {
-    source.outcomeTables = Array.from({ length: timedBuffs ? 8 : 2 }, (_, buffs) =>
+    source.outcomeTables = Array.from({ length: argentAp ? 16 : timedBuffs ? 8 : 2 }, (_, buffs) =>
       buffedOutcomes(source.outcomes, source.type, buffs, blackhandCrit, source.felstrikerTable));
     return source;
   };
   sources.forEach(setOutcomeTables);
   const addSource = (source) => sources.push(setOutcomeTables(source));
   const bonusSwing = { ...mainSwing, procChance: 0, itemProc: undefined };
-  const fireboltCounts = landedCounts(sources, (attack) => attack.itemProc?.type === "firebolt" ? attack.itemProc.chance : 0);
-  for (const type of ["flurryAxe", "thrashBlade"]) {
-    if (!chancesFor(type).some(Boolean)) continue;
-    const counts = landedCounts(sources, (attack) => attack.itemProc?.type === type ? attack.itemProc.chance : 0);
-    addSource({ ...bonusSwing, type, name: WEAPON_PROCS[type].name, variants: attackCounts(counts) });
+  const countWeaponProc = (type) => landedCounts(sources, (attack) => attack.itemProc?.type === type ? attack.itemProc.chance : 0);
+  for (const [type, { name }] of EXTRA_SWING_PROCS) {
+    if (chancesFor(type).some(Boolean)) addSource({ ...bonusSwing, type, name, variants: attackCounts(countWeaponProc(type)) });
   }
   const extraAttempts = landedCounts(sources, (attack) => attack.procChance);
   if (extraAttempts.some((count) => count > 0)) {
@@ -742,13 +776,13 @@ export function estimateDamage(settings) {
   if (ironfoeChance) {
     addSource({ ...bonusSwing, type: "ironfoe", name: "Ironfoe extra swings", variants: attackCounts(timing.counts.ironfoe) });
   }
-  if (numbingChances) {
+  for (const [type, result] of Object.entries(timing?.periodic ?? {})) {
+    const { name, damage, school } = PERIODIC_PROCS[type];
     addSource({
-      type: "numbingPain",
-      name: "Keris · Numbing Pain",
-      range: [NUMBING_PAIN.damage, NUMBING_PAIN.damage],
-      variants: attackCounts(timing.numbingPain.ticks),
-      outcomes: [{ name: "Nature damage", probability: 1, multiplier: 1 }],
+      type, name, countKind: "tick", periodic: result,
+      range: [damage, damage],
+      variants: attackCounts(result.ticks),
+      outcomes: [{ name: `${school} damage`, probability: 1, multiplier: 1 }],
       procChance: 0,
       damageMultiplier: 1,
     });
@@ -788,14 +822,18 @@ export function estimateDamage(settings) {
       damageMultiplier: 1,
     });
   }
-  if (chancesFor("firebolt").some(Boolean)) {
-    const crit = settings.fireboltCritPercent ?? 0;
+  for (const [type, effect] of DAMAGE_PROCS) {
+    if (!chancesFor(type).some(Boolean)) continue;
+    const { name, school, damage, undeadMultiplier = 1 } = effect;
+    const crit = type === "firebolt" ? (settings.fireboltCritPercent ?? 0) : 0;
     if (!Number.isFinite(crit) || crit < 0 || crit > 100) throw new RangeError("Enter a Firebolt crit chance from 0 to 100%.");
-    addSource({ type: "firebolt", name: WEAPON_PROCS.firebolt.name, range: [140, 140], damageMultiplier: 1,
-      variants: attackCounts(fireboltCounts), outcomes: [
+    const amount = damage * (settings.targetIsUndead ? undeadMultiplier : 1);
+    const label = type === "firebolt" ? "Firebolt" : school;
+    addSource({ type, name, countKind: "proc", range: [amount, amount], damageMultiplier: 1,
+      variants: attackCounts(countWeaponProc(type)), outcomes: [
         { name: "No proc", probability: 0, multiplier: 0 },
-        { name: "Firebolt hit", probability: 1 - crit / 100, multiplier: 1 },
-        { name: "Critical Firebolt", probability: crit / 100, multiplier: 1.5 },
+        { name: `${label} hit`, probability: 1 - crit / 100, multiplier: 1 },
+        { name: `Critical ${label}`, probability: crit / 100, multiplier: 1.5 },
       ] });
   }
   if (settings.adaptiveCombatAssistant) {
@@ -824,6 +862,7 @@ export function estimateDamage(settings) {
       poisonRank: poison.rank,
       name: `Instant Poison ${poison.rank}`,
       range: rawRange(poison, averageAttackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
+      argentDamage: argentAp * INSTANT_POISON_AP_COEFFICIENT * poisonDamageMultiplier,
       variants: attackCounts(eligibleHits),
       outcomes: poisonOutcomes,
       procChance: 0,
@@ -845,7 +884,8 @@ export function estimateDamage(settings) {
     encounter,
     ...(handOfJustice && { handOfJustice }),
     ...(ironfoeChance && { ironfoeChance }),
-    ...(numbingChances && { numbingChances, numbingPain: timing.numbingPain }),
+    periodicChances,
+    ...(numbingChances && { numbingChances, numbingPain: timing.periodic.numbingPain }),
     ...(timedBuffs && { timedBuffs: timing.timedBuffs }),
     ...(armorEnergizePpm > 0 && { armorEnergize: timing.armorEnergize }),
     ...(defiasChance > 0 && { defiasUptime }),
@@ -941,12 +981,12 @@ function resolveIronfoe(events, chance, random, fire) {
   }
 }
 
-function resolveNumbingPain(events, chances, random, duration) {
-  const interval = NUMBING_PAIN.interval * ENERGY_PER_SECOND;
-  const activeTicks = NUMBING_PAIN.duration * ENERGY_PER_SECOND;
+function resolvePeriodicProc(events, chances, random, duration, effect) {
+  const interval = effect.interval * ENERGY_PER_SECOND;
+  const activeTicks = effect.duration * ENERGY_PER_SECOND;
   let expiry = 0;
   let nextTick = Infinity;
-  let attackSlowTicks = 0;
+  let uptimeTicks = 0;
   let applications = 0;
   let ticks = 0;
 
@@ -961,45 +1001,58 @@ function resolveNumbingPain(events, chances, random, duration) {
   for (const { time, hand, landed } of events) {
     if (!landed || !chances[hand] || random() >= chances[hand]) continue;
     tickThrough(time);
-    attackSlowTicks += Math.min(duration, time + activeTicks) - Math.min(duration, Math.max(time, expiry));
+    uptimeTicks += Math.min(duration, time + activeTicks) - Math.min(duration, Math.max(time, expiry));
     expiry = time + activeTicks;
     nextTick = time + interval;
     applications++;
   }
   tickThrough(duration);
-  return { applications, ticks, uptime: attackSlowTicks / duration };
+  return { applications, ticks, uptime: uptimeTicks / duration };
 }
 
 function trackTimedGearBuffs(encounter, random) {
-  const { felstrikerChances, blackhandCrit, durationTicks } = encounter;
+  const { felstrikerChances, argentChances, blackhandCrit, durationTicks } = encounter;
+  const argentDuration = WEAPON_PROCS.argentAvenger.duration * ENERGY_PER_SECOND;
   let felstrikerUntil = 0;
   let felstrikerTicks = 0;
-  let applications = 0;
+  let felstrikerApplications = 0;
+  let argentUntil = 0;
+  let argentTicks = 0;
+  let argentApplications = 0;
   return {
     at(time, light) {
       const cycleTime = time % TRINKET_COOLDOWN;
       const marked = blackhandCrit && cycleTime < BLACKHAND_DURATION && time - cycleTime < durationTicks;
-      return Number(light) | (marked ? BLACKHAND_MARK : 0) | (time < felstrikerUntil ? FELSTRIKER : 0);
+      return Number(light) | (marked ? BLACKHAND_MARK : 0) | (time < felstrikerUntil ? FELSTRIKER : 0)
+        | (time < argentUntil ? ARGENT_AVENGER : 0);
     },
     onHit(time, hand) {
-      const chance = felstrikerChances[hand];
-      if (!chance || random() >= chance) return;
-      felstrikerTicks += Math.min(durationTicks, time + FELSTRIKER_DURATION)
-        - Math.min(durationTicks, Math.max(time, felstrikerUntil));
-      felstrikerUntil = time + FELSTRIKER_DURATION;
-      applications++;
+      if (felstrikerChances[hand] && random() < felstrikerChances[hand]) {
+        felstrikerTicks += Math.min(durationTicks, time + FELSTRIKER_DURATION)
+          - Math.min(durationTicks, Math.max(time, felstrikerUntil));
+        felstrikerUntil = time + FELSTRIKER_DURATION;
+        felstrikerApplications++;
+      }
+      if (argentChances[hand] && random() < argentChances[hand]) {
+        argentTicks += Math.min(durationTicks, time + argentDuration)
+          - Math.min(durationTicks, Math.max(time, argentUntil));
+        argentUntil = time + argentDuration;
+        argentApplications++;
+      }
     },
     get felstrikerUptime() { return felstrikerTicks / durationTicks; },
-    get felstrikerApplications() { return applications; },
+    get felstrikerApplications() { return felstrikerApplications; },
+    get argentUptime() { return argentTicks / durationTicks; },
+    get argentApplications() { return argentApplications; },
   };
 }
 
 function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, gearEffects) {
-  const { ironfoeChance, numbingChances } = gearEffects;
+  const { ironfoeChance, periodicChances } = gearEffects;
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
   const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, gearEffects]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
-  const newCounts = () => Array(encounter.orderedSwings ? 8 : 2).fill(0);
+  const newCounts = () => Array(encounter.argentAp ? 16 : encounter.orderedSwings ? 8 : 2).fill(0);
   const counts = { main: newCounts(), off: newCounts(), strike: newCounts(), shank: newCounts() };
   if (handOfJustice) counts.handOfJustice = newCounts();
   if (ironfoeChance) counts.ironfoe = newCounts();
@@ -1009,12 +1062,17 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   const armorEnergize = { procs: 0, restored: 0 };
   let defiasUptime = 0;
   const crusaderUptime = crusaderChances?.map(() => 0);
-  const numbingPain = numbingChances && { applications: 0, ticks: 0, uptime: 0 };
-  const timedBuffs = encounter.orderedSwings && { felstrikerApplications: 0, felstrikerUptime: 0 };
+  const periodicEntries = Object.entries(periodicChances);
+  const periodic = Object.fromEntries(periodicEntries.map(([type]) => [type, { applications: 0, ticks: 0, uptime: 0 }]));
+  const timedBuffs = encounter.orderedSwings && {
+    ...(encounter.felstrikerChances.some(Boolean) && { felstrikerApplications: 0, felstrikerUptime: 0 }),
+    ...(encounter.argentAp && { argentApplications: 0, argentUptime: 0 }),
+  };
+  const buffStats = Object.keys(timedBuffs || {});
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
     const hits = (handOfJustice || defiasChance) && [];
-    const meleeEvents = ironfoeChance || numbingChances ? [] : null;
+    const meleeEvents = ironfoeChance || periodicEntries.length ? [] : null;
     const buffState = timedBuffs && trackTimedGearBuffs(encounter, seededRandom(131 + trial * 0xa1b7d955));
     const crusaderHits = crusaderChances?.map((chance) => chance ? [] : null);
     const swingRandom = swingAvoidance && seededRandom(43 + trial * 0x85ebca6b);
@@ -1078,14 +1136,14 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
         counts.ironfoe[buffs] += IRONFOE_EXTRA_SWINGS;
       });
     }
-    if (numbingPain) {
-      const procRandom = seededRandom(89 + trial * 0x4a9f81d7);
-      const result = resolveNumbingPain(meleeEvents, numbingChances, procRandom, encounter.durationTicks);
-      for (const key of Object.keys(numbingPain)) numbingPain[key] += result[key];
+    for (const [index, [type, chances]] of periodicEntries.entries()) {
+      if (!chances.some(Boolean)) continue;
+      const procRandom = seededRandom(89 + trial * 0x4a9f81d7 + index * 0x9e3779b9);
+      const result = resolvePeriodicProc(meleeEvents, chances, procRandom, encounter.durationTicks, PERIODIC_PROCS[type]);
+      for (const key of Object.keys(result)) periodic[type][key] += result[key];
     }
     if (buffState) {
-      timedBuffs.felstrikerApplications += buffState.felstrikerApplications;
-      timedBuffs.felstrikerUptime += buffState.felstrikerUptime;
+      for (const key of buffStats) timedBuffs[key] += buffState[key];
     }
     if (crusaderHits) {
       for (const [hand, triggers] of crusaderHits.entries()) {
@@ -1104,13 +1162,10 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   }
   armorEnergize.procs /= ROTATION_SAMPLES;
   armorEnergize.restored /= ROTATION_SAMPLES;
-  for (const effect of [numbingPain, timedBuffs].filter(Boolean)) {
+  for (const effect of [...Object.values(periodic), ...(timedBuffs ? [timedBuffs] : [])]) {
     for (const key of Object.keys(effect)) effect[key] /= ROTATION_SAMPLES;
   }
-  if (timedBuffs && !encounter.felstrikerChances.some(Boolean)) {
-    delete timedBuffs.felstrikerUptime;
-    delete timedBuffs.felstrikerApplications;
-  }
+  if (encounter.argentAp) timedBuffs.argentAp = encounter.argentAp;
   if (timedBuffs && encounter.blackhandCrit) {
     const remaining = encounter.durationTicks % TRINKET_COOLDOWN;
     const activeTicks = Math.floor(encounter.durationTicks / TRINKET_COOLDOWN) * BLACKHAND_DURATION
@@ -1121,7 +1176,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   const timing = {
     casts, uptime, counts, armorEnergize, defiasUptime: defiasUptime / ROTATION_SAMPLES,
     crusaderUptime: crusaderUptime?.map((total) => total / ROTATION_SAMPLES),
-    numbingPain, timedBuffs,
+    periodic, timedBuffs,
   };
   if (encounterTimingCache.size >= 12) encounterTimingCache.delete(encounterTimingCache.keys().next().value);
   encounterTimingCache.set(key, timing);
@@ -1131,7 +1186,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
 export function simulate(settings, seed = 29) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice, timedBuffs,
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
-    crusaderUptime, crusaderAp, ironfoeChance, numbingChances, numbingPain } = estimateDamage(settings);
+    crusaderUptime, crusaderAp, ironfoeChance, periodicChances, numbingPain } = estimateDamage(settings);
   const random = seededRandom(seed);
   const flameLash = attacks.find((attack) => attack.type === "flameLash");
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
@@ -1143,7 +1198,7 @@ export function simulate(settings, seed = 29) {
     frostbolt: attacks.find((attack) => attack.type === "frostbolt"),
     flameLash,
     flameLashRandom: flameLash && seededRandom(seed ^ 0x94d049bb),
-    itemAttacks: new Map(attacks.filter(({ type }) => ["firebolt", "flurryAxe", "thrashBlade"].includes(type))
+    itemAttacks: new Map(attacks.filter(({ type }) => INSTANT_WEAPON_PROCS.has(type))
       .map((attack) => [attack.type, attack])),
     weaponRandom: seededRandom(seed ^ 0x4e4cf79b),
   };
@@ -1160,19 +1215,22 @@ export function simulate(settings, seed = 29) {
   const ironfoeSwing = attacks.find((attack) => attack.type === "ironfoe");
   const ironfoeProcRandom = ironfoeSwing && seededRandom(seed ^ 0x63d83595);
   const ironfoeDamageRandom = ironfoeSwing && seededRandom(seed ^ 0x4a9f81d7);
-  const numbingPainAttack = attacks.find((attack) => attack.type === "numbingPain");
-  const numbingRandom = numbingPainAttack && seededRandom(seed ^ 0x7f4a7c15);
-  const felstrikerRandom = timedBuffs && seededRandom(seed ^ 0x4864a63d);
+  const periodicAttacks = attacks.filter(({ countKind }) => countKind === "tick").map((attack, index) => ({
+    attack, effect: PERIODIC_PROCS[attack.type], chances: periodicChances[attack.type],
+    random: seededRandom(seed ^ (0x7f4a7c15 + index * 0x9e3779b9)),
+  })).filter(({ chances }) => chances.some(Boolean));
+  const gearBuffRandom = timedBuffs && seededRandom(seed ^ 0x4864a63d);
   const adaptiveBurst = attacks.find((attack) => attack.type === "adaptiveBurst");
   const adaptiveRandom = adaptiveBurst && seededRandom(seed ^ 0x63ffd997);
-  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing || numbingPainAttack || timedBuffs) && seededRandom(seed ^ 0xc2b2ae35);
+  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs)
+    && seededRandom(seed ^ 0xc2b2ae35);
   const armorProcRandom = armorEnergize && seededRandom(seed ^ 0x4cf5ad43);
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
   const trialDps = [];
   const hits = handOfJustice && [];
-  const meleeEvents = ironfoeSwing || numbingPainAttack ? [] : null;
+  const meleeEvents = ironfoeSwing || periodicAttacks.length ? [] : null;
   let buffState;
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
@@ -1198,7 +1256,7 @@ export function simulate(settings, seed = 29) {
     damageBySource.fill(0);
     if (hits) hits.length = 0;
     if (meleeEvents) meleeEvents.length = 0;
-    if (timedBuffs) buffState = trackTimedGearBuffs(encounter, felstrikerRandom);
+    if (timedBuffs) buffState = trackTimedGearBuffs(encounter, gearBuffRandom);
     const timeline = encounter ? runEncounter(encounter, random, cast, swing, armorProcRandom) : undefined;
     if (!encounter || !swing) {
       for (const [index, attack] of swingAttacks.entries()) {
@@ -1232,9 +1290,9 @@ export function simulate(settings, seed = 29) {
         }
       });
     }
-    if (numbingPainAttack) {
-      const { ticks } = resolveNumbingPain(meleeEvents, numbingChances, numbingRandom, settings.duration * ENERGY_PER_SECOND);
-      damageBySource[numbingPainAttack.index] += ticks * NUMBING_PAIN.damage;
+    for (const { attack, effect, chances, random } of periodicAttacks) {
+      const { ticks } = resolvePeriodicProc(meleeEvents, chances, random, settings.duration * ENERGY_PER_SECOND, effect);
+      damageBySource[attack.index] += ticks * effect.damage;
     }
     if (adaptiveBurst) {
       for (let use = 0; use < adaptiveBurst.attempts; use++) {

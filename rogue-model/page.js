@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=26";
-import { withStatChanges } from "./gear.js?v=16";
-import { mountGearPanel } from "./gear-panel.js?v=21";
-import { mountTalentPanel } from "./talent-panel.js?v=10";
+} from "./simulator.js?v=27";
+import { withStatChanges } from "./gear.js?v=17";
+import { mountGearPanel } from "./gear-panel.js?v=22";
+import { mountTalentPanel } from "./talent-panel.js?v=11";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -132,8 +132,8 @@ function glancingDamageLabel({ damageRange, multiplier, probability }) {
 
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
-  const countsProcs = ["flameLash", "firebolt", "adaptiveBurst"].includes(type);
-  const isNumbingPain = type === "numbingPain";
+  const countsProcs = attack.countKind === "proc" || type === "flameLash" || type === "adaptiveBurst";
+  const countsTicks = attack.countKind === "tick";
   const isProc = type === "poison" || type === "frostbolt" || countsProcs;
   const expansionKey = isProc ? name : type ?? index;
   const row = document.createElement("tr");
@@ -158,12 +158,16 @@ function attackRows(attack) {
   const stats = document.createElement("dl");
   stats.className = "sim-metrics";
   stats.append(...dpsMetrics(attack), metric({
-    label: isNumbingPain ? "Mean damage per tick" : isProc ? "Mean damage per proc" : "Mean damage per landed hit",
+    label: countsTicks ? "Mean damage per tick" : isProc ? "Mean damage per proc" : "Mean damage per landed hit",
     value: formatDps.format(meanDamagePerLandedHit),
   }));
   if (isProc) {
     const procChance = outcomes.reduce((sum, outcome) => sum + (outcome.multiplier > 0 ? outcome.probability : 0), 0);
     stats.append(metric({ label: "Expected procs per fight", value: formatDamage.format(attempts * procChance) }));
+  }
+  if (attack.periodic) {
+    stats.append(metric({ label: "Expected applications", value: formatDamage.format(attack.periodic.applications) }),
+      metric({ label: "Uptime", value: formatOutcomeProbability.format(attack.periodic.uptime) }));
   }
   if (attack.averageComboPoints !== undefined) {
     stats.append(metric({ label: "Mean combo points per cast", value: formatDamage.format(attack.averageComboPoints) }));
@@ -175,7 +179,7 @@ function attackRows(attack) {
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = isNumbingPain ? "Damage per tick" : countsProcs ? "Damage outcomes per proc"
+  outcomeLabel.textContent = countsTicks ? "Damage per tick" : countsProcs ? "Damage outcomes per proc"
     : isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
@@ -316,6 +320,7 @@ function readScenario({ focusInvalid = false } = {}) {
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
+    targetBleedImmune: fields.targetBleedImmune.checked,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandExtraAttacks: fields.offHandExtraAttacks.checked,
@@ -362,6 +367,10 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   if (result.timedBuffs?.felstrikerUptime !== undefined) {
     const { felstrikerApplications, felstrikerUptime } = result.timedBuffs;
     gearEffects.push(`Felstriker · ${formatDamage.format(felstrikerApplications)} applications · ${formatProbability.format(felstrikerUptime)} uptime`);
+  }
+  if (result.timedBuffs?.argentAp) {
+    const { argentAp, argentApplications, argentUptime } = result.timedBuffs;
+    gearEffects.push(`Argent Avenger · +${formatDamage.format(argentAp)} AP while active · ${formatDamage.format(argentApplications)} applications · ${formatProbability.format(argentUptime)} uptime`);
   }
   if (result.timedBuffs?.blackhandCrit) {
     const { blackhandCrit, blackhandUptime } = result.timedBuffs;

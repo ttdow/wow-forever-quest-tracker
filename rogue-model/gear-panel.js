@@ -1,8 +1,8 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=26";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=27";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=16";
+} from "./gear.js?v=17";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=7";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
@@ -34,6 +34,7 @@ function itemDetails(item) {
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
+  if (item.undeadAp) details.push(`+${item.undeadAp} AP vs. Undead`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
   if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
@@ -515,6 +516,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       }
       for (const [label, uptime] of [
         ["Felstriker", (result) => result.timedBuffs?.felstrikerUptime],
+        ["Argent Avenger", (result) => result.timedBuffs?.argentUptime],
         ["Blackhand’s Breadth", (result) => result.timedBuffs?.blackhandUptime],
       ]) {
         const start = uptime(before);

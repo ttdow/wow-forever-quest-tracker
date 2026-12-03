@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=42"></script>
+  <script type="module" src="./page.js?v=43"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -70,6 +70,7 @@
               <option value="ogre">Ogre</option>
               <option value="elemental">Elemental</option>
               <option value="dragonkin">Dragonkin</option>
+              <option value="undead">Undead</option>
             </select>
           </label>
           <label>Area type
@@ -111,6 +112,7 @@
         <details class="sim-weapon sim-rogue-talents">
           <summary>Weapon assumptions</summary>
           <div class="sim-talent-groups">
+            <label class="sim-option"><input name="targetBleedImmune" type="checkbox"> Target is immune to bleeds</label>
             <label class="sim-armour-option">Off-hand damage override (%)
               <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
             </label>
@@ -165,7 +167,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for DPS statistics and outcomes. Raw hits show noncritical damage before mitigation. Poison and Frostbolt count eligible hits. Firebolt and Flame Lash count procs, Numbing Pain counts damage ticks, and Damage Sigmoid counts shield breaks. <a href="#mechanics">How to read attack chances</a></p>
+        <p class="sim-result-note sim-muted">Expand a row for DPS statistics and outcomes. Raw hits show noncritical damage before mitigation. Poison and Frostbolt count eligible hits. Direct spell effects count procs, periodic effects count damage ticks, and Damage Sigmoid counts shield breaks. <a href="#mechanics">How to read attack chances</a></p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Stat sensitivity</h2>
           <p class="sim-muted sim-compare-help">Test stat changes against the equipped loadout from your last simulation.</p>
@@ -290,6 +292,18 @@
           <p id="adaptive-proc-help" class="sim-muted sim-compare-help">Enter how many seconds incoming damage takes to deplete the 450-point shield. Leave it at 0 for fights where the shield stays up. A successful break deals Nature damage to the target.</p>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
           <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
+          <details class="sim-total-details">
+            <summary>Stratholme weapon proc rates</summary>
+            <div class="sim-fields sim-gear-context" aria-describedby="stratholme-proc-help">
+              <label>Soul Breaker (PPM)<input name="soulBreaker" type="number" min="0" step="0.01" required></label>
+              <label>The Cruel Hand of Timmy (PPM)<input name="handOfTimmy" type="number" min="0" step="0.01" required></label>
+              <label>Lightcrest Hammer (PPM)<input name="lightcrestSmite" type="number" min="0" step="0.01" required></label>
+              <label>Gargoyle Shredder Talons (PPM)<input name="gargoyleRend" type="number" min="0" step="0.01" required></label>
+              <label>Skullforge Reaver (PPM)<input name="skullforgeBrand" type="number" min="0" step="0.01" required></label>
+              <label>Argent Avenger (PPM)<input name="argentAvenger" type="number" min="0" step="0.01" required></label>
+            </div>
+            <p id="stratholme-proc-help" class="sim-muted sim-compare-help">Rates are estimates in procs per minute at unhasted weapon speed. Select Undead in Simulator to test the bonuses against Undead. Set bleed immunity independently in Weapon assumptions.</p>
+          </details>
         </details>
       </form>
       <details class="sim-total-details">
