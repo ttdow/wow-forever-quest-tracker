@@ -751,6 +751,7 @@ export function estimateDamage(settings) {
       variants: attackCounts(casts.shank),
       outcomes: withDefias(shankTable),
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
+      coating: offPoison?.rank,
       procChance: 0,
     });
   }

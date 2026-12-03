@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=44"></script>
+  <script type="module" src="./page.js?v=45"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -500,7 +500,7 @@
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
       <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation refreshes in the last second. With Eviscerate enabled, it can finish below the selected point target in the last three seconds of haste if there is enough time and Energy to rebuild and refresh without a Ruthlessness proc.</p>
       <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
-      <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy only on a hit. A landed Shank can trigger Hand of Justice.</p>
+      <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy on a hit. A landed Shank can trigger Instant Poison and Hand of Justice.</p>
       <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
       <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison can crit for 1.5× damage with Malice or Elune’s Light.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against the selected target Defense. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
@@ -511,7 +511,7 @@
       <p>Heart of Wyrmthalak rolls Flame Lash on eligible landed melee attacks. It deals 112–168 Fire damage, or 336–504 against Orcs. Select Orc as the target type to apply the bonus. The rate is editable under Gear assumptions.</p>
       <p>Ironfoe rolls at 6%, or 12% against Orcs, with a 100 ms internal cooldown. The model rolls on landed autos from either hand, Sinister Strike, and Eviscerate. A proc queues two extra attacks for the next regular main-hand swing. The extra attacks use the main-hand auto-attack table.</p>
       <p>Keris of Zul’Serak applies Numbing Pain on eligible hits by the dagger. The damage estimate assumes ticks before Nature resistance and resets the 10-second effect and its tick timer on reapplication. Only ticks within the fight count.</p>
-      <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
+      <p>Instant Poison starts at a 20% proc chance per eligible landed hit. Improved Poisons adds 2 percentage points per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Proc damage adds 1% of attack power as Nature damage. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
