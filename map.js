@@ -87,6 +87,16 @@ const zones = {
     sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
   },
   'Blackrock Depths': { file: 'blackrock-depths', guide: 'https://foreverdb.net/dungeon/230-blackrock-depths', report: 'blackrock-depths', defaultHiddenLayers: ['dungeon-chest'] },
+  'Stratholme Live': {
+    file: 'stratholme-live', guide: 'https://foreverdb.net/dungeon/329-stratholme', report: 'stratholme-map',
+    defaultHiddenLayers: ['supply-crate'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1423' } },
+  },
+  'Stratholme Undead': {
+    file: 'stratholme-undead', guide: 'https://foreverdb.net/dungeon/329-stratholme', report: 'stratholme-map',
+    defaultHiddenLayers: ['supply-crate'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1423' } },
+  },
   'Blackmaw Hold': {
     file: 'blackmaw-hold', report: 'blackmaw-hold-map',
     guide: 'https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards',

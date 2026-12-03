@@ -1,0 +1,130 @@
+{
+  "researched": "2026-12-03",
+  "dungeonId": 329,
+  "mapBuild": "1.60.1.71139",
+  "artwork": {
+    "level-1": {
+      "image": "./assets/maps/stratholme-level-1.webp",
+      "width": 1715,
+      "height": 1542,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/1.webp",
+      "sha256": "5574be8b31339b8987e2eb1b3a2bda5a5c5ce7041579681b60db34622cef7ea8"
+    },
+    "level-2": {
+      "image": "./assets/maps/stratholme-level-2.webp",
+      "width": 1773,
+      "height": 1452,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/2.webp",
+      "sha256": "cc7ef874e64901bc52d93a57e4990a78d058858da8ff5a84f59f0fb335c81c2a"
+    },
+    "approach": {
+      "image": "./assets/maps/stratholme-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1423.webp",
+      "sha256": "92df1132668a8207c64eb402dcf7cc0e20b3fdeece91b692760268a3eb28ee5b"
+    }
+  },
+  "sourceReferences": {
+    "client": {
+      "name": "Forever client dungeon minimaps and projection",
+      "url": "https://foreverdb.net/data/dungeons/329.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic Stratholme spawn records",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/329_stratholme.sql"
+    },
+    "script": {
+      "name": "CMaNGOS Stratholme encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.cpp"
+    },
+    "script-locations": {
+      "name": "CMaNGOS scripted encounter locations",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.h"
+    },
+    "live": {
+      "name": "Warcraft Tavern Live route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-living/"
+    },
+    "undead": {
+      "name": "Warcraft Tavern Undead route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    },
+    "outdoor": {
+      "name": "Forever client Eastern Plaguelands map",
+      "url": "https://foreverdb.net/maps/1423"
+    },
+    "tobacco": {
+      "name": "Forever quest record for The Great Ezra Grimm",
+      "url": "https://nether.wowhead.com/forever/tooltip/quest/5214"
+    },
+    "drops": {
+      "name": "ForeverDB Stratholme encounter loot",
+      "url": "https://foreverdb.net/dungeon/329-stratholme#loot"
+    }
+  },
+  "wingCoverage": {
+    "Stratholme Live": {
+      "entries": 65,
+      "linkedQuests": [
+        "5122",
+        "5212",
+        "5214",
+        "5243",
+        "5251",
+        "5262",
+        "5282",
+        "5848"
+      ],
+      "unmappedQuests": [
+        "5281",
+        "5846"
+      ],
+      "locationsPerLayer": {
+        "entrance": 6,
+        "rare": 6,
+        "boss": 6,
+        "quest-object": 10,
+        "quest-chest": 1,
+        "npc": 1,
+        "quest-material": 3,
+        "supply-crate": 32
+      },
+      "dropCards": 12
+    },
+    "Stratholme Undead": {
+      "entries": 57,
+      "linkedQuests": [
+        "5122",
+        "5125",
+        "5212",
+        "5213",
+        "5243",
+        "5263",
+        "5463",
+        "5464"
+      ],
+      "unmappedQuests": [
+        "5264",
+        "5265",
+        "5462"
+      ],
+      "locationsPerLayer": {
+        "entrance": 7,
+        "quest-object": 6,
+        "quest-material": 1,
+        "quest-giver": 1,
+        "boss": 7,
+        "rare": 1,
+        "landmark": 3,
+        "supply-crate": 31
+      },
+      "dropCards": 9
+    }
+  },
+  "crateLootTables": [
+    13646,
+    17899
+  ],
+  "classicCrateSites": 63
+}

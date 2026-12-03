@@ -1,0 +1,1624 @@
+{
+  "zone": "Stratholme Live",
+  "updated": "2026-12-03",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/329-stratholme"
+  },
+  "floors": [
+    {
+      "id": "streets",
+      "name": "Main Gate and city streets",
+      "focus": [
+        24,
+        47,
+        91,
+        100
+      ],
+      "image": "./assets/maps/stratholme-level-1.webp",
+      "width": 1715,
+      "height": 1542,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/1.webp",
+      "note": "From the Main Gate, follow the streets to Crusaders’ Square and the Scarlet Bastion.",
+      "worldProjection": {
+        "originX": 4138.07,
+        "originY": -2904.28,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "bastion",
+      "name": "Scarlet Bastion",
+      "focus": [
+        0,
+        48,
+        43,
+        100
+      ],
+      "image": "./assets/maps/stratholme-level-1.webp",
+      "width": 1715,
+      "height": 1542,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/1.webp",
+      "note": "Malor’s Strongbox holds the Medallion of Faith. Bring it to Aurius on the Undead route.",
+      "worldProjection": {
+        "originX": 4138.07,
+        "originY": -2904.28,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "approach",
+      "name": "Eastern Plaguelands approach",
+      "focus": [
+        20,
+        5,
+        48,
+        24
+      ],
+      "image": "./assets/maps/stratholme-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1423.webp",
+      "note": "The Main Gate leads to Live. The Service Gate leads to Undead and requires the Key to the City.",
+      "worldBounds": [
+        825,
+        -6558.3,
+        3691.7,
+        -2256.2
+      ]
+    }
+  ],
+  "note": "Classic reference locations on Forever client maps.",
+  "points": [
+    {
+      "id": "main-gate-outside",
+      "name": "Main Gate",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 26.09,
+      "y": 10.44,
+      "verification": "community-reference",
+      "sources": [
+        "client",
+        "outdoor",
+        "live"
+      ],
+      "note": "Use the Main Gate for the Live route.",
+      "destinationFloor": "streets"
+    },
+    {
+      "id": "trigger-2221",
+      "name": "Service Gate",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 41.6564,
+      "y": 15.9989,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": 3233.06,
+        "y": -4048.3,
+        "z": 108.442
+      },
+      "note": "Use the Service Gate for the Undead route. Bring the Key to the City."
+    },
+    {
+      "id": "trigger-2216",
+      "name": "Main Gate arrival · left portal",
+      "category": "entrance",
+      "floor": "streets",
+      "x": 57.2303,
+      "y": 96.6472,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3392.92,
+        "y": -3395.03,
+        "z": 143.135
+      },
+      "note": "The two front portals enter the same dungeon. Follow the streets toward Crusaders’ Square.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "trigger-2217",
+      "name": "Main Gate arrival · right portal",
+      "category": "entrance",
+      "floor": "streets",
+      "x": 53.663,
+      "y": 96.6576,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3392.84,
+        "y": -3364.44,
+        "z": 142.965
+      },
+      "note": "The two front portals enter the same dungeon. Follow the streets toward Crusaders’ Square.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "obj-175967-streets",
+      "name": "Scarlet Bastion door",
+      "category": "entrance",
+      "floor": "streets",
+      "x": 27.1114,
+      "y": 63.8794,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3645.56,
+        "y": -3136.76,
+        "z": 134.76
+      },
+      "objectId": "175967",
+      "destinationFloor": "bastion"
+    },
+    {
+      "id": "obj-175967-bastion",
+      "name": "Return to the city streets",
+      "category": "entrance",
+      "floor": "bastion",
+      "x": 27.1114,
+      "y": 63.8794,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3645.56,
+        "y": -3136.76,
+        "z": 134.76
+      },
+      "objectId": "175967",
+      "destinationFloor": "streets"
+    },
+    {
+      "id": "npc-10393-streets-3290196",
+      "name": "Skul",
+      "category": "rare",
+      "floor": "streets",
+      "x": 67.9359,
+      "y": 69.3281,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3603.55,
+        "y": -3486.83,
+        "z": 135.853
+      },
+      "drops": true,
+      "dropSource": "Skul (rare)",
+      "npcId": "10393",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10393-streets-3290197",
+      "name": "Skul",
+      "category": "rare",
+      "floor": "streets",
+      "x": 48.2542,
+      "y": 85.1349,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3481.68,
+        "y": -3318.06,
+        "z": 130.746
+      },
+      "drops": true,
+      "dropSource": "Skul (rare)",
+      "npcId": "10393",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10558-streets-3290453",
+      "name": "Hearthsinger Forresten",
+      "category": "rare",
+      "floor": "streets",
+      "x": 70.6297,
+      "y": 70.3398,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3595.75,
+        "y": -3509.93,
+        "z": 137.501
+      },
+      "drops": true,
+      "dropSource": "Hearthsinger Forresten (rare)",
+      "npcId": "10558",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10558-streets-3290454",
+      "name": "Hearthsinger Forresten",
+      "category": "rare",
+      "floor": "streets",
+      "x": 70.9143,
+      "y": 59.3774,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3680.27,
+        "y": -3512.37,
+        "z": 136.152
+      },
+      "drops": true,
+      "dropSource": "Hearthsinger Forresten (rare)",
+      "npcId": "10558",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10558-streets-3290455",
+      "name": "Hearthsinger Forresten",
+      "category": "rare",
+      "floor": "streets",
+      "x": 53.5137,
+      "y": 57.7354,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3692.93,
+        "y": -3363.16,
+        "z": 130.753
+      },
+      "drops": true,
+      "dropSource": "Hearthsinger Forresten (rare)",
+      "npcId": "10558",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10558-streets-3290456",
+      "name": "Hearthsinger Forresten",
+      "category": "rare",
+      "floor": "streets",
+      "x": 50.1213,
+      "y": 58.9261,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3683.75,
+        "y": -3334.07,
+        "z": 125.32
+      },
+      "drops": true,
+      "dropSource": "Hearthsinger Forresten (rare)",
+      "npcId": "10558",
+      "note": "Classic pool location for this rare."
+    },
+    {
+      "id": "npc-10516-streets",
+      "name": "The Unforgiven",
+      "category": "boss",
+      "floor": "streets",
+      "x": 60.9213,
+      "y": 54.4215,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3718.48,
+        "y": -3426.68,
+        "z": 131.759
+      },
+      "drops": true,
+      "dropSource": "The Unforgiven",
+      "npcId": "10516"
+    },
+    {
+      "id": "obj-176248-streets",
+      "name": "Ezra Grimm’s tobacco crate",
+      "category": "quest-object",
+      "floor": "streets",
+      "x": 45.0356,
+      "y": 85.2555,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live",
+        "tobacco"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3480.75,
+        "y": -3290.46,
+        "z": 131.762
+      },
+      "questIds": [
+        "5214"
+      ],
+      "drops": true,
+      "dropSource": "Ezra Grimm (summoned)",
+      "objectId": "176248",
+      "note": "The Classic tobacco spawn point is the Forever quest reference for Ezra Grimm.",
+      "aliases": [
+        "Fras Siabi",
+        "Premium Tobacco"
+      ]
+    },
+    {
+      "id": "timmy-10808",
+      "name": "Timmy the Cruel",
+      "category": "boss",
+      "floor": "bastion",
+      "x": 33.0451,
+      "y": 67.8817,
+      "verification": "classic-derived",
+      "sources": [
+        "script",
+        "script-locations",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3614.702,
+        "y": -3187.642,
+        "z": 131.406
+      },
+      "drops": true,
+      "dropSource": "Timmy the Cruel",
+      "npcId": "10808",
+      "note": "Clear the mobs in Crusaders’ Square to trigger the encounter."
+    },
+    {
+      "id": "npc-11032-bastion",
+      "name": "Malor the Zealous",
+      "category": "boss",
+      "floor": "bastion",
+      "x": 25.9522,
+      "y": 67.0558,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3621.07,
+        "y": -3126.82,
+        "z": 135.748
+      },
+      "drops": true,
+      "dropSource": "Malor the Zealous",
+      "npcId": "11032",
+      "sourceCoordinates": {
+        "x": 25.9522,
+        "y": 67.0558
+      },
+      "approximate": true,
+      "note": "Location on this map: 25.95, 67.06."
+    },
+    {
+      "id": "obj-176112-bastion",
+      "name": "Malor's Strongbox",
+      "category": "quest-chest",
+      "floor": "bastion",
+      "x": 25.9522,
+      "y": 67.0558,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3617.53,
+        "y": -3130.55,
+        "z": 135.665
+      },
+      "questIds": [
+        "5122"
+      ],
+      "objectId": "176112",
+      "note": "Loot the Medallion of Faith here. Aurius is in Alonsus Chapel on the Undead route. Location on this map: 26.39, 67.51.",
+      "sourceCoordinates": {
+        "x": 26.3872,
+        "y": 67.5149
+      },
+      "approximate": true
+    },
+    {
+      "id": "obj-176325-bastion",
+      "name": "Blacksmithing Plans · Crimson Hammersmith",
+      "category": "quest-object",
+      "floor": "bastion",
+      "x": 11.1802,
+      "y": 71.6693,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3585.5,
+        "y": -3000.15,
+        "z": 125
+      },
+      "drops": true,
+      "dropSource": "Crimson Hammersmith (summoned)",
+      "objectId": "176325",
+      "note": "Interact with the plans to summon Crimson Hammersmith."
+    },
+    {
+      "id": "npc-10997-bastion",
+      "name": "Cannon Master Willey",
+      "category": "boss",
+      "floor": "bastion",
+      "x": 3.8519,
+      "y": 73.2166,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3573.57,
+        "y": -2937.31,
+        "z": 125.085
+      },
+      "drops": true,
+      "dropSource": "Cannon Master Willey",
+      "npcId": "10997"
+    },
+    {
+      "id": "npc-10811-bastion",
+      "name": "Archivist Galford",
+      "category": "boss",
+      "floor": "bastion",
+      "x": 23.2222,
+      "y": 88.4708,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3455.96,
+        "y": -3103.41,
+        "z": 136.545
+      },
+      "questIds": [
+        "5251"
+      ],
+      "drops": true,
+      "dropSource": "Archivist Galford",
+      "npcId": "10811",
+      "sourceCoordinates": {
+        "x": 23.2222,
+        "y": 88.4708
+      },
+      "approximate": true,
+      "note": "Location on this map: 23.22, 88.47."
+    },
+    {
+      "id": "obj-176245-bastion",
+      "name": "Scarlet Archive",
+      "category": "quest-object",
+      "floor": "bastion",
+      "x": 23.2222,
+      "y": 88.4708,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3456.98,
+        "y": -3106.54,
+        "z": 137.908
+      },
+      "questIds": [
+        "5251"
+      ],
+      "objectId": "176245",
+      "note": "Burn the archive after defeating Galford. Location on this map: 23.59, 88.34.",
+      "sourceCoordinates": {
+        "x": 23.5872,
+        "y": 88.3385
+      },
+      "approximate": true
+    },
+    {
+      "id": "obj-177287-bastion",
+      "name": "Unfinished Painting",
+      "category": "quest-object",
+      "floor": "bastion",
+      "x": 23.2222,
+      "y": 88.4708,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3450.79,
+        "y": -3105.5,
+        "z": 138.456
+      },
+      "questIds": [
+        "5848"
+      ],
+      "objectId": "177287",
+      "note": "Collect the painting behind this one. Location on this map: 23.47, 89.14.",
+      "sourceCoordinates": {
+        "x": 23.4659,
+        "y": 89.1414
+      },
+      "approximate": true
+    },
+    {
+      "id": "npc-10812-bastion",
+      "name": "Balnazzar",
+      "category": "boss",
+      "floor": "bastion",
+      "x": 16.3569,
+      "y": 93.6744,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3415.84,
+        "y": -3044.54,
+        "z": 136.814
+      },
+      "questIds": [
+        "5262"
+      ],
+      "drops": true,
+      "dropSource": "Balnazzar",
+      "npcId": "10812",
+      "note": "Grand Crusader Dathrohan becomes Balnazzar during the fight.",
+      "aliases": [
+        "Grand Crusader Dathrohan"
+      ]
+    },
+    {
+      "id": "obj-181048-bastion",
+      "name": "Jarien and Sothos summon site",
+      "category": "quest-object",
+      "floor": "bastion",
+      "x": 17.6618,
+      "y": 92.6848,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3423.47,
+        "y": -3055.73,
+        "z": 136.581
+      },
+      "drops": true,
+      "dropSource": "Jarien and Sothos (summoned)",
+      "objectId": "181048",
+      "note": "Use the Brazier of Beckoning here for the Tier 0.5 encounter."
+    },
+    {
+      "id": "obj-176346-streets",
+      "name": "Market Row Postbox",
+      "category": "quest-object",
+      "floor": "streets",
+      "x": 58.0,
+      "y": 59.1219,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3682.24,
+        "y": -3401.63,
+        "z": 132.84
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176346",
+      "note": "Open three postboxes with the courier’s keys to summon Postmaster Malown at the third.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "obj-176349-bastion",
+      "name": "Crusaders' Square Postbox",
+      "category": "quest-object",
+      "floor": "bastion",
+      "x": 30.4327,
+      "y": 63.0908,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3651.64,
+        "y": -3165.24,
+        "z": 128.157
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176349",
+      "note": "Open three postboxes with the courier’s keys to summon Postmaster Malown at the third.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "obj-176350-streets",
+      "name": "Festival Lane Postbox",
+      "category": "quest-object",
+      "floor": "streets",
+      "x": 66.709,
+      "y": 61.9663,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3660.31,
+        "y": -3476.31,
+        "z": 138.379
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176350",
+      "note": "Open three postboxes with the courier’s keys to summon Postmaster Malown at the third.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "obj-176352-streets",
+      "name": "King's Square Postbox",
+      "category": "quest-object",
+      "floor": "streets",
+      "x": 52.1971,
+      "y": 74.0298,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3567.3,
+        "y": -3351.87,
+        "z": 130.696
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176352",
+      "note": "Open three postboxes with the courier’s keys to summon Postmaster Malown at the third.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "obj-176353-streets",
+      "name": "Ezra Grimm’s Postbox",
+      "category": "quest-object",
+      "floor": "streets",
+      "x": 45.6397,
+      "y": 82.703,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3500.43,
+        "y": -3295.64,
+        "z": 131.034
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176353",
+      "note": "Open three postboxes with the courier’s keys to summon Postmaster Malown at the third.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "npc-11082-streets",
+      "name": "Stratholme Courier",
+      "category": "npc",
+      "floor": "streets",
+      "x": 45.3633,
+      "y": 85.9313,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3475.54,
+        "y": -3293.27,
+        "z": 132.054
+      },
+      "npcId": "11082",
+      "note": "Classic route reference. Loot the Stratholme Courier’s postbox keys."
+    },
+    {
+      "id": "citizen-10385",
+      "name": "Ghostly Citizen",
+      "category": "quest-material",
+      "floor": "streets",
+      "x": 61.4006,
+      "y": 78.3437,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3534.04,
+        "y": -3430.79,
+        "z": 138.082
+      },
+      "questIds": [
+        "5282"
+      ],
+      "npcId": "10385",
+      "note": "Use Egan’s Blaster on a citizen, then on the restless soul it produces."
+    },
+    {
+      "id": "citizen-10384",
+      "name": "Spectral Citizen",
+      "category": "quest-material",
+      "floor": "streets",
+      "x": 52.5294,
+      "y": 79.083,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3528.34,
+        "y": -3354.72,
+        "z": 132.914
+      },
+      "questIds": [
+        "5282"
+      ],
+      "npcId": "10384",
+      "note": "Use Egan’s Blaster on a citizen, then on the restless soul it produces."
+    },
+    {
+      "id": "plagued-flesh",
+      "name": "Ravaged Cadaver · Plagued Flesh Samples",
+      "category": "quest-material",
+      "floor": "streets",
+      "x": 55.3469,
+      "y": 82.0752,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3505.27,
+        "y": -3378.88,
+        "z": 134.582
+      },
+      "questIds": [
+        "5212"
+      ],
+      "npcId": "10381",
+      "note": "One Classic drop source. Other dungeon undead also drop the samples."
+    },
+    {
+      "id": "crate-3290332",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 67.3843,
+      "y": 71.7432,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3584.93,
+        "y": -3482.1,
+        "z": 135.124
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290333",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 54.5796,
+      "y": 81.62,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3508.78,
+        "y": -3372.3,
+        "z": 135.379
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290335",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 49.8262,
+      "y": 84.4721,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3486.79,
+        "y": -3331.54,
+        "z": 131.38
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290337",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 32.4408,
+      "y": 61.1466,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3666.63,
+        "y": -3182.46,
+        "z": 126.252
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290339",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 51.6921,
+      "y": 65.0506,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3636.53,
+        "y": -3347.54,
+        "z": 125.592
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290343",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 66.8525,
+      "y": 51.834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3738.43,
+        "y": -3477.54,
+        "z": 131.393
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290344",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 64.8851,
+      "y": 69.8768,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3599.32,
+        "y": -3460.67,
+        "z": 136.472
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290345",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 53.5942,
+      "y": 85.7484,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3476.95,
+        "y": -3363.85,
+        "z": 136.242
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290347",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 52.0956,
+      "y": 72.2387,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3581.11,
+        "y": -3351,
+        "z": 129.513
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290349",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 35.6618,
+      "y": 62.4812,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3656.34,
+        "y": -3210.08,
+        "z": 128.257
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290350",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 59.7773,
+      "y": 59.0649,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3682.68,
+        "y": -3416.87,
+        "z": 133.312
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290351",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 44.2985,
+      "y": 60.8521,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3668.9,
+        "y": -3284.14,
+        "z": 128.53
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290355",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 65.9102,
+      "y": 65.8586,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3630.3,
+        "y": -3469.46,
+        "z": 138.793
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290356",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 73.5417,
+      "y": 64.8547,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3638.04,
+        "y": -3534.9,
+        "z": 138.45
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290357",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 61.614,
+      "y": 77.1297,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3543.4,
+        "y": -3432.62,
+        "z": 136.636
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290359",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 45.9802,
+      "y": 87.0856,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3466.64,
+        "y": -3298.56,
+        "z": 132.741
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290361",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 33.9627,
+      "y": 57.3022,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3696.27,
+        "y": -3195.51,
+        "z": 127.796
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290363",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 41.9487,
+      "y": 60.7328,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3669.82,
+        "y": -3263.99,
+        "z": 127.804
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290367",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 69.7423,
+      "y": 54.166,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3720.45,
+        "y": -3502.32,
+        "z": 130.548
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290368",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 70.9283,
+      "y": 70.7043,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3592.94,
+        "y": -3512.49,
+        "z": 137.395
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290369",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 57.4915,
+      "y": 85.6485,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3477.72,
+        "y": -3397.27,
+        "z": 138.636
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290371",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 46.9738,
+      "y": 76.738,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3546.42,
+        "y": -3307.08,
+        "z": 130.52
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290373",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 30.849,
+      "y": 56.2399,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3704.46,
+        "y": -3168.81,
+        "z": 127.617
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290375",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 46.2834,
+      "y": 57.4189,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3695.37,
+        "y": -3301.16,
+        "z": 128.532
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290379",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 72.1563,
+      "y": 60.4125,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3672.29,
+        "y": -3523.02,
+        "z": 137.733
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290380",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 73.5743,
+      "y": 67.7652,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3615.6,
+        "y": -3535.18,
+        "z": 138.505
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290381",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 58.8688,
+      "y": 80.0104,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3521.19,
+        "y": -3409.08,
+        "z": 134.254
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290383",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 47.0274,
+      "y": 74.834,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3561.1,
+        "y": -3307.54,
+        "z": 130.66
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290385",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 34.1003,
+      "y": 66.8327,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3622.79,
+        "y": -3196.69,
+        "z": 131.094
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290386",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "bastion",
+      "x": 28.3802,
+      "y": 55.2698,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3711.94,
+        "y": -3147.64,
+        "z": 128.189
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290387",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 53.7108,
+      "y": 62.1427,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3658.95,
+        "y": -3364.85,
+        "z": 126.05
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290391",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "streets",
+      "x": 63.7026,
+      "y": 53.0428,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3729.11,
+        "y": -3450.53,
+        "z": 130.433
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    }
+  ],
+  "sources": {
+    "client": {
+      "name": "Forever client dungeon minimaps and projection",
+      "url": "https://foreverdb.net/data/dungeons/329.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic Stratholme spawn records",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/329_stratholme.sql"
+    },
+    "script": {
+      "name": "CMaNGOS Stratholme encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.cpp"
+    },
+    "script-locations": {
+      "name": "CMaNGOS scripted encounter locations",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.h"
+    },
+    "live": {
+      "name": "Warcraft Tavern Live route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-living/"
+    },
+    "undead": {
+      "name": "Warcraft Tavern Undead route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    },
+    "outdoor": {
+      "name": "Forever client Eastern Plaguelands map",
+      "url": "https://foreverdb.net/maps/1423"
+    },
+    "tobacco": {
+      "name": "Forever quest record for The Great Ezra Grimm",
+      "url": "https://nether.wowhead.com/forever/tooltip/quest/5214"
+    },
+    "drops": {
+      "name": "ForeverDB Stratholme encounter loot",
+      "url": "https://foreverdb.net/dungeon/329-stratholme#loot"
+    }
+  }
+}

@@ -1,0 +1,1391 @@
+{
+  "zone": "Stratholme Undead",
+  "updated": "2026-12-03",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/329-stratholme"
+  },
+  "floors": [
+    {
+      "id": "gauntlet",
+      "name": "Service Gate and ziggurats",
+      "focus": [
+        49,
+        1,
+        100,
+        82
+      ],
+      "image": "./assets/maps/stratholme-level-2.webp",
+      "width": 1773,
+      "height": 1452,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/2.webp",
+      "note": "Aurius waits in Alonsus Chapel. Clear all three ziggurats to open Slaughter Square.",
+      "worldProjection": {
+        "originX": 4138.57,
+        "originY": -2913.31,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "slaughter",
+      "name": "Slaughter Square and Rivendare",
+      "focus": [
+        42,
+        0,
+        69,
+        27
+      ],
+      "image": "./assets/maps/stratholme-level-1.webp",
+      "width": 1715,
+      "height": 1542,
+      "source": "https://foreverdb.net/img/dungeonmaps/329/1.webp",
+      "note": "Clear the abominations to draw out Ramstein, then defeat the Black Guard sentries to reach Rivendare.",
+      "worldProjection": {
+        "originX": 4138.07,
+        "originY": -2904.28,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "approach",
+      "name": "Eastern Plaguelands approach",
+      "focus": [
+        20,
+        5,
+        48,
+        24
+      ],
+      "image": "./assets/maps/stratholme-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1423.webp",
+      "note": "The Main Gate leads to Live. The Service Gate leads to Undead and requires the Key to the City.",
+      "worldBounds": [
+        825,
+        -6558.3,
+        3691.7,
+        -2256.2
+      ]
+    }
+  ],
+  "note": "Classic reference locations on Forever client maps.",
+  "points": [
+    {
+      "id": "main-gate-outside",
+      "name": "Main Gate",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 26.09,
+      "y": 10.44,
+      "verification": "community-reference",
+      "sources": [
+        "client",
+        "outdoor",
+        "live"
+      ],
+      "note": "Use the Main Gate for the Live route."
+    },
+    {
+      "id": "trigger-2221",
+      "name": "Service Gate",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 41.6564,
+      "y": 15.9989,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 0,
+        "x": 3233.06,
+        "y": -4048.3,
+        "z": 108.442
+      },
+      "note": "Use the Service Gate for the Undead route. Bring the Key to the City.",
+      "destinationFloor": "gauntlet"
+    },
+    {
+      "id": "trigger-2214",
+      "name": "Service Gate arrival",
+      "category": "entrance",
+      "floor": "gauntlet",
+      "x": 82.3362,
+      "y": 75.4408,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3590.87,
+        "y": -3643.22,
+        "z": 138.491
+      },
+      "note": "The gate opens onto Elders’ Square and Alonsus Chapel.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "obj-175358-gauntlet",
+      "name": "Slaughter Square gate",
+      "category": "entrance",
+      "floor": "gauntlet",
+      "x": 54.0981,
+      "y": 24.5138,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3960.6,
+        "y": -3392.89,
+        "z": 119.662
+      },
+      "objectId": "175358",
+      "note": "Defeat all three ziggurat guards and clear the acolytes inside each ziggurat.",
+      "destinationFloor": "slaughter"
+    },
+    {
+      "id": "obj-175358-slaughter",
+      "name": "Return toward the ziggurats",
+      "category": "entrance",
+      "floor": "slaughter",
+      "x": 56.9808,
+      "y": 23.0182,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3960.6,
+        "y": -3392.89,
+        "z": 119.662
+      },
+      "objectId": "175358",
+      "destinationFloor": "gauntlet"
+    },
+    {
+      "id": "obj-175368-gauntlet",
+      "name": "Service Entrance gate",
+      "category": "entrance",
+      "floor": "gauntlet",
+      "x": 82.2166,
+      "y": 70.7521,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3624.91,
+        "y": -3642.16,
+        "z": 138.445
+      },
+      "objectId": "175368",
+      "note": "Opening the gate can trigger Magistrate Barthilas to run."
+    },
+    {
+      "id": "obj-175796-slaughter",
+      "name": "Baron’s chamber door",
+      "category": "entrance",
+      "floor": "slaughter",
+      "x": 53.6746,
+      "y": 13.668,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4032.69,
+        "y": -3364.54,
+        "z": 115.054
+      },
+      "objectId": "175796",
+      "note": "Defeat Ramstein and the Black Guard sentries."
+    },
+    {
+      "id": "obj-176351-gauntlet",
+      "name": "Elders' Square Postbox",
+      "category": "quest-object",
+      "floor": "gauntlet",
+      "x": 80.8122,
+      "y": 65.5275,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "live",
+        "undead"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3662.84,
+        "y": -3629.71,
+        "z": 138.513
+      },
+      "drops": true,
+      "dropSource": "Postmaster Malown (summoned)",
+      "objectId": "176351",
+      "note": "This is one of the postboxes needed for Malown. Other postboxes are in the Live streets.",
+      "aliases": [
+        "Postmaster Malown"
+      ]
+    },
+    {
+      "id": "plagued-flesh",
+      "name": "Plague Ghoul · Plagued Flesh Samples",
+      "category": "quest-material",
+      "floor": "gauntlet",
+      "x": 84.749,
+      "y": 38.9848,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3855.54,
+        "y": -3664.61,
+        "z": 144.512
+      },
+      "questIds": [
+        "5212"
+      ],
+      "npcId": "10405",
+      "note": "One Classic drop source. Other dungeon undead also drop the samples."
+    },
+    {
+      "id": "npc-10917-gauntlet",
+      "name": "Aurius · Alonsus Chapel",
+      "category": "quest-giver",
+      "floor": "gauntlet",
+      "x": 82.4016,
+      "y": 63.0909,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3680.53,
+        "y": -3643.8,
+        "z": 140.027
+      },
+      "questIds": [
+        "5122",
+        "5125"
+      ],
+      "npcId": "10917",
+      "note": "Give Aurius the Medallion of Faith from Malor’s Strongbox in the Live wing before fighting Rivendare."
+    },
+    {
+      "id": "npc-10435-gauntlet",
+      "name": "Magistrate Barthilas · chapel",
+      "category": "boss",
+      "floor": "gauntlet",
+      "x": 79.6199,
+      "y": 65.4738,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3663.23,
+        "y": -3619.14,
+        "z": 137.984
+      },
+      "drops": true,
+      "dropSource": "Magistrate Barthilas",
+      "npcId": "10435",
+      "note": "His starting position. Enter through Live to find him here without triggering his run. He drops the Key to the City."
+    },
+    {
+      "id": "barthilas-relocated",
+      "name": "Magistrate Barthilas · after the gate",
+      "category": "boss",
+      "floor": "gauntlet",
+      "x": 70.2051,
+      "y": 9.6813,
+      "verification": "classic-derived",
+      "sources": [
+        "script",
+        "script-locations",
+        "undead"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4068.284,
+        "y": -3535.678,
+        "z": 122.771
+      },
+      "drops": true,
+      "dropSource": "Magistrate Barthilas",
+      "npcId": "10435",
+      "note": "Classic position after he flees the Service Entrance. He drops the Key to the City."
+    },
+    {
+      "id": "npc-10809-gauntlet",
+      "name": "Stonespine",
+      "category": "rare",
+      "floor": "gauntlet",
+      "x": 79.1483,
+      "y": 40.865,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3841.89,
+        "y": -3614.96,
+        "z": 145.062
+      },
+      "drops": true,
+      "dropSource": "Stonespine (rare)",
+      "npcId": "10809",
+      "note": "Classic reference for the patrolling rare."
+    },
+    {
+      "id": "obj-176327-gauntlet",
+      "name": "Blacksmithing Plans · Black Guard Swordsmith",
+      "category": "quest-object",
+      "floor": "gauntlet",
+      "x": 87.9876,
+      "y": 44.1006,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3818.4,
+        "y": -3693.32,
+        "z": 144.242
+      },
+      "drops": true,
+      "dropSource": "Black Guard Swordsmith (summoned)",
+      "objectId": "176327",
+      "note": "Interact with the plans to summon the swordsmith."
+    },
+    {
+      "id": "npc-10436-gauntlet",
+      "name": "Baroness Anastari",
+      "category": "boss",
+      "floor": "gauntlet",
+      "x": 90.5178,
+      "y": 39.0124,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3855.34,
+        "y": -3715.75,
+        "z": 148.175
+      },
+      "drops": true,
+      "dropSource": "Baroness Anastari",
+      "npcId": "10436",
+      "note": "Defeat the guard and clear the acolytes inside its ziggurat."
+    },
+    {
+      "id": "obj-175380-gauntlet",
+      "name": "Baroness Anastari’s ziggurat door",
+      "category": "landmark",
+      "floor": "gauntlet",
+      "x": 91.3288,
+      "y": 39.27,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3853.47,
+        "y": -3722.94,
+        "z": 148.094
+      },
+      "objectId": "175380"
+    },
+    {
+      "id": "npc-10437-gauntlet",
+      "name": "Nerub'enkan",
+      "category": "boss",
+      "floor": "gauntlet",
+      "x": 69.4337,
+      "y": 39.062,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3854.98,
+        "y": -3528.84,
+        "z": 144.293
+      },
+      "drops": true,
+      "dropSource": "Nerub'enkan",
+      "npcId": "10437",
+      "note": "Defeat the guard and clear the acolytes inside its ziggurat."
+    },
+    {
+      "id": "obj-175379-gauntlet",
+      "name": "Nerub'enkan’s ziggurat door",
+      "category": "landmark",
+      "floor": "gauntlet",
+      "x": 68.7704,
+      "y": 39.5138,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3851.7,
+        "y": -3522.96,
+        "z": 144.213
+      },
+      "objectId": "175379"
+    },
+    {
+      "id": "npc-10438-gauntlet",
+      "name": "Maleki the Pallid",
+      "category": "boss",
+      "floor": "gauntlet",
+      "x": 82.8505,
+      "y": 14.1543,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4035.81,
+        "y": -3647.78,
+        "z": 135.738
+      },
+      "drops": true,
+      "dropSource": "Maleki the Pallid",
+      "npcId": "10438",
+      "note": "Defeat the guard and clear the acolytes inside its ziggurat."
+    },
+    {
+      "id": "obj-175381-gauntlet",
+      "name": "Maleki the Pallid’s ziggurat door",
+      "category": "landmark",
+      "floor": "gauntlet",
+      "x": 83.0908,
+      "y": 13.8347,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4038.13,
+        "y": -3649.91,
+        "z": 135.658
+      },
+      "objectId": "175381"
+    },
+    {
+      "id": "obj-176249-gauntlet-3290394",
+      "name": "Scourge Data",
+      "category": "quest-object",
+      "floor": "gauntlet",
+      "x": 66.2673,
+      "y": 43.0675,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3825.9,
+        "y": -3500.77,
+        "z": 141.21
+      },
+      "questIds": [
+        "5213"
+      ],
+      "objectId": "176249",
+      "note": "Scourge Data inside a ziggurat. Defeat its guard to reach the object."
+    },
+    {
+      "id": "obj-176249-gauntlet-3290395",
+      "name": "Scourge Data",
+      "category": "quest-object",
+      "floor": "gauntlet",
+      "x": 84.2978,
+      "y": 9.3857,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4070.43,
+        "y": -3660.61,
+        "z": 132.66
+      },
+      "questIds": [
+        "5213"
+      ],
+      "objectId": "176249",
+      "note": "Scourge Data inside a ziggurat. Defeat its guard to reach the object."
+    },
+    {
+      "id": "obj-176249-gauntlet-3290396",
+      "name": "Scourge Data",
+      "category": "quest-object",
+      "floor": "gauntlet",
+      "x": 95.1777,
+      "y": 38.6116,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3858.25,
+        "y": -3757.06,
+        "z": 145.091
+      },
+      "questIds": [
+        "5213"
+      ],
+      "objectId": "176249",
+      "note": "Scourge Data inside a ziggurat. Defeat its guard to reach the object."
+    },
+    {
+      "id": "ramstein-10439",
+      "name": "Ramstein the Gorger",
+      "category": "boss",
+      "floor": "slaughter",
+      "x": 55.308,
+      "y": 13.6741,
+      "verification": "classic-derived",
+      "sources": [
+        "script",
+        "script-locations",
+        "undead"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4032.643,
+        "y": -3378.546,
+        "z": 119.752
+      },
+      "drops": true,
+      "dropSource": "Ramstein the Gorger",
+      "npcId": "10439",
+      "note": "He starts moving out into Slaughter Square after the abominations are cleared."
+    },
+    {
+      "id": "npc-10440-slaughter",
+      "name": "Baron Rivendare",
+      "category": "boss",
+      "floor": "slaughter",
+      "x": 50.3825,
+      "y": 13.2607,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4035.83,
+        "y": -3336.31,
+        "z": 115.144
+      },
+      "questIds": [
+        "5125",
+        "5263"
+      ],
+      "drops": true,
+      "dropSource": "Baron Rivendare",
+      "npcId": "10440",
+      "note": "Aurius can be spoken to here after the fight if he received the medallion. Rivendare drops his head for Above and Beyond."
+    },
+    {
+      "id": "obj-176631-slaughter",
+      "name": "Menethil's Gift",
+      "category": "quest-object",
+      "floor": "slaughter",
+      "x": 52.049,
+      "y": 13.6576,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4032.77,
+        "y": -3350.6,
+        "z": 115.06
+      },
+      "questIds": [
+        "5463",
+        "5464"
+      ],
+      "objectId": "176631",
+      "note": "Place the Keepsake here and take the Soulbound Keepsake."
+    },
+    {
+      "id": "crate-3290334",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 79.7056,
+      "y": 22.7204,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3973.62,
+        "y": -3619.9,
+        "z": 129.999
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290336",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 70.6813,
+      "y": 24.3581,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3961.73,
+        "y": -3539.9,
+        "z": 127.744
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290338",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 84.6193,
+      "y": 36.0248,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3877.03,
+        "y": -3663.46,
+        "z": 143.9
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290340",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 88.6373,
+      "y": 34.416,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3888.71,
+        "y": -3699.08,
+        "z": 143.85
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290341",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 62.0,
+      "y": 4.3256,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4104.72,
+        "y": -3435.93,
+        "z": 117.802
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290342",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 73.3751,
+      "y": 33.9105,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3892.38,
+        "y": -3563.78,
+        "z": 138.099
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290346",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 81.1743,
+      "y": 25.6047,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3952.68,
+        "y": -3632.92,
+        "z": 133.41
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290348",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 67.8895,
+      "y": 10.5165,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4062.22,
+        "y": -3515.15,
+        "z": 123.116
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290352",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 80.2301,
+      "y": 48.1653,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3788.89,
+        "y": -3624.55,
+        "z": 146.377
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290353",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 63.4915,
+      "y": 18.0428,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3998.96,
+        "y": -3448.72,
+        "z": 122.307
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290354",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 68.1117,
+      "y": 35.6129,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3880.02,
+        "y": -3517.12,
+        "z": 139.189
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290358",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 82.6937,
+      "y": 17.5634,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4011.06,
+        "y": -3646.39,
+        "z": 131.552
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290360",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 68.2538,
+      "y": 17.4793,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4011.67,
+        "y": -3518.38,
+        "z": 122.346
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290362",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 84.5663,
+      "y": 65.1653,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3665.47,
+        "y": -3662.99,
+        "z": 138.414
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290364",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 93.9086,
+      "y": 34.5799,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3887.52,
+        "y": -3745.81,
+        "z": 142.36
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290365",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 55.8787,
+      "y": 3.1232,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4113.99,
+        "y": -3383.44,
+        "z": 117.806
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290366",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 78.6012,
+      "y": 38.0716,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3862.17,
+        "y": -3610.11,
+        "z": 144.137
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290370",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 76.5776,
+      "y": 23.4711,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3968.17,
+        "y": -3592.17,
+        "z": 129.298
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290372",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 74.0823,
+      "y": 25.1405,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3956.05,
+        "y": -3570.05,
+        "z": 129.894
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290374",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 53.3236,
+      "y": 5.463,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4095.95,
+        "y": -3361.53,
+        "z": 117.661
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290376",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 87.2792,
+      "y": 44.0248,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3818.95,
+        "y": -3687.04,
+        "z": 144.695
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290377",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 60.1318,
+      "y": 21.3035,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3973.82,
+        "y": -3419.91,
+        "z": 120.918
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290378",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 77.3378,
+      "y": 36.8774,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3870.84,
+        "y": -3598.91,
+        "z": 143.474
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290382",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 75.8658,
+      "y": 17.7686,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4009.57,
+        "y": -3585.86,
+        "z": 130.177
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290384",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 71.6717,
+      "y": 10.0124,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4065.88,
+        "y": -3548.68,
+        "z": 124.621
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290388",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 84.6407,
+      "y": 38.0069,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3862.64,
+        "y": -3663.65,
+        "z": 144.775
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290389",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 64.2647,
+      "y": 9.2983,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4066.38,
+        "y": -3455.35,
+        "z": 120.555
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290390",
+      "name": "Supply Crate · Holy Water",
+      "category": "supply-crate",
+      "floor": "gauntlet",
+      "x": 72.2211,
+      "y": 41.3939,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3838.05,
+        "y": -3553.55,
+        "z": 140.413
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "176224",
+      "note": "Possible Classic crate site. A different crate or a trap can appear here."
+    },
+    {
+      "id": "crate-3290657",
+      "name": "Stratholme Supply Crate",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 51.1207,
+      "y": 8.2425,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4074.52,
+        "y": -3342.64,
+        "z": 117.693
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "181085",
+      "note": "Classic Holy Water crate reference."
+    },
+    {
+      "id": "crate-3290658",
+      "name": "Stratholme Supply Crate",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 53.516,
+      "y": 20.3671,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 3981.04,
+        "y": -3363.18,
+        "z": 119.539
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "181085",
+      "note": "Classic Holy Water crate reference."
+    },
+    {
+      "id": "crate-3290659",
+      "name": "Stratholme Supply Crate",
+      "category": "supply-crate",
+      "floor": "slaughter",
+      "x": 65.4286,
+      "y": 16.2594,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 329,
+        "x": 4012.71,
+        "y": -3465.33,
+        "z": 122.372
+      },
+      "questIds": [
+        "5243"
+      ],
+      "objectId": "181085",
+      "note": "Classic Holy Water crate reference."
+    }
+  ],
+  "sources": {
+    "client": {
+      "name": "Forever client dungeon minimaps and projection",
+      "url": "https://foreverdb.net/data/dungeons/329.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic Stratholme spawn records",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/329_stratholme.sql"
+    },
+    "script": {
+      "name": "CMaNGOS Stratholme encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.cpp"
+    },
+    "script-locations": {
+      "name": "CMaNGOS scripted encounter locations",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.h"
+    },
+    "live": {
+      "name": "Warcraft Tavern Live route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-living/"
+    },
+    "undead": {
+      "name": "Warcraft Tavern Undead route",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/"
+    },
+    "outdoor": {
+      "name": "Forever client Eastern Plaguelands map",
+      "url": "https://foreverdb.net/maps/1423"
+    },
+    "tobacco": {
+      "name": "Forever quest record for The Great Ezra Grimm",
+      "url": "https://nether.wowhead.com/forever/tooltip/quest/5214"
+    },
+    "drops": {
+      "name": "ForeverDB Stratholme encounter loot",
+      "url": "https://foreverdb.net/dungeon/329-stratholme#loot"
+    }
+  }
+}

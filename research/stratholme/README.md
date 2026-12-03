@@ -2,6 +2,8 @@
 
 The Live route begins at the Main Gate, runs through the Scarlet Bastion, and ends at Balnazzar. The Undead route begins at the Service Gate and ends at Baron Rivendare. Both routes are in a single connected instance in the Eastern Plaguelands. The Forever group finder lists both at levels 58–60. Magistrate Barthilas drops the Key to the City for the Service Gate. [ForeverDB dungeon registry](https://foreverdb.net/dungeon/329-stratholme) · [Stratholme overview](https://www.warcrafttavern.com/wow-classic/guides/stratholme/)
 
+Open **Map** in either wing for entrances, encounters, and local quest objectives. [Stratholme maps](../stratholme-map/README.md)
+
 ## Quests
 
 - Live has 9 checkable quests and Undead has 10. Both show the repeatable **The Medallion of Faith**. Get the medallion from Malor’s Strongbox on Live. Hand it to Aurius on Undead during the run for **Aurius’ Reckoning**. Shared rows use the same quest IDs for completion. [Live route](https://www.warcrafttavern.com/wow-classic/guides/stratholme-living/) · [Undead route](https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/)
