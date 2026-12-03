@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
-  SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=23";
-import { withStatChanges } from "./gear.js?v=13";
-import { mountGearPanel } from "./gear-panel.js?v=18";
-import { mountTalentPanel } from "./talent-panel.js?v=7";
+  NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
+} from "./simulator.js?v=24";
+import { withStatChanges } from "./gear.js?v=14";
+import { mountGearPanel } from "./gear-panel.js?v=19";
+import { mountTalentPanel } from "./talent-panel.js?v=8";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -133,6 +133,7 @@ function glancingDamageLabel({ damageRange, multiplier, probability }) {
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
   const isFlameLash = type === "flameLash";
+  const isNumbingPain = type === "numbingPain";
   const isProc = type === "poison" || type === "frostbolt" || isFlameLash;
   const expansionKey = isProc ? name : type ?? index;
   const row = document.createElement("tr");
@@ -157,7 +158,7 @@ function attackRows(attack) {
   const stats = document.createElement("dl");
   stats.className = "sim-metrics";
   stats.append(...dpsMetrics(attack), metric({
-    label: isProc ? "Mean damage per proc" : "Mean damage per landed hit",
+    label: isNumbingPain ? "Mean damage per tick" : isProc ? "Mean damage per proc" : "Mean damage per landed hit",
     value: formatDps.format(meanDamagePerLandedHit),
   }));
   if (isProc) {
@@ -174,7 +175,8 @@ function attackRows(attack) {
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = isFlameLash ? "Damage outcomes per proc" : isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
+  outcomeLabel.textContent = isNumbingPain ? "Damage per tick" : isFlameLash ? "Damage outcomes per proc"
+    : isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
   const visibleOutcomes = isFlameLash ? outcomes.filter(({ multiplier }) => multiplier > 0) : outcomes;
@@ -353,6 +355,10 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   }
   if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.restored)} Energy restored`);
   if (result.defiasUptime !== undefined) gearEffects.push(`Defias Juggernaut · ${formatProbability.format(result.defiasUptime)} estimated uptime`);
+  if (result.numbingPain) {
+    const { applications, uptime } = result.numbingPain;
+    gearEffects.push(`Numbing Pain · ${formatDamage.format(applications)} applications · ${formatProbability.format(uptime)} uptime · ${formatProbability.format(NUMBING_PAIN.attackSlow)} longer enemy swing interval when active`);
+  }
   if (unmodeled.length) gearEffects.push(`Effects outside the DPS estimate · ${unmodeled.join(" · ")}`);
   const effectNote = document.getElementById("sim-gear-effects");
   effectNote.textContent = gearEffects.join(" / ");

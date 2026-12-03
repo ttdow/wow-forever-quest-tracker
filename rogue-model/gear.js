@@ -60,6 +60,10 @@ export const GEAR_ITEMS = [
     weapon: { type: "dagger", minDamage: 47, maxDamage: 88, speed: 1.8 },
   },
   {
+    id: "12582", icon: "inv_weapon_shortblade_12", name: "Keris of Zul’Serak", slot: "weapon",
+    weapon: { type: "dagger", minDamage: 49, maxDamage: 93, speed: 1.8, numbingPain: true },
+  },
+  {
     id: "810", icon: "inv_hammer_11", name: "Hammer of the Northern Wind", slot: "weapon", mainHandOnly: true,
     weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
   },
@@ -161,7 +165,7 @@ export function gearSetSummary(loadout) {
   }));
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash }) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf, targetIsOrc };
   if (meleeHaste > 0) result.meleeHaste = meleeHaste;
@@ -186,6 +190,7 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
     if (hand) result[hand] = { ...result[hand], skillBonus: (result[hand].skillBonus ?? 0) + swordSkill };
   }
   if (bonuses.armorEnergize) result.armorEnergizePpm = armorEnergizePpm;
+  if (numbingPainPpm !== undefined) result.numbingPainPpm = numbingPainPpm;
   if (bonuses.defiasJuggernaut && defiasProcPercent > 0) {
     result.defiasJuggernaut = { chance: defiasProcPercent / 100, swamp };
   }
@@ -199,14 +204,14 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
 
 export function gearComparison(settings, equipped, proposed, {
   target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
-  defiasProcPercent = 0, referenceStats, frostbolt, flameLash,
+  defiasProcPercent = 0, referenceStats, frostbolt, flameLash, numbingPainPpm,
 }) {
   const targetIsDwarf = target === "dwarf";
   const targetIsOrc = target === "orc";
   const context = {
     humanoid: targetIsDwarf || targetIsOrc || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
   };
-  const procSettings = { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash };
+  const procSettings = { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
   const before = loadoutStats(equipped, context, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
   const reference = referenceStats ?? before.stats;

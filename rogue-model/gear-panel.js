@@ -1,8 +1,8 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT } from "./simulator.js?v=23";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN } from "./simulator.js?v=24";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=13";
+} from "./gear.js?v=14";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=6";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
@@ -29,6 +29,7 @@ function itemDetails(item) {
   if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% proc · 12% vs. Orcs");
+  if (item.weapon?.numbingPain) details.push("Numbing Pain · 10 Nature damage per second for 10s · 11% longer enemy swing interval");
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
@@ -100,6 +101,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     frostboltCritPercent: HAMMER_FROSTBOLT.critPercent,
     flameLashPpm: FLAME_LASH.ppm,
     flameLashCritPercent: FLAME_LASH.critPercent,
+    numbingPainPpm: NUMBING_PAIN.ppm,
   };
   const previousAgilityDefault = saved?.agilityPerCritDefault ?? 25;
   for (const [key, value] of Object.entries(assumptionDefaults)) {
@@ -368,6 +370,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
         ppm: form.elements.flameLashPpm.valueAsNumber,
         critPercent: form.elements.flameLashCritPercent.valueAsNumber,
       },
+      numbingPainPpm: form.elements.numbingPainPpm.valueAsNumber,
     });
     for (const build of [comparison.baseline, comparison.candidate]) {
       if (build.attackPower < 0 || build.attackPower > 10000
@@ -495,6 +498,10 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       if (before.defiasUptime !== undefined || after.defiasUptime !== undefined) {
         const uptime = (result) => formatPercent.format(result.defiasUptime ?? 0);
         procNotes.push(`Defias Juggernaut ${uptime(before)} → ${uptime(after)} estimated uptime`);
+      }
+      if (before.numbingPain || after.numbingPain) {
+        const uptime = (result) => formatPercent.format(result.numbingPain?.uptime ?? 0);
+        procNotes.push(`Numbing Pain uptime ${uptime(before)} → ${uptime(after)}`);
       }
       const setProcs = document.getElementById("gear-set-procs");
       setProcs.textContent = procNotes.join(" · ");
