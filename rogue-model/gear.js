@@ -53,7 +53,7 @@ export const GEAR_ITEMS = [
   },
   {
     id: "13198", icon: "inv_gauntlets_11", name: "Hurd Smasher", slot: "weapon",
-    weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8, itemProc: "hurdSmasher" },
+    weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8 },
   },
   {
     id: "24222", icon: "inv_weapon_shortblade_18", name: "The Shadowfoot Stabber", slot: "weapon", attackPower: 18,

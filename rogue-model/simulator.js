@@ -50,7 +50,6 @@ export const WEAPON_PROCS = {
   flurryAxe: { name: "Flurry Axe extra swings", rate: 1.9, description: "One extra main-hand attack" },
   thrashBlade: { name: "Thrash Blade extra swings", rate: 3, percent: true, description: "One extra main-hand attack" },
   felstriker: { name: "Felstriker", rate: 1, description: "3s · +100 percentage points to melee hit and crit" },
-  hurdSmasher: { name: "Hurd Smasher", rate: 2, description: "Stun · 1s, or 2s against Orcs and Ogres" },
 };
 
 export const ROGUE_TALENTS = {
@@ -601,10 +600,8 @@ export function estimateDamage(settings) {
   const felstrikerSpecial = felstrikerTable(false, mainTableOptions);
   const doubledRacialEffect = settings.targetIsOrc || settings.targetIsOgre;
   const blackhandCrit = settings.blackhandsBreadth ? (doubledRacialEffect ? 0.10 : 0.05) : 0;
-  const hurdChances = weapons.some(({ itemProc }) => itemProc === "hurdSmasher") && chancesFor("hurdSmasher");
-  const hurdDuration = settings.targetStunnable ? (doubledRacialEffect ? 2 : 1) * ENERGY_PER_SECOND : 0;
   const timedBuffs = hasFelstriker || blackhandCrit > 0;
-  const gearEffects = { ironfoeChance, numbingChances, hurdChances, hurdDuration };
+  const gearEffects = { ironfoeChance, numbingChances };
   const aggressionMultiplier = 1 + 0.05 * talents.aggression;
   const durationTicks = duration * ENERGY_PER_SECOND;
   const fightEnd = Math.floor(durationTicks + 1e-9);
@@ -628,7 +625,7 @@ export function estimateDamage(settings) {
       ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances }),
       ...(hasFelstriker && { felstrikerAvoidance: [felstrikerMainSwing, felstrikerOffSwing, felstrikerSpecial].map(avoidChance) }),
     } : undefined;
-  const tracksMeleeEvents = ironfoeChance || numbingChances || (hurdChances && hurdDuration);
+  const tracksMeleeEvents = ironfoeChance || numbingChances;
   const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || hasCrusader || tracksMeleeEvents || timedBuffs
     ? swingAvoidance : undefined;
   const timing = encounter || handOfJustice || defiasChance || hasCrusader || tracksMeleeEvents
@@ -850,7 +847,6 @@ export function estimateDamage(settings) {
     ...(ironfoeChance && { ironfoeChance }),
     ...(numbingChances && { numbingChances, numbingPain: timing.numbingPain }),
     ...(timedBuffs && { timedBuffs: timing.timedBuffs }),
-    ...(hurdChances && { hurdSmasher: timing?.hurdSmasher ?? { applications: 0, uptime: 0 } }),
     ...(armorEnergizePpm > 0 && { armorEnergize: timing.armorEnergize }),
     ...(defiasChance > 0 && { defiasUptime }),
     ...(crusaderUptime && { crusaderUptime, crusaderAp }),
@@ -999,7 +995,7 @@ function trackTimedGearBuffs(encounter, random) {
 }
 
 function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, gearEffects) {
-  const { ironfoeChance, numbingChances, hurdChances, hurdDuration } = gearEffects;
+  const { ironfoeChance, numbingChances } = gearEffects;
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
   const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, gearEffects]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
@@ -1014,12 +1010,11 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   let defiasUptime = 0;
   const crusaderUptime = crusaderChances?.map(() => 0);
   const numbingPain = numbingChances && { applications: 0, ticks: 0, uptime: 0 };
-  const hurdSmasher = hurdChances && { applications: 0, uptime: 0 };
   const timedBuffs = encounter.orderedSwings && { felstrikerApplications: 0, felstrikerUptime: 0 };
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {
     const random = seededRandom(29 + trial * 0x9e3779b9);
     const hits = (handOfJustice || defiasChance) && [];
-    const meleeEvents = ironfoeChance || numbingChances || (hurdChances && hurdDuration) ? [] : null;
+    const meleeEvents = ironfoeChance || numbingChances ? [] : null;
     const buffState = timedBuffs && trackTimedGearBuffs(encounter, seededRandom(131 + trial * 0xa1b7d955));
     const crusaderHits = crusaderChances?.map((chance) => chance ? [] : null);
     const swingRandom = swingAvoidance && seededRandom(43 + trial * 0x85ebca6b);
@@ -1088,12 +1083,6 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       const result = resolveNumbingPain(meleeEvents, numbingChances, procRandom, encounter.durationTicks);
       for (const key of Object.keys(numbingPain)) numbingPain[key] += result[key];
     }
-    if (hurdSmasher && hurdDuration) {
-      const triggers = meleeEvents.filter(({ hand, landed }) => landed && hurdChances[hand]);
-      const chance = hurdChances.find(Boolean) ?? 0;
-      hurdSmasher.applications += triggers.length * chance;
-      hurdSmasher.uptime += expectedProcUptime(triggers, chance, encounter.durationTicks, hurdDuration);
-    }
     if (buffState) {
       timedBuffs.felstrikerApplications += buffState.felstrikerApplications;
       timedBuffs.felstrikerUptime += buffState.felstrikerUptime;
@@ -1115,7 +1104,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   }
   armorEnergize.procs /= ROTATION_SAMPLES;
   armorEnergize.restored /= ROTATION_SAMPLES;
-  for (const effect of [numbingPain, hurdSmasher, timedBuffs].filter(Boolean)) {
+  for (const effect of [numbingPain, timedBuffs].filter(Boolean)) {
     for (const key of Object.keys(effect)) effect[key] /= ROTATION_SAMPLES;
   }
   if (timedBuffs && !encounter.felstrikerChances.some(Boolean)) {
@@ -1132,7 +1121,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   const timing = {
     casts, uptime, counts, armorEnergize, defiasUptime: defiasUptime / ROTATION_SAMPLES,
     crusaderUptime: crusaderUptime?.map((total) => total / ROTATION_SAMPLES),
-    numbingPain, hurdSmasher, timedBuffs,
+    numbingPain, timedBuffs,
   };
   if (encounterTimingCache.size >= 12) encounterTimingCache.delete(encounterTimingCache.keys().next().value);
   encounterTimingCache.set(key, timing);
@@ -1140,7 +1129,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
 }
 
 export function simulate(settings, seed = 29) {
-  const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice, timedBuffs, hurdSmasher,
+  const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice, timedBuffs,
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
     crusaderUptime, crusaderAp, ironfoeChance, numbingChances, numbingPain } = estimateDamage(settings);
   const random = seededRandom(seed);
@@ -1275,7 +1264,6 @@ export function simulate(settings, seed = 29) {
     ...(crusaderUptime && { crusaderUptime, crusaderAp }),
     ...(numbingPain && { numbingPain }),
     ...(timedBuffs && { timedBuffs }),
-    ...(hurdSmasher && { hurdSmasher }),
     attacks: attacks.map((attack, index) => ({ ...attack, ...summarizeDps(sourceDps[index]) })),
     ...totalStats,
     lowDps: trialDps[Math.floor(TRIALS * 0.05)],

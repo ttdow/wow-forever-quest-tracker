@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=25";
-import { withStatChanges } from "./gear.js?v=15";
-import { mountGearPanel } from "./gear-panel.js?v=20";
-import { mountTalentPanel } from "./talent-panel.js?v=9";
+} from "./simulator.js?v=26";
+import { withStatChanges } from "./gear.js?v=16";
+import { mountGearPanel } from "./gear-panel.js?v=21";
+import { mountTalentPanel } from "./talent-panel.js?v=10";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -316,7 +316,6 @@ function readScenario({ focusInvalid = false } = {}) {
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
-    targetStunnable: fields.targetStunnable.checked,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandExtraAttacks: fields.offHandExtraAttacks.checked,
@@ -367,12 +366,6 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   if (result.timedBuffs?.blackhandCrit) {
     const { blackhandCrit, blackhandUptime } = result.timedBuffs;
     gearEffects.push(`Blackhand’s Breadth · +${formatDamage.format(blackhandCrit * 100)} pp crit · ${formatProbability.format(blackhandUptime)} uptime`);
-  }
-  if (result.hurdSmasher) {
-    const { applications, uptime } = result.hurdSmasher;
-    gearEffects.push(settings.targetStunnable
-      ? `Hurd Smasher · ${formatDamage.format(applications)} stuns · ${formatProbability.format(uptime)} uptime`
-      : "Hurd Smasher · target assumed stun-immune");
   }
   if (unmodeled.length) gearEffects.push(`Effects outside the DPS estimate · ${unmodeled.join(" · ")}`);
   const effectNote = document.getElementById("sim-gear-effects");
