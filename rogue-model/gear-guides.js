@@ -38,17 +38,17 @@ export const GUIDE_ITEMS = [
   { id: "272408", icon: "inv_jewelry_ring_01", name: "Cutthroat’s Signet", slot: "ring", unique: true, agility: 14, hit: 1 },
   { id: "13098", icon: "inv_jewelry_ring_18", name: "Painweaver Band", slot: "ring", attackPower: 12, crit: 1 },
   { id: "18500", icon: "inv_jewelry_ring_13", name: "Tarnished Elven Ring", slot: "ring", unique: true, agility: 10, hit: 1 },
-  { id: "13965", icon: "inv_misc_armorkit_09", name: "Blackhand’s Breadth", slot: "trinket", unique: true, crit: 1, unmodeled: "target mark" },
+  { id: "13965", icon: "inv_misc_armorkit_09", name: "Blackhand’s Breadth", slot: "trinket", unique: true, crit: 1, blackhandsBreadth: true },
   { id: "22321", icon: "inv_misc_gem_bloodstone_01", name: "Heart of Wyrmthalak", slot: "trinket", unique: true, heartOfWyrmthalak: true },
   { id: "280065", icon: "inv_misc_bone_01", name: "Behemoth Bones", slot: "trinket", unique: true, attackPower: 34 },
-  { id: "272437", icon: "inv_engineering_90_lightningbox", name: "Adaptive Combat Assistant", slot: "trinket", unique: true, expertise: 1.1, unmodeled: "shield burst" },
+  { id: "272437", icon: "inv_engineering_90_lightningbox", name: "Adaptive Combat Assistant", slot: "trinket", unique: true, expertise: 1.1, adaptiveCombatAssistant: true },
   {
-    id: "1728", icon: "inv_sword_22", name: "Teebu’s Blazing Longsword", slot: "weapon", unique: true, mainHandOnly: true, unmodeled: "Fire damage proc",
-    weapon: { type: "sword", minDamage: 96, maxDamage: 178, speed: 2.9 },
+    id: "1728", icon: "inv_sword_22", name: "Teebu’s Blazing Longsword", slot: "weapon", unique: true, mainHandOnly: true,
+    weapon: { type: "sword", minDamage: 96, maxDamage: 178, speed: 2.9, itemProc: "firebolt" },
   },
   {
-    id: "871", icon: "inv_axe_17", name: "Flurry Axe", slot: "weapon", unmodeled: "extra attack proc",
-    weapon: { type: "axe", minDamage: 37, maxDamage: 69, speed: 1.5 },
+    id: "871", icon: "inv_axe_17", name: "Flurry Axe", slot: "weapon",
+    weapon: { type: "axe", minDamage: 37, maxDamage: 69, speed: 1.5, itemProc: "flurryAxe" },
   },
   {
     id: "12940", icon: "inv_sword_43", name: "Dal’Rend’s Sacred Charge", slot: "weapon", mainHandOnly: true, strength: 4, crit: 1, set: "dalRend",
@@ -63,8 +63,8 @@ export const GUIDE_ITEMS = [
     weapon: { type: "mace", minDamage: 73, maxDamage: 136, speed: 2.4, ironfoe: true },
   },
   {
-    id: "12590", icon: "inv_weapon_shortblade_25", name: "Felstriker", slot: "weapon", unique: true, unmodeled: "guaranteed-hit and crit proc",
-    weapon: { type: "dagger", minDamage: 54, maxDamage: 101, speed: 1.7 },
+    id: "12590", icon: "inv_weapon_shortblade_25", name: "Felstriker", slot: "weapon", unique: true,
+    weapon: { type: "dagger", minDamage: 54, maxDamage: 101, speed: 1.7, itemProc: "felstriker" },
   },
   {
     id: "12783", icon: "inv_sword_17", name: "Heartseeker", slot: "weapon", unique: true, agility: 4, crit: 1,
@@ -79,8 +79,8 @@ export const GUIDE_ITEMS = [
     weapon: { type: "sword", minDamage: 50, maxDamage: 94, speed: 1.8 },
   },
   {
-    id: "17705", icon: "inv_sword_36", name: "Thrash Blade", slot: "weapon", unique: true, unmodeled: "extra attack proc",
-    weapon: { type: "sword", minDamage: 66, maxDamage: 124, speed: 2.7 },
+    id: "17705", icon: "inv_sword_36", name: "Thrash Blade", slot: "weapon", unique: true,
+    weapon: { type: "sword", minDamage: 66, maxDamage: 124, speed: 2.7, itemProc: "thrashBlade" },
   },
   { id: "2100", icon: "inv_weapon_rifle_06", name: "Precisely Calibrated Boomstick", slot: "ranged", agility: 7, crit: 0.5 },
   { id: "12651", icon: "inv_weapon_crossbow_04", name: "Blackcrow", slot: "ranged", agility: 3, hit: 0.9 },

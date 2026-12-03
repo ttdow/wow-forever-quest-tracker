@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=40"></script>
+  <script type="module" src="./page.js?v=41"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -67,6 +67,7 @@
               <option value="humanoid">Humanoid</option>
               <option value="dwarf">Dwarf</option>
               <option value="orc">Orc</option>
+              <option value="ogre">Ogre</option>
               <option value="elemental">Elemental</option>
               <option value="dragonkin">Dragonkin</option>
             </select>
@@ -110,6 +111,7 @@
         <details class="sim-weapon sim-rogue-talents">
           <summary>Weapon assumptions</summary>
           <div class="sim-talent-groups">
+            <label class="sim-option"><input name="targetStunnable" type="checkbox"> Target can be stunned</label>
             <label class="sim-armour-option">Off-hand damage override (%)
               <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
             </label>
@@ -164,7 +166,7 @@
             <tbody id="sim-breakdown"></tbody>
           </table>
         </div>
-        <p class="sim-result-note sim-muted">Expand a row for DPS statistics and outcomes. Raw hits show noncritical damage before mitigation. Poison and Frostbolt count eligible hits, Flame Lash counts procs, and Numbing Pain counts damage ticks. <a href="#mechanics">How to read attack chances</a></p>
+        <p class="sim-result-note sim-muted">Expand a row for DPS statistics and outcomes. Raw hits show noncritical damage before mitigation. Poison and Frostbolt count eligible hits. Firebolt and Flame Lash count procs, Numbing Pain counts damage ticks, and Damage Sigmoid counts shield breaks. <a href="#mechanics">How to read attack chances</a></p>
         <section class="sim-comparison" aria-labelledby="sim-comparison-heading">
           <h2 id="sim-comparison-heading">Stat sensitivity</h2>
           <p class="sim-muted sim-compare-help">Test stat changes against the equipped loadout from your last simulation.</p>
@@ -264,9 +266,32 @@
             <label>Keris Numbing Pain proc rate (PPM)
               <input name="numbingPainPpm" type="number" min="0" step="0.01" required aria-describedby="keris-proc-help">
             </label>
+            <label>Thrash Blade chance per landed hit (%)
+              <input name="thrashBlade" type="number" min="0" max="100" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Flurry Axe proc rate (PPM)
+              <input name="flurryAxe" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Teebu’s Firebolt proc rate (PPM)
+              <input name="firebolt" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Firebolt base crit chance (%)
+              <input name="fireboltCritPercent" type="number" min="0" max="100" step="0.1" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Felstriker proc rate (PPM)
+              <input name="felstriker" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Hurd Smasher proc rate (PPM)
+              <input name="hurdSmasher" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
+            <label>Adaptive Combat Assistant time to break (seconds)
+              <input name="adaptiveBreakDelay" type="number" min="0" max="14.9" step="0.1" required aria-describedby="adaptive-proc-help">
+            </label>
           </div>
           <p id="heart-proc-help" class="sim-muted sim-compare-help">Heart starts at an unverified Classic estimate of 0.40 procs per minute per weapon and 0% base spell crit. Flame Lash damage is before Fire resistance and spell misses.</p>
           <p id="keris-proc-help" class="sim-muted sim-compare-help">Keris starts at a provisional Classic estimate of 1 proc per minute. Numbing Pain deals 10 Nature damage every second for 10 seconds. Its 11% increase to enemy swing intervals is shown as uptime.</p>
+          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash and Hurd Smasher start with rough log-informed estimates. Teebu’s, Flurry Axe, and Felstriker start with Classic rates. Hurd Smasher shows stun uptime when the target can be stunned.</p>
+          <p id="adaptive-proc-help" class="sim-muted sim-compare-help">Enter how many seconds incoming damage takes to deplete the 450-point shield. Leave it at 0 for fights where the shield stays up. A successful break deals Nature damage to the target.</p>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
           <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
         </details>

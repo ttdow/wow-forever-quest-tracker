@@ -1,4 +1,4 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=6";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=7";
 import { slotEnchant } from "./enchants.js?v=2";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
@@ -52,8 +52,8 @@ export const GEAR_ITEMS = [
     weapon: { type: "fist", minDamage: 73, maxDamage: 136, speed: 2.6, skillBonus: 1 },
   },
   {
-    id: "13198", icon: "inv_gauntlets_11", name: "Hurd Smasher", slot: "weapon", unmodeled: "1s stun, 2s against Orcs and Ogres",
-    weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8 },
+    id: "13198", icon: "inv_gauntlets_11", name: "Hurd Smasher", slot: "weapon",
+    weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8, itemProc: "hurdSmasher" },
   },
   {
     id: "24222", icon: "inv_weapon_shortblade_18", name: "The Shadowfoot Stabber", slot: "weapon", attackPower: 18,
@@ -165,9 +165,9 @@ export function gearSetSummary(loadout) {
   }));
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
-  const result = { ...settings, targetIsDwarf, targetIsOrc };
+  const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre };
   if (meleeHaste > 0) result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
     const selected = loadout[hand]?.weapon;
@@ -198,6 +198,8 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
   if (trinkets.some((item) => item !== undefined)) {
     result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
     result.heartOfWyrmthalak = trinkets.some((item) => item?.heartOfWyrmthalak) ? flameLash ?? {} : undefined;
+    result.blackhandsBreadth = trinkets.some((item) => item?.blackhandsBreadth);
+    result.adaptiveCombatAssistant = trinkets.some((item) => item?.adaptiveCombatAssistant);
   }
   return result;
 }
@@ -208,10 +210,11 @@ export function gearComparison(settings, equipped, proposed, {
 }) {
   const targetIsDwarf = target === "dwarf";
   const targetIsOrc = target === "orc";
+  const targetIsOgre = target === "ogre";
   const context = {
-    humanoid: targetIsDwarf || targetIsOrc || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
+    humanoid: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid", elemental: target === "elemental", dragonkin: target === "dragonkin", forest,
   };
-  const procSettings = { targetIsDwarf, targetIsOrc, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
+  const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
   const before = loadoutStats(equipped, context, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
   const reference = referenceStats ?? before.stats;

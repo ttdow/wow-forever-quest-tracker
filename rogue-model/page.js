@@ -1,10 +1,10 @@
 import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=24";
-import { withStatChanges } from "./gear.js?v=14";
-import { mountGearPanel } from "./gear-panel.js?v=19";
-import { mountTalentPanel } from "./talent-panel.js?v=8";
+} from "./simulator.js?v=25";
+import { withStatChanges } from "./gear.js?v=15";
+import { mountGearPanel } from "./gear-panel.js?v=20";
+import { mountTalentPanel } from "./talent-panel.js?v=9";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -132,9 +132,9 @@ function glancingDamageLabel({ damageRange, multiplier, probability }) {
 
 function attackRows(attack) {
   const { index, name, min, max, attempts, expectedDps, meanDamagePerLandedHit, outcomes, type } = attack;
-  const isFlameLash = type === "flameLash";
+  const countsProcs = ["flameLash", "firebolt", "adaptiveBurst"].includes(type);
   const isNumbingPain = type === "numbingPain";
-  const isProc = type === "poison" || type === "frostbolt" || isFlameLash;
+  const isProc = type === "poison" || type === "frostbolt" || countsProcs;
   const expansionKey = isProc ? name : type ?? index;
   const row = document.createElement("tr");
   const heading = document.createElement("th");
@@ -175,11 +175,11 @@ function attackRows(attack) {
 
   const outcomeLabel = document.createElement("p");
   outcomeLabel.className = "sim-outcome-label";
-  outcomeLabel.textContent = isNumbingPain ? "Damage per tick" : isFlameLash ? "Damage outcomes per proc"
+  outcomeLabel.textContent = isNumbingPain ? "Damage per tick" : countsProcs ? "Damage outcomes per proc"
     : isProc ? "Proc chances per eligible hit" : "Attack chances per attempt";
   const chances = document.createElement("dl");
   chances.className = "sim-metrics";
-  const visibleOutcomes = isFlameLash ? outcomes.filter(({ multiplier }) => multiplier > 0) : outcomes;
+  const visibleOutcomes = countsProcs ? outcomes.filter(({ multiplier }) => multiplier > 0) : outcomes;
   chances.append(...visibleOutcomes.map(({ name, probability }) =>
     metric({ label: name, value: formatOutcomeProbability.format(probability) })
   ));
@@ -316,6 +316,7 @@ function readScenario({ focusInvalid = false } = {}) {
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
+    targetStunnable: fields.targetStunnable.checked,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandExtraAttacks: fields.offHandExtraAttacks.checked,
@@ -358,6 +359,20 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   if (result.numbingPain) {
     const { applications, uptime } = result.numbingPain;
     gearEffects.push(`Numbing Pain · ${formatDamage.format(applications)} applications · ${formatProbability.format(uptime)} uptime · ${formatProbability.format(NUMBING_PAIN.attackSlow)} longer enemy swing interval when active`);
+  }
+  if (result.timedBuffs?.felstrikerUptime !== undefined) {
+    const { felstrikerApplications, felstrikerUptime } = result.timedBuffs;
+    gearEffects.push(`Felstriker · ${formatDamage.format(felstrikerApplications)} applications · ${formatProbability.format(felstrikerUptime)} uptime`);
+  }
+  if (result.timedBuffs?.blackhandCrit) {
+    const { blackhandCrit, blackhandUptime } = result.timedBuffs;
+    gearEffects.push(`Blackhand’s Breadth · +${formatDamage.format(blackhandCrit * 100)} pp crit · ${formatProbability.format(blackhandUptime)} uptime`);
+  }
+  if (result.hurdSmasher) {
+    const { applications, uptime } = result.hurdSmasher;
+    gearEffects.push(settings.targetStunnable
+      ? `Hurd Smasher · ${formatDamage.format(applications)} stuns · ${formatProbability.format(uptime)} uptime`
+      : "Hurd Smasher · target assumed stun-immune");
   }
   if (unmodeled.length) gearEffects.push(`Effects outside the DPS estimate · ${unmodeled.join(" · ")}`);
   const effectNote = document.getElementById("sim-gear-effects");

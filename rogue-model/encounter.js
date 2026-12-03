@@ -93,7 +93,7 @@ function shouldUseElune(state, encounter) {
 }
 
 export function runEncounter(encounter, random, attack, swing, armorProcRandom = random) {
-  const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm, meleeHaste = 0 } = encounter;
+  const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm, meleeHaste = 0, orderedSwings } = encounter;
   const state = {
     time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
     flurryUntil: 0, rushUntil: 0, lightUntil: 0, sliceUntil: 0,
@@ -109,6 +109,14 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
   const armorProcChance = armorEnergizePpm && speeds.map((speed) => Math.min(1, armorEnergizePpm * speed / 60));
   const armorEnergize = { procs: 0, restored: 0 };
   let pendingArmorEnergy = 0;
+  const pendingSwings = orderedSwings ? [] : undefined;
+  function resolveSwing(hand, light, time) {
+    const landed = swing(hand, light, time);
+    if (landed && armorProcChance && armorProcRandom() < armorProcChance[hand]) {
+      armorEnergize.procs++;
+      pendingArmorEnergy += ARMOR_ENERGY_PER_PROC;
+    }
+  }
 
   for (let time = 0; time <= end; time++) {
     state.time = time;
@@ -171,13 +179,15 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
           const delay = distance <= sliceProgress
             ? distance / buffedRate
             : sliceStep + (distance - sliceProgress) / flurryHaste;
-          const landed = swing(hand, time < state.lightUntil, time + delay);
-          if (landed && armorProcChance && armorProcRandom() < armorProcChance[hand]) {
-            armorEnergize.procs++;
-            pendingArmorEnergy += ARMOR_ENERGY_PER_PROC;
-          }
+          if (pendingSwings) pendingSwings.push({ hand, delay });
+          else resolveSwing(hand, time < state.lightUntil, time + delay);
           nextSwing[hand]++;
         }
+      }
+      if (pendingSwings?.length) {
+        pendingSwings.sort((first, second) => first.delay - second.delay);
+        for (const { hand, delay } of pendingSwings) resolveSwing(hand, time < state.lightUntil, time + delay);
+        pendingSwings.length = 0;
       }
     }
     progress = nextProgress;

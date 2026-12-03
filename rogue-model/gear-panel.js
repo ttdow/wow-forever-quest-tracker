@@ -1,9 +1,9 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN } from "./simulator.js?v=24";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=25";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=14";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=6";
+} from "./gear.js?v=15";
+import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=7";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const LEVEL_60_AGILITY_PER_CRIT = 28.9855;
@@ -30,12 +30,15 @@ function itemDetails(item) {
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% proc · 12% vs. Orcs");
   if (item.weapon?.numbingPain) details.push("Numbing Pain · 10 Nature damage per second for 10s · 11% longer enemy swing interval");
+  if (item.weapon?.itemProc) details.push(WEAPON_PROCS[item.weapon.itemProc].description);
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);
   if (item.elementalAp) details.push(`+${item.elementalAp} AP vs. Elementals`);
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra melee attack proc");
   if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
+  if (item.blackhandsBreadth) details.push("Use · +5 pp crit against the target for 20s · double against Orcs and Ogres");
+  if (item.adaptiveCombatAssistant) details.push("Use · absorb 450 damage for 15s · 90–110 Nature damage when depleted early");
   if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
   if (item.set === "darkmantleQuest" || item.set === "darkmantleAlternate") {
     details.push("Darkmantle Armor (6 matching pieces grant +40 AP)");
@@ -102,6 +105,9 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     flameLashPpm: FLAME_LASH.ppm,
     flameLashCritPercent: FLAME_LASH.critPercent,
     numbingPainPpm: NUMBING_PAIN.ppm,
+    ...Object.fromEntries(Object.entries(WEAPON_PROCS).map(([key, { rate }]) => [key, rate])),
+    fireboltCritPercent: 0,
+    adaptiveBreakDelay: 0,
   };
   const previousAgilityDefault = saved?.agilityPerCritDefault ?? 25;
   for (const [key, value] of Object.entries(assumptionDefaults)) {
@@ -354,7 +360,11 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     const anchor = calibration ?? defaultCalibration;
     const agilityPerCrit = form.elements.agilityPerCrit.valueAsNumber;
     const talentReference = anchor.talentReference ?? presetTalentReference;
-    const comparison = gearComparison({ ...settings, ...anchor.sheet, talentReference }, equipped, proposed, {
+    const weaponProcRates = Object.fromEntries(Object.keys(WEAPON_PROCS).map((key) => [key, form.elements[key].valueAsNumber]));
+    const buildSettings = { ...settings, ...anchor.sheet, talentReference, weaponProcRates,
+      fireboltCritPercent: form.elements.fireboltCritPercent.valueAsNumber,
+      adaptiveBreakDelay: form.elements.adaptiveBreakDelay.valueAsNumber };
+    const comparison = gearComparison(buildSettings, equipped, proposed, {
       target,
       forest: area === "forest",
       swamp: area === "swamp",
@@ -502,6 +512,16 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       if (before.numbingPain || after.numbingPain) {
         const uptime = (result) => formatPercent.format(result.numbingPain?.uptime ?? 0);
         procNotes.push(`Numbing Pain uptime ${uptime(before)} → ${uptime(after)}`);
+      }
+      for (const [label, uptime] of [
+        ["Felstriker", (result) => result.timedBuffs?.felstrikerUptime],
+        ["Blackhand’s Breadth", (result) => result.timedBuffs?.blackhandUptime],
+        ["Hurd Smasher stun", (result) => result.hurdSmasher?.uptime],
+      ]) {
+        const start = uptime(before);
+        const end = uptime(after);
+        if (start === undefined && end === undefined) continue;
+        procNotes.push(`${label} uptime ${formatPercent.format(start ?? 0)} → ${formatPercent.format(end ?? 0)}`);
       }
       const setProcs = document.getElementById("gear-set-procs");
       setProcs.textContent = procNotes.join(" · ");

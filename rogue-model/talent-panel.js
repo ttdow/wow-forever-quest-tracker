@@ -1,4 +1,4 @@
-import { ROGUE_TALENTS } from "./simulator.js?v=24";
+import { ROGUE_TALENTS } from "./simulator.js?v=25";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-talents-v1";
