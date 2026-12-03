@@ -76,6 +76,16 @@ const zones = {
     defaultHiddenLayers: ['dungeon-chest', 'gathering'],
     sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
   },
+  'Dire Maul North': {
+    file: 'dire-maul-north', guide: 'https://foreverdb.net/dungeon/429-dire-maul', report: 'dire-maul-north-west-map',
+    defaultHiddenLayers: ['dungeon-chest'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
+  },
+  'Dire Maul West': {
+    file: 'dire-maul-west', guide: 'https://foreverdb.net/dungeon/429-dire-maul', report: 'dire-maul-north-west-map',
+    defaultHiddenLayers: ['dungeon-chest'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1444' } },
+  },
   'Blackrock Depths': { file: 'blackrock-depths', guide: 'https://foreverdb.net/dungeon/230-blackrock-depths', report: 'blackrock-depths', defaultHiddenLayers: ['dungeon-chest'] },
   'Blackmaw Hold': {
     file: 'blackmaw-hold', report: 'blackmaw-hold-map',

@@ -1,0 +1,161 @@
+{
+  "checked": "2026-12-02",
+  "clientBuild": "1.60.1.71139",
+  "instanceId": 429,
+  "sources": {
+    "client-map": {
+      "name": "ForeverDB client minimaps and boss references",
+      "url": "https://foreverdb.net/data/dungeons/429.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Dire Maul Classic spawns",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql"
+    },
+    "classic-script": {
+      "name": "CMaNGOS Dire Maul Classic encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp"
+    },
+    "classic-header": {
+      "name": "CMaNGOS Dire Maul object and spawn references",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/dire_maul.h"
+    },
+    "att": {
+      "name": "All The Things Forever wing and quest records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    },
+    "classic-portals": {
+      "name": "Classic client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.15.9.70576"
+    },
+    "forever-portals": {
+      "name": "Forever client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.60.1.71139"
+    },
+    "feralas": {
+      "name": "ForeverDB Feralas map",
+      "url": "https://foreverdb.net/maps/1444"
+    },
+    "tribute": {
+      "name": "Warcraft Tavern Dire Maul North and tribute",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-north/"
+    },
+    "west-route": {
+      "name": "Warcraft Tavern Dire Maul West walkthrough",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    },
+    "broken-glaive": {
+      "name": "Forever The Broken Glaive quest record",
+      "url": "https://zephras.com/forever/enUS/quest/98830/"
+    },
+    "binding": {
+      "name": "Forever Libram of Binding quest record",
+      "url": "https://www.wowhead.com/forever/quest=98685"
+    },
+    "weekly": {
+      "name": "Forever Ancient Elven Curiosities weekly",
+      "url": "https://www.wowhead.com/forever/quest=96076"
+    }
+  },
+  "minimaps": [
+    {
+      "section": 1,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp",
+      "file": "assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "sha256": "8742d756c7a755720fae8061b961557d6696122070affd1ca2d510ead1b130b5",
+      "projection": {
+        "worldNorth": 951.76,
+        "worldWest": 1007.45,
+        "pixelsPerYard": 1.07631
+      }
+    },
+    {
+      "section": 2,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/2.webp",
+      "file": "assets/maps/dire-maul-east-2.webp",
+      "width": 2048,
+      "height": 1170,
+      "sha256": "b27d4b1736c36b5aa660cce88e833238bf78c47ae49946ba3738089770fde504",
+      "projection": {
+        "worldNorth": 530.35,
+        "worldWest": 612.01,
+        "pixelsPerYard": 1.49269
+      }
+    },
+    {
+      "section": 3,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/3.webp",
+      "file": "assets/maps/dire-maul-west-3.webp",
+      "width": 516,
+      "height": 624,
+      "sha256": "f4e888c5784126e4046fd64f6dbaa61d4774a4700a8c0eaef45608498197032b",
+      "projection": {
+        "worldNorth": 169.77,
+        "worldWest": 603.7,
+        "pixelsPerYard": 2.0
+      }
+    }
+  ],
+  "feralasBounds": [
+    -7000.0,
+    -1508.3,
+    -2366.7,
+    5441.7
+  ],
+  "coverage": {
+    "north": {
+      "points": 33,
+      "bySection": {
+        "commons": 9,
+        "halls": 16,
+        "library": 7,
+        "approach": 1
+      },
+      "linkedQuestIds": [
+        "1193",
+        "5518",
+        "5519",
+        "5525",
+        "5528",
+        "7429",
+        "7482",
+        "7483",
+        "7484",
+        "7485",
+        "7498",
+        "7499",
+        "7505",
+        "7703",
+        "96076",
+        "98685"
+      ]
+    },
+    "west": {
+      "points": 34,
+      "bySection": {
+        "garden": 7,
+        "warpwood": 4,
+        "upper": 5,
+        "prison": 6,
+        "library": 10,
+        "approach": 2
+      },
+      "linkedQuestIds": [
+        "7461",
+        "7462",
+        "7482",
+        "7483",
+        "7484",
+        "7485",
+        "7498",
+        "7499",
+        "7505",
+        "7703",
+        "96076",
+        "98685",
+        "98830"
+      ]
+    }
+  }
+}

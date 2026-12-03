@@ -1,0 +1,984 @@
+{
+  "zone": "Dire Maul North",
+  "updated": "2026-12-02",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/429-dire-maul"
+  },
+  "floors": [
+    {
+      "id": "commons",
+      "name": "Gordok Commons and courtyards",
+      "focus": [
+        15,
+        0,
+        57,
+        39
+      ],
+      "image": "./assets/maps/dire-maul-east-2.webp",
+      "width": 2048,
+      "height": 1170,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/2.webp"
+    },
+    {
+      "id": "halls",
+      "name": "Inner halls and tribute throne",
+      "focus": [
+        18,
+        0,
+        38,
+        45
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "library",
+      "name": "Shared Athenaeum",
+      "focus": [
+        17,
+        51,
+        33,
+        67
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "approach",
+      "name": "Feralas approach",
+      "focus": [
+        55,
+        17,
+        68,
+        37
+      ],
+      "image": "./assets/maps/feralas.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/maps/1444",
+      "note": "North uses the northernmost Dire Maul portal. The outdoor position is a Classic reference."
+    }
+  ],
+  "note": "Follow the tribute route from Gordok Commons to the throne. The library passage links to shared quest hand-ins. Most pins use Classic coordinates on Forever client artwork.",
+  "points": [
+    {
+      "id": "inside-3193",
+      "name": "North entrance",
+      "category": "entrance",
+      "floor": "commons",
+      "x": 45.2666,
+      "y": 35.0975,
+      "verification": "forever-confirmed",
+      "sources": [
+        "forever-portals",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 255.248993,
+        "y": -9.05606,
+        "z": -2.58737
+      },
+      "note": "Inside the northern Feralas portal, near the first Gordok courtyard.",
+      "areaTriggerId": 3193,
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "npc-14326",
+      "name": "Guard Mol’dar",
+      "category": "boss",
+      "floor": "commons",
+      "x": 44.8361,
+      "y": 15.2636,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 410.711,
+        "y": -3.15041,
+        "z": -24.558
+      },
+      "note": "First guard on the tribute route. Leave him alive for tribute.",
+      "aliases": [
+        "Guard Mol'dar"
+      ],
+      "spawnGuid": 4290917,
+      "drops": true,
+      "npcId": "14326"
+    },
+    {
+      "id": "npc-14322",
+      "name": "Stomper Kreeg",
+      "category": "boss",
+      "floor": "commons",
+      "x": 37.5084,
+      "y": 4.9908,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 491.231,
+        "y": 97.3879,
+        "z": -2.5004
+      },
+      "note": "Leave him alive for tribute. He offers the taste test after you become King of the Gordok.",
+      "questIds": [
+        "5528"
+      ],
+      "spawnGuid": 4290913,
+      "drops": true,
+      "npcId": "14322"
+    },
+    {
+      "id": "npc-14321",
+      "name": "Guard Fengus",
+      "category": "boss",
+      "floor": "commons",
+      "x": 25.7798,
+      "y": 22.1422,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 356.795,
+        "y": 258.306,
+        "z": 11.6538
+      },
+      "note": "Patrols the second courtyard. The nearby chest contains the courtyard key.",
+      "spawnGuid": 4290912,
+      "drops": true,
+      "moving": true,
+      "movementNote": "Classic patrol reference.",
+      "npcId": "14321"
+    },
+    {
+      "id": "object-179516",
+      "name": "Fengus’s Chest",
+      "category": "quest-chest",
+      "floor": "commons",
+      "x": 25.6522,
+      "y": 19.1033,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 380.614502,
+        "y": 260.056976,
+        "z": 11.439549
+      },
+      "note": "Contains the Gordok Courtyard Key. Tribute groups can retrieve it without killing Fengus.",
+      "aliases": [
+        "Fengus's Chest"
+      ],
+      "spawnGuid": 4290050,
+      "objectId": "179516"
+    },
+    {
+      "id": "courtyard-door-commons",
+      "name": "Gordok Courtyard Door",
+      "category": "entrance",
+      "floor": "commons",
+      "x": 17.3305,
+      "y": 18.5021,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 385.326752,
+        "y": 374.231689,
+        "z": -1.34314
+      },
+      "note": "Leads from the courtyards into the halls. Open with the courtyard key.",
+      "spawnGuid": 4290034,
+      "destinationFloor": "halls",
+      "objectId": "177219"
+    },
+    {
+      "id": "object-179549",
+      "name": "North library passage",
+      "category": "entrance",
+      "floor": "commons",
+      "x": 38.1435,
+      "y": 22.8091,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-header",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 351.567902,
+        "y": 88.673607,
+        "z": -36.392967
+      },
+      "note": "Door beneath the courtyard that leads to the shared Athenaeum. Its coordinates are projected onto the courtyard view.",
+      "spawnGuid": 4290323,
+      "destinationFloor": "library",
+      "objectId": "179549"
+    },
+    {
+      "id": "courtyard-door-halls",
+      "name": "Gordok Courtyard Door",
+      "category": "entrance",
+      "floor": "halls",
+      "x": 33.2783,
+      "y": 41.5298,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 385.326752,
+        "y": 374.231689,
+        "z": -1.34314
+      },
+      "note": "Return to Fengus’s courtyard here.",
+      "spawnGuid": 4290034,
+      "destinationFloor": "commons",
+      "objectId": "177219"
+    },
+    {
+      "id": "npc-14323",
+      "name": "Guard Slip’kik",
+      "category": "boss",
+      "floor": "halls",
+      "x": 24.8962,
+      "y": 29.4284,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 550.38,
+        "y": 533.725,
+        "z": -25.3185
+      },
+      "note": "Patrols near the Broken Trap. Freeze him for a tribute run.",
+      "aliases": [
+        "Guard Slip'kik"
+      ],
+      "spawnGuid": 4290914,
+      "drops": true,
+      "moving": true,
+      "movementNote": "Classic patrol reference.",
+      "npcId": "14323"
+    },
+    {
+      "id": "object-179485",
+      "name": "Broken Trap",
+      "category": "quest-object",
+      "floor": "halls",
+      "x": 24.0375,
+      "y": 28.8106,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 558.806213,
+        "y": 550.065002,
+        "z": -25.400806
+      },
+      "note": "Bring a Thorium Widget and Frost Oil to repair the trap for Slip’kik.",
+      "questIds": [
+        "1193"
+      ],
+      "spawnGuid": 4290040,
+      "objectId": "179485"
+    },
+    {
+      "id": "npc-14338",
+      "name": "Knot Thimblejack",
+      "category": "quest-giver",
+      "floor": "halls",
+      "x": 25.4445,
+      "y": 27.1774,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 581.082,
+        "y": 523.293,
+        "z": -25.3194
+      },
+      "note": "Have Knot make the Gordok Ogre Suit before freeing him. Freeing him with the shackle key opens his cache.",
+      "questIds": [
+        "5518",
+        "5519",
+        "5525",
+        "7429"
+      ],
+      "spawnGuid": 4290919,
+      "npcId": "14338"
+    },
+    {
+      "id": "object-179501",
+      "name": "Knot Thimblejack’s Cache",
+      "category": "quest-chest",
+      "floor": "halls",
+      "x": 25.4368,
+      "y": 26.9928,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 583.6,
+        "y": 523.44,
+        "z": -25.4
+      },
+      "note": "Appears after Knot is freed. Contains materials and can contain recipes.",
+      "aliases": [
+        "Knot Thimblejack's Cache"
+      ],
+      "questIds": [
+        "5525",
+        "7429"
+      ],
+      "spawnGuid": 4290042,
+      "objectId": "179501"
+    },
+    {
+      "id": "object-179499",
+      "name": "Ogre Tannin Basket",
+      "category": "quest-object",
+      "floor": "halls",
+      "x": 21.1085,
+      "y": 25.8418,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 599.299194,
+        "y": 605.79834,
+        "z": -4.752698
+      },
+      "note": "On the level above Knot. Take the Ogre Tannin for the suit.",
+      "questIds": [
+        "5518",
+        "5519"
+      ],
+      "spawnGuid": 4290041,
+      "objectId": "179499"
+    },
+    {
+      "id": "object-177217",
+      "name": "Gordok Inner Door",
+      "category": "entrance",
+      "floor": "halls",
+      "x": 25.8733,
+      "y": 33.7671,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 491.204163,
+        "y": 515.13324,
+        "z": 29.467529
+      },
+      "note": "Inner gate on the way to Kromcrush and the throne.",
+      "spawnGuid": 4290033,
+      "objectId": "177217"
+    },
+    {
+      "id": "npc-14325",
+      "name": "Captain Kromcrush",
+      "category": "boss",
+      "floor": "halls",
+      "x": 27.6293,
+      "y": 23.7675,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 627.59,
+        "y": 481.721,
+        "z": 29.4627
+      },
+      "note": "Use the Gordok Ogre Suit to distract him for tribute. He starts Unfinished Gordok Business after the king is defeated.",
+      "questIds": [
+        "7703"
+      ],
+      "spawnGuid": 4290916,
+      "drops": true,
+      "npcId": "14325"
+    },
+    {
+      "id": "npc-14324",
+      "name": "Cho’Rush the Observer",
+      "category": "boss",
+      "floor": "halls",
+      "x": 27.2182,
+      "y": 8.6343,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 833.9951,
+        "y": 489.5435,
+        "z": 37.40153
+      },
+      "note": "Fights beside King Gordok. Leaving him alive improves the tribute reward.",
+      "aliases": [
+        "Cho'Rush the Observer"
+      ],
+      "spawnGuid": 4290915,
+      "drops": true,
+      "npcId": "14324"
+    },
+    {
+      "id": "npc-11501",
+      "name": "King Gordok",
+      "category": "boss",
+      "floor": "halls",
+      "x": 27.6499,
+      "y": 8.9494,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "tribute",
+        "weekly"
+      ],
+      "world": {
+        "map": 429,
+        "x": 829.6969,
+        "y": 481.3277,
+        "z": 37.40153
+      },
+      "note": "Defeat him to become King of the Gordok and unlock the tribute hand-in with Mizzle. His ring is a weekly quest objective.",
+      "questIds": [
+        "96076"
+      ],
+      "spawnGuid": 4290564,
+      "drops": true,
+      "npcId": "11501"
+    },
+    {
+      "id": "npc-14353",
+      "name": "Mizzle the Crafty",
+      "category": "npc",
+      "floor": "halls",
+      "x": 27.4893,
+      "y": 19.6833,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-script",
+        "classic-header",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 683.296,
+        "y": 484.384,
+        "z": 29.544
+      },
+      "note": "After King Gordok dies, Mizzle spawns here and runs toward the throne. Speak to him there to summon the tribute chest.",
+      "npcId": "14353",
+      "moving": true,
+      "movementNote": "Marker is the Classic event spawn."
+    },
+    {
+      "id": "object-179564",
+      "name": "Gordok Tribute Chest",
+      "category": "quest-chest",
+      "floor": "halls",
+      "x": 27.6079,
+      "y": 10.5131,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "att",
+        "tribute"
+      ],
+      "world": {
+        "map": 429,
+        "x": 808.36969,
+        "y": 482.128052,
+        "z": 37.318195
+      },
+      "note": "Speak to Mizzle after killing King Gordok. The loot depends on which tribute encounters survive.",
+      "spawnGuid": 4290331,
+      "drops": true,
+      "objectId": "179564"
+    },
+    {
+      "id": "dusty-tome-452",
+      "name": "A Dusty Tome · courtyard",
+      "category": "quest-object",
+      "floor": "commons",
+      "x": 19.7413,
+      "y": 30.8928,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 288.206,
+        "y": 341.155,
+        "z": 2.85296
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290452,
+      "objectId": "179548"
+    },
+    {
+      "id": "dusty-tome-451",
+      "name": "A Dusty Tome · inner halls",
+      "category": "quest-object",
+      "floor": "halls",
+      "x": 22.042,
+      "y": 32.1849,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 512.784,
+        "y": 588.036,
+        "z": -25.4023
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290451,
+      "objectId": "179548"
+    },
+    {
+      "id": "dusty-tome-450",
+      "name": "A Dusty Tome · throne",
+      "category": "quest-object",
+      "floor": "halls",
+      "x": 27.0166,
+      "y": 8.4629,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 836.333,
+        "y": 493.379,
+        "z": 37.3182
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290450,
+      "objectId": "179548"
+    },
+    {
+      "id": "chest-377",
+      "name": "Possible chest · second courtyard",
+      "category": "dungeon-chest",
+      "floor": "commons",
+      "x": 17.9192,
+      "y": 24.8456,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 335.605,
+        "y": 366.155,
+        "z": 2.85293
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290377,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "chest-378",
+      "name": "Possible chest · lower inner hall",
+      "category": "dungeon-chest",
+      "floor": "halls",
+      "x": 20.9885,
+      "y": 27.042,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 582.928772,
+        "y": 608.082275,
+        "z": -25.402725
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290378,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "chest-379",
+      "name": "Possible chest · upper inner hall",
+      "category": "dungeon-chest",
+      "floor": "halls",
+      "x": 22.9547,
+      "y": 34.8369,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 476.613,
+        "y": 570.668,
+        "z": 27.9231
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290379,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "npc-14368",
+      "name": "Lorekeeper Lydros",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 25.4863,
+      "y": 57.7325,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "binding"
+      ],
+      "world": {
+        "map": 429,
+        "x": 164.335,
+        "y": 522.497,
+        "z": -48.3836
+      },
+      "note": "Repeatable libram hand-ins and the Forever Libram of Binding.",
+      "questIds": [
+        "7483",
+        "7484",
+        "7485",
+        "98685"
+      ],
+      "spawnGuid": 4290987,
+      "npcId": "14368"
+    },
+    {
+      "id": "object-179544",
+      "name": "Skeletal Remains of Kariel Winthalus",
+      "category": "quest-object",
+      "floor": "library",
+      "x": 25.0824,
+      "y": 57.8276,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 163.038162,
+        "y": 530.182251,
+        "z": -48.466957
+      },
+      "note": "Inspect the remains for Elven Legends before returning to Feathermoon Stronghold.",
+      "questIds": [
+        "7482"
+      ],
+      "spawnGuid": 4290312,
+      "objectId": "179544"
+    },
+    {
+      "id": "npc-14383",
+      "name": "Lorekeeper Kildrath",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 29.7456,
+      "y": 59.8723,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 135.15,
+        "y": 441.452,
+        "z": -48.4619
+      },
+      "note": "Turn in the Rogue Garona book or the Warrior Codex of Defense.",
+      "questIds": [
+        "7498",
+        "7499"
+      ],
+      "spawnGuid": 4291002,
+      "npcId": "14383"
+    },
+    {
+      "id": "npc-14381",
+      "name": "Lorekeeper Javon",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 25.8884,
+      "y": 55.5864,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 193.607,
+        "y": 514.846,
+        "z": -48.3836
+      },
+      "note": "Turn in the Shaman book Frost Shock and You.",
+      "questIds": [
+        "7505"
+      ],
+      "spawnGuid": 4291000,
+      "npcId": "14381"
+    },
+    {
+      "id": "npc-16032",
+      "name": "Falrin Treeshaper",
+      "category": "npc",
+      "floor": "library",
+      "x": 29.5813,
+      "y": 60.7874,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 122.669,
+        "y": 444.578,
+        "z": -48.3768
+      },
+      "note": "Athenaeum contact for the Tier 0.5 chain.",
+      "spawnGuid": 4291062,
+      "npcId": "16032"
+    },
+    {
+      "id": "npc-14371",
+      "name": "Shen’dralar Provisioner",
+      "category": "vendor",
+      "floor": "library",
+      "x": 28.8123,
+      "y": 60.9346,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 120.661,
+        "y": 459.211,
+        "z": -48.3785
+      },
+      "note": "Library vendor.",
+      "aliases": [
+        "Shen'dralar Provisioner"
+      ],
+      "spawnGuid": 4290999,
+      "npcId": "14371"
+    },
+    {
+      "id": "west-library-door-inside",
+      "name": "West library door",
+      "category": "entrance",
+      "floor": "library",
+      "x": 19.8079,
+      "y": 63.6772,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "world": {
+        "map": 429,
+        "x": 83.25486,
+        "y": 630.545654,
+        "z": -24.63151
+      },
+      "note": "On the Prison of Immol’thar side of the Athenaeum. Access is subject to the instance’s door state.",
+      "spawnGuid": 4290324,
+      "objectId": "179550"
+    },
+    {
+      "id": "outside-3189",
+      "name": "Dire Maul North portal",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 62.9206,
+      "y": 24.9056,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "feralas",
+        "att"
+      ],
+      "world": {
+        "map": 1,
+        "x": -3520.649902,
+        "y": 1068.719971,
+        "z": 161.128006
+      },
+      "note": "Northern entrance to Gordok Commons. The location uses the Classic outdoor portal trigger.",
+      "areaTriggerId": 3189,
+      "destinationFloor": "commons"
+    }
+  ],
+  "sources": {
+    "client-map": {
+      "name": "ForeverDB client minimaps and boss references",
+      "url": "https://foreverdb.net/data/dungeons/429.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Dire Maul Classic spawns",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql"
+    },
+    "classic-script": {
+      "name": "CMaNGOS Dire Maul Classic encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp"
+    },
+    "classic-header": {
+      "name": "CMaNGOS Dire Maul object and spawn references",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/dire_maul.h"
+    },
+    "att": {
+      "name": "All The Things Forever wing and quest records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    },
+    "classic-portals": {
+      "name": "Classic client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.15.9.70576"
+    },
+    "forever-portals": {
+      "name": "Forever client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.60.1.71139"
+    },
+    "feralas": {
+      "name": "ForeverDB Feralas map",
+      "url": "https://foreverdb.net/maps/1444"
+    },
+    "tribute": {
+      "name": "Warcraft Tavern Dire Maul North and tribute",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-north/"
+    },
+    "binding": {
+      "name": "Forever Libram of Binding quest record",
+      "url": "https://www.wowhead.com/forever/quest=98685"
+    },
+    "weekly": {
+      "name": "Forever Ancient Elven Curiosities weekly",
+      "url": "https://www.wowhead.com/forever/quest=96076"
+    }
+  }
+}

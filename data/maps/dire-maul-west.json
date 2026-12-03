@@ -1,0 +1,1032 @@
+{
+  "zone": "Dire Maul West",
+  "updated": "2026-12-02",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/429-dire-maul"
+  },
+  "floors": [
+    {
+      "id": "garden",
+      "name": "Capital Gardens and portals",
+      "focus": [
+        24,
+        54,
+        47,
+        83
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "warpwood",
+      "name": "Tendris courtyard and west walkway",
+      "focus": [
+        5,
+        5,
+        95,
+        95
+      ],
+      "image": "./assets/maps/dire-maul-west-3.webp",
+      "width": 516,
+      "height": 624,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/3.webp"
+    },
+    {
+      "id": "upper",
+      "name": "Upper walkways",
+      "focus": [
+        0,
+        46,
+        16,
+        86
+      ],
+      "image": "./assets/maps/dire-maul-east-2.webp",
+      "width": 2048,
+      "height": 1170,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/2.webp",
+      "note": "Illyanna, Kalendris, and Tsu’zee are on the upper route. The south upper pylon is pinned on the Tendris view."
+    },
+    {
+      "id": "prison",
+      "name": "Prison of Immol’thar",
+      "focus": [
+        0,
+        54,
+        22,
+        87
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "library",
+      "name": "Shared Athenaeum and Prince",
+      "focus": [
+        17,
+        51,
+        33,
+        67
+      ],
+      "image": "./assets/maps/dire-maul-east-1.webp",
+      "width": 2048,
+      "height": 1468,
+      "source": "https://foreverdb.net/img/dungeonmaps/429/1.webp"
+    },
+    {
+      "id": "approach",
+      "name": "Feralas approach",
+      "focus": [
+        54,
+        23,
+        67,
+        40
+      ],
+      "image": "./assets/maps/feralas.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/maps/1444",
+      "note": "Both West portals lead to Capital Gardens. The outdoor positions are Classic references."
+    }
+  ],
+  "note": "Clear all five pylons to reach Immol’thar, then follow the prison passage to the Athenaeum. Most pins use Classic coordinates on Forever client artwork.",
+  "points": [
+    {
+      "id": "inside-3191",
+      "name": "West entrance · north portal",
+      "category": "entrance",
+      "floor": "garden",
+      "x": 44.566,
+      "y": 67.9805,
+      "verification": "forever-confirmed",
+      "sources": [
+        "forever-portals",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 24.5609,
+        "y": 159.449997,
+        "z": -3.46677
+      },
+      "note": "North of the two West portals, opening onto Capital Gardens.",
+      "areaTriggerId": 3191,
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "inside-3190",
+      "name": "West entrance · south portal",
+      "category": "entrance",
+      "floor": "garden",
+      "x": 44.544,
+      "y": 73.8846,
+      "verification": "forever-confirmed",
+      "sources": [
+        "forever-portals",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": -55.965801,
+        "y": 159.867004,
+        "z": -3.46206
+      },
+      "note": "South of the two West portals, opening onto Capital Gardens.",
+      "areaTriggerId": 3190,
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "object-177259",
+      "name": "Crystal Pylon 1 · Capital Gardens",
+      "category": "landmark",
+      "floor": "garden",
+      "x": 38.3393,
+      "y": 68.8324,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": 12.941236,
+        "y": 277.930695,
+        "z": -8.93289
+      },
+      "note": "Defeat the elementals around this generator. All five generators must be cleared before Immol’thar.",
+      "spawnGuid": 4290039,
+      "objectId": "177259"
+    },
+    {
+      "id": "object-177221",
+      "name": "Warpwood Door",
+      "category": "entrance",
+      "floor": "garden",
+      "x": 26.5666,
+      "y": 66.0724,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "world": {
+        "map": 429,
+        "x": 50.586102,
+        "y": 501.940521,
+        "z": -23.149851
+      },
+      "note": "The Classic encounter opens this door after Tendris Warpwood dies. The path leads toward Immol’thar’s prison.",
+      "spawnGuid": 4290036,
+      "destinationFloor": "warpwood",
+      "objectId": "177221"
+    },
+    {
+      "id": "npc-11489",
+      "name": "Tendris Warpwood",
+      "category": "boss",
+      "floor": "warpwood",
+      "x": 49.555,
+      "y": 49.8005,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route",
+        "weekly"
+      ],
+      "world": {
+        "map": 429,
+        "x": 14.3925,
+        "y": 475.848,
+        "z": -23.3028
+      },
+      "note": "Tree boss in the courtyard below the upper walkways. Defeat him to open the Warpwood Door for the deeper route.",
+      "questIds": [
+        "96076"
+      ],
+      "spawnGuid": 4290559,
+      "drops": true,
+      "npcId": "11489"
+    },
+    {
+      "id": "npc-14358",
+      "name": "Shen’dralar Ancient",
+      "category": "quest-giver",
+      "floor": "warpwood",
+      "x": 80.4632,
+      "y": 50.6479,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "broken-glaive"
+      ],
+      "world": {
+        "map": 429,
+        "x": 11.7484,
+        "y": 396.105,
+        "z": 25.1394
+      },
+      "note": "On the walkway overlooking the courtyard. Speak to the Ancient for The Madness Within, its treasure follow-up, and The Broken Glaive hand-in.",
+      "aliases": [
+        "Shen'dralar Ancient"
+      ],
+      "questIds": [
+        "7461",
+        "7462",
+        "98830"
+      ],
+      "spawnGuid": 4290922,
+      "npcId": "14358"
+    },
+    {
+      "id": "object-177257",
+      "name": "Crystal Pylon 2 · south upper walkway",
+      "category": "landmark",
+      "floor": "warpwood",
+      "x": 62.4146,
+      "y": 84.0115,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": -92.345764,
+        "y": 442.670258,
+        "z": 28.547041
+      },
+      "note": "Above Tendris’s courtyard on the south upper walkway. Clear the surrounding elementals.",
+      "spawnGuid": 4290037,
+      "objectId": "177257"
+    },
+    {
+      "id": "object-177258",
+      "name": "Crystal Pylon 3 · north upper walkway",
+      "category": "landmark",
+      "floor": "upper",
+      "x": 13.332,
+      "y": 52.1967,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": 121.222084,
+        "y": 429.092163,
+        "z": 28.454813
+      },
+      "note": "On the north upper walkway. Clear the surrounding elementals.",
+      "spawnGuid": 4290038,
+      "objectId": "177258"
+    },
+    {
+      "id": "npc-11488",
+      "name": "Illyanna Ravenoak",
+      "category": "boss",
+      "floor": "upper",
+      "x": 8.0093,
+      "y": 80.1679,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": -98.0222,
+        "y": 502.121,
+        "z": 28.6001
+      },
+      "note": "Classic route reference for Illyanna and her bear, Ferra, on the upper walkway.",
+      "spawnGuid": 4290558,
+      "drops": true,
+      "moving": true,
+      "movementNote": "She can patrol along the walkway.",
+      "npcId": "11488"
+    },
+    {
+      "id": "npc-11487",
+      "name": "Magister Kalendris",
+      "category": "boss",
+      "floor": "upper",
+      "x": 2.6573,
+      "y": 63.4342,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": 33.14,
+        "y": 575.552,
+        "z": -4.31052
+      },
+      "note": "Find Kalendris along the upper walkway.",
+      "spawnGuid": 4290557,
+      "drops": true,
+      "npcId": "11487"
+    },
+    {
+      "id": "npc-11467",
+      "name": "Tsu’zee",
+      "category": "rare",
+      "floor": "upper",
+      "x": 3.6626,
+      "y": 51.2499,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 128.643,
+        "y": 561.759,
+        "z": -4.31221
+      },
+      "note": "Classic rare spawn near the upper walkway. The minimap overlaps the rooms below.",
+      "aliases": [
+        "Tsu'zee"
+      ],
+      "spawnGuid": 4290390,
+      "drops": true,
+      "npcId": "11467"
+    },
+    {
+      "id": "object-179504",
+      "name": "Crystal Pylon 4 · north prison ring",
+      "category": "landmark",
+      "floor": "prison",
+      "x": 14.1922,
+      "y": 64.0523,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": 78.138443,
+        "y": 737.4021,
+        "z": -24.621628
+      },
+      "note": "Clear its elementals, then do the same at the southern pylon.",
+      "spawnGuid": 4290045,
+      "objectId": "179504"
+    },
+    {
+      "id": "object-179505",
+      "name": "Crystal Pylon 5 · south prison ring",
+      "category": "landmark",
+      "floor": "prison",
+      "x": 14.3622,
+      "y": 81.1773,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": -155.433533,
+        "y": 734.165894,
+        "z": -24.621628
+      },
+      "note": "Clear the elementals around the generator. Immol’thar’s barrier falls after all five are cleared.",
+      "spawnGuid": 4290046,
+      "objectId": "179505"
+    },
+    {
+      "id": "npc-11496",
+      "name": "Immol’thar",
+      "category": "boss",
+      "floor": "prison",
+      "x": 10.2486,
+      "y": 72.5733,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script",
+        "att",
+        "binding",
+        "weekly"
+      ],
+      "world": {
+        "map": 429,
+        "x": -38.0807,
+        "y": 812.44,
+        "z": -29.4525
+      },
+      "note": "Opens after all five pylons are disabled. Can drop the Libram of Binding and the blood for the weekly.",
+      "aliases": [
+        "Immol'thar"
+      ],
+      "questIds": [
+        "7461",
+        "98685",
+        "96076"
+      ],
+      "spawnGuid": 4290563,
+      "drops": true,
+      "npcId": "11496"
+    },
+    {
+      "id": "boss-14506",
+      "name": "Lord Hel’nurath · Warlock summon site",
+      "category": "boss",
+      "floor": "prison",
+      "x": 10.227,
+      "y": 72.6363,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "west-route"
+      ],
+      "world": {
+        "map": 429,
+        "x": -38.94,
+        "y": 812.85,
+        "z": -29.53
+      },
+      "note": "A Warlock can summon the optional loot boss in Immol’thar’s prison through the Dreadsteed ritual.",
+      "aliases": [
+        "Lord Hel'nurath · Warlock summon site"
+      ],
+      "spawnGuid": 4290368,
+      "npcId": "14506",
+      "drops": true,
+      "objectId": "179675"
+    },
+    {
+      "id": "west-library-door-prison",
+      "name": "West library door",
+      "category": "entrance",
+      "floor": "prison",
+      "x": 19.8079,
+      "y": 63.6772,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "world": {
+        "map": 429,
+        "x": 83.25486,
+        "y": 630.545654,
+        "z": -24.63151
+      },
+      "note": "Passage between the prison and the Athenaeum. Leads to Prince Tortheldrin and the lorekeepers.",
+      "spawnGuid": 4290324,
+      "destinationFloor": "library",
+      "objectId": "179550"
+    },
+    {
+      "id": "npc-11486",
+      "name": "Prince Tortheldrin",
+      "category": "boss",
+      "floor": "library",
+      "x": 20.0514,
+      "y": 60.0574,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "broken-glaive"
+      ],
+      "world": {
+        "map": 429,
+        "x": 132.626,
+        "y": 625.913,
+        "z": -48.3836
+      },
+      "note": "Fight him after Immol’thar. The Broken Glaive quest text points to his corpse. Its exact pickup interaction is unverified.",
+      "questIds": [
+        "7461",
+        "98830"
+      ],
+      "spawnGuid": 4290556,
+      "drops": true,
+      "npcId": "11486"
+    },
+    {
+      "id": "object-179545",
+      "name": "The Prince’s Chest",
+      "category": "quest-chest",
+      "floor": "library",
+      "x": 19.3722,
+      "y": 61.2664,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 116.135094,
+        "y": 638.835693,
+        "z": -48.466957
+      },
+      "note": "Contains the Gauntlet of Gordok Might for Unfinished Gordok Business from Captain Kromcrush in North.",
+      "aliases": [
+        "The Prince's Chest"
+      ],
+      "questIds": [
+        "7703"
+      ],
+      "spawnGuid": 4290313,
+      "objectId": "179545"
+    },
+    {
+      "id": "object-179517",
+      "name": "Treasure of the Shen’dralar",
+      "category": "quest-chest",
+      "floor": "library",
+      "x": 24.3054,
+      "y": 60.2879,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 129.481064,
+        "y": 544.967102,
+        "z": -48.46632
+      },
+      "note": "Alliance reward chest for The Treasure of the Shen’dralar after The Madness Within.",
+      "aliases": [
+        "Treasure of the Shen'dralar"
+      ],
+      "questIds": [
+        "7462"
+      ],
+      "spawnGuid": 4290051,
+      "objectId": "179517"
+    },
+    {
+      "id": "npc-14368",
+      "name": "Lorekeeper Lydros",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 25.4863,
+      "y": 57.7325,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "binding"
+      ],
+      "world": {
+        "map": 429,
+        "x": 164.335,
+        "y": 522.497,
+        "z": -48.3836
+      },
+      "note": "Repeatable libram hand-ins and the Forever Libram of Binding.",
+      "questIds": [
+        "7483",
+        "7484",
+        "7485",
+        "98685"
+      ],
+      "spawnGuid": 4290987,
+      "npcId": "14368"
+    },
+    {
+      "id": "object-179544",
+      "name": "Skeletal Remains of Kariel Winthalus",
+      "category": "quest-object",
+      "floor": "library",
+      "x": 25.0824,
+      "y": 57.8276,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 163.038162,
+        "y": 530.182251,
+        "z": -48.466957
+      },
+      "note": "Inspect the remains for Elven Legends before returning to Feathermoon Stronghold.",
+      "questIds": [
+        "7482"
+      ],
+      "spawnGuid": 4290312,
+      "objectId": "179544"
+    },
+    {
+      "id": "npc-14383",
+      "name": "Lorekeeper Kildrath",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 29.7456,
+      "y": 59.8723,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 135.15,
+        "y": 441.452,
+        "z": -48.4619
+      },
+      "note": "Turn in the Rogue Garona book or the Warrior Codex of Defense.",
+      "questIds": [
+        "7498",
+        "7499"
+      ],
+      "spawnGuid": 4291002,
+      "npcId": "14383"
+    },
+    {
+      "id": "npc-14381",
+      "name": "Lorekeeper Javon",
+      "category": "quest-giver",
+      "floor": "library",
+      "x": 25.8884,
+      "y": 55.5864,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": 193.607,
+        "y": 514.846,
+        "z": -48.3836
+      },
+      "note": "Turn in the Shaman book Frost Shock and You.",
+      "questIds": [
+        "7505"
+      ],
+      "spawnGuid": 4291000,
+      "npcId": "14381"
+    },
+    {
+      "id": "npc-16032",
+      "name": "Falrin Treeshaper",
+      "category": "npc",
+      "floor": "library",
+      "x": 29.5813,
+      "y": 60.7874,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 122.669,
+        "y": 444.578,
+        "z": -48.3768
+      },
+      "note": "Athenaeum contact for the Tier 0.5 chain.",
+      "spawnGuid": 4291062,
+      "npcId": "16032"
+    },
+    {
+      "id": "npc-14371",
+      "name": "Shen’dralar Provisioner",
+      "category": "vendor",
+      "floor": "library",
+      "x": 28.8123,
+      "y": 60.9346,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 120.661,
+        "y": 459.211,
+        "z": -48.3785
+      },
+      "note": "Library vendor.",
+      "aliases": [
+        "Shen'dralar Provisioner"
+      ],
+      "spawnGuid": 4290999,
+      "npcId": "14371"
+    },
+    {
+      "id": "west-library-door-inside",
+      "name": "West library door",
+      "category": "entrance",
+      "floor": "library",
+      "x": 19.8079,
+      "y": 63.6772,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "classic-script"
+      ],
+      "world": {
+        "map": 429,
+        "x": 83.25486,
+        "y": 630.545654,
+        "z": -24.63151
+      },
+      "note": "On the Prison of Immol’thar side of the Athenaeum. Access is subject to the instance’s door state.",
+      "spawnGuid": 4290324,
+      "destinationFloor": "prison",
+      "objectId": "179550"
+    },
+    {
+      "id": "dusty-tome-460",
+      "name": "A Dusty Tome · Capital Gardens",
+      "category": "quest-object",
+      "floor": "garden",
+      "x": 33.5615,
+      "y": 75.729,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": -81.1221,
+        "y": 368.843,
+        "z": -2.37102
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290460,
+      "objectId": "179548"
+    },
+    {
+      "id": "dusty-tome-454",
+      "name": "A Dusty Tome · upper walkway",
+      "category": "quest-object",
+      "floor": "upper",
+      "x": 3.1123,
+      "y": 78.685,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": -86.398262,
+        "y": 569.308044,
+        "z": 28.60788
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290454,
+      "objectId": "179548"
+    },
+    {
+      "id": "dusty-tome-453",
+      "name": "A Dusty Tome · prison ring",
+      "category": "quest-object",
+      "floor": "prison",
+      "x": 13.9496,
+      "y": 80.3731,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att"
+      ],
+      "world": {
+        "map": 429,
+        "x": -144.464,
+        "y": 742.017,
+        "z": -24.5804
+      },
+      "note": "Possible class book site. Turn in a book at its lorekeeper in the Athenaeum.",
+      "questIds": [
+        "7498",
+        "7499",
+        "7505"
+      ],
+      "spawnGuid": 4290453,
+      "objectId": "179548"
+    },
+    {
+      "id": "chest-374",
+      "name": "Possible chest · north garden side",
+      "category": "dungeon-chest",
+      "floor": "garden",
+      "x": 33.6614,
+      "y": 60.7944,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 122.57373,
+        "y": 366.94104,
+        "z": -3.483817
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290374,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "chest-375",
+      "name": "Possible chest · south garden side",
+      "category": "dungeon-chest",
+      "floor": "garden",
+      "x": 33.6541,
+      "y": 76.7498,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": -95.0448,
+        "y": 367.08,
+        "z": -3.48702
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290375,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "chest-376",
+      "name": "Possible chest · upper courtyard",
+      "category": "dungeon-chest",
+      "floor": "warpwood",
+      "x": 82.0155,
+      "y": 15.1308,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client-map"
+      ],
+      "world": {
+        "map": 429,
+        "x": 122.562,
+        "y": 392.1,
+        "z": 28.601
+      },
+      "note": "Possible spawn from this wing’s Classic random chest pool.",
+      "spawnGuid": 4290376,
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "objectIds": [
+        "153464",
+        "153469"
+      ]
+    },
+    {
+      "id": "outside-3187",
+      "name": "Dire Maul West portal · north",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 60.324,
+      "y": 29.6821,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "feralas",
+        "att"
+      ],
+      "world": {
+        "map": 1,
+        "x": -3741.959961,
+        "y": 1249.180054,
+        "z": 160.216995
+      },
+      "note": "Northern of the two West portals. Both lead to Capital Gardens.",
+      "areaTriggerId": 3187,
+      "destinationFloor": "garden"
+    },
+    {
+      "id": "outside-3186",
+      "name": "Dire Maul West portal · south",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 60.3089,
+      "y": 31.7504,
+      "verification": "classic-derived",
+      "sources": [
+        "classic-portals",
+        "feralas",
+        "att"
+      ],
+      "world": {
+        "map": 1,
+        "x": -3837.790039,
+        "y": 1250.22998,
+        "z": 160.223007
+      },
+      "note": "Southern of the two West portals. Both lead to Capital Gardens.",
+      "areaTriggerId": 3186,
+      "destinationFloor": "garden"
+    }
+  ],
+  "sources": {
+    "client-map": {
+      "name": "ForeverDB client minimaps and boss references",
+      "url": "https://foreverdb.net/data/dungeons/429.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Dire Maul Classic spawns",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/429_dire_maul.sql"
+    },
+    "classic-script": {
+      "name": "CMaNGOS Dire Maul Classic encounter script",
+      "url": "https://github.com/cmangos/mangos-classic/blob/2d2b9a212e06cbfe1e277e96c06f7f172f91f555/src/game/AI/ScriptDevAI/scripts/kalimdor/dire_maul/instance_dire_maul.cpp"
+    },
+    "att": {
+      "name": "All The Things Forever wing and quest records",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua"
+    },
+    "classic-portals": {
+      "name": "Classic client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.15.9.70576"
+    },
+    "forever-portals": {
+      "name": "Forever client AreaTrigger data",
+      "url": "https://wago.tools/db2/AreaTrigger/csv?build=1.60.1.71139"
+    },
+    "feralas": {
+      "name": "ForeverDB Feralas map",
+      "url": "https://foreverdb.net/maps/1444"
+    },
+    "west-route": {
+      "name": "Warcraft Tavern Dire Maul West walkthrough",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/dire-maul-west/"
+    },
+    "broken-glaive": {
+      "name": "Forever The Broken Glaive quest record",
+      "url": "https://zephras.com/forever/enUS/quest/98830/"
+    },
+    "binding": {
+      "name": "Forever Libram of Binding quest record",
+      "url": "https://www.wowhead.com/forever/quest=98685"
+    },
+    "weekly": {
+      "name": "Forever Ancient Elven Curiosities weekly",
+      "url": "https://www.wowhead.com/forever/quest=96076"
+    }
+  }
+}
