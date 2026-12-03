@@ -1,4 +1,4 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=27";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=28";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
@@ -36,7 +36,7 @@ function itemDetails(item) {
   if (item.dragonkinAp) details.push(`+${item.dragonkinAp} AP vs. Dragonkin`);
   if (item.undeadAp) details.push(`+${item.undeadAp} AP vs. Undead`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
-  if (item.handOfJustice) details.push("Extra melee attack proc");
+  if (item.handOfJustice) details.push("Extra main-hand attack · 1% on landed melee hits · 3% vs. Dwarves · 2s cooldown");
   if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
   if (item.blackhandsBreadth) details.push("Use · +5 pp crit against the target for 20s · double against Orcs and Ogres");
   if (item.adaptiveCombatAssistant) details.push("Use · absorb 450 damage for 15s · 90–110 Nature damage when depleted early");

@@ -1089,17 +1089,20 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
     });
     const cast = (action, light, points, time) => {
       const buffs = buffState ? buffState.at(time, light) : Number(light);
+      const shank = action.type === "shank";
       if (!encounter.legacy) {
         const name = action.type === "finisher" ? `finisher${points}` : action.type;
         counts[name][buffs]++;
       }
-      const avoidance = buffs & FELSTRIKER && action.type !== "shank"
+      const avoidance = buffs & FELSTRIKER && !shank
         ? encounter.felstrikerAvoidance[2] : action.outcomes[0][1];
       const landed = random() >= avoidance;
-      if (buffState && landed && action.type !== "shank") buffState.onHit(time, 0);
-      if (hits && landed && action.type !== "shank") hits.push({ time, buffs });
-      if (landed && action.type !== "shank") crusaderHits?.[0]?.push({ time });
-      if (landed && action.type !== "shank") meleeEvents?.push({ time, buffs, landed, hand: 0, mainSwing: false });
+      if (hits && landed && (!shank || handOfJustice)) hits.push({ time, buffs, shank });
+      if (landed && !shank) {
+        buffState?.onHit(time, 0);
+        crusaderHits?.[0]?.push({ time });
+        meleeEvents?.push({ time, buffs, landed, hand: 0, mainSwing: false });
+      }
       return landed;
     };
     if (encounter.legacy) {
@@ -1127,7 +1130,10 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
     if (hits) {
       hits.sort((a, b) => a.time - b.time);
       if (handOfJustice) countHandOfJusticeProcs(hits, handOfJustice.chance, counts.handOfJustice);
-      if (defiasChance) defiasUptime += expectedProcUptime(hits, defiasChance, encounter.durationTicks, DEFIAS_CRIT_DURATION);
+      if (defiasChance) {
+        const defiasHits = handOfJustice ? hits.filter(({ shank }) => !shank) : hits;
+        defiasUptime += expectedProcUptime(defiasHits, defiasChance, encounter.durationTicks, DEFIAS_CRIT_DURATION);
+      }
     }
     if (meleeEvents) sortMeleeEvents(meleeEvents);
     if (ironfoeChance) {
@@ -1235,9 +1241,9 @@ export function simulate(settings, seed = 29) {
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
     const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points);
+    if (hits && landed) hits.push({ time, buffs });
     if (landed && action.type !== "shank") {
       buffState?.onHit(time, 0);
-      if (hits) hits.push({ time, buffs });
       meleeEvents?.push({ time, buffs, landed, hand: 0, mainSwing: false });
     }
     return landed;
