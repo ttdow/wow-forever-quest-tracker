@@ -23,6 +23,7 @@ export const GEAR_ITEMS = [
   { id: "11933", icon: "inv_misc_gem_sapphire_01", name: "Imperial Jewel", slot: "neck", attackPower: 32 },
   { id: "276741", icon: "inv_shoulder_08", name: "Defias Enforcer’s Shoulderpads", slot: "shoulders", attackPower: 28, crit: 0.5, set: "defias" },
   { id: "12082", icon: "inv_shoulder_16", name: "Wyrmhide Spaulders", slot: "shoulders", attackPower: 12, hit: 1.5, dragonkinAp: 18 },
+  { id: "13358", icon: "inv_shoulder_24", name: "Wyrmtongue Shoulders", slot: "shoulders", agility: 23 },
   { id: "16708", icon: "inv_shoulder_07", name: "Shadowcraft Spaulders", slot: "shoulders", agility: 22, hit: 0.2, set: "shadowcraft" },
   { id: "10249?bonus=12728", icon: "inv_misc_cape_20", name: "Master’s Cloak of Agility", slot: "back", agility: 15 },
   { id: "15433?bonus=12728", icon: "inv_chest_leather_02", name: "Peerless Armor of Agility", slot: "chest", agility: 27 },
