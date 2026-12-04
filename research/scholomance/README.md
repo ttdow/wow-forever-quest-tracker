@@ -2,6 +2,8 @@
 
 Scholomance is a five-player dungeon on Caer Darrow in the Western Plaguelands. The Forever group finder recommends levels 58–60. [ForeverDB dungeon registry](https://foreverdb.net/dungeon/289-scholomance) · [Dungeon guide](https://www.warcrafttavern.com/wow-classic/guides/scholomance/)
 
+Open **Map** for the entrance halls, Jandice’s crypt, and both levels of the Headmaster’s Study. [Scholomance map notes](../scholomance-ubrs-maps/README.md)
+
 ## Quests
 
 - The Alliance **Skeleton Key** chain starts at Chillwind Camp. **Fire Plume Forged** shares completion with Un’Goro Crater. [Forever quest chain](https://foreverchanges.pro/quest/5505/the-key-to-scholomance)

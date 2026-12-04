@@ -2,6 +2,8 @@
 
 The Forever dungeon registry lists Upper Blackrock Spire for levels 59–60 and up to 10 players. The two wings share an entrance in Blackrock Mountain. One member of the group can open the door to Upper Spire with the Seal of Ascension. [ForeverDB dungeon registry](https://foreverdb.net/dungeon/229-blackrock-spire) · [Dungeon guide](https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/)
 
+Open **Map** for the upper route from the Dragonspine Door to the Rookery, Blackrock Stadium, and Drakkisath. [Upper Blackrock Spire map notes](../scholomance-ubrs-maps/README.md)
+
 ## Quests
 
 - The 18 Alliance and shared quest entries cover the Doomrigger chain, the Rookery egg quests, Awbee, and the Onyxia attunement. Blackhand’s Command is excluded pending Blackwing Lair. Nine IDs share completion with other lists. General Drakkisath’s Demise links to the command dropped by Overlord Wyrmthalak in Lower Blackrock Spire. The Rookery steps lead into Dawn’s Gambit in Scholomance. [Forever quest index](https://foreverchanges.pro/quests/blackrock-spire) · [Forever quest records](https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua)

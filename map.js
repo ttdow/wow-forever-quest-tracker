@@ -97,6 +97,15 @@ const zones = {
     defaultHiddenLayers: ['supply-crate'],
     sections: { approach: { guide: 'https://foreverdb.net/maps/1423' } },
   },
+  Scholomance: {
+    file: 'scholomance', guide: 'https://foreverdb.net/dungeon/289-scholomance', report: 'scholomance-ubrs-maps',
+    defaultHiddenLayers: ['dungeon-chest'],
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1422' } },
+  },
+  'Upper Blackrock Spire': {
+    file: 'upper-blackrock-spire', guide: 'https://foreverdb.net/dungeon/229-blackrock-spire', report: 'scholomance-ubrs-maps',
+    sections: { approach: { guide: 'https://foreverdb.net/maps/1428' } },
+  },
   'Blackmaw Hold': {
     file: 'blackmaw-hold', report: 'blackmaw-hold-map',
     guide: 'https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards',

@@ -1,0 +1,230 @@
+{
+  "researched": "2026-12-03",
+  "artwork": {
+    "scholomance-1": {
+      "image": "./assets/maps/scholomance-1.webp",
+      "width": 697,
+      "height": 791,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/1.webp",
+      "worldProjection": {
+        "originX": 312.2,
+        "originY": 229.11,
+        "pixelsPerYard": 2.0
+      },
+      "sha256": "efc1b082e99fc419e4d9bb3fa72dc6bafdad7a6fa77c2f999762d333d64a4e08"
+    },
+    "scholomance-2": {
+      "image": "./assets/maps/scholomance-2.webp",
+      "width": 681,
+      "height": 727,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/2.webp",
+      "worldProjection": {
+        "originX": 314.5,
+        "originY": 214.89,
+        "pixelsPerYard": 2.0
+      },
+      "sha256": "05ef9b705332dc4bb1150f231fb961506c56d0e1f2ec5942055dde6d1f64a67e"
+    },
+    "scholomance-approach": {
+      "image": "./assets/maps/scholomance-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1422.webp",
+      "worldBounds": [
+        500,
+        -3883.3,
+        3366.7,
+        416.7
+      ],
+      "sha256": "42cc7a1c17836da3dfa71c3f8c720c4b70c6da6c8d7569635fb12f3228468b21"
+    },
+    "upper-blackrock-spire-1": {
+      "image": "./assets/maps/upper-blackrock-spire-1.webp",
+      "width": 1521,
+      "height": 1218,
+      "source": "https://foreverdb.net/img/dungeonmaps/229/1.webp",
+      "worldProjection": {
+        "originX": 358.4,
+        "originY": 149.92,
+        "pixelsPerYard": 2.0
+      },
+      "sha256": "781bed2587b4cdc7aa84c162ade62e5ef7ae8d39c8373162c445d56d2b2f3a38"
+    },
+    "upper-blackrock-spire-2": {
+      "image": "./assets/maps/upper-blackrock-spire-2.webp",
+      "width": 871,
+      "height": 819,
+      "source": "https://foreverdb.net/img/dungeonmaps/229/2.webp",
+      "worldProjection": {
+        "originX": 239.32,
+        "originY": -179.85,
+        "pixelsPerYard": 2.0
+      },
+      "sha256": "b9331a7123676f81496265b9d840148a810816e76e40f2ed04ffb835ec0518da"
+    },
+    "upper-blackrock-spire-3": {
+      "image": "./assets/maps/upper-blackrock-spire-3.webp",
+      "width": 714,
+      "height": 625,
+      "source": "https://foreverdb.net/img/dungeonmaps/229/3.webp",
+      "worldProjection": {
+        "originX": 142.15,
+        "originY": -207.64,
+        "pixelsPerYard": 2.0
+      },
+      "sha256": "953619c6ad500c2b362ff4dd4bb7ad162528309de6b230b4567cc0b99019db8f"
+    },
+    "upper-blackrock-spire-approach": {
+      "image": "./assets/maps/upper-blackrock-spire-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1428.webp",
+      "worldBounds": [
+        -8983.3,
+        -3195.8,
+        -7031.2,
+        -266.7
+      ],
+      "sha256": "1ccde9b518d0191f4646151db6b37f8383dcb1fdc7fcbf4c3ea3ab1f90fe8faf"
+    }
+  },
+  "coverage": {
+    "Scholomance": {
+      "entries": 30,
+      "cards": 15,
+      "mappedQuests": [
+        "4771",
+        "5343",
+        "5382",
+        "5384",
+        "5466",
+        "5515",
+        "5529",
+        "5582",
+        "97169"
+      ],
+      "outsideQuests": [
+        "4734",
+        "4735",
+        "5092",
+        "5097",
+        "5344",
+        "5461",
+        "5465",
+        "5505",
+        "5522",
+        "5531",
+        "5533",
+        "5537",
+        "5538",
+        "5801",
+        "5803"
+      ],
+      "categories": {
+        "entrance": 5,
+        "boss": 12,
+        "quest-object": 9,
+        "quest-material": 1,
+        "dungeon-chest": 1,
+        "landmark": 2
+      }
+    },
+    "Upper Blackrock Spire": {
+      "entries": 23,
+      "cards": 9,
+      "mappedQuests": [
+        "4734",
+        "4735",
+        "4742",
+        "4743",
+        "4764",
+        "5047",
+        "5102",
+        "5160",
+        "5166",
+        "5167",
+        "6502",
+        "6821",
+        "84377",
+        "96075"
+      ],
+      "outsideQuests": [
+        "4765",
+        "4766",
+        "5164",
+        "97883"
+      ],
+      "categories": {
+        "entrance": 8,
+        "quest-giver": 3,
+        "boss": 6,
+        "quest-object": 3,
+        "quest-chest": 1,
+        "quest-material": 1,
+        "rare": 1
+      }
+    }
+  },
+  "sourceReferences": {
+    "Scholomance": {
+      "client": {
+        "name": "Forever client maps and projection",
+        "url": "https://foreverdb.net/data/dungeons/289.json"
+      },
+      "classic": {
+        "name": "Classic instance spawn and object data",
+        "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/289_scholomance.sql"
+      },
+      "script": {
+        "name": "Classic scripted encounter positions",
+        "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/scholomance.h"
+      },
+      "instance": {
+        "name": "Classic instance events",
+        "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/instance_scholomance.cpp"
+      },
+      "guide": {
+        "name": "Warcraft Tavern dungeon guide",
+        "url": "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+      },
+      "loot": {
+        "name": "ForeverDB dungeon loot reference",
+        "url": "https://foreverdb.net/dungeon/289-scholomance#loot"
+      },
+      "outdoor": {
+        "name": "Forever client outdoor map",
+        "url": "https://foreverdb.net/maps/1422"
+      }
+    },
+    "Upper Blackrock Spire": {
+      "client": {
+        "name": "Forever client maps and projection",
+        "url": "https://foreverdb.net/data/dungeons/229.json"
+      },
+      "classic": {
+        "name": "Classic instance spawn and object data",
+        "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/229_blackrock_spire.sql"
+      },
+      "script": {
+        "name": "Classic scripted encounter positions",
+        "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/blackrock_spire.h"
+      },
+      "instance": {
+        "name": "Classic instance events",
+        "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/instance_blackrock_spire.cpp"
+      },
+      "guide": {
+        "name": "Warcraft Tavern dungeon guide",
+        "url": "https://www.warcrafttavern.com/wow-classic/guides/upper-blackrock-spire/"
+      },
+      "loot": {
+        "name": "ForeverDB dungeon loot reference",
+        "url": "https://foreverdb.net/dungeon/229-blackrock-spire#loot"
+      },
+      "outdoor": {
+        "name": "Forever client outdoor map",
+        "url": "https://foreverdb.net/maps/1428"
+      }
+    }
+  }
+}

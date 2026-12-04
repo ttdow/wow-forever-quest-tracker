@@ -1,0 +1,817 @@
+{
+  "zone": "Scholomance",
+  "updated": "2026-12-03",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/289-scholomance"
+  },
+  "floors": [
+    {
+      "id": "main",
+      "name": "Entrance, Viewing Room, and ossuary",
+      "image": "./assets/maps/scholomance-1.webp",
+      "width": 697,
+      "height": 791,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/1.webp",
+      "worldProjection": {
+        "originX": 312.2,
+        "originY": 229.11,
+        "pixelsPerYard": 2.0
+      },
+      "focus": [
+        5,
+        0,
+        77,
+        98
+      ],
+      "note": "The Great Ossuary and Rattlegore’s room overlap on this view. Rattlegore is below the hatchlings."
+    },
+    {
+      "id": "crypt",
+      "name": "Jandice’s crypt",
+      "image": "./assets/maps/scholomance-2.webp",
+      "width": 681,
+      "height": 727,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/2.webp",
+      "worldProjection": {
+        "originX": 314.5,
+        "originY": 214.89,
+        "pixelsPerYard": 2.0
+      },
+      "focus": [
+        10,
+        0,
+        57,
+        26
+      ],
+      "note": "Jandice is below the upper corridor. Her room is shown here on the deeper client minimap."
+    },
+    {
+      "id": "study",
+      "name": "Headmaster’s Study and upper chambers",
+      "image": "./assets/maps/scholomance-1.webp",
+      "width": 697,
+      "height": 791,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/1.webp",
+      "worldProjection": {
+        "originX": 312.2,
+        "originY": 229.11,
+        "pixelsPerYard": 2.0
+      },
+      "focus": [
+        37,
+        4,
+        100,
+        60
+      ],
+      "note": "Defeat all six chamber bosses across both study levels to spawn Darkmaster Gandling."
+    },
+    {
+      "id": "lower-study",
+      "name": "Lower study chambers",
+      "image": "./assets/maps/scholomance-2.webp",
+      "width": 681,
+      "height": 727,
+      "source": "https://foreverdb.net/img/dungeonmaps/289/2.webp",
+      "worldProjection": {
+        "originX": 314.5,
+        "originY": 214.89,
+        "pixelsPerYard": 2.0
+      },
+      "focus": [
+        52,
+        6,
+        96,
+        67
+      ],
+      "note": "These three chambers are under the corresponding upper chambers. Use the Study section to see the central room."
+    },
+    {
+      "id": "approach",
+      "name": "Exterior approach",
+      "image": "./assets/maps/scholomance-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1422.webp",
+      "worldBounds": [
+        500,
+        -3883.3,
+        3366.7,
+        416.7
+      ],
+      "focus": [
+        59,
+        57,
+        78,
+        87
+      ],
+      "note": "Scholomance is on Caer Darrow. Follow the approach into the keep to reach the Skeleton Key door."
+    }
+  ],
+  "points": [
+    {
+      "id": "outdoor-entrance",
+      "name": "Western Plaguelands entrance reference",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 69.05,
+      "y": 72.97,
+      "sources": [
+        "client",
+        "outdoor"
+      ],
+      "verification": "community-reference",
+      "note": "Scholomance is on Caer Darrow. Follow the approach into the keep to reach the Skeleton Key door.",
+      "destinationFloor": "main",
+      "approximate": true
+    },
+    {
+      "id": "portal-2567",
+      "name": "Instance arrival",
+      "category": "entrance",
+      "floor": "main",
+      "x": 29.4924,
+      "y": 30.6905,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 190.819,
+        "y": 126.329,
+        "z": 137.227
+      },
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "obj-175570-main",
+      "name": "Porch access · Kirtonos the Herald",
+      "category": "entrance",
+      "floor": "main",
+      "x": 39.068,
+      "y": 6.0088,
+      "sources": [
+        "classic",
+        "guide"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 288.435,
+        "y": 92.9581,
+        "z": 109.974
+      },
+      "questIds": [
+        "5384"
+      ],
+      "npcId": "10506",
+      "objectId": "175570",
+      "drops": true,
+      "dropSource": "Kirtonos the Herald (summoned)",
+      "note": "The porch brazier is beyond this gate, just outside the client image. Use Blood of Innocents at the brazier to start the encounter.",
+      "aliases": [
+        "Brazier of the Herald"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "npc-10503-crypt",
+      "name": "Jandice Barov",
+      "category": "boss",
+      "floor": "crypt",
+      "x": 41.4852,
+      "y": 12.7309,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 268.223,
+        "y": 73.633,
+        "z": 95.9245
+      },
+      "questIds": [
+        "5515"
+      ],
+      "npcId": "10503",
+      "drops": true,
+      "dropSource": "Jandice Barov",
+      "note": "Drops Krastinov’s Bag of Horrors for the quest."
+    },
+    {
+      "id": "npc-11622-main",
+      "name": "Rattlegore",
+      "category": "boss",
+      "floor": "main",
+      "x": 16.4803,
+      "y": 44.2617,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 137.145,
+        "y": 171.676,
+        "z": 95.9664
+      },
+      "npcId": "11622",
+      "drops": true,
+      "dropSource": "Rattlegore",
+      "note": "Defeat Rattlegore on the lower level of the ossuary."
+    },
+    {
+      "id": "obj-179746-main",
+      "name": "Death Knight Darkreaver summon area",
+      "category": "quest-object",
+      "floor": "main",
+      "x": 15.5793,
+      "y": 43.6673,
+      "sources": [
+        "classic",
+        "guide"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 139.496,
+        "y": 174.816,
+        "z": 95.5388
+      },
+      "questIds": [
+        "97169"
+      ],
+      "npcId": "14516",
+      "objectId": "179746",
+      "drops": true,
+      "dropSource": "Death Knight Darkreaver (summoned)",
+      "note": "The pin marks the Great Ossuary’s lower room. Use the Divination Scryer here for the Shaman quest.",
+      "approximate": true
+    },
+    {
+      "id": "hatchlings",
+      "name": "Plagued Hatchlings",
+      "category": "quest-material",
+      "floor": "main",
+      "x": 19.6098,
+      "y": 46.0759,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 129.97,
+        "y": 160.77,
+        "z": 109.63
+      },
+      "questIds": [
+        "5529",
+        "5582"
+      ],
+      "npcId": "10678",
+      "note": "Representative hatchling position above Rattlegore’s room."
+    },
+    {
+      "id": "npc-10433-main",
+      "name": "Marduk Blackpool",
+      "category": "boss",
+      "floor": "main",
+      "x": 32.3931,
+      "y": 40.9183,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 150.368,
+        "y": 116.22,
+        "z": 104.661
+      },
+      "npcId": "10433",
+      "drops": true,
+      "dropSource": "Marduk Blackpool"
+    },
+    {
+      "id": "npc-10432-main",
+      "name": "Vectus",
+      "category": "boss",
+      "floor": "main",
+      "x": 37.3066,
+      "y": 42.6597,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 143.481,
+        "y": 99.0964,
+        "z": 104.659
+      },
+      "questIds": [
+        "4771"
+      ],
+      "npcId": "10432",
+      "drops": true,
+      "dropSource": "Vectus"
+    },
+    {
+      "id": "obj-176111-main",
+      "name": "Dawn’s Gambit · Viewing Room",
+      "category": "quest-object",
+      "floor": "main",
+      "x": 39.4376,
+      "y": 45.1353,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 133.69,
+        "y": 91.67,
+        "z": 101.73
+      },
+      "questIds": [
+        "4771"
+      ],
+      "objectId": "176111",
+      "note": "Place Dawn’s Gambit on the floor in the Viewing Room."
+    },
+    {
+      "id": "npc-10508-main",
+      "name": "Ras Frostwhisper",
+      "category": "boss",
+      "floor": "main",
+      "x": 25.2011,
+      "y": 85.2864,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": -25.1079,
+        "y": 141.284,
+        "z": 83.9083
+      },
+      "questIds": [
+        "5466"
+      ],
+      "npcId": "10508",
+      "drops": true,
+      "dropSource": "Ras Frostwhisper"
+    },
+    {
+      "id": "obj-181049-main",
+      "name": "Kormok summon site",
+      "category": "quest-object",
+      "floor": "main",
+      "x": 25.0301,
+      "y": 79.9039,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": -3.82,
+        "y": 141.88,
+        "z": 83.9
+      },
+      "objectId": "181049",
+      "drops": true,
+      "dropSource": "Kormok (summoned)",
+      "note": "Use the Tier 0.5 brazier in Ras Frostwhisper’s room."
+    },
+    {
+      "id": "obj-176944-main",
+      "name": "Old Treasure Chest",
+      "category": "dungeon-chest",
+      "floor": "main",
+      "x": 37.3383,
+      "y": 36.6174,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 167.378,
+        "y": 98.986,
+        "z": 104.727
+      },
+      "objectId": "176944",
+      "note": "Classic Old Treasure Chest reference. Live Forever availability is unverified."
+    },
+    {
+      "id": "obj-176484-main",
+      "name": "The Deed to Brill",
+      "category": "quest-object",
+      "floor": "main",
+      "x": 20.2273,
+      "y": 83.0858,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": -16.4044,
+        "y": 158.618,
+        "z": 84.8517
+      },
+      "questIds": [
+        "5343"
+      ],
+      "objectId": "176484"
+    },
+    {
+      "id": "obj-176485-lower-study",
+      "name": "The Deed to Caer Darrow",
+      "category": "quest-object",
+      "floor": "lower-study",
+      "x": 89.7288,
+      "y": 35.5442,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 185.297,
+        "y": -90.6366,
+        "z": 72.5991
+      },
+      "questIds": [
+        "5343"
+      ],
+      "objectId": "176485"
+    },
+    {
+      "id": "obj-176486-study",
+      "name": "The Deed to Southshore",
+      "category": "quest-object",
+      "floor": "study",
+      "x": 71.8749,
+      "y": 22.4212,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 223.524,
+        "y": -21.3739,
+        "z": 116.694
+      },
+      "questIds": [
+        "5343"
+      ],
+      "objectId": "176486"
+    },
+    {
+      "id": "obj-176487-main",
+      "name": "The Deed to Tarren Mill",
+      "category": "quest-object",
+      "floor": "main",
+      "x": 17.759,
+      "y": 34.6513,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 175.154,
+        "y": 167.22,
+        "z": 110.734
+      },
+      "questIds": [
+        "5343"
+      ],
+      "objectId": "176487"
+    },
+    {
+      "id": "obj-177374-main",
+      "name": "Passage into the Headmaster’s Study",
+      "category": "entrance",
+      "floor": "main",
+      "x": 57.4082,
+      "y": 33.6442,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 179.137,
+        "y": 29.0423,
+        "z": 88.8537
+      },
+      "objectId": "177374",
+      "destinationFloor": "study"
+    },
+    {
+      "id": "obj-177374-study",
+      "name": "Return to the main halls",
+      "category": "entrance",
+      "floor": "study",
+      "x": 57.4082,
+      "y": 33.6442,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 179.137,
+        "y": 29.0423,
+        "z": 88.8537
+      },
+      "objectId": "177374",
+      "destinationFloor": "main"
+    },
+    {
+      "id": "npc-10505-study",
+      "name": "Instructor Malicia",
+      "category": "boss",
+      "floor": "study",
+      "x": 66.3043,
+      "y": 57.0257,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 86.6634,
+        "y": -1.96039,
+        "z": 85.3117
+      },
+      "npcId": "10505",
+      "drops": true,
+      "dropSource": "Instructor Malicia",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "npc-11261-study",
+      "name": "Doctor Theolen Krastinov",
+      "category": "boss",
+      "floor": "study",
+      "x": 93.1269,
+      "y": 32.8582,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 182.246,
+        "y": -95.4371,
+        "z": 85.3117
+      },
+      "questIds": [
+        "5382"
+      ],
+      "npcId": "11261",
+      "drops": true,
+      "dropSource": "Doctor Theolen Krastinov",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "npc-10901-study",
+      "name": "Lorekeeper Polkelt",
+      "category": "boss",
+      "floor": "study",
+      "x": 65.3591,
+      "y": 9.4369,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 274.877,
+        "y": 1.33366,
+        "z": 85.3117
+      },
+      "npcId": "10901",
+      "drops": true,
+      "dropSource": "Lorekeeper Polkelt",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "npc-10507-lower-study",
+      "name": "The Ravenian",
+      "category": "boss",
+      "floor": "lower-study",
+      "x": 63.6028,
+      "y": 58.1004,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 103.305,
+        "y": -1.67752,
+        "z": 75.2183
+      },
+      "npcId": "10507",
+      "drops": true,
+      "dropSource": "The Ravenian",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "npc-10504-lower-study",
+      "name": "Lord Alexei Barov",
+      "category": "boss",
+      "floor": "lower-study",
+      "x": 89.8423,
+      "y": 37.3524,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 178.724,
+        "y": -91.0232,
+        "z": 70.8568
+      },
+      "npcId": "10504",
+      "drops": true,
+      "dropSource": "Lord Alexei Barov",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "npc-10502-lower-study",
+      "name": "Lady Illucia Barov",
+      "category": "boss",
+      "floor": "lower-study",
+      "x": 62.8448,
+      "y": 13.3546,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 265.956,
+        "y": 0.903429,
+        "z": 75.3334
+      },
+      "npcId": "10502",
+      "drops": true,
+      "dropSource": "Headmaster’s Study (shared boss loot)",
+      "note": "One of the six study bosses eligible for the shared loot pool."
+    },
+    {
+      "id": "obj-176544-study",
+      "name": "Remains of Eva Sarkhoff",
+      "category": "quest-object",
+      "floor": "study",
+      "x": 86.9412,
+      "y": 29.1603,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 196.871,
+        "y": -73.8801,
+        "z": 85.2284
+      },
+      "questIds": [
+        "5382"
+      ],
+      "objectId": "176544"
+    },
+    {
+      "id": "obj-176545-study",
+      "name": "Remains of Lucien Sarkhoff",
+      "category": "quest-object",
+      "floor": "study",
+      "x": 89.0258,
+      "y": 37.1386,
+      "sources": [
+        "classic"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 165.317,
+        "y": -81.145,
+        "z": 85.2284
+      },
+      "questIds": [
+        "5382"
+      ],
+      "objectId": "176545"
+    },
+    {
+      "id": "gandling",
+      "name": "Darkmaster Gandling",
+      "category": "boss",
+      "floor": "study",
+      "x": 67.2995,
+      "y": 33.2311,
+      "sources": [
+        "script",
+        "instance",
+        "guide"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 180.771,
+        "y": -5.4286,
+        "z": 75.5702
+      },
+      "npcId": "1853",
+      "drops": true,
+      "dropSource": "Darkmaster Gandling",
+      "note": "Spawns in the central room after all six chamber bosses are defeated."
+    },
+    {
+      "id": "lower-chambers-view",
+      "name": "Lower study chambers",
+      "category": "landmark",
+      "floor": "study",
+      "x": 67.2995,
+      "y": 33.2311,
+      "sources": [
+        "script",
+        "guide"
+      ],
+      "verification": "classic-derived",
+      "world": {
+        "map": 289,
+        "x": 180.771,
+        "y": -5.4286,
+        "z": 75.5702
+      },
+      "note": "The lower rooms are arranged around the same central study hub.",
+      "destinationFloor": "lower-study"
+    },
+    {
+      "id": "shared-loot",
+      "name": "Headmaster’s Study · shared boss loot",
+      "category": "landmark",
+      "floor": "study",
+      "x": 67.2995,
+      "y": 33.2311,
+      "sources": [
+        "guide",
+        "loot"
+      ],
+      "verification": "community-reference",
+      "world": {
+        "map": 289,
+        "x": 180.771,
+        "y": -5.4286,
+        "z": 75.5702
+      },
+      "drops": true,
+      "dropSource": "Headmaster’s Study (shared boss loot)",
+      "note": "The six chamber bosses share a loot pool. Gandling has his own drops."
+    }
+  ],
+  "sources": {
+    "client": {
+      "name": "Forever client maps and projection",
+      "url": "https://foreverdb.net/data/dungeons/289.json"
+    },
+    "classic": {
+      "name": "Classic instance spawn and object data",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/289_scholomance.sql"
+    },
+    "script": {
+      "name": "Classic scripted encounter positions",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/scholomance.h"
+    },
+    "instance": {
+      "name": "Classic instance events",
+      "url": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/instance_scholomance.cpp"
+    },
+    "guide": {
+      "name": "Warcraft Tavern dungeon guide",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/scholomance/"
+    },
+    "loot": {
+      "name": "ForeverDB dungeon loot reference",
+      "url": "https://foreverdb.net/dungeon/289-scholomance#loot"
+    },
+    "outdoor": {
+      "name": "Forever client outdoor map",
+      "url": "https://foreverdb.net/maps/1422"
+    }
+  },
+  "note": "Classic positions on Forever client artwork."
+}
