@@ -5,7 +5,9 @@ The dungeon in northern Un’Goro Crater is recommended for levels 58–60. Its 
 ## Quests
 
 - **Panic at the Digsite** and **Mapping the Way Forward** start with Curator Thorius in Ironforge’s Hall of Explorers. The pickup coordinates come from ForeverChanges' player records. For Panic at the Digsite, the tracker uses eight Ironhide Ravasaurs from the observed objective counter and All The Things. The quest description and Wowhead tooltip say nine. [Panic objective counter](https://foreverchanges.pro/quest/95924/panic-at-the-digsite) · [Mapping quest](https://foreverchanges.pro/quest/95925/mapping-the-way-forward) · [Wowhead quest tooltip](https://nether.wowhead.com/forever/tooltip/quest/95924)
-- **Digestible Research** is listed near the dungeon entrance by Method. The giver remains unconfirmed. Return the 15 journal pages to Curator Thorius in Ironforge. [Method dungeon guide](https://www.method.gg/wow-forever/dungeons/shapers-terrace#shapers-terrace-dungeon-quests) · [Bind on Forever quest record](https://bindonforever.com/quest/95790)
+- **Digestible Research** starts with the Torn Field Journal at the abandoned camp on the shore below the dungeon entrance. Return the 15 journal pages to Curator Thorius in Ironforge. [Warcraft Tavern quest walkthrough](https://www.warcrafttavern.com/forever/guides/shapers-terrace-quests/) · [Bind on Forever quest record](https://bindonforever.com/quest/95790)
+
+The [map source notes](../shapers-terrace-map/README.md) document encounter, quest, and portal placements.
 
 ## Drops
 

@@ -1,0 +1,486 @@
+{
+  "zone": "The Shaper's Terrace",
+  "updated": "2026-12-04",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://www.wowhead.com/forever/guide/the-shapers-terrace-dungeon-overview-location-rewards",
+    "coordinateSystem": "guide-image",
+    "attribution": "Map artwork: Santiago Reyes · Atlas de Azeroth"
+  },
+  "floors": [
+    {
+      "id": "terrace",
+      "name": "Dungeon interior",
+      "image": "./assets/maps/shapers-terrace.jpg",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1310144.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Bring 15 Power Crystals of each color for the four Archival Panels. Interior coordinates are positions on the illustration."
+    },
+    {
+      "id": "approach",
+      "name": "Un’Goro approach",
+      "image": "./assets/maps/ungoro-crater.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/maps/1449",
+      "coordinateSystem": "zone-percent",
+      "focus": [
+        36,
+        0,
+        57,
+        18
+      ],
+      "note": "From Marshal’s Refuge, head east toward the Northern Crystal Pylon and take the path uphill to the portal."
+    }
+  ],
+  "points": [
+    {
+      "id": "entrance",
+      "name": "Dungeon entrance",
+      "category": "entrance",
+      "floor": "terrace",
+      "x": 23.67,
+      "y": 69.44,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "tavern"
+      ],
+      "note": "Jump from the ledge into the pond to reach the abandoned camp.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "torn-field-journal",
+      "name": "Torn Field Journal",
+      "category": "quest-giver",
+      "floor": "terrace",
+      "x": 23.3,
+      "y": 65.8,
+      "verification": "community-reference",
+      "sources": [
+        "tavern-quests",
+        "artwork"
+      ],
+      "note": "Pick up Digestible Research at the abandoned camp on the pond’s shore.",
+      "questIds": [
+        "95790"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true
+    },
+    {
+      "id": "titanosaur",
+      "name": "Titanosaur",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 13.95,
+      "y": 41.5,
+      "verification": "community-reference",
+      "sources": [
+        "dungeon-maps",
+        "method",
+        "tavern"
+      ],
+      "note": "Patrols the stone road by the Western Gates.",
+      "drops": true,
+      "npcId": "253201",
+      "approximate": true
+    },
+    {
+      "id": "ravasaur-hunters",
+      "name": "Tor’Rel and Izha’Rel",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 64.79,
+      "y": 38.89,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "tavern",
+        "dungeon-maps"
+      ],
+      "note": "The two raptors patrol the Walk of Communion together.",
+      "drops": true,
+      "dropSource": "Ravasaur Hunters",
+      "aliases": [
+        "Tor'Rel",
+        "Izha'Rel",
+        "Ravasaur Hunters"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "thunderhoof",
+      "name": "Thunderhoof",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 62.78,
+      "y": 73.26,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "dungeon-maps",
+        "tavern"
+      ],
+      "note": "On the southern loop, southwest of Nanaya’s platform.",
+      "drops": true,
+      "npcId": "261812",
+      "approximate": true
+    },
+    {
+      "id": "venomridge",
+      "name": "Venomridge",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 37.42,
+      "y": 62.2,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "tavern",
+        "method"
+      ],
+      "note": "Patrols south of the tar pits near the Yellow Archival Panel. Required for Panic at the Digsite.",
+      "drops": true,
+      "npcId": "261813",
+      "approximate": true,
+      "questIds": [
+        "95924"
+      ]
+    },
+    {
+      "id": "direhorn-matriarch",
+      "name": "Direhorn Matriarch",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 84.55,
+      "y": 60.4,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "dungeon-maps",
+        "tavern"
+      ],
+      "note": "On the route east of the Pillar of Assimilation.",
+      "drops": true,
+      "npcId": "262127",
+      "approximate": true
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder · Red Archival Panel",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 10.26,
+      "y": 66.01,
+      "verification": "community-reference",
+      "sources": [
+        "panels",
+        "method",
+        "tavern"
+      ],
+      "note": "Spend 15 Red Power Crystals at the panel above the fire elementals.",
+      "npcId": "261974",
+      "drops": true,
+      "dropSource": "Cinder",
+      "aliases": [
+        "Ruby Spring",
+        "Red Titan Panel"
+      ]
+    },
+    {
+      "id": "snowtalon",
+      "name": "Snowtalon · Blue Archival Panel",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 9.75,
+      "y": 13.88,
+      "verification": "community-reference",
+      "sources": [
+        "panels",
+        "method",
+        "tavern"
+      ],
+      "note": "Spend 15 Blue Power Crystals at the panel behind the waterfall at the Tribunal of Ages.",
+      "npcId": "262297",
+      "drops": true,
+      "dropSource": "Snowtalon",
+      "aliases": [
+        "Tribunal of Ages",
+        "Blue Titan Panel"
+      ]
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt · Yellow Archival Panel",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 43.09,
+      "y": 70.26,
+      "verification": "community-reference",
+      "sources": [
+        "panels",
+        "method",
+        "tavern"
+      ],
+      "note": "Spend 15 Yellow Power Crystals at the panel near Venomridge’s patrol.",
+      "npcId": "262081",
+      "drops": true,
+      "dropSource": "Bolt",
+      "aliases": [
+        "Yellow Titan Panel"
+      ]
+    },
+    {
+      "id": "vitrix",
+      "name": "Vitrix · Green Archival Panel",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 51,
+      "y": 29.51,
+      "verification": "community-reference",
+      "sources": [
+        "panels",
+        "method",
+        "tavern"
+      ],
+      "note": "Spend 15 Green Power Crystals at the panel inside the Regrowth Vestibule.",
+      "npcId": "272561",
+      "drops": true,
+      "dropSource": "Vitrix",
+      "aliases": [
+        "Regrowth Vestibule",
+        "Green Titan Panel"
+      ]
+    },
+    {
+      "id": "king-op",
+      "name": "King Op",
+      "category": "rare",
+      "floor": "terrace",
+      "x": 93.26,
+      "y": 87.85,
+      "verification": "player-reported",
+      "sources": [
+        "dungeon-maps"
+      ],
+      "note": "Reported near Prismatic Talus in the southeast.",
+      "npcId": "261993",
+      "drops": true,
+      "approximate": true
+    },
+    {
+      "id": "nanaya",
+      "name": "Nanaya",
+      "category": "boss",
+      "floor": "terrace",
+      "x": 73.6,
+      "y": 59.19,
+      "verification": "community-reference",
+      "sources": [
+        "bulwark-map",
+        "tavern",
+        "titan-relics"
+      ],
+      "note": "After activating all four Archival Panels, use the Titan Panel at the Pillar of Assimilation. Nanaya drops Freya’s Sigil for the weekly Titan Relics quest.",
+      "drops": true,
+      "npcId": "261809",
+      "approximate": true,
+      "questIds": [
+        "96088"
+      ]
+    },
+    {
+      "id": "western-gates",
+      "name": "The Western Gates",
+      "category": "quest-object",
+      "floor": "terrace",
+      "x": 3.1,
+      "y": 41.3,
+      "verification": "community-reference",
+      "sources": [
+        "quest-atlas",
+        "tavern-quests",
+        "bulwark"
+      ],
+      "note": "Use the Cartographer’s Kit at the gates where Titanosaur’s road begins.",
+      "questIds": [
+        "95925"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true
+    },
+    {
+      "id": "unearthed-stone-watcher",
+      "name": "The Unearthed Stone Watcher",
+      "category": "quest-object",
+      "floor": "terrace",
+      "x": 21.1,
+      "y": 46.3,
+      "verification": "community-reference",
+      "sources": [
+        "quest-atlas",
+        "tavern-quests",
+        "bulwark"
+      ],
+      "note": "Use the Cartographer’s Kit by the half-buried stone statue east of the Western Gates.",
+      "questIds": [
+        "95925"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true
+    },
+    {
+      "id": "achromatic-crystal",
+      "name": "The Achromatic Crystal",
+      "category": "quest-object",
+      "floor": "terrace",
+      "x": 47.7,
+      "y": 50.6,
+      "verification": "community-reference",
+      "sources": [
+        "quest-atlas",
+        "tavern-quests",
+        "bulwark"
+      ],
+      "note": "Use the Cartographer’s Kit by the white crystal in the tar pits.",
+      "questIds": [
+        "95925"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true,
+      "objectId": "644381"
+    },
+    {
+      "id": "regrowth-vestibule",
+      "name": "The Regrowth Vestibule",
+      "category": "quest-object",
+      "floor": "terrace",
+      "x": 51,
+      "y": 29.51,
+      "verification": "community-reference",
+      "sources": [
+        "quest-atlas",
+        "tavern-quests",
+        "bulwark"
+      ],
+      "note": "Use the Cartographer’s Kit at the green crystal shrine.",
+      "questIds": [
+        "95925"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true
+    },
+    {
+      "id": "pillar-of-assimilation",
+      "name": "Pillar of Assimilation",
+      "category": "quest-object",
+      "floor": "terrace",
+      "x": 73.6,
+      "y": 59.19,
+      "verification": "community-reference",
+      "sources": [
+        "quest-atlas",
+        "tavern-quests",
+        "bulwark"
+      ],
+      "note": "Use the Cartographer’s Kit on Nanaya’s platform.",
+      "questIds": [
+        "95925"
+      ],
+      "requiresActiveQuest": true,
+      "approximate": true
+    },
+    {
+      "id": "ungoro-portal",
+      "name": "Shaper’s Terrace portal",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 48.2,
+      "y": 6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "entrance-coords",
+        "tavern",
+        "method-approach"
+      ],
+      "note": "Follow the uphill path from the Northern Crystal Pylon.",
+      "destinationFloor": "terrace"
+    },
+    {
+      "id": "marshals-refuge",
+      "name": "Marshal’s Refuge flight path",
+      "category": "landmark",
+      "floor": "approach",
+      "x": 45.2,
+      "y": 5.8,
+      "verification": "community-reference",
+      "sources": [
+        "ungoro-flight",
+        "method-approach"
+      ],
+      "note": "Start here and follow the path east toward the Northern Crystal Pylon.",
+      "npcId": "10583",
+      "aliases": [
+        "Marshal's Refuge",
+        "Gryfe"
+      ]
+    }
+  ],
+  "sources": {
+    "artwork": {
+      "name": "Santiago Reyes’s dungeon illustration via Wowhead",
+      "url": "https://wow.zamimg.com/uploads/screenshots/normal/1310144.jpg"
+    },
+    "method": {
+      "name": "Method dungeon guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/shapers-terrace"
+    },
+    "panels": {
+      "name": "Method Archival Panel overlay",
+      "url": "https://www.method.gg/images/uploads/guides/shapers-terrace-dungeon-map-titan-panel-locations-wow-forever.jpg"
+    },
+    "method-approach": {
+      "name": "Method entrance walkthrough",
+      "url": "https://www.method.gg/wow-forever/dungeons/shapers-terrace#location"
+    },
+    "tavern": {
+      "name": "Warcraft Tavern dungeon route",
+      "url": "https://www.warcrafttavern.com/forever/guides/shapers-terrace/"
+    },
+    "tavern-quests": {
+      "name": "Warcraft Tavern quest walkthrough",
+      "url": "https://www.warcrafttavern.com/forever/guides/shapers-terrace-quests/"
+    },
+    "bulwark": {
+      "name": "Bulwark’s cartography walkthrough",
+      "url": "https://bulwarkguides.com/wow-forever/dungeons/shapers-terrace-guide/"
+    },
+    "bulwark-map": {
+      "name": "Bulwark’s in-game map overlay",
+      "url": "https://bulwarkguides.com/img/shapers-terrace-guide/g_map.webp"
+    },
+    "dungeon-maps": {
+      "name": "DungeonMaps encounter data",
+      "url": "https://github.com/BeLikeBrett/dungeon-maps/blob/main/dungeonmaps/data/dungeons.json"
+    },
+    "quest-atlas": {
+      "name": "Dungeon Quest Atlas objective placements",
+      "url": "https://github.com/Pirson-s-Addons/DungeonQuestAtlas/blob/main/Data/MapQuests.lua"
+    },
+    "titan-relics": {
+      "name": "Titan Relics weekly quest",
+      "url": "https://warcraft.wiki.gg/wiki/In_Demand_-_Titan_Relics"
+    },
+    "entrance-coords": {
+      "name": "All The Things Forever entrance record",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/the%20shaper%27s%20terrace.lua"
+    },
+    "ungoro-flight": {
+      "name": "Gryfe at Marshal’s Refuge",
+      "url": "https://www.wowhead.com/classic/npc=10583/gryfe"
+    }
+  }
+}

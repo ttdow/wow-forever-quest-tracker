@@ -106,6 +106,19 @@ const zones = {
     file: 'upper-blackrock-spire', guide: 'https://foreverdb.net/dungeon/229-blackrock-spire', report: 'scholomance-ubrs-maps',
     sections: { approach: { guide: 'https://foreverdb.net/maps/1428' } },
   },
+  "The Shaper's Terrace": {
+    file: 'shapers-terrace', report: 'shapers-terrace-map',
+    guide: 'https://www.wowhead.com/forever/guide/the-shapers-terrace-dungeon-overview-location-rewards',
+    provider: 'Wowhead', attribution: 'Map artwork: Santiago Reyes · Atlas de Azeroth',
+    terms: 'https://www.wowhead.com/terms-of-service',
+    sections: {
+      approach: {
+        guide: 'https://foreverdb.net/maps/1449', provider: 'ForeverDB',
+        attribution: 'Un’Goro Crater client map © Blizzard Entertainment',
+        terms: 'https://foreverdb.net/terms',
+      },
+    },
+  },
   'Blackmaw Hold': {
     file: 'blackmaw-hold', report: 'blackmaw-hold-map',
     guide: 'https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards',
