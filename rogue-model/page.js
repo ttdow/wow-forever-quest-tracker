@@ -2,8 +2,8 @@ import {
   attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=29";
-import { withStatChanges } from "./gear.js?v=18";
-import { mountGearPanel } from "./gear-panel.js?v=25";
+import { withStatChanges } from "./gear.js?v=19";
+import { mountGearPanel } from "./gear-panel.js?v=26";
 import { mountTalentPanel } from "./talent-panel.js?v=13";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 

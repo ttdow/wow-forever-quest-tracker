@@ -61,6 +61,10 @@ export const GEAR_ITEMS = [
     weapon: { type: "dagger", minDamage: 47, maxDamage: 88, speed: 1.8 },
   },
   {
+    id: "14024", icon: "inv_weapon_shortblade_16", name: "Frightalon", slot: "weapon", attackPower: 20,
+    weapon: { type: "dagger", minDamage: 39, maxDamage: 73, speed: 1.4 },
+  },
+  {
     id: "12582", icon: "inv_weapon_shortblade_12", name: "Keris of Zul’Serak", slot: "weapon",
     weapon: { type: "dagger", minDamage: 49, maxDamage: 93, speed: 1.8, numbingPain: true },
   },
