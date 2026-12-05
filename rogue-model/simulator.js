@@ -55,6 +55,8 @@ export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 0.4, critPercen
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
 export const WEAPON_PROCS = {
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
+  deepWoodsWrath: { name: "Axe of the Deep Woods · Wrath", rate: 1, school: "Nature", damageRange: [105, 147],
+    description: "Wrath · 105–147 Nature damage" },
   flurryAxe: { name: "Flurry Axe extra swings", rate: 1.9, extraSwing: true, description: "One extra main-hand attack" },
   thrashBlade: { name: "Thrash Blade extra swings", rate: 3, percent: true, extraSwing: true, description: "One extra main-hand attack" },
   felstriker: { name: "Felstriker", rate: 1, description: "3s · +100 percentage points to melee hit and crit" },
@@ -72,7 +74,7 @@ export const WEAPON_PROCS = {
     description: "10s · +100 AP · double against Undead" },
 };
 
-const DAMAGE_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.damage && !effect.interval);
+const DAMAGE_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => (effect.damage || effect.damageRange) && !effect.interval);
 const PERIODIC_PROCS = { numbingPain: { ...NUMBING_PAIN, school: "Nature", name: "Keris · Numbing Pain" },
   ...Object.fromEntries(Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.interval)) };
 const EXTRA_SWING_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.extraSwing);
@@ -844,12 +846,12 @@ function prepareDamage(settings) {
   }
   for (const [type, effect] of DAMAGE_PROCS) {
     if (!chancesFor(type).some(Boolean)) continue;
-    const { name, school, damage, undeadMultiplier = 1 } = effect;
+    const { name, school, damage, damageRange = [damage, damage], undeadMultiplier = 1 } = effect;
     const crit = type === "firebolt" ? (settings.fireboltCritPercent ?? 0) : 0;
     if (!Number.isFinite(crit) || crit < 0 || crit > 100) throw new RangeError("Enter a Firebolt crit chance from 0 to 100%.");
-    const amount = damage * (settings.targetIsUndead ? undeadMultiplier : 1);
+    const multiplier = settings.targetIsUndead ? undeadMultiplier : 1;
     const label = type === "firebolt" ? "Firebolt" : school;
-    addSource({ type, name, countKind: "proc", range: [amount, amount], damageMultiplier: 1,
+    addSource({ type, name, countKind: "proc", range: damageRange.map((amount) => amount * multiplier), damageMultiplier: 1,
       variants: attackCounts(countWeaponProc(type)), outcomes: [
         { name: "No proc", probability: 0, multiplier: 0 },
         { name: `${label} hit`, probability: 1 - crit / 100, multiplier: 1 },

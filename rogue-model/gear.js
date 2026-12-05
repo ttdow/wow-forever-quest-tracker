@@ -76,6 +76,14 @@ export const GEAR_ITEMS = [
     id: "22384", icon: "inv_hammer_08", name: "Persuader", slot: "weapon", unique: true, hit: 1, crit: 1,
     weapon: { type: "mace", minDamage: 89, maxDamage: 167, speed: 2.8 },
   },
+  {
+    id: "2244", icon: "inv_sword_18", name: "Krol Blade", slot: "weapon", mainHandOnly: true, strength: 7, crit: 1,
+    weapon: { type: "sword", minDamage: 80, maxDamage: 149, speed: 2.8 },
+  },
+  {
+    id: "811", icon: "inv_axe_07", name: "Axe of the Deep Woods", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "axe", minDamage: 78, maxDamage: 146, speed: 2.7, itemProc: "deepWoodsWrath" },
+  },
   { id: "18323", icon: "inv_weapon_bow_03", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
   // Stratholme Live
   { id: "13408", icon: "inv_weapon_halberd_05", name: "Soul Breaker", slot: "weapon", mainHandOnly: true,
