@@ -42,6 +42,14 @@ export const INSTANT_POISON_RANKS = [
   { rank: "VI", level: 60, minDamage: 76, maxDamage: 100 },
 ];
 
+export const DEADLY_POISON_RANKS = [
+  { rank: "I", value: "deadly:I", level: 30, tickDamage: 6 },
+  { rank: "II", value: "deadly:II", level: 38, tickDamage: 9 },
+  { rank: "III", value: "deadly:III", level: 46, tickDamage: 14 },
+  { rank: "IV", value: "deadly:IV", level: 54, tickDamage: 18 },
+  { rank: "V", value: "deadly:V", level: 60, tickDamage: 23 },
+];
+
 export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
 export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 0.4, critPercent: 0 };
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
@@ -93,6 +101,11 @@ export const ROGUE_TALENTS = {
 
 const INSTANT_POISON_PROC_CHANCE = 0.20;
 const INSTANT_POISON_AP_COEFFICIENT = 0.01;
+const DEADLY_POISON_PROC_CHANCE = 0.30;
+const DEADLY_POISON_AP_COEFFICIENT = 0.009;
+const DEADLY_POISON_INTERVAL = 3;
+const DEADLY_POISON_DURATION = 12;
+const DEADLY_POISON_STACK_LIMIT = 5;
 const EFFICIENT_STRIKES_DISCOUNT = [0, 3, 5];
 const COUP_DE_GRACE_MULTIPLIER = [1, 1.07, 1.13, 1.20];
 const EVISCERATE_AP_PER_POINT = 0.03;
@@ -361,9 +374,10 @@ function rawRange(weapon, apDamage, bonus = 0, multiplier = 1) {
 
 function getPoisonRank(rank, level) {
   if (!rank) return undefined;
-  const poison = INSTANT_POISON_RANKS.find((entry) => entry.rank === rank);
+  const poison = INSTANT_POISON_RANKS.find((entry) => entry.rank === rank)
+    ?? DEADLY_POISON_RANKS.find((entry) => entry.value === rank);
   if (!poison || poison.level > level) {
-    throw new RangeError("Select an Instant Poison rank available at your level.");
+    throw new RangeError("Select a poison rank available at your level.");
   }
   return poison;
 }
@@ -376,7 +390,7 @@ function rollOutcome(outcomes, roll) {
   return outcomes.at(-1);
 }
 
-function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0) {
+function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0, time = 0) {
   const outcome = rollOutcome(attack.outcomeTables[buffs], random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
   const argentDamage = buffs & ARGENT_AVENGER ? attack.argentDamage * (attack.finisherRanges ? points : 1) : 0;
@@ -388,7 +402,12 @@ function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs =
   damageBySource[attack.index] += damage;
   const landed = outcome.multiplier > 0;
   if (landed && attack.coating) {
-    recordAttack(procs.poisonByRank.get(attack.coating), procs.poisonRandom, damageBySource, undefined, undefined, buffs);
+    const instantPoison = procs.poisonByRank.get(attack.coating);
+    if (instantPoison) {
+      recordAttack(instantPoison, procs.poisonRandom, damageBySource, undefined, undefined, buffs);
+    } else if (procs.deadlyRandom() < procs.deadlyChance) {
+      procs.deadlyHits.push({ time, damagePerStack: procs.deadlyByRank.get(attack.coating) });
+    }
   }
   if (landed && attack.triggersFrostbolt) {
     recordAttack(procs.frostbolt, procs.frostboltRandom, damageBySource, undefined, undefined, buffs);
@@ -397,10 +416,10 @@ function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs =
     recordAttack(procs.flameLash, procs.flameLashRandom, damageBySource, undefined, undefined, buffs);
   }
   if (landed && attack.itemProc && procs.weaponRandom() < attack.itemProc.chance) {
-    recordAttack(procs.itemAttacks.get(attack.itemProc.type), procs.weaponRandom, damageBySource, undefined, procs, buffs);
+    recordAttack(procs.itemAttacks.get(attack.itemProc.type), procs.weaponRandom, damageBySource, undefined, procs, buffs, 0, time);
   }
   if (extraSwing && attack.procChance && landed && random() < attack.procChance) {
-    recordAttack(extraSwing, random, damageBySource, undefined, procs, buffs);
+    recordAttack(extraSwing, random, damageBySource, undefined, procs, buffs, 0, time);
   }
   return landed;
 }
@@ -497,7 +516,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   };
 }
 
-export function estimateDamage(settings) {
+function prepareDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand, targetDefense = level * 5, weaponSkills = {},
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
@@ -689,7 +708,7 @@ export function estimateDamage(settings) {
     felstrikerTable: felstrikerMainSwing,
     procChance: effects.mainProc,
     itemProc: procFor(0),
-    coating: mainPoison?.rank,
+    coating: mainHand.poisonRank,
     triggersFrostbolt: Boolean(frostbolt),
     flameLashChance: mainFlameLashChance,
   };
@@ -702,7 +721,7 @@ export function estimateDamage(settings) {
     felstrikerTable: felstrikerOffSwing,
     procChance: effects.offProc,
     itemProc: procFor(1),
-    coating: offPoison?.rank,
+    coating: offHand.poisonRank,
     flameLashChance: offFlameLashChance,
   };
   const sinisterStrike = {
@@ -715,7 +734,7 @@ export function estimateDamage(settings) {
     felstrikerTable: felstrikerSpecial?.map((outcome, index) => ({ ...outcome, multiplier: strikeTable[index].multiplier })),
     procChance: effects.mainProc,
     itemProc: procFor(0),
-    coating: mainPoison?.rank,
+    coating: mainHand.poisonRank,
     triggersFrostbolt: Boolean(frostbolt),
     flameLashChance: mainFlameLashChance,
   };
@@ -737,7 +756,7 @@ export function estimateDamage(settings) {
       felstrikerTable: felstrikerSpecial,
       procChance: effects.mainProc,
       itemProc: procFor(0),
-      coating: mainPoison?.rank,
+      coating: mainHand.poisonRank,
       triggersFrostbolt: Boolean(frostbolt),
       flameLashChance: mainFlameLashChance,
     });
@@ -751,7 +770,7 @@ export function estimateDamage(settings) {
       variants: attackCounts(casts.shank),
       outcomes: withDefias(shankTable),
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
-      coating: offPoison?.rank,
+      coating: offHand.poisonRank,
       procChance: 0,
     });
   }
@@ -856,7 +875,9 @@ export function estimateDamage(settings) {
     { name: "Poison proc", probability: poisonChance - poisonCrit, multiplier: 1 },
   ];
   if (poisonCrit) poisonOutcomes.push({ name: "Critical poison proc", probability: poisonCrit, multiplier: 1.5 });
-  for (const poison of new Set([mainPoison, offPoison].filter(Boolean))) {
+  const poisons = new Set([mainPoison, offPoison].filter(Boolean));
+  for (const poison of poisons) {
+    if (poison.value) continue;
     const eligibleHits = landedCounts(sources, (attack) => Number(attack.coating === poison.rank));
     addSource({
       type: "poison",
@@ -868,6 +889,20 @@ export function estimateDamage(settings) {
       outcomes: poisonOutcomes,
       procChance: 0,
       damageMultiplier: 1,
+    });
+  }
+  const deadlyByRank = new Map([...poisons].filter(({ value }) => value).map(({ value, tickDamage }) =>
+    [value, (tickDamage + (averageAttackPower + argentAp * (timing?.timedBuffs?.argentUptime ?? 0))
+      * DEADLY_POISON_AP_COEFFICIENT) * poisonDamageMultiplier]));
+  if (deadlyByRank.size) {
+    const tickDamage = [...deadlyByRank.values()];
+    const ranks = [...poisons].filter(({ value }) => value).map(({ rank }) => rank).join(" / ");
+    addSource({
+      type: "deadlyPoison", name: `Deadly Poison ${ranks}`, countKind: "tick",
+      range: [Math.min(...tickDamage), Math.max(...tickDamage) * DEADLY_POISON_STACK_LIMIT],
+      variants: attackCounts(0),
+      outcomes: [{ name: "Nature damage", probability: 1, multiplier: 1 }],
+      procChance: 0, damageMultiplier: 1,
     });
   }
   const attacks = sources.map((source, index) => summarizeAttack(source, index, duration, damageAfterArmour));
@@ -883,6 +918,7 @@ export function estimateDamage(settings) {
     damageAfterArmour,
     rotation,
     encounter,
+    ...(deadlyByRank.size && { deadlyByRank, deadlyChance: DEADLY_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons }),
     ...(handOfJustice && { handOfJustice }),
     ...(ironfoeChance && { ironfoeChance }),
     periodicChances,
@@ -973,7 +1009,7 @@ function resolveIronfoe(events, chance, random, fire) {
   for (const { time, mainSwing, landed, buffs } of events) {
     if (mainSwing && queued) {
       queued = false;
-      fire(buffs);
+      fire(buffs, time);
     }
     if (landed && !queued && time + 1e-8 >= readyAt && random() < chance) {
       queued = true;
@@ -1009,6 +1045,44 @@ function resolvePeriodicProc(events, chances, random, duration, effect) {
   }
   tickThrough(duration);
   return { applications, ticks, uptime: uptimeTicks / duration };
+}
+
+function resolveDeadlyPoison(hits, duration) {
+  hits.sort((first, second) => first.time - second.time);
+  const interval = DEADLY_POISON_INTERVAL * ENERGY_PER_SECOND;
+  const lifetime = DEADLY_POISON_DURATION * ENERGY_PER_SECOND;
+  let stacks = 0;
+  let damagePerStack = 0;
+  let nextTick = Infinity;
+  let expiry = 0;
+  let uptime = 0;
+  let ticks = 0;
+  let stackTicks = 0;
+  let damage = 0;
+
+  function tickThrough(time) {
+    while (nextTick <= Math.min(time, expiry) + 1e-8) {
+      ticks++;
+      stackTicks += stacks;
+      damage += stacks * damagePerStack;
+      nextTick += interval;
+    }
+  }
+
+  for (const hit of hits) {
+    tickThrough(hit.time);
+    if (!stacks || hit.time + 1e-8 >= expiry) {
+      stacks = 0;
+      damagePerStack = 0;
+      nextTick = hit.time + interval;
+    }
+    stacks = Math.min(stacks + 1, DEADLY_POISON_STACK_LIMIT);
+    damagePerStack = Math.max(damagePerStack, hit.damagePerStack);
+    uptime += Math.min(duration, hit.time + lifetime) - Math.min(duration, Math.max(hit.time, expiry));
+    expiry = hit.time + lifetime;
+  }
+  tickThrough(duration);
+  return { applications: hits.length, ticks, stackTicks, uptime: uptime / duration, damage };
 }
 
 function trackTimedGearBuffs(encounter, random) {
@@ -1190,17 +1264,20 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   return timing;
 }
 
-export function simulate(settings, seed = 29) {
+function sampleDamage(settings, estimate, seed) {
   const { attacks, rotation, encounter, fightEnd, effectiveArmour, armourReduction, expectedDps, sliceAndDice, timedBuffs,
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
-    crusaderUptime, crusaderAp, ironfoeChance, periodicChances, numbingPain } = estimateDamage(settings);
+    crusaderUptime, crusaderAp, ironfoeChance, periodicChances, numbingPain, deadlyByRank, deadlyChance } = estimate;
   const random = seededRandom(seed);
   const flameLash = attacks.find((attack) => attack.type === "flameLash");
+  const deadlyAttack = attacks.find(({ type }) => type === "deadlyPoison");
+  const deadlyTotals = deadlyAttack && { ticks: 0, stackTicks: 0, applications: 0, uptime: 0, damage: 0 };
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
     glanceRandom: seededRandom(seed ^ 0xc2b2ae35 ^ 0x85ebca6b),
     poisonRandom: seededRandom(seed ^ 0x9e3779b9),
     poisonByRank: new Map(attacks.filter((attack) => attack.type === "poison").map((attack) => [attack.poisonRank, attack])),
+    ...(deadlyAttack && { deadlyByRank, deadlyChance, deadlyHits: [], deadlyRandom: seededRandom(seed ^ 0xbe72af49) }),
     frostboltRandom: seededRandom(seed ^ 0x85ebca6b),
     frostbolt: attacks.find((attack) => attack.type === "frostbolt"),
     flameLash,
@@ -1222,14 +1299,14 @@ export function simulate(settings, seed = 29) {
   const ironfoeSwing = attacks.find((attack) => attack.type === "ironfoe");
   const ironfoeProcRandom = ironfoeSwing && seededRandom(seed ^ 0x63d83595);
   const ironfoeDamageRandom = ironfoeSwing && seededRandom(seed ^ 0x4a9f81d7);
-  const periodicAttacks = attacks.filter(({ countKind }) => countKind === "tick").map((attack, index) => ({
+  const periodicAttacks = attacks.filter(({ type }) => PERIODIC_PROCS[type]).map((attack, index) => ({
     attack, effect: PERIODIC_PROCS[attack.type], chances: periodicChances[attack.type],
     random: seededRandom(seed ^ (0x7f4a7c15 + index * 0x9e3779b9)),
   })).filter(({ chances }) => chances.some(Boolean));
   const gearBuffRandom = timedBuffs && seededRandom(seed ^ 0x4864a63d);
   const adaptiveBurst = attacks.find((attack) => attack.type === "adaptiveBurst");
   const adaptiveRandom = adaptiveBurst && seededRandom(seed ^ 0x63ffd997);
-  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs)
+  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs || deadlyAttack)
     && seededRandom(seed ^ 0xc2b2ae35);
   const armorProcRandom = armorEnergize && seededRandom(seed ^ 0x4cf5ad43);
   const swingAttacks = [mainAttack, offAttack];
@@ -1241,7 +1318,7 @@ export function simulate(settings, seed = 29) {
   let buffState;
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
-    const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points);
+    const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time);
     if (hits && landed) hits.push({ time, buffs });
     if (landed && action.type !== "shank") {
       buffState?.onHit(time, 0);
@@ -1251,7 +1328,7 @@ export function simulate(settings, seed = 29) {
   };
   const swing = swingRandom && ((hand, light, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
-    const landed = recordAttack(swingAttacks[hand], swingRandom, damageBySource, extraSwing, procs, buffs);
+    const landed = recordAttack(swingAttacks[hand], swingRandom, damageBySource, extraSwing, procs, buffs, 0, time);
     if (landed) {
       buffState?.onHit(time, hand);
       if (hits) hits.push({ time, buffs });
@@ -1261,6 +1338,7 @@ export function simulate(settings, seed = 29) {
   });
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
+    if (deadlyAttack) procs.deadlyHits.length = 0;
     if (hits) hits.length = 0;
     if (meleeEvents) meleeEvents.length = 0;
     if (timedBuffs) buffState = trackTimedGearBuffs(encounter, gearBuffRandom);
@@ -1271,8 +1349,8 @@ export function simulate(settings, seed = 29) {
         const weapon = index === 0 ? settings.mainHand : settings.offHand;
         for (const [light, attempts] of counts.entries()) {
           for (let attempt = 0; attempt < attempts; attempt++) {
-            const landed = recordAttack(attack, random, damageBySource, extraSwing, procs, light);
             const time = (attempt + 1) * weapon.speed * ENERGY_PER_SECOND / (1 + (settings.meleeHaste ?? 0));
+            const landed = recordAttack(attack, random, damageBySource, extraSwing, procs, light, 0, time);
             if (hits && landed) hits.push({ time, buffs: light });
             if (landed || index === 0) meleeEvents?.push({ time, buffs: light, landed, hand: index, mainSwing: index === 0 });
           }
@@ -1286,20 +1364,25 @@ export function simulate(settings, seed = 29) {
       for (const { time, buffs } of hits) {
         if (time + 1e-8 < readyAt || trinketRandom() >= handOfJustice.chance) continue;
         readyAt = time + HAND_OF_JUSTICE_COOLDOWN;
-        recordAttack(trinketSwing, trinketDamageRandom, damageBySource, undefined, procs, buffs);
+        recordAttack(trinketSwing, trinketDamageRandom, damageBySource, undefined, procs, buffs, 0, time);
       }
     }
     if (meleeEvents) sortMeleeEvents(meleeEvents);
     if (ironfoeSwing) {
-      resolveIronfoe(meleeEvents, ironfoeChance, ironfoeProcRandom, (buffs) => {
+      resolveIronfoe(meleeEvents, ironfoeChance, ironfoeProcRandom, (buffs, time) => {
         for (let index = 0; index < IRONFOE_EXTRA_SWINGS; index++) {
-          recordAttack(ironfoeSwing, ironfoeDamageRandom, damageBySource, undefined, procs, buffs);
+          recordAttack(ironfoeSwing, ironfoeDamageRandom, damageBySource, undefined, procs, buffs, 0, time);
         }
       });
     }
     for (const { attack, effect, chances, random } of periodicAttacks) {
       const { ticks } = resolvePeriodicProc(meleeEvents, chances, random, settings.duration * ENERGY_PER_SECOND, effect);
       damageBySource[attack.index] += ticks * effect.damage;
+    }
+    if (deadlyAttack) {
+      const result = resolveDeadlyPoison(procs.deadlyHits, settings.duration * ENERGY_PER_SECOND);
+      for (const key of Object.keys(deadlyTotals)) deadlyTotals[key] += result[key];
+      damageBySource[deadlyAttack.index] = result.damage;
     }
     if (adaptiveBurst) {
       for (let use = 0; use < adaptiveBurst.attempts; use++) {
@@ -1316,12 +1399,23 @@ export function simulate(settings, seed = 29) {
   }
   const totalStats = summarizeDps(trialDps);
   trialDps.sort((a, b) => a - b);
+  if (deadlyAttack) {
+    const { ticks, stackTicks, applications, uptime, damage } = deadlyTotals;
+    Object.assign(deadlyAttack, {
+      attempts: ticks / TRIALS,
+      periodic: {
+        applications: applications / TRIALS, uptime: uptime / TRIALS, averageStacks: ticks ? stackTicks / ticks : 0,
+      },
+      expectedDps: damage / (TRIALS * settings.duration),
+      meanDamagePerLandedHit: ticks ? damage / ticks : 0,
+    });
+  }
   return {
     targetDefense,
     effectiveWeaponSkills,
     effectiveArmour,
     armourReduction,
-    expectedDps,
+    expectedDps: expectedDps + (deadlyAttack?.expectedDps ?? 0),
     ...(sliceAndDice && { sliceAndDice }),
     ...(cooldownResults?.length && { cooldownResults }),
     ...(armorEnergize && { armorEnergize }),
@@ -1335,4 +1429,14 @@ export function simulate(settings, seed = 29) {
     highDps: trialDps[Math.ceil(TRIALS * 0.95) - 1],
     trials: TRIALS,
   };
+}
+
+export function estimateDamage(settings) {
+  const estimate = prepareDamage(settings);
+  if (estimate.deadlyByRank) estimate.expectedDps = sampleDamage(settings, estimate, 29).expectedDps;
+  return estimate;
+}
+
+export function simulate(settings, seed = 29) {
+  return sampleDamage(settings, prepareDamage(settings), seed);
 }

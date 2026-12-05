@@ -1,10 +1,10 @@
 import {
-  attackTable, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
+  attackTable, DEADLY_POISON_RANKS, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=29";
+} from "./simulator.js?v=30";
 import { withStatChanges } from "./gear.js?v=19";
-import { mountGearPanel } from "./gear-panel.js?v=26";
-import { mountTalentPanel } from "./talent-panel.js?v=13";
+import { mountGearPanel } from "./gear-panel.js?v=27";
+import { mountTalentPanel } from "./talent-panel.js?v=14";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -99,8 +99,11 @@ function syncRanks() {
     for (const option of options) {
       option.disabled = Number(option.dataset.level ?? 0) > level;
     }
-    if (!field.selectedOptions[0] || field.selectedOptions[0].disabled) {
-      field.value = options.findLast((option) => !option.disabled).value;
+    const selected = field.selectedOptions[0];
+    if (!selected || selected.disabled) {
+      const group = selected?.closest("optgroup");
+      field.value = options.findLast((option) => !option.disabled && (!group || option.parentElement === group))
+        ?.value ?? "";
     }
   }
   fields.evisceratePoints.disabled = !fields.eviscerateRank.value;
@@ -168,6 +171,9 @@ function attackRows(attack) {
   if (attack.periodic) {
     stats.append(metric({ label: "Expected applications", value: formatDamage.format(attack.periodic.applications) }),
       metric({ label: "Uptime", value: formatOutcomeProbability.format(attack.periodic.uptime) }));
+    if (attack.periodic.averageStacks !== undefined) {
+      stats.append(metric({ label: "Mean stacks per tick", value: formatDps.format(attack.periodic.averageStacks) }));
+    }
   }
   if (attack.averageComboPoints !== undefined) {
     stats.append(metric({ label: "Mean combo points per cast", value: formatDamage.format(attack.averageComboPoints) }));
@@ -658,10 +664,15 @@ async function loadPreset() {
   for (const [field, weapon] of [
     [fields.mainHandPoisonRank, character.main_hand], [fields.offHandPoisonRank, character.off_hand],
   ]) {
-    for (const { rank, level, minDamage, maxDamage } of INSTANT_POISON_RANKS) {
-      const option = new Option(`${rank} · ${minDamage}–${maxDamage} (Lv ${level})`, rank);
-      option.dataset.level = level;
-      field.add(option);
+    for (const [label, ranks] of [["Instant Poison", INSTANT_POISON_RANKS], ["Deadly Poison", DEADLY_POISON_RANKS]]) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const { rank, value, level } of ranks) {
+        const option = new Option(`${label} ${rank} (Lv ${level})`, value ?? rank);
+        option.dataset.level = level;
+        group.append(option);
+      }
+      field.add(group);
     }
     setDefaultOption(field, weapon.poison_rank ?? "");
   }
