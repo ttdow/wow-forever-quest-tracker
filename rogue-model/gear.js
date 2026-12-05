@@ -72,6 +72,10 @@ export const GEAR_ITEMS = [
     id: "810", icon: "inv_hammer_11", name: "Hammer of the Northern Wind", slot: "weapon", mainHandOnly: true,
     weapon: { type: "mace", minDamage: 58, maxDamage: 108, speed: 2.1, frostbolt: {} },
   },
+  {
+    id: "22384", icon: "inv_hammer_08", name: "Persuader", slot: "weapon", unique: true, hit: 1, crit: 1,
+    weapon: { type: "mace", minDamage: 89, maxDamage: 167, speed: 2.8 },
+  },
   { id: "18323", icon: "inv_weapon_bow_03", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
   // Stratholme Live
   { id: "13408", icon: "inv_weapon_halberd_05", name: "Soul Breaker", slot: "weapon", mainHandOnly: true,
