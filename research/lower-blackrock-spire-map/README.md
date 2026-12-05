@@ -1,0 +1,9 @@
+# Lower Blackrock Spire map
+
+The six indoor views use Blizzard’s Blackrock Spire floor artwork from the Cataclysm client via Wowhead. The exterior view reuses the ForeverDB Burning Steppes artwork from the Upper Blackrock Spire map. [Indoor floor artwork](https://www.wowhead.com/cata/zone=1583/blackrock-spire) · [Burning Steppes artwork](https://foreverdb.net/maps/1428)
+
+The selectable views put the Hall of Blackhand first. Markers on the stairs and bridges connect the lower city, Tazz’Alor, the Skitterweb Tunnels, and the return to Urok’s ledge. The upper ramp from Halycon’s Lair leads to the Chamber of Battle. [DungeonMaps floor data and route](https://github.com/BeLikeBrett/dungeon-maps/blob/main/dungeonmaps/data/dungeons.json) · [Dungeon walkthrough](https://www.warcrafttavern.com/wow-classic/guides/lower-blackrock-spire/)
+
+Classic spawn and object positions are projected onto the six floor images. Markers for scripted encounters identify their summon or approach locations. The Burning Felguard marker shows a Scarshield Warlock summon area, and the Gizrul marker shows his approach after Halycon dies. The tablets, Mor Grayhoof, and the Worg Pups share markers with nearby encounters so each popup can show the related objectives. [Classic spawn records](https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/229_blackrock_spire.sql) · [All The Things encounter data](https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua)
+
+The optional **Chest spawns** layer shows Classic candidate positions for Large Solid Chests and Large Mithril Bound Chests on the lower route. Bijou’s quest stash has its own markers. The indoor coordinates shown in popups are percentages of the floor image. [Map data](../../data/maps/lower-blackrock-spire.json)

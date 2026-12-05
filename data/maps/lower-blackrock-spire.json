@@ -1,0 +1,1844 @@
+{
+  "zone": "Lower Blackrock Spire",
+  "updated": "2026-12-04",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://www.wowhead.com/cata/zone=1583/blackrock-spire",
+    "coordinateSystem": "floor-percent"
+  },
+  "floors": [
+    {
+      "id": "hall",
+      "name": "Hall of Blackhand and Urok’s ledge",
+      "image": "./assets/maps/lower-blackrock-spire-4.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-4.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        28,
+        34,
+        58,
+        77
+      ],
+      "note": "From the shared portal, take the lower route along the bridges. Return to this level at Urok’s ledge after the spider tunnels."
+    },
+    {
+      "id": "hordemar",
+      "name": "Hordemar City and Mok’Doom",
+      "image": "./assets/maps/lower-blackrock-spire-3.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-3.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        30,
+        34,
+        70,
+        77
+      ],
+      "note": "Loot Omokk’s Head in Mok’Doom and pick up a Roughshod Pike before descending for Urok Doomhowl."
+    },
+    {
+      "id": "spiders",
+      "name": "Lower city ledges and Skitterweb Tunnels",
+      "image": "./assets/maps/lower-blackrock-spire-2.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-2.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        45,
+        47,
+        70,
+        83
+      ],
+      "note": "Visit Bijou on the ledge above the city. After Tazz’Alor, follow the spider tunnels back up toward Urok."
+    },
+    {
+      "id": "tazzalor",
+      "name": "Tazz’Alor and bottom floor",
+      "image": "./assets/maps/lower-blackrock-spire-1.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-1.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        43,
+        40,
+        70,
+        83
+      ],
+      "note": "Check the corners for Bijou’s Belongings. The stash appears at one of several possible spots."
+    },
+    {
+      "id": "worgs",
+      "name": "Halycon’s Lair and the Storehouse",
+      "image": "./assets/maps/lower-blackrock-spire-5.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-5.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        29,
+        55,
+        61,
+        91
+      ],
+      "note": "Halycon and the worg pups are at the west end of the walkway. Gizrul rushes in when Halycon dies."
+    },
+    {
+      "id": "chamber",
+      "name": "Chamber of Battle",
+      "image": "./assets/maps/lower-blackrock-spire-6.jpg",
+      "width": 1009,
+      "height": 673,
+      "source": "https://wow.zamimg.com/images/wow/maps/enus/original/1583-6.jpg",
+      "worldBounds": [
+        -286.83,
+        -876.25,
+        304.4,
+        10.59
+      ],
+      "focus": [
+        32,
+        47,
+        65,
+        70
+      ],
+      "note": "Follow the upper bridge to Overlord Wyrmthalak."
+    },
+    {
+      "id": "approach",
+      "name": "Exterior approach",
+      "image": "./assets/maps/upper-blackrock-spire-approach.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1428.webp",
+      "worldBounds": [
+        -8983.3,
+        -3195.8,
+        -7031.2,
+        -266.7
+      ],
+      "focus": [
+        24,
+        16,
+        43,
+        38
+      ],
+      "note": "From the Blackrock Spire meeting stone, follow the passage upstairs. The chain route leads to the same portal balcony."
+    }
+  ],
+  "points": [
+    {
+      "id": "outdoor-entrance",
+      "name": "Blackrock Mountain entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 32.99,
+      "y": 25.17,
+      "sources": [
+        "outdoor",
+        "guide"
+      ],
+      "verification": "community-reference",
+      "note": "The portal inside Blackrock Mountain is shared with Upper Blackrock Spire.",
+      "destinationFloor": "hall",
+      "approximate": true
+    },
+    {
+      "id": "shared-portal",
+      "name": "Shared Blackrock Spire portal",
+      "category": "entrance",
+      "floor": "hall",
+      "x": 36.83,
+      "y": 42.24,
+      "verification": "community-reference",
+      "sources": [
+        "art",
+        "guide",
+        "routes"
+      ],
+      "destinationFloor": "approach",
+      "note": "Head down toward Hordemar City for the Lower Spire."
+    },
+    {
+      "id": "vaelan",
+      "name": "Vaelan · Scarshield Infiltrator",
+      "category": "quest-giver",
+      "floor": "hall",
+      "x": 46.33,
+      "y": 41.88,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "guide"
+      ],
+      "world": {
+        "map": 229,
+        "x": 56.797,
+        "y": -400.285,
+        "z": 64.348
+      },
+      "questIds": [
+        "4742",
+        "4743"
+      ],
+      "requiresActiveQuest": true,
+      "note": "On the hidden ledge off the lower route. Approach and speak to him after his disguise drops.",
+      "npcId": "10299"
+    },
+    {
+      "id": "warosh",
+      "name": "Warosh",
+      "category": "quest-giver",
+      "floor": "hall",
+      "x": 43.21,
+      "y": 43.96,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "guide"
+      ],
+      "world": {
+        "map": 229,
+        "x": 44.4994,
+        "y": -372.649,
+        "z": 48.7903
+      },
+      "questIds": [
+        "4867"
+      ],
+      "requiresActiveQuest": true,
+      "moving": true,
+      "approximate": true,
+      "movementNote": "Patrols the bridge approach. This is a reference location.",
+      "note": "Pick up the quest here before taking the pike and Omokk’s Head to the tribute pile.",
+      "npcId": "10799"
+    },
+    {
+      "id": "omokk",
+      "name": "Highlord Omokk",
+      "category": "boss",
+      "floor": "hordemar",
+      "x": 35.1,
+      "y": 55.34,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -22.79,
+        "y": -300.68,
+        "z": 31.8
+      },
+      "drops": true,
+      "dropSource": "Highlord Omokk",
+      "questIds": [
+        "4742",
+        "4867",
+        "5081"
+      ],
+      "note": "Loot Omokk’s Head for Urok and the Gemstone of Spirestone for the Seal of Ascension.",
+      "npcId": "9196"
+    },
+    {
+      "id": "spirestone-butcher",
+      "name": "Spirestone Butcher",
+      "category": "rare",
+      "floor": "hordemar",
+      "x": 44.84,
+      "y": 57.75,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -37.05,
+        "y": -387.07,
+        "z": 31.8
+      },
+      "drops": true,
+      "dropSource": "Spirestone Butcher (rare)",
+      "approximate": true,
+      "note": "Patrols the ogre approach to Omokk.",
+      "npcId": "9219"
+    },
+    {
+      "id": "spirestone-battle-lord",
+      "name": "Spirestone Battle Lord",
+      "category": "rare",
+      "floor": "hordemar",
+      "x": 35.8,
+      "y": 60.35,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -52.41,
+        "y": -306.9,
+        "z": 43.34
+      },
+      "drops": true,
+      "dropSource": "Spirestone Battle Lord (rare)",
+      "npcId": "9218"
+    },
+    {
+      "id": "spirestone-lord-magus",
+      "name": "Spirestone Lord Magus",
+      "category": "rare",
+      "floor": "hordemar",
+      "x": 37.36,
+      "y": 61.44,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -58.87,
+        "y": -320.75,
+        "z": 44.13
+      },
+      "drops": true,
+      "dropSource": "Spirestone Lord Magus (rare)",
+      "npcId": "9217"
+    },
+    {
+      "id": "burning-felguard",
+      "name": "Burning Felguard · Scarshield Warlock",
+      "category": "rare",
+      "floor": "hordemar",
+      "x": 66.74,
+      "y": 52.92,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "att",
+        "guide"
+      ],
+      "npcId": "10263",
+      "drops": true,
+      "dropSource": "Burning Felguard (rare)",
+      "approximate": true,
+      "note": "Rare summon from Scarshield Warlock portals in the lower city. This pin marks one warlock location."
+    },
+    {
+      "id": "roughshod-pike",
+      "name": "Roughshod Pike",
+      "category": "quest-object",
+      "floor": "hordemar",
+      "x": 67.68,
+      "y": 57.51,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -35.638702392578125,
+        "y": -589.6322631835938,
+        "z": 30.982534408569336
+      },
+      "questIds": [
+        "4867"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Pikes lean against the wall across the bridge from Warosh, behind the Scarshield orcs.",
+      "objectId": "175886"
+    },
+    {
+      "id": "bijou",
+      "name": "Bijou",
+      "category": "quest-giver",
+      "floor": "spiders",
+      "x": 63.34,
+      "y": 53.39,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "guide"
+      ],
+      "world": {
+        "map": 229,
+        "x": -11.2826,
+        "y": -551.121,
+        "z": 16.2167
+      },
+      "questIds": [
+        "5001",
+        "5002"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Take the ramp up to the ledge overlooking the city before heading to the bottom floor.",
+      "npcId": "10257"
+    },
+    {
+      "id": "bijou-belongings-302",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 51.44,
+      "y": 45.34,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 36.3325,
+        "y": -445.572,
+        "z": -18.7313
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-303",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 53.08,
+      "y": 63.52,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -71.1755,
+        "y": -460.103,
+        "z": -18.935
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-304",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 48.55,
+      "y": 71.95,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -121.016,
+        "y": -419.94,
+        "z": -18.935
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-305",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 50.04,
+      "y": 56.37,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -28.901,
+        "y": -433.178,
+        "z": -18.935
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-306",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 46.72,
+      "y": 64.57,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -77.3365,
+        "y": -403.739,
+        "z": -18.935
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-307",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 59.65,
+      "y": 45.51,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 35.3153,
+        "y": -518.408,
+        "z": -18.6015
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-308",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 46.67,
+      "y": 56.97,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -32.4305,
+        "y": -403.26,
+        "z": -18.935
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-309",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 53.75,
+      "y": 45.78,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 33.7166,
+        "y": -466.067,
+        "z": -18.4651
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-311",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 53.32,
+      "y": 53.02,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -9.06949,
+        "y": -462.313,
+        "z": -18.6442
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "bijou-belongings-312",
+      "name": "Bijou’s Belongings",
+      "category": "quest-chest",
+      "floor": "tazzalor",
+      "x": 50.38,
+      "y": 61.34,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -58.24295425415039,
+        "y": -436.1855163574219,
+        "z": -18.935001373291016
+      },
+      "questIds": [
+        "5001"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Possible stash location. Check the other pins if the box is absent.",
+      "objectId": "175334"
+    },
+    {
+      "id": "voshgajin",
+      "name": "Shadow Hunter Vosh'gajin",
+      "category": "boss",
+      "floor": "spiders",
+      "x": 55.56,
+      "y": 71.98,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -121.19,
+        "y": -482.18,
+        "z": 24.71
+      },
+      "drops": true,
+      "dropSource": "Shadow Hunter Vosh'gajin",
+      "questIds": [
+        "4788"
+      ],
+      "note": "The Fifth Mosh’aru Tablet is behind her.",
+      "npcId": "9236"
+    },
+    {
+      "id": "fifth-tablet",
+      "name": "Fifth Mosh’aru Tablet",
+      "category": "quest-object",
+      "floor": "spiders",
+      "x": 55.56,
+      "y": 71.98,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -128.233642578125,
+        "y": -482.3810119628906,
+        "z": 25.453468322753906
+      },
+      "questIds": [
+        "4788"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Collect the tablet behind Vosh’gajin.",
+      "objectId": "175949"
+    },
+    {
+      "id": "voone",
+      "name": "War Master Voone",
+      "category": "boss",
+      "floor": "tazzalor",
+      "x": 52.91,
+      "y": 53.18,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -10.045,
+        "y": -458.635,
+        "z": -18.645
+      },
+      "drops": true,
+      "dropSource": "War Master Voone",
+      "questIds": [
+        "4742",
+        "4788",
+        "5081"
+      ],
+      "note": "Drops the Gemstone of Smolderthorn. The Sixth Mosh’aru Tablet is behind him.",
+      "npcId": "9237"
+    },
+    {
+      "id": "sixth-tablet",
+      "name": "Sixth Mosh’aru Tablet",
+      "category": "quest-object",
+      "floor": "tazzalor",
+      "x": 52.91,
+      "y": 53.18,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -11.13447380065918,
+        "y": -466.20513916015625,
+        "z": -16.855253219604492
+      },
+      "questIds": [
+        "4788"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Collect the tablet behind Voone.",
+      "objectId": "175950"
+    },
+    {
+      "id": "mor-grayhoof",
+      "name": "Mor Grayhoof · Brazier site",
+      "category": "boss",
+      "floor": "tazzalor",
+      "x": 52.91,
+      "y": 53.18,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "guide",
+        "att"
+      ],
+      "world": {
+        "map": 229,
+        "x": -23.97,
+        "y": -451.98,
+        "z": -18.64
+      },
+      "npcId": "16080",
+      "drops": true,
+      "dropSource": "Mor Grayhoof (summoned)",
+      "note": "Use the Brazier of Beckoning in Voone’s room to summon Mor Grayhoof.",
+      "objectId": "181046"
+    },
+    {
+      "id": "bannok-grimaxe-331",
+      "name": "Bannok Grimaxe",
+      "category": "rare",
+      "floor": "tazzalor",
+      "x": 46.88,
+      "y": 64.13,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -74.7427,
+        "y": -405.157,
+        "z": -18.9348
+      },
+      "drops": true,
+      "dropSource": "Bannok Grimaxe (rare)",
+      "note": "Possible spawn on the bottom floor.",
+      "npcId": "9596"
+    },
+    {
+      "id": "bannok-grimaxe-332",
+      "name": "Bannok Grimaxe",
+      "category": "rare",
+      "floor": "tazzalor",
+      "x": 49.52,
+      "y": 56.0,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -26.6918,
+        "y": -428.557,
+        "z": -18.935
+      },
+      "drops": true,
+      "dropSource": "Bannok Grimaxe (rare)",
+      "note": "Possible spawn on the bottom floor.",
+      "npcId": "9596"
+    },
+    {
+      "id": "mother-smolderweb",
+      "name": "Mother Smolderweb",
+      "category": "boss",
+      "floor": "spiders",
+      "x": 65.0,
+      "y": 74.41,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -135.51,
+        "y": -565.85,
+        "z": 10.17
+      },
+      "drops": true,
+      "dropSource": "Mother Smolderweb",
+      "questIds": [
+        "4866"
+      ],
+      "note": "Have her apply Mother’s Milk. Return to Ragged John while the poison is active.",
+      "npcId": "10596"
+    },
+    {
+      "id": "crystal-fang",
+      "name": "Crystal Fang",
+      "category": "rare",
+      "floor": "spiders",
+      "x": 54.08,
+      "y": 74.88,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -138.318,
+        "y": -468.999,
+        "z": 13.8768
+      },
+      "drops": true,
+      "dropSource": "Crystal Fang (rare)",
+      "note": "Possible spawn near the turn in the spider tunnels.",
+      "npcId": "10376"
+    },
+    {
+      "id": "spire-spider-eggs-568",
+      "name": "Spire Spider Eggs",
+      "category": "quest-object",
+      "floor": "spiders",
+      "x": 50.75,
+      "y": 74.98,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -138.894,
+        "y": -439.497,
+        "z": 24.8088
+      },
+      "questIds": [
+        "4862"
+      ],
+      "requiresActiveQuest": true,
+      "objectId": "175606",
+      "approximate": true,
+      "note": "Loot the egg sacs along the tunnels."
+    },
+    {
+      "id": "spire-spider-eggs-551",
+      "name": "Spire Spider Eggs",
+      "category": "quest-object",
+      "floor": "spiders",
+      "x": 60.49,
+      "y": 75.08,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -139.5230712890625,
+        "y": -525.8785400390625,
+        "z": 6.363977909088135
+      },
+      "questIds": [
+        "4862"
+      ],
+      "requiresActiveQuest": true,
+      "objectId": "175606",
+      "approximate": true,
+      "note": "Loot the egg sacs along the tunnels."
+    },
+    {
+      "id": "spire-spider-eggs-554",
+      "name": "Spire Spider Eggs",
+      "category": "quest-object",
+      "floor": "spiders",
+      "x": 62.95,
+      "y": 77.25,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -152.326,
+        "y": -547.679,
+        "z": 8.4167
+      },
+      "questIds": [
+        "4862"
+      ],
+      "requiresActiveQuest": true,
+      "objectId": "175606",
+      "approximate": true,
+      "note": "Loot the egg sacs along the tunnels."
+    },
+    {
+      "id": "urok",
+      "name": "Urok Doomhowl · Tribute Pile",
+      "category": "boss",
+      "floor": "hall",
+      "x": 45.83,
+      "y": 53.91,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "guide",
+        "att"
+      ],
+      "world": {
+        "map": 229,
+        "x": -14.350113868713379,
+        "y": -395.8277893066406,
+        "z": 48.50651550292969
+      },
+      "npcId": "10584",
+      "drops": true,
+      "dropSource": "Urok Doomhowl (summoned)",
+      "questIds": [
+        "4867"
+      ],
+      "secondaryLayer": "quest-object",
+      "note": "Use the Roughshod Pike and Omokk’s Head at the tribute pile. Defeat the ogre waves and loot Warosh’s Mojo from Urok.",
+      "objectId": "175621"
+    },
+    {
+      "id": "ghok-bashguud-391",
+      "name": "Ghok Bashguud",
+      "category": "rare",
+      "floor": "worgs",
+      "x": 34.81,
+      "y": 59.99,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -50.3003,
+        "y": -298.146,
+        "z": 70.9406
+      },
+      "drops": true,
+      "dropSource": "Ghok Bashguud (rare)",
+      "note": "Possible spawn on the approach to Halycon’s Lair.",
+      "npcId": "9718"
+    },
+    {
+      "id": "ghok-bashguud-392",
+      "name": "Ghok Bashguud",
+      "category": "rare",
+      "floor": "worgs",
+      "x": 39.5,
+      "y": 67.54,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -94.917,
+        "y": -339.754,
+        "z": 70.9524
+      },
+      "drops": true,
+      "dropSource": "Ghok Bashguud (rare)",
+      "note": "Possible spawn on the approach to Halycon’s Lair.",
+      "npcId": "9718"
+    },
+    {
+      "id": "zigris",
+      "name": "Quartermaster Zigris",
+      "category": "boss",
+      "floor": "worgs",
+      "x": 54.83,
+      "y": 83.8,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -191.052,
+        "y": -475.636,
+        "z": 87.3902
+      },
+      "drops": true,
+      "dropSource": "Quartermaster Zigris",
+      "note": "Patrols inside the Storehouse.",
+      "npcId": "9736"
+    },
+    {
+      "id": "halycon",
+      "name": "Halycon",
+      "category": "boss",
+      "floor": "worgs",
+      "x": 39.32,
+      "y": 84.28,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -193.914,
+        "y": -338.148,
+        "z": 64.4879
+      },
+      "drops": true,
+      "dropSource": "Halycon",
+      "questIds": [
+        "4701"
+      ],
+      "note": "Defeat Halycon in the den. Gizrul arrives shortly afterward.",
+      "npcId": "10220"
+    },
+    {
+      "id": "worg-pup",
+      "name": "Bloodaxe Worg Pups",
+      "category": "quest-object",
+      "floor": "worgs",
+      "x": 39.32,
+      "y": 84.28,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -195.348,
+        "y": -325.77,
+        "z": 64.4244
+      },
+      "questIds": [
+        "4729"
+      ],
+      "requiresActiveQuest": true,
+      "note": "Use Kibler’s cage on a pup in Halycon’s den.",
+      "npcId": "10221"
+    },
+    {
+      "id": "gizrul",
+      "name": "Gizrul the Slavener",
+      "category": "boss",
+      "floor": "worgs",
+      "x": 41.4,
+      "y": 77.61,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "guide"
+      ],
+      "npcId": "10268",
+      "drops": true,
+      "approximate": true,
+      "note": "Runs in along the passage after Halycon dies."
+    },
+    {
+      "id": "wyrmthalak",
+      "name": "Overlord Wyrmthalak",
+      "category": "boss",
+      "floor": "chamber",
+      "x": 57.58,
+      "y": 60.92999999999999,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "routes"
+      ],
+      "world": {
+        "map": 229,
+        "x": -22.6325,
+        "y": -486.186,
+        "z": 90.7531
+      },
+      "drops": true,
+      "dropSource": "Overlord Wyrmthalak",
+      "approximate": true,
+      "questIds": [
+        "4742",
+        "5081",
+        "5089",
+        "96075"
+      ],
+      "note": "Loot the Gemstone of Bloodaxe, General Drakkisath’s Command, and the Overseer’s License for the weekly quest.",
+      "npcId": "9568"
+    },
+    {
+      "id": "chest-401",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "hordemar",
+      "x": 54.31,
+      "y": 40.84,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 62.9164,
+        "y": -471.06,
+        "z": 26.0547
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-402",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "hordemar",
+      "x": 67.44,
+      "y": 36.8,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 86.8551,
+        "y": -587.501,
+        "z": 30.6085
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-403",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "hordemar",
+      "x": 67.37,
+      "y": 62.46,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -64.8690414428711,
+        "y": -586.896240234375,
+        "z": 29.190866470336914
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-404",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "hordemar",
+      "x": 62.41,
+      "y": 63.58,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -71.4806,
+        "y": -542.878,
+        "z": 29.1909
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-405",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 52.31,
+      "y": 64.0,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -73.9985,
+        "y": -453.335,
+        "z": -18.935
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-406",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 48.96,
+      "y": 70.19,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -110.6120834350586,
+        "y": -423.6278381347656,
+        "z": -18.935001373291016
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-407",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 66.89,
+      "y": 64.82,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -78.8378,
+        "y": -582.575,
+        "z": -18.8325
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-408",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 67.03,
+      "y": 57.59,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -36.1176,
+        "y": -583.828,
+        "z": -18.8201
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-409",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 54.48,
+      "y": 58.19,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -39.64638137817383,
+        "y": -472.5803527832031,
+        "z": -18.765047073364258
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-410",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 54.91,
+      "y": 51.19,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": 1.77013,
+        "y": -476.38,
+        "z": -18.7952
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-411",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "tazzalor",
+      "x": 56.97,
+      "y": 78.74,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -161.149,
+        "y": -494.667,
+        "z": -18.4564
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-412",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "hall",
+      "x": 41.99,
+      "y": 54.92,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -20.291383743286133,
+        "y": -361.8111572265625,
+        "z": 50.63561248779297
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-413",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "worgs",
+      "x": 40.67,
+      "y": 65.74,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -84.2677,
+        "y": -350.104,
+        "z": 70.9524
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-414",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "worgs",
+      "x": 35.34,
+      "y": 58.88,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -43.7227,
+        "y": -302.812,
+        "z": 70.9442
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "chest-415",
+      "name": "Chest spawn",
+      "category": "dungeon-chest",
+      "floor": "worgs",
+      "x": 56.01,
+      "y": 87.26,
+      "verification": "classic-derived",
+      "sources": [
+        "classic"
+      ],
+      "world": {
+        "map": 229,
+        "x": -211.487,
+        "y": -486.088,
+        "z": 87.3902
+      },
+      "objectIds": [
+        "153464",
+        "153469"
+      ],
+      "variants": [
+        {
+          "name": "Large Solid Chest"
+        },
+        {
+          "name": "Large Mithril Bound Chest"
+        }
+      ],
+      "note": "Classic spawn candidate. Check the other positions if this one is empty."
+    },
+    {
+      "id": "city-entry-out",
+      "name": "Down to Hordemar City",
+      "category": "entrance",
+      "floor": "hall",
+      "x": 53.52,
+      "y": 38.95,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hordemar"
+    },
+    {
+      "id": "city-entry-back",
+      "name": "Up toward the shared portal",
+      "category": "entrance",
+      "floor": "hordemar",
+      "x": 53.52,
+      "y": 38.95,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hall"
+    },
+    {
+      "id": "city-ledge-out",
+      "name": "Down to Bijou’s ledge",
+      "category": "entrance",
+      "floor": "hordemar",
+      "x": 56.93,
+      "y": 51.54,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "spiders"
+    },
+    {
+      "id": "city-ledge-back",
+      "name": "Back up to Hordemar City",
+      "category": "entrance",
+      "floor": "spiders",
+      "x": 56.93,
+      "y": 51.54,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hordemar"
+    },
+    {
+      "id": "bottom-entry-out",
+      "name": "Down to Tazz’Alor",
+      "category": "entrance",
+      "floor": "spiders",
+      "x": 58.5,
+      "y": 59.59,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "tazzalor"
+    },
+    {
+      "id": "bottom-entry-back",
+      "name": "Up toward Bijou’s ledge",
+      "category": "entrance",
+      "floor": "tazzalor",
+      "x": 58.5,
+      "y": 59.59,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "spiders"
+    },
+    {
+      "id": "bottom-exit-out",
+      "name": "Up to Skitterweb Tunnels",
+      "category": "entrance",
+      "floor": "tazzalor",
+      "x": 60.94,
+      "y": 71.74,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "spiders"
+    },
+    {
+      "id": "bottom-exit-back",
+      "name": "Back down to Tazz’Alor",
+      "category": "entrance",
+      "floor": "spiders",
+      "x": 60.94,
+      "y": 71.74,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "tazzalor"
+    },
+    {
+      "id": "spider-ramp-out",
+      "name": "Up the ramp after the spiders",
+      "category": "entrance",
+      "floor": "spiders",
+      "x": 49.8,
+      "y": 73.79,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hordemar"
+    },
+    {
+      "id": "spider-ramp-back",
+      "name": "Down toward Skitterweb Tunnels",
+      "category": "entrance",
+      "floor": "hordemar",
+      "x": 49.8,
+      "y": 73.79,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "spiders"
+    },
+    {
+      "id": "urok-ramp-out",
+      "name": "Up to Urok’s Tribute Pile",
+      "category": "entrance",
+      "floor": "hordemar",
+      "x": 45.9,
+      "y": 64.13,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hall"
+    },
+    {
+      "id": "urok-ramp-back",
+      "name": "Down toward the spider ramp",
+      "category": "entrance",
+      "floor": "hall",
+      "x": 45.9,
+      "y": 64.13,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hordemar"
+    },
+    {
+      "id": "worg-ramp-out",
+      "name": "Up toward Halycon’s Lair",
+      "category": "entrance",
+      "floor": "hall",
+      "x": 42.68,
+      "y": 74.38,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "worgs"
+    },
+    {
+      "id": "worg-ramp-back",
+      "name": "Down toward Urok’s ledge",
+      "category": "entrance",
+      "floor": "worgs",
+      "x": 42.68,
+      "y": 74.38,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "hall"
+    },
+    {
+      "id": "chamber-bridge-out",
+      "name": "Up to the Chamber of Battle",
+      "category": "entrance",
+      "floor": "worgs",
+      "x": 42.97,
+      "y": 60.32,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "chamber"
+    },
+    {
+      "id": "chamber-bridge-back",
+      "name": "Back toward Halycon’s Lair",
+      "category": "entrance",
+      "floor": "chamber",
+      "x": 42.97,
+      "y": 60.32,
+      "verification": "community-reference",
+      "sources": [
+        "routes",
+        "art"
+      ],
+      "destinationFloor": "worgs"
+    }
+  ],
+  "sources": {
+    "art": {
+      "name": "Blizzard floor maps via Wowhead",
+      "url": "https://www.wowhead.com/cata/zone=1583/blackrock-spire"
+    },
+    "routes": {
+      "name": "DungeonMaps stair and room references",
+      "url": "https://github.com/BeLikeBrett/dungeon-maps/blob/main/dungeonmaps/data/dungeons.json"
+    },
+    "classic": {
+      "name": "Classic instance spawn and object data",
+      "url": "https://github.com/cmangos/classic-db/blob/09000ea8d7333856727204e4e2d30f772149b7a8/Updates/Instances/229_blackrock_spire.sql"
+    },
+    "outdoor": {
+      "name": "Forever client outdoor map",
+      "url": "https://foreverdb.net/maps/1428"
+    },
+    "guide": {
+      "name": "Warcraft Tavern walkthrough",
+      "url": "https://www.warcrafttavern.com/wow-classic/guides/lower-blackrock-spire/"
+    },
+    "att": {
+      "name": "All The Things Forever encounter data",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    }
+  }
+}

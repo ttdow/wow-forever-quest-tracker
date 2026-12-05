@@ -102,6 +102,17 @@ const zones = {
     defaultHiddenLayers: ['dungeon-chest'],
     sections: { approach: { guide: 'https://foreverdb.net/maps/1422' } },
   },
+  'Lower Blackrock Spire': {
+    file: 'lower-blackrock-spire', report: 'lower-blackrock-spire-map',
+    guide: 'https://www.wowhead.com/cata/zone=1583/blackrock-spire', provider: 'Wowhead',
+    attribution: 'Map artwork © Blizzard Entertainment', terms: 'https://www.wowhead.com/terms-of-service',
+    defaultHiddenLayers: ['dungeon-chest'],
+    sections: {
+      approach: {
+        guide: 'https://foreverdb.net/maps/1428', provider: 'ForeverDB', terms: 'https://foreverdb.net/terms',
+      },
+    },
+  },
   'Upper Blackrock Spire': {
     file: 'upper-blackrock-spire', guide: 'https://foreverdb.net/dungeon/229-blackrock-spire', report: 'scholomance-ubrs-maps',
     sections: { approach: { guide: 'https://foreverdb.net/maps/1428' } },
