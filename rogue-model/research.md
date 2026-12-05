@@ -73,7 +73,7 @@ Forever’s equip aura lists melee and ranged triggers for 112–168 Fire damage
 
 ## Ironfoe
 
-The Forever equip aura, Fury of Forgewright (1301046), gives 6% proc chance and a 100 ms cooldown. The tooltip doubles the chance against Orcs. The client’s melee auto and ability flags inform the trigger model, which rolls on landed autos from both hands, Sinister Strike, and Eviscerate. The model holds one pending pair of extra swings and pays it out on the next regular main-hand auto attempt, using that hand’s white hit table and poison. It excludes Shank and extra swings as triggers. Those trigger exclusions and the queue behavior are provisional until a controlled Forever combat log confirms them. [Forever Ironfoe tooltip](https://www.wowhead.com/forever/item=11684) · [Forever equip aura](https://www.wowhead.com/forever/spell=1301046) · [Client spell data, build 1.60.1.71139](https://wago.tools/db2/SpellAuraOptions/csv?build=1.60.1.71139)
+The Forever equip aura, Fury of Forgewright (1301046), gives 6% proc chance and a 100 ms cooldown. The tooltip doubles the chance against Orcs. The model assumes the weapon can trigger the proc on a landed main-hand auto, Sinister Strike, or Eviscerate. It holds one pending pair of extra swings and pays it out on the next regular main-hand auto attempt, using that hand’s white hit table and poison. The exact trigger list and queue behavior still need confirmation in a controlled Forever combat log. [Forever Ironfoe tooltip](https://www.wowhead.com/forever/item=11684) · [Forever equip aura](https://www.wowhead.com/forever/spell=1301046) · [Client spell data, build 1.60.1.71139](https://wago.tools/db2/SpellAuraOptions/csv?build=1.60.1.71139)
 
 ## Keris of Zul’Serak
 

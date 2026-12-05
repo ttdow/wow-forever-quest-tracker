@@ -1,4 +1,4 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=31";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=32";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
@@ -28,7 +28,7 @@ function itemDetails(item) {
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
   if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
-  if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% proc · 12% vs. Orcs");
+  if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% per eligible main-hand hit · 12% vs. Orcs");
   if (item.weapon?.numbingPain) details.push("Numbing Pain · 10 Nature damage per second for 10s · 11% longer enemy swing interval");
   if (item.weapon?.itemProc) details.push(WEAPON_PROCS[item.weapon.itemProc].description);
   if (item.humanoidAp) details.push(`+${item.humanoidAp} AP vs. Humanoids`);

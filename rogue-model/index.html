@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=50"></script>
+  <script type="module" src="./page.js?v=51"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -512,7 +512,7 @@
       <p>Both hands share skill bonuses for a matching weapon type. Glancing chance uses Weapon Skill capped at 5 × Rogue level. Glancing damage uses full Weapon Skill. See <a href="#mechanics">Combat Mechanics</a> for an interactive breakdown.</p>
       <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
       <p>Heart of Wyrmthalak rolls Flame Lash on eligible landed melee attacks. It deals 112–168 Fire damage, or 336–504 against Orcs. Select Orc as the target type to apply the bonus. The rate is editable under Gear assumptions.</p>
-      <p>Ironfoe rolls at 6%, or 12% against Orcs, with a 100 ms internal cooldown. The model rolls on landed autos from either hand, Sinister Strike, and Eviscerate. A proc queues two extra attacks for the next regular main-hand swing. The extra attacks use the main-hand auto-attack table.</p>
+      <p>Ironfoe rolls at 6%, or 12% against Orcs, with a 100 ms internal cooldown. The model rolls on landed main-hand autos, Sinister Strike, and Eviscerate. A proc queues two extra attacks for the next regular main-hand swing. The extra attacks use the main-hand auto-attack table.</p>
       <p>Keris of Zul’Serak applies Numbing Pain on eligible hits by the dagger. The damage estimate assumes ticks before Nature resistance and resets the 10-second effect and its tick timer on reapplication. Only ticks within the fight count.</p>
       <p>Instant Poison has a 20% chance per eligible landed hit to deal immediate Nature damage, adding 1% of attack power to each proc. Deadly Poison has a 30% chance to apply or refresh a 12-second debuff. It deals Nature damage every 3 seconds, adding 0.9% of attack power per stack per tick. Both hands share the five-stack limit. Rank V requires the Handbook of Deadly Poison V.</p>
       <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>

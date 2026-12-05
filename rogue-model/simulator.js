@@ -1008,12 +1008,12 @@ function sortMeleeEvents(events) {
 function resolveIronfoe(events, chance, random, fire) {
   let queued = false;
   let readyAt = 0;
-  for (const { time, mainSwing, landed, buffs } of events) {
+  for (const { time, mainSwing, landed, buffs, hand } of events) {
     if (mainSwing && queued) {
       queued = false;
       fire(buffs, time);
     }
-    if (landed && !queued && time + 1e-8 >= readyAt && random() < chance) {
+    if (hand === 0 && landed && !queued && time + 1e-8 >= readyAt && random() < chance) {
       queued = true;
       readyAt = time + IRONFOE_COOLDOWN;
     }
