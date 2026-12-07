@@ -69016,5 +69016,2871 @@
     },
     "prerequisites": [],
     "previousQuests": []
+  },
+  {
+    "id": "179",
+    "zone": "Dun Morogh",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Dwarven Outfitters",
+    "stage": "",
+    "giver": "Sten Stoutarm",
+    "coordinates": "29.9, 71.2",
+    "area": "Coldridge Valley",
+    "objective": "Collect 8 pieces of Tough Wolf Meat from wolves and bring them to Sten Stoutarm.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/179/dwarven-outfitters",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "170",
+    "zone": "Dun Morogh",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "A New Threat",
+    "stage": "",
+    "giver": "Balir Frosthammer",
+    "coordinates": "29.7, 71.3",
+    "area": "Coldridge Valley",
+    "objective": "Kill 6 Rockjaw Troggs and 6 Burly Rockjaw Troggs, then report to Balir Frosthammer.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/170/a-new-threat",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "233",
+    "zone": "Dun Morogh",
+    "level": 3,
+    "minimumLevel": 1,
+    "name": "Coldridge Valley Mail Delivery",
+    "stage": "Coldridge mail · Talin",
+    "giver": "Sten Stoutarm",
+    "coordinates": "29.9, 71.2",
+    "area": "Coldridge Valley",
+    "objective": "Deliver Sten Stoutarm’s stack of letters to Talin Keeneye.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/233/coldridge-valley-mail-delivery",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "183",
+    "zone": "Dun Morogh",
+    "level": 3,
+    "minimumLevel": 1,
+    "name": "The Boar Hunter",
+    "stage": "",
+    "giver": "Talin Keeneye",
+    "coordinates": "22.6, 71.4",
+    "area": "Talin Keeneye’s camp, Coldridge Valley",
+    "objective": "Kill 12 Small Crag Boars for Talin Keeneye.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/183/the-boar-hunter",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "234",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 1,
+    "name": "Coldridge Valley Mail Delivery",
+    "stage": "Coldridge mail · Grelin",
+    "giver": "Talin Keeneye",
+    "coordinates": "22.6, 71.4",
+    "area": "Talin Keeneye’s camp, Coldridge Valley",
+    "objective": "Deliver Talin Keeneye’s letter to Grelin Whitebeard.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/234/coldridge-valley-mail-delivery",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "233",
+        "name": "Coldridge Valley Mail Delivery",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "182",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 1,
+    "name": "The Troll Cave",
+    "stage": "",
+    "giver": "Grelin Whitebeard",
+    "coordinates": "25.1, 75.7",
+    "area": "Grelin Whitebeard’s camp, Coldridge Valley",
+    "objective": "Kill 14 Frostmane Troll Whelps for Grelin Whitebeard.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/182/the-troll-cave",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "218",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "The Stolen Journal",
+    "stage": "",
+    "giver": "Grelin Whitebeard",
+    "coordinates": "25.1, 75.7",
+    "area": "Grelin Whitebeard’s camp, Coldridge Valley",
+    "objective": "Defeat Grik’nir the Cold in the Troll Cave and recover Grelin’s journal.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/218/the-stolen-journal",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "182",
+        "name": "The Troll Cave",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "282",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Senir's Observations",
+    "stage": "Coldridge report · Thalos",
+    "giver": "Grelin Whitebeard",
+    "coordinates": "25.1, 75.7",
+    "area": "Grelin Whitebeard’s camp, Coldridge Valley",
+    "objective": "Take Grelin’s report to Mountaineer Thalos at Coldridge Pass.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/282/senirs-observations",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "218",
+        "name": "The Stolen Journal",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "420",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Senir's Observations",
+    "stage": "Coldridge report · Kharanos",
+    "giver": "Mountaineer Thalos",
+    "coordinates": "33.5, 71.8",
+    "area": "Coldridge Pass",
+    "objective": "Deliver Grelin’s report to Senir Whitebeard in Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/420/senirs-observations",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "282",
+        "name": "Senir's Observations",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3361",
+    "zone": "Dun Morogh",
+    "level": 3,
+    "minimumLevel": 3,
+    "name": "A Refugee's Quandary",
+    "stage": "",
+    "giver": "Felix Whindlebolt",
+    "coordinates": "28.5, 67.6",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Recover Felix’s Box, Felix’s Chest, and Felix’s Bucket of Bolts from the troll camps and return them to Felix Whindlebolt.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3361/a-refugees-quandary",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3364",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 4,
+    "name": "Scalding Mornbrew Delivery",
+    "stage": "",
+    "giver": "Nori Pridedrift",
+    "coordinates": "25, 76",
+    "area": "Grelin Whitebeard’s camp, Coldridge Valley",
+    "objective": "Take Nori’s Scalding Mornbrew to Durnan Furcutter in Anvilmar within five minutes.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3364/scalding-mornbrew-delivery",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3365",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 4,
+    "name": "Bring Back the Mug",
+    "stage": "",
+    "giver": "Durnan Furcutter",
+    "coordinates": "28.8, 66.4",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Return Nori’s Mug to Nori Pridedrift.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3365/bring-back-the-mug",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "3364",
+        "name": "Scalding Mornbrew Delivery",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2160",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 1,
+    "name": "Supplies to Tannok",
+    "stage": "",
+    "giver": "Hands Springsprocket",
+    "coordinates": "33.8, 72.2",
+    "area": "Coldridge Pass",
+    "objective": "Deliver the Crate of Inn Supplies to Tannok Frosthammer inside the Thunderbrew Distillery.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/2160/supplies-to-tannok",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97277",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Grund and Gozwin",
+    "stage": "",
+    "giver": "Grund Drokda",
+    "coordinates": "28.6, 67.5",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Find the camp northwest of Anvilmar. Recover Gozwin’s Mechanic’s Log, kill the Snow Leopard Prowler, and return to Grund Drokda.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97277/grund-and-gozwin",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96628",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "The Adventurer",
+    "stage": "Camping introduction",
+    "giver": "Mountaineer Thalos",
+    "coordinates": "33.5, 71.9",
+    "area": "Coldridge Pass",
+    "objective": "Deliver the Supply Bundle to Eric Brighthammer near Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96628/the-adventurer",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "282",
+        "name": "Senir's Observations",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96608",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "The Great Outdoors",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Use /sit near Eric Brighthammer’s Basic Campfire until you gain Boosted Rest.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96608/the-great-outdoors",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96628",
+        "name": "The Adventurer",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/96608/the-great-outdoors"
+        ],
+        "relation": "Optional introduction"
+      }
+    ]
+  },
+  {
+    "id": "96629",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Cooking",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Learn Cooking from Gremlock Pilsnor in Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96629/camping-101-cooking",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96047",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: First Aid",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Raise First Aid to 20, then speak with Thamner Pol in Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96047/camping-101-first-aid",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96050",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Fishing",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Raise Fishing to 20, then speak with Paxton Ganter at Iceflow Lake.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96050/camping-101-fishing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96056",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Skinning",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Raise Skinning to 20, then speak with Balthus Stoneflayer in Ironforge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96056/camping-101-skinning",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96031",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Leatherworking",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Eric’s camp, south of Kharanos",
+    "objective": "Raise Leatherworking to 20, then speak with Gretta Finespindle in Ironforge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96031/camping-101-leatherworking",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "384",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 5,
+    "name": "Beer Basted Boar Ribs",
+    "stage": "",
+    "giver": "Ragnar Thunderbrew",
+    "coordinates": "46.8, 52.4",
+    "area": "Thunderbrew Distillery, Kharanos",
+    "objective": "Bring Ragnar Thunderbrew 6 Crag Boar Ribs and 1 Rhapsody Malt.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/384/beer-basted-boar-ribs",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "400",
+    "zone": "Dun Morogh",
+    "level": 5,
+    "minimumLevel": 2,
+    "name": "Tools for Steelgrill",
+    "stage": "",
+    "giver": "Tharek Blackstone",
+    "coordinates": "46, 51.7",
+    "area": "Kharanos",
+    "objective": "Deliver Steelgrill’s Tools to Beldin Steelgrill at Steelgrill’s Depot.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/400/tools-for-steelgrill",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "412",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Operation Recombobulation",
+    "stage": "",
+    "giver": "Razzle Sprysprocket",
+    "coordinates": "45.8, 49.4",
+    "area": "Hills north of Kharanos",
+    "objective": "Bring Razzle Sprysprocket 8 Restabilization Cogs and 8 Gyromechanic Gears from the leper gnomes near Gnomeregan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/412/operation-recombobulation",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "287",
+    "zone": "Dun Morogh",
+    "level": 9,
+    "minimumLevel": 7,
+    "name": "Frostmane Hold",
+    "stage": "",
+    "giver": "Senir Whitebeard",
+    "coordinates": "46.7, 53.8",
+    "area": "Kharanos",
+    "objective": "Explore Frostmane Hold and kill 5 Frostmane Headhunters, then return to Senir Whitebeard.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/287/frostmane-hold",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "420",
+        "name": "Senir's Observations",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "291",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 1,
+    "name": "The Reports",
+    "stage": "",
+    "giver": "Senir Whitebeard",
+    "coordinates": "46.7, 53.8",
+    "area": "Kharanos",
+    "objective": "Deliver Senir’s report to Senator Barin Redstone in the Hall of Explorers in Ironforge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/291/the-reports",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "287",
+        "name": "Frostmane Hold",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      },
+      {
+        "id": "98323",
+        "name": "Secure the Mountain",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98322",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 4,
+    "name": "Secure the Mountain",
+    "stage": "Secure the Mountain · Gretchen",
+    "giver": "Senir Whitebeard",
+    "coordinates": "46.6, 53.8",
+    "area": "Kharanos",
+    "objective": "Check on Mountaineer Gretchen by the road west of Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98322/secure-the-mountain",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "420",
+        "name": "Senir's Observations",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98319",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 4,
+    "name": "Secure the Mountain",
+    "stage": "Secure the Mountain · Cornelius",
+    "giver": "Mountaineer Gretchen",
+    "coordinates": "44.1, 57",
+    "area": "Road west of Kharanos",
+    "objective": "Find Mountaineer Cornelius in the Grizzled Den and report back to Mountaineer Gretchen.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98319/secure-the-mountain",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98322",
+        "name": "Secure the Mountain",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98323",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 4,
+    "name": "Secure the Mountain",
+    "stage": "Secure the Mountain · report",
+    "giver": "Mountaineer Gretchen",
+    "coordinates": "44.1, 57",
+    "area": "Road west of Kharanos",
+    "objective": "Deliver Mountaineer Gretchen’s report to Senir Whitebeard in Kharanos.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98323/secure-the-mountain",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98319",
+        "name": "Secure the Mountain",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98321",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "Flintfire's Shipment",
+    "stage": "",
+    "giver": "Tognus Flintfire",
+    "coordinates": "45.2, 52",
+    "area": "Kharanos",
+    "objective": "Recover 8 of Flintfire’s shipments from the Grizzled Den and return them to Tognus Flintfire.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98321/flintfires-shipment",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "317",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 2,
+    "name": "Stocking Jetsteam",
+    "stage": "",
+    "giver": "Pilot Bellowfiz",
+    "coordinates": "49.4, 48.4",
+    "area": "Steelgrill’s Depot",
+    "objective": "Bring Pilot Bellowfiz 4 Chunks of Boar Meat and 2 Thick Bear Furs.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/317/stocking-jetsteam",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "318",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 2,
+    "name": "Evershine",
+    "stage": "",
+    "giver": "Pilot Bellowfiz",
+    "coordinates": "49.4, 48.4",
+    "area": "Steelgrill’s Depot",
+    "objective": "Get a cask of Evershine from Rejold Barleybrew in Brewnall Village.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/318/evershine",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "317",
+        "name": "Stocking Jetsteam",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "319",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 2,
+    "name": "A Favor for Evershine",
+    "stage": "",
+    "giver": "Rejold Barleybrew",
+    "coordinates": "30.2, 45.7",
+    "area": "Brewnall Village",
+    "objective": "Kill 6 Ice Claw Bears, 8 Elder Crag Boars, and 8 Snow Leopards for Rejold Barleybrew.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/319/a-favor-for-evershine",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "318",
+        "name": "Evershine",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "320",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 2,
+    "name": "Return to Bellowfiz",
+    "stage": "",
+    "giver": "Rejold Barleybrew",
+    "coordinates": "30.2, 45.7",
+    "area": "Brewnall Village",
+    "objective": "Deliver the Cask of Evershine to Pilot Bellowfiz at Steelgrill’s Depot.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/320/return-to-bellowfiz",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "319",
+        "name": "A Favor for Evershine",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "313",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 4,
+    "name": "The Grizzled Den",
+    "stage": "",
+    "giver": "Pilot Stonegear",
+    "coordinates": "49.6, 48.6",
+    "area": "Steelgrill’s Depot",
+    "objective": "Collect 8 Wendigo Manes from the Grizzled Den and bring them to Pilot Stonegear.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/313/the-grizzled-den",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5541",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 5,
+    "name": "Ammo for Rumbleshot",
+    "stage": "",
+    "giver": "Loslor Rudge",
+    "coordinates": "50.1, 49.4",
+    "area": "Steelgrill’s Depot",
+    "objective": "Take the ammo crate from the Frostmane camp on Shimmer Ridge to Hegnar Rumbleshot on the road to Coldridge Pass.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/5541/ammo-for-rumbleshot",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://wowhandbook.com/zones/eastern-kingdoms/dun-morogh/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "312",
+    "zone": "Dun Morogh",
+    "level": 12,
+    "minimumLevel": 7,
+    "name": "Tundra MacGrann's Stolen Stash",
+    "stage": "",
+    "giver": "Tundra MacGrann",
+    "coordinates": "34.6, 51.7",
+    "area": "Chill Breeze Valley",
+    "objective": "Retrieve Tundra MacGrann’s Dried Meats from the locker in Old Icebeard’s cave.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/312/tundra-macgranns-stolen-stash",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98326",
+    "zone": "Dun Morogh",
+    "level": 9,
+    "minimumLevel": 5,
+    "name": "Frosthowl",
+    "stage": "",
+    "giver": "Gretta Ganter",
+    "coordinates": "31.5, 44.7",
+    "area": "Brewnall Village",
+    "objective": "Defeat Frosthowl and return the Sack of Fish to Gretta Ganter.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98326/frosthowl",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "310",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 2,
+    "name": "Bitter Rivals",
+    "stage": "",
+    "giver": "Marleth Barleybrew",
+    "coordinates": "30.2, 45.5",
+    "area": "Brewnall Village",
+    "objective": "Swap the barrel of Thunder Ale in the Thunderbrew Distillery cellar for Marleth’s Barrel of Barleybrew Scalder.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/310/bitter-rivals",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "403",
+    "zone": "Dun Morogh",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Guarded Thunderbrew Barrel",
+    "stage": "",
+    "giver": "Guarded Thunder Ale Barrel",
+    "coordinates": "47.7, 52.7",
+    "area": "Thunderbrew Distillery cellar, Kharanos",
+    "objective": "Inspect the guarded Thunder Ale barrel while working on Bitter Rivals.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/403/guarded-thunderbrew-barrel",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/403.html"
+    ],
+    "repeatable": true,
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "310",
+        "name": "Bitter Rivals",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/403/guarded-thunderbrew-barrel"
+        ],
+        "relation": "During Bitter Rivals"
+      }
+    ]
+  },
+  {
+    "id": "308",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 1,
+    "name": "Distracting Jarven",
+    "stage": "",
+    "giver": "Jarven Thunderbrew",
+    "coordinates": "47.6, 52.7",
+    "area": "Thunderbrew Distillery cellar, Kharanos",
+    "objective": "Give Jarven a Thunder Ale to draw him away from the barrels.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/308/distracting-jarven",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/308.html"
+    ],
+    "repeatable": true,
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "403",
+        "name": "Guarded Thunderbrew Barrel",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/308/distracting-jarven"
+        ],
+        "relation": "Inspect the guarded barrel"
+      }
+    ]
+  },
+  {
+    "id": "311",
+    "zone": "Dun Morogh",
+    "level": 7,
+    "minimumLevel": 2,
+    "name": "Return to Marleth",
+    "stage": "",
+    "giver": "Unguarded Thunder Ale Barrel",
+    "coordinates": "47.7, 52.7",
+    "area": "Thunderbrew Distillery cellar, Kharanos",
+    "objective": "Bring the Barrel of Thunder Ale to Marleth Barleybrew in Brewnall Village.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/311/return-to-marleth",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "310",
+        "name": "Bitter Rivals",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "315",
+    "zone": "Dun Morogh",
+    "level": 9,
+    "minimumLevel": 5,
+    "name": "The Perfect Stout",
+    "stage": "",
+    "giver": "Rejold Barleybrew",
+    "coordinates": "30.2, 45.7",
+    "area": "Brewnall Village",
+    "objective": "Collect 6 Shimmerweeds for Rejold Barleybrew.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/315/the-perfect-stout",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "415",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 8,
+    "name": "Rejold's New Brew",
+    "stage": "",
+    "giver": "Tharek Blackstone",
+    "coordinates": "46, 51.7",
+    "area": "Kharanos",
+    "objective": "Speak to Rejold Barleybrew in Brewnall Village before accepting Shimmer Stout.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/415/rejolds-new-brew",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "notes": "Pilot Bellowfiz also offers this at Steelgrill’s Depot (49.4, 48.4). Take this optional quest before accepting Shimmer Stout.",
+    "prerequisites": [
+      {
+        "id": "315",
+        "name": "The Perfect Stout",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "413",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 8,
+    "name": "Shimmer Stout",
+    "stage": "",
+    "giver": "Rejold Barleybrew",
+    "coordinates": "30.2, 45.7",
+    "area": "Brewnall Village",
+    "objective": "Take the Barrel of Shimmer Stout to Mountaineer Barleybrew at South Gate Outpost.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/413/shimmer-stout",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "315",
+        "name": "The Perfect Stout",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "415",
+        "name": "Rejold's New Brew",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/413/shimmer-stout"
+        ],
+        "relation": "Optional introduction"
+      }
+    ]
+  },
+  {
+    "id": "414",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 8,
+    "name": "Stout to Kadrell",
+    "stage": "",
+    "giver": "Mountaineer Barleybrew",
+    "coordinates": "86.3, 48.8",
+    "area": "South Gate Outpost",
+    "objective": "Take the Cask of Shimmer Stout to Mountaineer Kadrell in Thelsamar, Loch Modan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/414/stout-to-kadrell",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "413",
+        "name": "Shimmer Stout",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "467",
+    "zone": "Dun Morogh",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Stonegear's Search",
+    "stage": "",
+    "giver": "Mountaineer Kadrell",
+    "coordinates": "34.2, 47.8",
+    "area": "Thelsamar, Loch Modan",
+    "objective": "Speak with Pilot Stonegear at Steelgrill’s Depot.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/467/stonegears-search",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "notes": "Pilot Longbeard also offers this in Ironforge’s Military Ward (72.4, 93.6).",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "466",
+    "zone": "Dun Morogh",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Search for Incendicite",
+    "stage": "",
+    "giver": "Pilot Stonegear",
+    "coordinates": "49.6, 48.6",
+    "area": "Steelgrill’s Depot",
+    "objective": "Collect 6 loads of Incendicite Ore from the cave northwest of Dun Algaz in the Wetlands.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/466/search-for-incendicite",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "467",
+        "name": "Stonegear's Search",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99158",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Dawn in the Mountains",
+    "stage": "",
+    "giver": "Maxan Anvol",
+    "coordinates": "47.3, 52.2",
+    "area": "Thunderbrew Distillery, Kharanos",
+    "objective": "Bring the crate of candles to Father Gavin at Misty Pine Refuge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99158/dawn-in-the-mountains",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99159",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Finding Warmth",
+    "stage": "",
+    "giver": "Father Gavin",
+    "coordinates": "57.7, 44.8",
+    "area": "Misty Pine Refuge",
+    "objective": "Gather 14 bundles of Mostly Dry Firewood and bring them to Father Gavin.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99159/finding-warmth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "99158",
+        "name": "Dawn in the Mountains",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/99159/finding-warmth"
+        ],
+        "relation": "Optional introduction"
+      }
+    ]
+  },
+  {
+    "id": "99160",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Rime's Wrath",
+    "stage": "Rime’s Wrath · elementals",
+    "giver": "Father Gavin",
+    "coordinates": "57.7, 44.8",
+    "area": "Misty Pine Refuge",
+    "objective": "Destroy 10 Minor Ice Elementals for Father Gavin.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99160/rimes-wrath",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "99159",
+        "name": "Finding Warmth",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99161",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Rime's Wrath",
+    "stage": "Rime’s Wrath · Avala",
+    "giver": "Father Gavin",
+    "coordinates": "57.7, 44.8",
+    "area": "Misty Pine Refuge",
+    "objective": "Defeat Avala and bring Avala’s Core to Father Gavin.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99161/rimes-wrath",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "99160",
+        "name": "Rime's Wrath",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99162",
+    "zone": "Dun Morogh",
+    "level": 8,
+    "minimumLevel": 5,
+    "name": "Treacherous Cold",
+    "stage": "",
+    "giver": "Father Gavin",
+    "coordinates": "57.7, 44.8",
+    "area": "Misty Pine Refuge",
+    "objective": "Find Coalbeard’s Rifle, Stoneanvil’s Rifle, and Sunhammer’s Rifle for Father Gavin.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99162/treacherous-cold",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "99159",
+        "name": "Finding Warmth",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "314",
+    "zone": "Dun Morogh",
+    "level": 12,
+    "minimumLevel": 6,
+    "name": "Protecting the Herd",
+    "stage": "",
+    "giver": "Rudra Amberstill",
+    "coordinates": "63.1, 49.8",
+    "area": "Amberstill Ranch",
+    "objective": "Defeat Vagash and bring his fang to Rudra Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/314/protecting-the-herd",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95212",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Never Saddle on Quality",
+    "stage": "",
+    "giver": "Rudra Amberstill",
+    "coordinates": "63.1, 49.7",
+    "area": "Amberstill Ranch",
+    "objective": "Collect 6 Pristine Leopard Pelts for Rudra Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95212/never-saddle-on-quality",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "432",
+    "zone": "Dun Morogh",
+    "level": 9,
+    "minimumLevel": 5,
+    "name": "Those Blasted Troggs!",
+    "stage": "",
+    "giver": "Foreman Stonebrow",
+    "coordinates": "69.1, 56.3",
+    "area": "Gol’Bolar Quarry",
+    "objective": "Kill 6 Rockjaw Skullthumpers for Foreman Stonebrow.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/432/those-blasted-troggs",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "433",
+    "zone": "Dun Morogh",
+    "level": 11,
+    "minimumLevel": 6,
+    "name": "The Public Servant",
+    "stage": "",
+    "giver": "Senator Mehr Stonehallow",
+    "coordinates": "68.7, 56",
+    "area": "Gol’Bolar Quarry",
+    "objective": "Kill 10 Rockjaw Bonesnappers for Senator Mehr Stonehallow.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/433/the-public-servant",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95213",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Stolen Blasting Powder",
+    "stage": "Stolen Blasting Powder · keg",
+    "giver": "Empty Powder Keg (item)",
+    "coordinates": "",
+    "area": "Rockjaw trogg camps near Gol’Bolar Quarry",
+    "objective": "Loot an Empty Powder Keg from the troggs and bring it to Quarrymaster Thesten.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95213/stolen-blasting-powder",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/95213.html",
+      "https://foreverchanges.pro/item/268548/empty-powder-keg"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95214",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Stolen Blasting Powder",
+    "stage": "Stolen Blasting Powder · recovery",
+    "giver": "Quarrymaster Thesten",
+    "coordinates": "69.1, 54.9",
+    "area": "Gol’Bolar Quarry",
+    "objective": "Recover 16 Stolen Blasting Powder from troggs east of the quarry and return to Quarrymaster Thesten.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95214/stolen-blasting-powder",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "95213",
+        "name": "Stolen Blasting Powder",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "419",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 8,
+    "name": "The Lost Pilot",
+    "stage": "",
+    "giver": "Pilot Hammerfoot",
+    "coordinates": "83.9, 39.2",
+    "area": "North Gate Outpost",
+    "objective": "Find Pilot Hildelve’s body on the slope near North Gate Outpost.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/419/the-lost-pilot",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "417",
+    "zone": "Dun Morogh",
+    "level": 11,
+    "minimumLevel": 8,
+    "name": "A Pilot's Revenge",
+    "stage": "",
+    "giver": "A Dwarven Corpse",
+    "coordinates": "79.7, 36.2",
+    "area": "Slopes near North Gate Outpost",
+    "objective": "Kill Mangeclaw and bring his Mangy Claw and Hildelve’s Journal to Pilot Hammerfoot.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/417/a-pilots-revenge",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "419",
+        "name": "The Lost Pilot",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "95041",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 7,
+    "name": "Data Hoarders",
+    "stage": "",
+    "giver": "Jemma Quikswitch",
+    "coordinates": "68.2, 44.6",
+    "area": "Tinker Town, Ironforge",
+    "objective": "Collect 7 Gnomeregan Archival Data cards outside Gnomeregan and deliver them to Jemma Quikswitch in Ironforge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95041/data-hoarders",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/95041.html"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96408",
+    "zone": "Dun Morogh",
+    "level": 13,
+    "minimumLevel": 9,
+    "name": "A Visitor to Dun Morogh",
+    "stage": "Dark Iron investigation · introduction",
+    "giver": "Beldin Steelgrill",
+    "coordinates": "50.4, 49.1",
+    "area": "Steelgrill’s Depot",
+    "objective": "Find Earthseer Farsen at his campsite overlooking Gol’Bolar Quarry.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96408/a-visitor-to-dun-morogh",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96392",
+    "zone": "Dun Morogh",
+    "level": 13,
+    "minimumLevel": 9,
+    "name": "Farsen's Watch",
+    "stage": "",
+    "giver": "Earthseer Farsen",
+    "coordinates": "64.9, 58.4",
+    "area": "Ridge above Gol’Bolar Quarry",
+    "objective": "Ask Earthseer Farsen to lend you his far sight to observe the Dark Iron spies.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96392/farsens-watch",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96408",
+        "name": "A Visitor to Dun Morogh",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/96392/farsens-watch"
+        ],
+        "relation": "Optional introduction"
+      }
+    ]
+  },
+  {
+    "id": "96390",
+    "zone": "Dun Morogh",
+    "level": 13,
+    "minimumLevel": 9,
+    "name": "Nip 'Em in the Bud",
+    "stage": "",
+    "giver": "Earthseer Farsen",
+    "coordinates": "64.9, 58.4",
+    "area": "Ridge above Gol’Bolar Quarry",
+    "objective": "Kill 10 Dark Iron Spies near Helm’s Bed Lake and report to Earthseer Farsen.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96390/nip-em-in-the-bud",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96392",
+        "name": "Farsen's Watch",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96391",
+    "zone": "Dun Morogh",
+    "level": 15,
+    "minimumLevel": 9,
+    "name": "Underground Map",
+    "stage": "",
+    "giver": "Dark Iron Map (item)",
+    "coordinates": "77.4, 61.4",
+    "area": "Helm’s Bed Lake",
+    "objective": "Loot a Dark Iron Map from a Dark Iron Spy and deliver it to Earthseer Farsen.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96391/underground-map",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96390",
+        "name": "Nip 'Em in the Bud",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/96391/underground-map"
+        ],
+        "relation": "Same Dark Iron Spy camp"
+      }
+    ]
+  },
+  {
+    "id": "96393",
+    "zone": "Dun Morogh",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "Old Ironforge Incursion",
+    "stage": "",
+    "giver": "Earthseer Farsen",
+    "coordinates": "64.9, 58.4",
+    "area": "Ridge above Gol’Bolar Quarry",
+    "objective": "Enter the Hall of Thanes under Old Ironforge. Defeat Durgen Dirgehammer and bring his head to King Magni Bronzebeard.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96393/old-ironforge-incursion",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/"
+    ],
+    "prerequisites": [
+      {
+        "id": "96391",
+        "name": "Underground Map",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98423",
+    "zone": "Dun Morogh",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "The Treaty of Understanding",
+    "stage": "",
+    "giver": "Treaty of Understanding (item)",
+    "coordinates": "",
+    "area": "Reliquary of Kings vault, Hall of Thanes",
+    "objective": "Take the treaty tablet from the vault in Durgen Dirgehammer’s room and deliver it to King Magni Bronzebeard in Ironforge.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98423/the-treaty-of-understanding",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96393",
+        "name": "Old Ironforge Incursion",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/98423/the-treaty-of-understanding"
+        ],
+        "relation": "Same vault encounter"
+      }
+    ]
+  },
+  {
+    "id": "97018",
+    "zone": "Dun Morogh",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Learning to Ride",
+    "stage": "Dwarf · Apprentice Riding",
+    "giver": "Ultham Ironhorn",
+    "coordinates": "63.9, 50.2",
+    "area": "Amberstill Ranch",
+    "objective": "Learn Apprentice Riding from Ultham Ironhorn, then speak to Veron Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97018/learning-to-ride",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97017",
+    "zone": "Dun Morogh",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Your First Riding Ram",
+    "stage": "Dwarf · first mount",
+    "giver": "Veron Amberstill",
+    "coordinates": "63.4, 50.5",
+    "area": "Amberstill Ranch",
+    "objective": "Learn Apprentice Riding, then inspect the rams and choose your first mount from Veron Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97017/your-first-riding-ram",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "97018",
+        "name": "Learning to Ride",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/97017/your-first-riding-ram"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ]
+  },
+  {
+    "id": "97188",
+    "zone": "Dun Morogh",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Learning to Ride",
+    "stage": "Gnome · Apprentice Riding",
+    "giver": "Binjy Featherwhistle",
+    "coordinates": "49.1, 48",
+    "area": "Steelgrill’s Depot",
+    "objective": "Learn Apprentice Riding from Binjy Featherwhistle, then speak to Milli Featherwhistle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97188/learning-to-ride",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "alternativeTo": "97018",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97046",
+    "zone": "Dun Morogh",
+    "level": 40,
+    "minimumLevel": 40,
+    "name": "Your First Mechanostrider",
+    "stage": "Gnome · first mount",
+    "giver": "Milli Featherwhistle",
+    "coordinates": "49.1, 48",
+    "area": "Steelgrill’s Depot",
+    "objective": "Learn Apprentice Riding, then inspect the mechanostriders and choose your first mount from Milli Featherwhistle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97046/your-first-mechanostrider",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "alternativeTo": "97017",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "97188",
+        "name": "Learning to Ride",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/97046/your-first-mechanostrider"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ]
+  },
+  {
+    "id": "99209",
+    "zone": "Dun Morogh",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Swift as the Wind",
+    "stage": "Dwarf · Journeyman Riding",
+    "giver": "Ultham Ironhorn",
+    "coordinates": "63.9, 50.2",
+    "area": "Amberstill Ranch",
+    "objective": "Learn Journeyman Riding from Ultham Ironhorn, then speak to Veron Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverdb.net/quest/99209-quest-99209",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/99209.html",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99210",
+    "zone": "Dun Morogh",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "An Epic Ride",
+    "stage": "Dwarf · epic mount",
+    "giver": "Veron Amberstill",
+    "coordinates": "63.4, 50.5",
+    "area": "Amberstill Ranch",
+    "objective": "Learn Journeyman Riding, then inspect the armored rams and choose your epic mount from Veron Amberstill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverdb.net/quest/99210-quest-99210",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/99210.html",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "99209",
+        "name": "Swift as the Wind",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverdb.net/quest/99210-quest-99210"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ]
+  },
+  {
+    "id": "99207",
+    "zone": "Dun Morogh",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Swift as the Wind",
+    "stage": "Gnome · Journeyman Riding",
+    "giver": "Binjy Featherwhistle",
+    "coordinates": "49.1, 48.0",
+    "area": "Steelgrill’s Depot",
+    "objective": "Learn Journeyman Riding from Binjy Featherwhistle, then speak to Milli Featherwhistle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/99207/swift-as-the-wind",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/99207.html",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "alternativeTo": "99209",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99212",
+    "zone": "Dun Morogh",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "An Epic Ride",
+    "stage": "Gnome · epic mount",
+    "giver": "Milli Featherwhistle",
+    "coordinates": "49.1, 48.0",
+    "area": "Steelgrill’s Depot",
+    "objective": "Learn Journeyman Riding, then inspect the upgraded mechanostriders and choose your epic mount from Milli Featherwhistle.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverdb.net/quest/99212-quest-99212",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://legacyofwarcraft.com/db/forever/quest/99212.html",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "alternativeTo": "99210",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "99207",
+        "name": "Swift as the Wind",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverdb.net/quest/99212-quest-99212"
+        ],
+        "relation": "Riding trainer introduction"
+      }
+    ]
+  },
+  {
+    "id": "2927",
+    "zone": "Dun Morogh",
+    "level": 27,
+    "name": "The Day After",
+    "stage": "Gnogaine — introduction",
+    "giver": "Gnoarn",
+    "coordinates": "69.7, 50.0",
+    "area": "Tinker Town, Ironforge",
+    "objective": "Speak with Ozzie Togglevolt in Kharanos.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20; Quest observed in Forever",
+    "sources": [
+      "https://foreverdb.net/quest/2927",
+      "https://foreverdb.net/dungeon/90-gnomeregan"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "2926",
+    "zone": "Dun Morogh",
+    "level": 27,
+    "name": "Gnogaine",
+    "stage": "Gnogaine — collect fallout",
+    "giver": "Ozzie Togglevolt",
+    "coordinates": "45.9, 49.3",
+    "area": "Hills north of Kharanos",
+    "objective": "Use the Empty Leaden Collection Phial on Irradiated Invaders or Irradiated Pillagers to collect radioactive fallout. Once it is full, take it back to Ozzie Togglevolt in Kharanos.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20; Quest observed in Forever; Objective is a Classic reference; Pickup position corroborated by a Forever observation of the same NPC on a related quest",
+    "sources": [
+      "https://foreverdb.net/quest/2926",
+      "https://foreverdb.net/dungeon/90-gnomeregan"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "2927",
+        "name": "The Day After",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/2926"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2962",
+    "zone": "Dun Morogh",
+    "level": 30,
+    "name": "The Only Cure is More Green Glow",
+    "stage": "Gnogaine — follow-up",
+    "giver": "Ozzie Togglevolt",
+    "coordinates": "45.9, 49.3",
+    "area": "Hills north of Kharanos",
+    "objective": "Collect High Potency Radioactive Fallout in Gnomeregan before it decays; return it and the Heavy Leaden Collection Phial to Ozzie Togglevolt in Kharanos.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20; Quest details are Classic references; not yet observed in Forever; Objective is a Classic reference; Pickup position corroborated by a Forever observation of the same NPC on a related quest",
+    "sources": [
+      "https://foreverdb.net/quest/2962",
+      "https://foreverdb.net/dungeon/90-gnomeregan"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "2926",
+        "name": "Gnogaine",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/2962"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3109",
+    "giver": "Sten Stoutarm",
+    "area": "Coldridge Valley",
+    "coordinates": "29.9, 71.2",
+    "zone": "Dun Morogh",
+    "name": "Encrypted Rune",
+    "level": 1,
+    "stage": "Dwarf starter",
+    "faction": "Alliance",
+    "objective": "Read the Encrypted Rune and visit Solm Hargrin in Anvilmar.",
+    "sources": [
+      "https://foreverchanges.pro/quest/3109/encrypted-rune",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/3109/encrypted-rune",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "3113",
+    "giver": "Sten Stoutarm",
+    "area": "Coldridge Valley",
+    "coordinates": "29.9, 71.2",
+    "zone": "Dun Morogh",
+    "name": "Encrypted Memorandum",
+    "level": 1,
+    "stage": "Gnome starter",
+    "faction": "Alliance",
+    "objective": "Read the Encrypted Memorandum and visit Solm Hargrin in Anvilmar.",
+    "sources": [
+      "https://foreverchanges.pro/quest/3113/encrypted-memorandum",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/3113/encrypted-memorandum",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ],
+    "alternativeTo": "3109"
+  },
+  {
+    "id": "2218",
+    "giver": "Hogral Bakkan",
+    "area": "Thunderbrew Distillery, Kharanos",
+    "coordinates": "47.6, 52.6",
+    "zone": "Dun Morogh",
+    "name": "Road to Salvation",
+    "level": 10,
+    "stage": "Ironforge trainer route",
+    "faction": "Alliance",
+    "objective": "Find Hulfdan Blackbeard in Ironforge’s Forlorn Cavern.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2218/road-to-salvation",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 10,
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2238",
+    "giver": "Hulfdan Blackbeard",
+    "area": "Forlorn Cavern, Ironforge",
+    "coordinates": "52.0, 14.8",
+    "zone": "Dun Morogh",
+    "name": "Simple Subterfugin'",
+    "level": 10,
+    "stage": "Ironforge trainer route",
+    "faction": "Alliance",
+    "objective": "Meet Onin MacHammar outside Gnomeregan.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2238/simple-subterfugin",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 10,
+    "prerequisites": [
+      {
+        "id": "2218",
+        "name": "Road to Salvation",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2238/simple-subterfugin",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2239",
+    "giver": "Onin MacHammar",
+    "area": "Outside Gnomeregan",
+    "coordinates": "25.2, 44.5",
+    "zone": "Dun Morogh",
+    "name": "Onin's Report",
+    "level": 10,
+    "stage": "Ironforge trainer route",
+    "faction": "Alliance",
+    "objective": "Deliver Onin’s Report to Hulfdan Blackbeard in Ironforge.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2239/onins-report",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 10,
+    "prerequisites": [
+      {
+        "id": "2238",
+        "name": "Simple Subterfugin'",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2239/onins-report",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2299",
+    "giver": "Hogral Bakkan",
+    "area": "Thunderbrew Distillery, Kharanos",
+    "coordinates": "47.6, 52.6",
+    "zone": "Dun Morogh",
+    "name": "To Hulfdan!",
+    "level": 16,
+    "stage": "Lockpicking",
+    "faction": "Alliance",
+    "objective": "Report to Hulfdan Blackbeard in the Forlorn Cavern in Ironforge.",
+    "sources": [
+      "https://foreverchanges.pro/quest/2299/to-hulfdan",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 16,
+    "prerequisites": [
+      {
+        "id": "2218",
+        "name": "Road to Salvation",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2299/to-hulfdan",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "3106",
+    "zone": "Dun Morogh",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Simple Rune",
+    "stage": "Dwarf starter",
+    "giver": "Sten Stoutarm",
+    "coordinates": "29.9, 71.2",
+    "area": "Coldridge Valley",
+    "objective": "Read the Simple Rune and speak to Thran Khorman in Coldridge Valley.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3106/simple-rune",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3112",
+    "zone": "Dun Morogh",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Simple Memorandum",
+    "stage": "Gnome starter",
+    "giver": "Sten Stoutarm",
+    "coordinates": "29.9, 71.2",
+    "area": "Coldridge Valley",
+    "objective": "Read the Simple Memorandum and speak to Thran Khorman in Coldridge Valley.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3112/simple-memorandum",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "3106"
+  },
+  {
+    "id": "1679",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Muren Stormpike",
+    "stage": "Defensive Stance · Ironforge route",
+    "giver": "Granis Swiftaxe",
+    "coordinates": "47.4, 52.6",
+    "area": "Thunderbrew Distillery, Kharanos",
+    "objective": "Speak with Muren Stormpike in the Military Ward of Ironforge.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1679/muren-stormpike",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1678",
+    "zone": "Dun Morogh",
+    "level": 11,
+    "minimumLevel": 10,
+    "name": "Vejrek",
+    "stage": "Defensive Stance · Ironforge route",
+    "giver": "Muren Stormpike",
+    "coordinates": "70.77, 90.27",
+    "area": "Military Ward, Ironforge",
+    "objective": "Defeat Vejrek in Dun Morogh and bring his head to Muren Stormpike in Ironforge.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1678/vejrek",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1679",
+        "name": "Muren Stormpike",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1681",
+    "zone": "Dun Morogh",
+    "level": 11,
+    "minimumLevel": 10,
+    "name": "Ironband's Compound",
+    "stage": "",
+    "giver": "Tormus Deepforge",
+    "coordinates": "48.64, 42.48",
+    "area": "The Great Forge, Ironforge",
+    "objective": "Recover the Umbral Ore from Ironband’s Compound in Dun Morogh and bring it to Tormus Deepforge in Ironforge.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1681/ironbands-compound",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1680",
+        "name": "Tormus Deepforge",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98581",
+    "zone": "Dun Morogh",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Archaic Rune",
+    "stage": "Dwarf starter",
+    "giver": "Sten Stoutarm",
+    "coordinates": "29.9, 71.3",
+    "area": "Coldridge Valley",
+    "objective": "Read the Archaic Rune and speak to Teo Hammerstorm in Anvilmar.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98581/archaic-rune",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "179",
+        "name": "Dwarven Outfitters",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96243",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Call of Earth",
+    "stage": "Earth Totem · Kharanos introduction",
+    "giver": "Ingrid Dunwald",
+    "coordinates": "47.4, 52",
+    "area": "Kharanos",
+    "objective": "Find Teo Hammerstorm in Dun Morogh.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96243/call-of-earth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94373",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 4,
+    "name": "Call of Earth",
+    "stage": "Earth Totem · Pendants",
+    "giver": "Teo Hammerstorm",
+    "coordinates": "28.8, 66.2",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Bring Teo Hammerstorm 2 Iceclaw Bear Pendants looted from Frostmane Troll Whelps in Dun Morogh.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94373/call-of-earth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96243",
+        "name": "Call of Earth",
+        "evidence": "forever-guide",
+        "sources": [
+          "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+        ],
+        "relation": "Trainer introduction"
+      }
+    ]
+  },
+  {
+    "id": "94374",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 4,
+    "name": "Call of Earth",
+    "stage": "Earth Totem · Spirit Stone",
+    "giver": "Teo Hammerstorm",
+    "coordinates": "28.8, 66.2",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Drink the Earth Sapta at the Spirit Stone and speak to the Minor Manifestation of Earth.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94374/call-of-earth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94373",
+        "name": "Call of Earth",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94375",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 4,
+    "name": "Call of Earth",
+    "stage": "Earth Totem · Anvilmar",
+    "giver": "Minor Manifestation of Earth",
+    "coordinates": "25, 61.9",
+    "area": "Spirit Stone, northwest of Anvilmar",
+    "objective": "Bring the Rough Quartz to Teo Hammerstorm in Anvilmar.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94375/call-of-earth",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94374",
+        "name": "Call of Earth",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94472",
+    "zone": "Dun Morogh",
+    "level": 4,
+    "minimumLevel": 4,
+    "name": "Earth Sapta",
+    "stage": "Repeatable · Replacement Earth Sapta",
+    "giver": "Teo Hammerstorm",
+    "coordinates": "28.7, 66.1",
+    "area": "Anvilmar, Coldridge Valley",
+    "objective": "Speak to Teo Hammerstorm for a replacement Earth Sapta.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94472/earth-sapta",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94373",
+        "name": "Call of Earth",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "94449",
+    "zone": "Dun Morogh",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Find Bruegs",
+    "giver": "Ingrid Dunwald",
+    "coordinates": "47.6, 51.9",
+    "area": "Kharanos",
+    "objective": "Find Bruegs Kindleborn in Dun Morogh.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94449/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94465",
+    "zone": "Dun Morogh",
+    "level": 11,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Loch Modan",
+    "giver": "Bruegs Kindleborn",
+    "coordinates": "87.6, 43.7",
+    "area": "Dun Morogh, near North Gate Pass",
+    "objective": "Bring the Torch of the Dormant Flame to Braldir Ashmantle in Loch Modan.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94465/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94449",
+        "name": "Call of Fire",
+        "evidence": "forever-guide",
+        "sources": [
+          "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94468",
+    "zone": "Dun Morogh",
+    "level": 14,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Dun Morogh",
+    "giver": "Brazier of the Dormant Flame",
+    "coordinates": "31.9, 64.5",
+    "area": "Shrine of Eternal Flame, Loch Modan",
+    "objective": "Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94468/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94467",
+        "name": "Call of Fire",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
   }
 ]
