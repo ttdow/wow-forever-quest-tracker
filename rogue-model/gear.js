@@ -46,6 +46,7 @@ export const GEAR_ITEMS = [
   { id: "12548", icon: "inv_jewelry_ring_05", name: "Magni’s Will", slot: "ring", strength: 7, crit: 1 },
   { id: "260219", icon: "inv_jewelcrafting_70_lvlupring_purple", name: "Engraved Band", slot: "ring", unique: true, strength: 14, crit: 0.5 },
   { id: "18465", icon: "inv_jewelry_talisman_10", name: "Royal Seal of Eldre’Thalas", slot: "trinket", unique: true, hit: 1, humanoidAp: 45 },
+  { id: "13209", icon: "inv_misc_armorkit_18", name: "Seal of the Dawn", slot: "trinket", unique: true, undeadAp: 78 },
   { id: "11815", icon: "inv_jewelry_talisman_01", name: "Hand of Justice", slot: "trinket", unique: true, attackPower: 12, handOfJustice: true },
   { id: "270275", icon: "inv_misc_coin_09", name: "Cleansed Vilebranch Medallion", slot: "trinket", unique: true, attackPower: 14, hit: 0.7, forestAp: 28 },
   {
