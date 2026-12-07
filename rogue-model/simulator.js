@@ -1103,8 +1103,8 @@ function trackTimedGearBuffs(encounter, random) {
       return Number(light) | (marked ? BLACKHAND_MARK : 0) | (time < felstrikerUntil ? FELSTRIKER : 0)
         | (time < argentUntil ? ARGENT_AVENGER : 0);
     },
-    onHit(time, hand) {
-      if (felstrikerChances[hand] && random() < felstrikerChances[hand]) {
+    onHit(time, hand, shank = false) {
+      if (!shank && felstrikerChances[hand] && random() < felstrikerChances[hand]) {
         felstrikerTicks += Math.min(durationTicks, time + FELSTRIKER_DURATION)
           - Math.min(durationTicks, Math.max(time, felstrikerUntil));
         felstrikerUntil = time + FELSTRIKER_DURATION;
@@ -1175,8 +1175,8 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
         ? encounter.felstrikerAvoidance[2] : action.outcomes[0][1];
       const landed = random() >= avoidance;
       if (hits && landed && (!shank || handOfJustice)) hits.push({ time, buffs, shank });
+      if (landed) buffState?.onHit(time, shank ? 1 : 0, shank);
       if (landed && !shank) {
-        buffState?.onHit(time, 0);
         crusaderHits?.[0]?.push({ time });
         meleeEvents?.push({ time, buffs, landed, hand: 0, mainSwing: false });
       }
@@ -1321,9 +1321,10 @@ function sampleDamage(settings, estimate, seed) {
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
     const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time);
+    const shank = action.type === "shank";
     if (hits && landed) hits.push({ time, buffs });
-    if (landed && action.type !== "shank") {
-      buffState?.onHit(time, 0);
+    if (landed) buffState?.onHit(time, shank ? 1 : 0, shank);
+    if (landed && !shank) {
       meleeEvents?.push({ time, buffs, landed, hand: 0, mainSwing: false });
     }
     return landed;
