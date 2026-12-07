@@ -51,7 +51,7 @@ export const DEADLY_POISON_RANKS = [
 ];
 
 export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
-export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 0.4, critPercent: 0 };
+export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 2, critPercent: 15 };
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
 export const WEAPON_PROCS = {
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
@@ -773,6 +773,7 @@ function prepareDamage(settings) {
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
       coating: offHand.poisonRank,
       procChance: effects.offProc,
+      flameLashChance: offFlameLashChance,
     });
   }
   const setOutcomeTables = (source) => {

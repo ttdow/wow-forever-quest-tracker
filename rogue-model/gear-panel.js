@@ -1,4 +1,4 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=33";
+import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=34";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
@@ -110,11 +110,15 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     fireboltCritPercent: 0,
     adaptiveBreakDelay: 0,
   };
-  const previousAgilityDefault = saved?.agilityPerCritDefault ?? 25;
+  const previousDefaults = {
+    agilityPerCrit: saved?.agilityPerCritDefault ?? 25,
+    flameLashPpm: saved?.flameLashDefaults?.ppm ?? 0.4,
+    flameLashCritPercent: saved?.flameLashDefaults?.critPercent ?? 0,
+  };
   for (const [key, value] of Object.entries(assumptionDefaults)) {
     const field = form.elements.namedItem(key);
     const stored = saved?.assumptions?.[key];
-    const usedPreviousDefault = key === "agilityPerCrit" && Number(stored) === previousAgilityDefault;
+    const usedPreviousDefault = Number(stored) === previousDefaults[key];
     field.value = usedPreviousDefault ? value : stored ?? value;
     if (!field.validity.valid) field.value = value;
   }
@@ -141,6 +145,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         preset, choices, items: [...customItems.values()], calibration, assumptions,
         agilityPerCritDefault: LEVEL_60_AGILITY_PER_CRIT,
+        flameLashDefaults: { ppm: FLAME_LASH.ppm, critPercent: FLAME_LASH.critPercent },
       }));
     } catch {
       storageNotice.textContent = "This browser blocked gear storage. Your changes are available until you reload.";
