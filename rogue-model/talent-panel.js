@@ -1,4 +1,4 @@
-import { ROGUE_TALENTS } from "./simulator.js?v=35";
+import { ROGUE_TALENTS } from "./simulator.js?v=36";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-talents-v1";
@@ -17,7 +17,7 @@ const effects = {
   flawlessExecution: "Lowers the Eviscerate Energy cost by 15.",
   weaponExpertise: "Reduces dodge and parry chances by 1 percentage point per rank.",
   aggression: "Increases Sinister Strike and Eviscerate damage by 5% per rank.",
-  dualWieldSpecialization: "Raises the off-hand damage multiplier from 50% to 62.5% or 75%.",
+  dualWieldSpecialization: "Raises the off-hand damage multiplier from 50% to 75% at 1/2 and 100% at 2/2.",
   bladeFlurry: "Unlocks the Blade Flurry cooldown in Simulator.",
   hackAndSlashRank: "Applies the weapon-specific extra swing, crit, or armour bonus.",
   flashOfSteel: "Adds 3 Energy and removes 0.4 seconds from Shank’s cooldown per rank.",

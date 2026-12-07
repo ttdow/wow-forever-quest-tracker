@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=56"></script>
+  <script type="module" src="./page.js?v=57"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -378,7 +378,7 @@
         <h3 id="mechanics-stats-heading">Stat conversions</h3>
         <ul class="sim-muted">
           <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. A 75% off hand needs about 18.67 AP for +1 raw off-hand DPS.</li>
-          <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 75% off-hand damage, a 1.80-speed weapon needs about 10.37 AP for +1 damage. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
+          <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 2/2 Dual Wield Specialization, the off hand uses the full-damage conversion. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
           <li><strong>Sinister Strike.</strong> The AP term uses a normalized speed of 1.70 for daggers and 2.40 for other one-handers. Before talents and armour, that’s about 8.24 or 5.83 AP per +1 damage, respectively.</li>
           <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. At level 60, 1 Agility gives a Rogue +0.0345 percentage points of melee crit, so it takes about 28.99 Agility for +1 percentage point. You can change the conversion for other levels in <a href="#gear">Gear assumptions</a>.</li>
           <li><strong>Hit and expertise.</strong> Each effective percentage point of hit removes 1 point of miss chance. Each +1% expertise subtracts 1 percentage point from dodge and from frontal parry, until each chance reaches zero.</li>
@@ -504,7 +504,7 @@
       <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison can crit for 1.5× damage with Malice or Elune’s Light.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against the selected target Defense. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
-      <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 62.5%, or 75% of full damage.</p>
+      <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 75%, or 100% of full damage at ranks 0, 1, or 2.</p>
       <p>Both hands share skill bonuses for a matching weapon type. Glancing chance uses Weapon Skill capped at 5 × Rogue level. Glancing damage uses full Weapon Skill. See <a href="#mechanics">Combat Mechanics</a> for an interactive breakdown.</p>
       <p>Hammer Frostbolt deals 40–60 Frost damage on a proc. The log-based defaults are a 17% proc chance on eligible landed main-hand attacks and 12% spell crit before Elune’s Light. The model includes main-hand swings, Sinister Strike and Eviscerate and estimates Frost damage before resistance and immunity.</p>
       <p>Heart of Wyrmthalak rolls Flame Lash on eligible landed melee attacks. It deals 112–168 Fire damage, or 336–504 against Orcs. Select Orc as the target type to apply the bonus. The rate is editable under Gear assumptions.</p>

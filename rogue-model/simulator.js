@@ -544,7 +544,7 @@ function prepareDamage(settings) {
     ...(talents.bladeFlurry === 0 && { bladeFlurry: false }),
     ...(talents.adrenalineRush === 0 && { adrenalineRush: false }),
   };
-  const offHandDamagePercent = settings.offHandDamagePercent ?? 50 * (1 + 0.25 * talents.dualWieldSpecialization);
+  const offHandDamagePercent = settings.offHandDamagePercent ?? 50 * (1 + 0.5 * talents.dualWieldSpecialization);
   const strike = SINISTER_STRIKE_RANKS.find(({ rank }) => rank === strikeRank);
   if (!strike || strike.level > level) {
     throw new RangeError("Select a Sinister Strike rank available at your level.");
