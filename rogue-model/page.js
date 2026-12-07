@@ -1,11 +1,11 @@
 import {
   attackTable, DEADLY_POISON_RANKS, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=32";
-import { withStatChanges } from "./gear.js?v=21";
-import { mountGearPanel } from "./gear-panel.js?v=30";
-import { mountTalentPanel } from "./talent-panel.js?v=16";
-import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=2";
+} from "./simulator.js?v=33";
+import { withStatChanges } from "./gear.js?v=22";
+import { mountGearPanel } from "./gear-panel.js?v=32";
+import { mountTalentPanel } from "./talent-panel.js?v=17";
+import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -329,7 +329,6 @@ function readScenario({ focusInvalid = false } = {}) {
     targetBleedImmune: fields.targetBleedImmune.checked,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
-    offHandExtraAttacks: fields.offHandExtraAttacks.checked,
     offHandMaceArmour: fields.offHandMaceArmour.checked,
     maceArmourIgnored: fields.maceArmourIgnored.value === "" ? undefined : fields.maceArmourIgnored.valueAsNumber,
     offHandDamagePercent: fields.offHandDamagePercent.value === "" ? undefined : fields.offHandDamagePercent.valueAsNumber,

@@ -1,5 +1,5 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=7";
-import { slotEnchant } from "./enchants.js?v=2";
+import { slotEnchant } from "./enchants.js?v=3";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 

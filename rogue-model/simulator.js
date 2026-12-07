@@ -181,8 +181,7 @@ function weaponCritBonus(type, rank) {
 }
 
 function hackAndSlashEffects({
-  mainHand, offHand, hackAndSlash = true, offHandExtraAttacks = false,
-  offHandMaceArmour = false, maceArmourIgnored = 15,
+  mainHand, offHand, hackAndSlash = true, offHandMaceArmour = false, maceArmourIgnored = 15,
 }, talentRank) {
   const rank = hackAndSlash ? talentRank : 0;
   const procChance = rank / 100;
@@ -190,7 +189,7 @@ function hackAndSlashEffects({
     mainCrit: weaponCritBonus(mainHand.type, rank),
     offCrit: weaponCritBonus(offHand.type, rank),
     mainProc: isSwordOrAxe(mainHand.type) ? procChance : 0,
-    offProc: offHandExtraAttacks && isSwordOrAxe(offHand.type) ? procChance : 0,
+    offProc: isSwordOrAxe(offHand.type) ? procChance : 0,
     armourIgnored: mainHand.type === "mace" || (offHandMaceArmour && offHand.type === "mace")
       ? maceArmourIgnored * (rank / ROGUE_TALENTS.hackAndSlashRank.maxRank) : 0,
   };
@@ -773,7 +772,7 @@ function prepareDamage(settings) {
       outcomes: withDefias(shankTable),
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
       coating: offHand.poisonRank,
-      procChance: 0,
+      procChance: effects.offProc,
     });
   }
   const setOutcomeTables = (source) => {
