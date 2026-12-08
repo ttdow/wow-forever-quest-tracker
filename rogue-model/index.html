@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=57"></script>
+  <script type="module" src="./page.js?v=58"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -281,13 +281,16 @@
             <label>Axe of the Deep Woods proc rate (PPM)
               <input name="deepWoodsWrath" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
             </label>
+            <label>Bonechill Hammer proc rate (PPM)
+              <input name="bonechillFrostBlast" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
             <label>Adaptive Combat Assistant time to break (seconds)
               <input name="adaptiveBreakDelay" type="number" min="0" max="14.9" step="0.1" required aria-describedby="adaptive-proc-help">
             </label>
           </div>
           <p id="heart-proc-help" class="sim-muted sim-compare-help">The Dire Maul West log supports starting estimates of 2.0 PPM and 15% base crit. Flame Lash rolls on landed attacks including Shank and uses the triggering weapon’s base speed. Damage is before Fire resistance and spell misses.</p>
           <p id="keris-proc-help" class="sim-muted sim-compare-help">Keris starts at a provisional Classic estimate of 1 proc per minute. Numbing Pain deals 10 Nature damage every second for 10 seconds. Its 11% increase to enemy swing intervals is shown as uptime.</p>
-          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash starts with a rough estimate from combat logs. Teebu’s, Flurry Axe, and Felstriker start with Classic rates. Axe of the Deep Woods starts at an estimated 1 proc per minute.</p>
+          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash starts with a rough estimate from combat logs. Teebu’s, Flurry Axe, Felstriker, and Bonechill Hammer start with Classic rates. Axe of the Deep Woods starts at an estimated 1 proc per minute.</p>
           <p id="adaptive-proc-help" class="sim-muted sim-compare-help">Enter how many seconds incoming damage takes to deplete the 450-point shield. Leave it at 0 for fights where the shield stays up. A successful break deals Nature damage to the target.</p>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
           <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>

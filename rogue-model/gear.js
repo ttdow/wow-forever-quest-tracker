@@ -120,6 +120,9 @@ export const GEAR_ITEMS = [
     weapon: { type: "sword", minDamage: 72, maxDamage: 135, speed: 2.5, itemProc: "skullforgeBrand" } },
   { id: "13246", icon: "inv_sword_05", name: "Argent Avenger", slot: "weapon", unique: true, attackPower: 14, undeadAp: 12,
     weapon: { type: "sword", minDamage: 62, maxDamage: 117, speed: 2.2, itemProc: "argentAvenger" } },
+  // Scholomance
+  { id: "14487", icon: "inv_hammer_13", name: "Bonechill Hammer", slot: "weapon",
+    weapon: { type: "mace", minDamage: 68, maxDamage: 127, speed: 2.4, itemProc: "bonechillFrostBlast" } },
   ...GUIDE_ITEMS,
 ];
 

@@ -57,6 +57,8 @@ export const WEAPON_PROCS = {
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
   deepWoodsWrath: { name: "Axe of the Deep Woods · Wrath", rate: 1, school: "Nature", damageRange: [105, 147],
     description: "Wrath · 105–147 Nature damage" },
+  bonechillFrostBlast: { name: "Bonechill Hammer · Frost Blast", rate: 1, school: "Frost", damage: 105,
+    description: "Frost Blast · 105 Frost damage" },
   flurryAxe: { name: "Flurry Axe extra swings", rate: 1.9, extraSwing: true, description: "One extra main-hand attack" },
   thrashBlade: { name: "Thrash Blade extra swings", rate: 3, percent: true, extraSwing: true, description: "One extra main-hand attack" },
   felstriker: { name: "Felstriker", rate: 1, description: "3s · +100 percentage points to melee hit and crit" },
