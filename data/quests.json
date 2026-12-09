@@ -72122,5 +72122,140 @@
     "classes": [
       "Rogue"
     ]
+  },
+  {
+    "id": "96393",
+    "zone": "Hall of Thanes",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "Old Ironforge Incursion",
+    "stage": "",
+    "giver": "Earthseer Farsen",
+    "coordinates": "64.9, 58.4",
+    "area": "Ridge above Gol’Bolar Quarry",
+    "objective": "Enter the Hall of Thanes under Old Ironforge. Defeat Durgen Dirgehammer and bring his head to King Magni Bronzebeard.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96393/old-ironforge-incursion",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua",
+      "https://www.wowhead.com/forever/guide/hall-of-thanes-dungeon-overview-location-rewards"
+    ],
+    "prerequisites": [
+      {
+        "id": "96391",
+        "name": "Underground Map",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96403",
+    "zone": "Hall of Thanes",
+    "level": 15,
+    "minimumLevel": 10,
+    "name": "Important Heirlooms",
+    "stage": "",
+    "giver": "Thom Filch",
+    "coordinates": "32.4, 44.8",
+    "area": "Old Ironforge, outside the Hall of Thanes entrance",
+    "objective": "Recover 8 Dwarven Heirlooms inside the Hall of Thanes and return them to Thom Filch.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96403/important-heirlooms",
+      "https://nether.wowhead.com/forever/tooltip/quest/96403",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96394",
+    "zone": "Hall of Thanes",
+    "level": 15,
+    "minimumLevel": 10,
+    "name": "The Restless Dead",
+    "stage": "",
+    "giver": "Afadra Dunwall",
+    "coordinates": "33.1, 47.9",
+    "area": "Old Ironforge, up the stairs from the dungeon entrance",
+    "objective": "Slay 15 Enraged Apparitions and 10 Tormented Souls in the Hall of Thanes. Return to Afadra Dunwall.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/96394/the-restless-dead",
+      "https://nether.wowhead.com/forever/tooltip/quest/96394",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96395",
+    "zone": "Hall of Thanes",
+    "level": 15,
+    "minimumLevel": 10,
+    "name": "An Ancient Grudge",
+    "stage": "",
+    "giver": "Ghostly Attendant",
+    "coordinates": "",
+    "area": "Hall of Thanes, outside Anvilmar’s Rest",
+    "objective": "Defeat Faldrim Anvilmar and return to the Ghostly Attendant.",
+    "areaConfidence": "High",
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/96395/an-ancient-grudge",
+      "https://nether.wowhead.com/forever/tooltip/quest/96395",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98423",
+    "zone": "Hall of Thanes",
+    "level": 16,
+    "minimumLevel": 9,
+    "name": "The Treaty of Understanding",
+    "stage": "",
+    "giver": "Treaty of Understanding (item)",
+    "coordinates": "",
+    "area": "Reliquary of Kings vault, Hall of Thanes",
+    "objective": "Take the treaty tablet from the vault in Durgen Dirgehammer’s room and deliver it to King Magni Bronzebeard in Ironforge.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98423/the-treaty-of-understanding",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua",
+      "https://www.wowhead.com/forever/guide/hall-of-thanes-dungeon-overview-location-rewards"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "96393",
+        "name": "Old Ironforge Incursion",
+        "evidence": "quest-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/98423/the-treaty-of-understanding"
+        ],
+        "relation": "Same vault encounter"
+      }
+    ]
   }
 ]
