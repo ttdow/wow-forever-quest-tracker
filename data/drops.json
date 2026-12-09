@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-08",
   "build": "1.60.1.70862",
   "instances": {
     "Deadmines": {
@@ -29586,6 +29586,1504 @@
             "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
             "https://foreverdb.net/dungeon/229-blackrock-spire"
           ]
+        }
+      ]
+    },
+    "Ruins of Lordaeron": {
+      "id": 2999,
+      "build": "1.60.1.71309",
+      "source": "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+      "referenceName": "ForeverChanges",
+      "items": [
+        {
+          "id": "271201",
+          "name": "Atrophic Girdle",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Waist",
+          "type": "Mail",
+          "stats": [
+            "104 Armor",
+            "+3 Strength",
+            "+7 Stamina"
+          ],
+          "rogueUsable": false,
+          "source": "Witherfang",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271201",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271201",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 28.51,
+            "source": "Witherfang"
+          }
+        },
+        {
+          "id": "271202",
+          "name": "Witherbite Bracers",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Wrist",
+          "type": "Leather",
+          "stats": [
+            "37 Armor",
+            "+4 Agility",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 5."
+          ],
+          "rogueUsable": true,
+          "source": "Witherfang",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271202",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271202",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.93,
+            "source": "Witherfang"
+          }
+        },
+        {
+          "id": "271203",
+          "name": "Segmented Spider Leg",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "50–76 damage · 3.60s · 17.50 DPS",
+            "+9 Agility",
+            "+5 Spirit"
+          ],
+          "rogueUsable": false,
+          "source": "Witherfang",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271203",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271203",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.97,
+            "source": "Witherfang"
+          }
+        },
+        {
+          "id": "271204",
+          "name": "Meathook Slicer",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "One-Hand",
+          "type": "Dagger",
+          "stats": [
+            "17–32 damage · 1.80s · 13.61 DPS",
+            "+5 Stamina"
+          ],
+          "rogueUsable": true,
+          "source": "The Baron",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271204",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271204",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.96,
+            "source": "The Baron"
+          }
+        },
+        {
+          "id": "271205",
+          "name": "Abomination Bones",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Chest",
+          "type": "Mail",
+          "stats": [
+            "184 Armor",
+            "+8 Strength",
+            "+5 Shadow Resistance"
+          ],
+          "rogueUsable": false,
+          "source": "The Baron",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271205",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271205",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.85,
+            "source": "The Baron"
+          }
+        },
+        {
+          "id": "271206",
+          "name": "Leftover Abomination Skin",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "37 Armor",
+            "+9 Spirit",
+            "Equip: Increases damage done by Shadow spells and effects by up to 7."
+          ],
+          "rogueUsable": true,
+          "source": "The Baron",
+          "sourceOrder": 2,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271206",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271206",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.96,
+            "source": "The Baron"
+          }
+        },
+        {
+          "id": "271211",
+          "name": "Vilewalkers",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "131 Armor",
+            "+7 Strength",
+            "+5 Stamina"
+          ],
+          "rogueUsable": false,
+          "source": "Viktor the Vile",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271211",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271211",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.8,
+            "source": "Viktor the Vile"
+          }
+        },
+        {
+          "id": "271212",
+          "name": "Bloodied Chestwraps",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Chest",
+          "type": "Leather",
+          "stats": [
+            "89 Armor",
+            "+7 Agility",
+            "+9 Spirit"
+          ],
+          "rogueUsable": true,
+          "source": "Viktor the Vile",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271212",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271212",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.94,
+            "source": "Viktor the Vile"
+          }
+        },
+        {
+          "id": "271218",
+          "name": "Vileblood Scimitar",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "One-Hand",
+          "type": "Sword",
+          "stats": [
+            "26–50 damage · 2.60s · 14.62 DPS",
+            "+5 Spirit"
+          ],
+          "rogueUsable": true,
+          "source": "Viktor the Vile",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271218",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271218",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 35.26,
+            "source": "Viktor the Vile"
+          }
+        },
+        {
+          "id": "271207",
+          "name": "Rotmender's Leggings",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "35 Armor",
+            "+5 Stamina",
+            "Restores +4 mana per 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "The Abandoned",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271207",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271207",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.63,
+            "source": "The Abandoned"
+          }
+        },
+        {
+          "id": "271208",
+          "name": "Grip of Fear",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "119 Armor",
+            "+6 Strength",
+            "+6 Intellect"
+          ],
+          "rogueUsable": false,
+          "source": "The Abandoned",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271208",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271208",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 33.02,
+            "source": "The Abandoned"
+          }
+        },
+        {
+          "id": "271216",
+          "name": "Scepter of the Abandoned",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Main Hand",
+          "type": "Mace",
+          "stats": [
+            "17–33 damage · 2.60s · 9.62 DPS",
+            "+5 Shadow Resistance",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 24."
+          ],
+          "rogueUsable": true,
+          "source": "The Abandoned",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271216",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271216",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 34.35,
+            "source": "The Abandoned"
+          }
+        },
+        {
+          "id": "271209",
+          "name": "Bonerust Leggings",
+          "quality": 3,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "164 Armor",
+            "+4 Strength",
+            "+9 Agility"
+          ],
+          "rogueUsable": false,
+          "source": "Bjork",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271209",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271209",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.8,
+            "source": "Bjork"
+          }
+        },
+        {
+          "id": "271210",
+          "name": "Tuskwrap Belt",
+          "quality": 3,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "22 Armor",
+            "+5 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 6."
+          ],
+          "rogueUsable": true,
+          "source": "Bjork",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271210",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271210",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.29,
+            "source": "Bjork"
+          }
+        },
+        {
+          "id": "271217",
+          "name": "Corpse Chopper",
+          "quality": 3,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Two-Hand",
+          "type": "Axe",
+          "stats": [
+            "52–79 damage · 3.60s · 18.19 DPS",
+            "Use: Chop nearby Humanoid or Undead corpse in two, restoring 150 Health, 150 Mana, and 15 Rage."
+          ],
+          "rogueUsable": false,
+          "source": "Bjork",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271217",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271217",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 34.9,
+            "source": "Bjork"
+          }
+        },
+        {
+          "id": "271213",
+          "name": "Mirror of Rath'mael",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 24,
+          "slot": "Off Hand",
+          "type": "Shield",
+          "stats": [
+            "547 Armor",
+            "11 Block",
+            "+5 Strength",
+            "Equip: Increases your chance to Block attacks with a shield by 1.0%."
+          ],
+          "rogueUsable": false,
+          "source": "Rath'mael",
+          "sourceOrder": 6,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271213",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271213",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 33.79,
+            "source": "Rath'mael"
+          }
+        },
+        {
+          "id": "271214",
+          "name": "Rotmender's Treads",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 24,
+          "slot": "Feet",
+          "type": "Cloth",
+          "stats": [
+            "29 Armor",
+            "+7 Stamina",
+            "Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Rath'mael",
+          "sourceOrder": 6,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271214",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271214",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.52,
+            "source": "Rath'mael"
+          }
+        },
+        {
+          "id": "271215",
+          "name": "Coldspire Staff",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 24,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "43–66 damage · 3.60s · 15.14 DPS",
+            "+13 Frost Resistance",
+            "Equip: Increases damage done by Frost spells and effects by up to 32."
+          ],
+          "rogueUsable": false,
+          "source": "Rath'mael",
+          "sourceOrder": 6,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=271215",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/271215",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron",
+            "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.93,
+            "source": "Rath'mael"
+          }
+        },
+        {
+          "id": "6641",
+          "name": "Haunting Blade",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Two-Hand",
+          "type": "Sword",
+          "stats": [
+            "68–102 damage · 3.80s · 22.37 DPS",
+            "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Lordaeron Captain (rare)",
+          "sourceOrder": 7,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6641",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6641",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron"
+          ]
+        },
+        {
+          "id": "6642",
+          "name": "Phantom Armor",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Chest",
+          "type": "Mail",
+          "stats": [
+            "208 Armor",
+            "+3 Strength",
+            "+12 Stamina",
+            "+5 Spirit"
+          ],
+          "rogueUsable": false,
+          "source": "Lordaeron Captain (rare)",
+          "sourceOrder": 7,
+          "dropEvidence": "reference",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6642",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6642",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+            "https://foreverchanges.pro/dungeons/ruins-of-lordaeron"
+          ]
+        }
+      ]
+    },
+    "Shadowfang Keep": {
+      "id": 33,
+      "build": "1.60.1.71309",
+      "source": "https://foreverchanges.pro/dungeons/shadowfang-keep",
+      "referenceName": "ForeverChanges",
+      "items": [
+        {
+          "id": "5254",
+          "name": "Rugged Spaulders",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Shoulder",
+          "type": "Leather",
+          "stats": [
+            "67 Armor",
+            "+20 Armor",
+            "+2 Arcane Resistance",
+            "+2 Fire Resistance",
+            "+2 Nature Resistance",
+            "+2 Frost Resistance",
+            "+2 Shadow Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Rethilgore",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=5254",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5254",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 28.3,
+            "source": "Rethilgore"
+          }
+        },
+        {
+          "id": "273456",
+          "name": "Cell Keeper's Claws",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Main Hand",
+          "type": "Fist Weapon",
+          "stats": [
+            "25–48 damage · 2.50s · 14.60 DPS",
+            "+2 Agility",
+            "Equip: +6 Attack Power.",
+            "Equip: +6 Attack Power against Humanoids."
+          ],
+          "rogueUsable": true,
+          "source": "Rethilgore",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273456",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273456",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.51,
+            "source": "Rethilgore"
+          }
+        },
+        {
+          "id": "273457",
+          "name": "Sorcerer Collar",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Neck",
+          "type": "Necklace",
+          "stats": [
+            "+2 Intellect",
+            "+2 Spirit",
+            "Equip: Reduces the hit chance of Silence effects against you by 4%."
+          ],
+          "rogueUsable": true,
+          "source": "Rethilgore",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273457",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273457",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.78,
+            "source": "Rethilgore"
+          }
+        },
+        {
+          "id": "6341",
+          "name": "Eerie Stable Lantern",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 21,
+          "slot": "Held In Off-hand",
+          "type": "Miscellaneous",
+          "stats": [
+            "+4 Stamina",
+            "+4 Shadow Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Fel Steed / Shadow Charger",
+          "sourceOrder": 2,
+          "dropEvidence": "classic",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6341",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6341",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep"
+          ]
+        },
+        {
+          "id": "932",
+          "name": "Fel Steed Saddlebags",
+          "quality": 2,
+          "requiredLevel": 0,
+          "itemLevel": 25,
+          "slot": "Bag",
+          "type": "Bag",
+          "stats": [
+            "10 Slot Bag"
+          ],
+          "rogueUsable": true,
+          "source": "Fel Steed / Shadow Charger",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=932",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/932",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 19.47,
+            "source": "Fel Steed"
+          }
+        },
+        {
+          "id": "1292",
+          "name": "Butcher's Cleaver",
+          "quality": 3,
+          "requiredLevel": 20,
+          "itemLevel": 25,
+          "slot": "One-Hand",
+          "type": "Axe",
+          "stats": [
+            "19–36 damage · 1.70s · 16.18 DPS",
+            "+5 Strength",
+            "+2 Agility"
+          ],
+          "rogueUsable": true,
+          "source": "Razorclaw the Butcher",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=1292",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1292",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.87,
+            "source": "Razorclaw the Butcher"
+          }
+        },
+        {
+          "id": "6633",
+          "name": "Butcher's Slicer",
+          "quality": 3,
+          "requiredLevel": 18,
+          "itemLevel": 23,
+          "slot": "One-Hand",
+          "type": "Sword",
+          "stats": [
+            "30–57 damage · 2.90s · 15.00 DPS",
+            "+3 Stamina",
+            "Equip: +6 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Razorclaw the Butcher",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6633",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6633",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.0,
+            "source": "Razorclaw the Butcher"
+          }
+        },
+        {
+          "id": "6226",
+          "name": "Bloody Apron",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 24,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "42 Armor",
+            "+10 Stamina",
+            "Equip: Increases healing done by up to 13 and damage done by up to 4 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Razorclaw the Butcher",
+          "sourceOrder": 3,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6226",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6226",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.28,
+            "source": "Razorclaw the Butcher"
+          }
+        },
+        {
+          "id": "6323",
+          "name": "Baron's Scepter",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Main Hand",
+          "type": "Mace",
+          "stats": [
+            "28–52 damage · 2.40s · 16.67 DPS",
+            "+2 Strength",
+            "+3 Stamina",
+            "Equip: Cause party members within 30 yds to regenerate 4 health every 5 sec."
+          ],
+          "rogueUsable": true,
+          "source": "Baron Silverlaine",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6323",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6323",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.48,
+            "source": "Baron Silverlaine"
+          }
+        },
+        {
+          "id": "6321",
+          "name": "Silverlaine's Family Seal",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Finger",
+          "type": "Ring",
+          "stats": [
+            "+5 Strength",
+            "+2 Stamina",
+            "Equip: Increases movement speed by 2% in Tirisfal Glades, Silverpine Forest, and Shadowfang Keep."
+          ],
+          "rogueUsable": true,
+          "source": "Baron Silverlaine",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6321",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6321",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.29,
+            "source": "Baron Silverlaine"
+          }
+        },
+        {
+          "id": "273637",
+          "name": "Blade of Silverlaine",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Main Hand",
+          "type": "Sword",
+          "stats": [
+            "17–33 damage · 2.30s · 10.87 DPS",
+            "+6 Shadow Resistance",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 28."
+          ],
+          "rogueUsable": true,
+          "source": "Baron Silverlaine",
+          "sourceOrder": 4,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273637",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273637",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.55,
+            "source": "Baron Silverlaine"
+          }
+        },
+        {
+          "id": "3191",
+          "name": "Arced War Axe",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Two-Hand",
+          "type": "Axe",
+          "stats": [
+            "57–86 damage · 3.30s · 21.67 DPS",
+            "+9 Strength",
+            "+9 Stamina"
+          ],
+          "rogueUsable": false,
+          "source": "Commander Springvale",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=3191",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/3191",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.93,
+            "source": "Commander Springvale"
+          }
+        },
+        {
+          "id": "6320",
+          "name": "Commander's Crest",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Off Hand",
+          "type": "Shield",
+          "stats": [
+            "585 Armor",
+            "12 Block",
+            "+5 Strength",
+            "+3 Stamina",
+            "Restores +4 health per 5 sec."
+          ],
+          "rogueUsable": false,
+          "source": "Commander Springvale",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6320",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6320",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.77,
+            "source": "Commander Springvale"
+          }
+        },
+        {
+          "id": "273643",
+          "name": "Worgenbane Talisman",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Trinket",
+          "type": "Trinket",
+          "stats": [
+            "Restores +2 mana per 5 sec.",
+            "Use: Stuns target Worgen for 4 sec. (5 Min Cooldown)"
+          ],
+          "rogueUsable": true,
+          "source": "Commander Springvale",
+          "sourceOrder": 5,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273643",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273643",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.29,
+            "source": "Commander Springvale"
+          }
+        },
+        {
+          "id": "6341",
+          "name": "Eerie Stable Lantern",
+          "quality": 3,
+          "requiredLevel": 19,
+          "itemLevel": 21,
+          "slot": "Held In Off-hand",
+          "type": "Miscellaneous",
+          "stats": [
+            "+4 Stamina",
+            "+4 Shadow Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Commander Springvale",
+          "sourceOrder": 5,
+          "dropEvidence": "classic",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6341",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6341",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep"
+          ]
+        },
+        {
+          "id": "6641",
+          "name": "Haunting Blade",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Two-Hand",
+          "type": "Sword",
+          "stats": [
+            "68–102 damage · 3.80s · 22.37 DPS",
+            "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Deathsworn Captain (rare)",
+          "sourceOrder": 6,
+          "dropEvidence": "classic",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6641",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6641",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ]
+        },
+        {
+          "id": "6642",
+          "name": "Phantom Armor",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Chest",
+          "type": "Mail",
+          "stats": [
+            "208 Armor",
+            "+3 Strength",
+            "+12 Stamina",
+            "+5 Spirit"
+          ],
+          "rogueUsable": false,
+          "source": "Deathsworn Captain (rare)",
+          "sourceOrder": 6,
+          "dropEvidence": "classic",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6642",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6642",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ]
+        },
+        {
+          "id": "6318",
+          "name": "Odo's Ley Staff",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "37–56 damage · 2.90s · 16.03 DPS",
+            "+5 Stamina",
+            "+12 Spirit",
+            "Equip: Increases healing done by up to 52 and damage done by up to 17 for all magical spells and effects."
+          ],
+          "rogueUsable": false,
+          "source": "Odo the Blindwatcher",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6318",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6318",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.19,
+            "source": "Odo the Blindwatcher"
+          }
+        },
+        {
+          "id": "6319",
+          "name": "Girdle of the Blindwatcher",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Waist",
+          "type": "Leather",
+          "stats": [
+            "54 Armor",
+            "+5 Stamina",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 7.",
+            "Equip: Increases your effective stealth detection level by 1."
+          ],
+          "rogueUsable": true,
+          "source": "Odo the Blindwatcher",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6319",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6319",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.67,
+            "source": "Odo the Blindwatcher"
+          }
+        },
+        {
+          "id": "273645",
+          "name": "Blindwatcher's Sight",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Head",
+          "type": "Cloth",
+          "stats": [
+            "35 Armor",
+            "Equip: Reduces the hit chance of Disorient effects against you by 7%."
+          ],
+          "rogueUsable": true,
+          "source": "Odo the Blindwatcher",
+          "sourceOrder": 7,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273645",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273645",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 32.85,
+            "source": "Odo the Blindwatcher"
+          }
+        },
+        {
+          "id": "3230",
+          "name": "Black Wolf Bracers",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Wrist",
+          "type": "Leather",
+          "stats": [
+            "43 Armor",
+            "+7 Stamina",
+            "+20 Armor",
+            "Equip: +4 Attack Power."
+          ],
+          "rogueUsable": true,
+          "source": "Fenrus the Devourer",
+          "sourceOrder": 8,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=3230",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/3230",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.79,
+            "source": "Fenrus the Devourer"
+          }
+        },
+        {
+          "id": "6340",
+          "name": "Fenrus' Hide",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Back",
+          "type": "Cloak",
+          "stats": [
+            "22 Armor",
+            "+4 Agility",
+            "+6 Stamina"
+          ],
+          "rogueUsable": true,
+          "source": "Fenrus the Devourer",
+          "sourceOrder": 8,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6340",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6340",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.97,
+            "source": "Fenrus the Devourer"
+          }
+        },
+        {
+          "id": "273646",
+          "name": "Half-Eaten Boots",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Feet",
+          "type": "Mail",
+          "stats": [
+            "143 Armor",
+            "+8 Strength",
+            "-100 Armor",
+            "+10 Nature Resistance"
+          ],
+          "rogueUsable": false,
+          "source": "Fenrus the Devourer",
+          "sourceOrder": 8,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273646",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273646",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.23,
+            "source": "Fenrus the Devourer"
+          }
+        },
+        {
+          "id": "5943",
+          "name": "Rift Bracers",
+          "quality": 2,
+          "requiredLevel": 20,
+          "itemLevel": 25,
+          "slot": "Wrist",
+          "type": "Mail",
+          "stats": [
+            "80 Armor",
+            "+4 Stamina",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 2."
+          ],
+          "rogueUsable": false,
+          "source": "Arugal's Voidwalker",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=5943",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5943",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 8.45,
+            "source": "Arugal's Voidwalker"
+          }
+        },
+        {
+          "id": "3748",
+          "name": "Feline Mantle",
+          "quality": 3,
+          "requiredLevel": 23,
+          "itemLevel": 28,
+          "slot": "Shoulder",
+          "type": "Cloth",
+          "stats": [
+            "34 Armor",
+            "+2 Agility",
+            "+8 Intellect",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 4.",
+            "Equip: Reduces damage from falling."
+          ],
+          "rogueUsable": true,
+          "source": "Wolf Master Nandos",
+          "sourceOrder": 10,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=3748",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/3748",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.76,
+            "source": "Wolf Master Nandos"
+          }
+        },
+        {
+          "id": "6314",
+          "name": "Wolfmaster Cape",
+          "quality": 3,
+          "requiredLevel": 22,
+          "itemLevel": 27,
+          "slot": "Back",
+          "type": "Cloak",
+          "stats": [
+            "22 Armor",
+            "+3 Stamina",
+            "Equip: +10 Attack Power.",
+            "Equip: +9 Attack Power against Beasts."
+          ],
+          "rogueUsable": true,
+          "source": "Wolf Master Nandos",
+          "sourceOrder": 10,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6314",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6314",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.06,
+            "source": "Wolf Master Nandos"
+          }
+        },
+        {
+          "id": "273647",
+          "name": "Worgpelt Leggings",
+          "quality": 3,
+          "requiredLevel": 21,
+          "itemLevel": 26,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "84 Armor",
+            "+5 Strength",
+            "+10 Agility",
+            "+7 Fire Resistance"
+          ],
+          "rogueUsable": true,
+          "source": "Wolf Master Nandos",
+          "sourceOrder": 10,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=273647",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273647",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 27.53,
+            "source": "Wolf Master Nandos"
+          }
+        },
+        {
+          "id": "6220",
+          "name": "Meteor Shard",
+          "quality": 3,
+          "requiredLevel": 23,
+          "itemLevel": 28,
+          "slot": "One-Hand",
+          "type": "Dagger",
+          "stats": [
+            "22–42 damage · 1.80s · 17.78 DPS",
+            "+3 Fire Resistance",
+            "Chance on hit: Blasts a target for 42 Fire damage."
+          ],
+          "rogueUsable": true,
+          "source": "Archmage Arugal",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6220",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6220",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.54,
+            "source": "Archmage Arugal"
+          }
+        },
+        {
+          "id": "6324",
+          "name": "Robes of Arugal",
+          "quality": 3,
+          "requiredLevel": 23,
+          "itemLevel": 28,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "46 Armor",
+            "+5 Stamina",
+            "+6 Spirit",
+            "+8 Shadow Resistance",
+            "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Archmage Arugal",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6324",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6324",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 28.85,
+            "source": "Archmage Arugal"
+          }
+        },
+        {
+          "id": "6392",
+          "name": "Belt of Arugal",
+          "quality": 3,
+          "requiredLevel": 23,
+          "itemLevel": 28,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "26 Armor",
+            "+2 Agility",
+            "+3 Intellect",
+            "+5 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 9."
+          ],
+          "rogueUsable": true,
+          "source": "Archmage Arugal",
+          "sourceOrder": 11,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=6392",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/6392",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/shadowfang%20keep.lua",
+            "https://foreverchanges.pro/dungeons/shadowfang-keep",
+            "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+          ],
+          "wowheadDropRate": {
+            "percent": 27.9,
+            "source": "Archmage Arugal"
+          }
         }
       ]
     }

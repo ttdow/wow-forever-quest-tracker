@@ -71882,5 +71882,245 @@
       }
     ],
     "previousQuests": []
+  },
+  {
+    "id": "95250",
+    "zone": "Ruins of Lordaeron",
+    "level": 21,
+    "minimumLevel": 15,
+    "name": "Abominable Creatures",
+    "stage": "",
+    "giver": "Captain Truman",
+    "coordinates": "",
+    "area": "Just inside the Ruins of Lordaeron entrance",
+    "objective": "Defeat The Baron, loot his head, and bring it to Captain Truman.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95250/abominable-creatures",
+      "https://nether.wowhead.com/forever/tooltip/quest/95250",
+      "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95195",
+    "zone": "Ruins of Lordaeron",
+    "level": 22,
+    "minimumLevel": 15,
+    "name": "Bloodied Insignia",
+    "stage": "",
+    "giver": "Bloodied Insignia (item)",
+    "coordinates": "",
+    "area": "Skeletons inside the Ruins of Lordaeron",
+    "objective": "Start the quest from a dropped Bloodied Insignia. Collect 10 insignias and bring them to General Marcus Jonathan in Stormwind City.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95195/bloodied-insignia",
+      "https://nether.wowhead.com/forever/tooltip/quest/95195",
+      "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95189",
+    "zone": "Ruins of Lordaeron",
+    "level": 22,
+    "minimumLevel": 15,
+    "name": "Crest of Lordaeron",
+    "stage": "",
+    "giver": "Crest of Lordaeron (object)",
+    "coordinates": "",
+    "area": "Several locations in the Ruins of Lordaeron",
+    "objective": "Look for the crest in the room near The Baron, in the tower by Bjork’s patrol, or at the shrine past the rooftops. Take it to Lady Dena Kennedy in Stormwind Keep.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95189/crest-of-lordaeron",
+      "https://nether.wowhead.com/forever/tooltip/quest/95189",
+      "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "92415",
+    "zone": "Ruins of Lordaeron",
+    "level": 22,
+    "minimumLevel": 15,
+    "name": "Remember That I Love You",
+    "stage": "Letter to Stormwind",
+    "giver": "Blood-Stained Letter (item)",
+    "coordinates": "",
+    "area": "Near Rath’mael, Ruins of Lordaeron",
+    "objective": "Pick up the Blood-Stained Letter and bring it to Orphan Matron Nightingale in Stormwind City.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/92415/remember-that-i-love-you",
+      "https://nether.wowhead.com/forever/tooltip/quest/92415",
+      "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95161",
+    "zone": "Ruins of Lordaeron",
+    "level": 22,
+    "minimumLevel": 15,
+    "name": "Remember That I Love You",
+    "stage": "Letter to Duskwood",
+    "giver": "Orphan Matron Nightingale",
+    "coordinates": "56.3, 54.2",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Deliver the Blood-Stained Letter to Avette Fellwood in Duskwood.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95161/remember-that-i-love-you",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://foreverdb.net/quest/95161"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92415",
+        "name": "Remember That I Love You",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "78261",
+    "giver": "Dead Drop",
+    "area": "Near Pyrewood Village, Silverpine Forest",
+    "coordinates": "47.2, 71.1",
+    "zone": "Shadowfang Keep",
+    "name": "The Horn of Xelthos",
+    "level": 23,
+    "stage": "Shadowfang Keep solo job",
+    "faction": "Both",
+    "objective": "Enter Shadowfang Keep solo. Get both half-keys from the siblings, combine them, and use the key on the stable chest for the Horn of Xelthos. Return it to the Dead Drop outside Pyrewood Village.",
+    "sources": [
+      "https://foreverchanges.pro/quest/78261/the-horn-of-xelthos",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/",
+      "https://polestar.guide/guides/class/rogue/the-horn-of-xelthos",
+      "https://www.warcrafttavern.com/forever/guides/shadowfang-keep/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "The quest record specifies a minimum of 1. The heist takes place in the level-23 Shadowfang Keep chain.",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "78270",
+    "giver": "Veenix",
+    "area": "Windshear Crag, Stonetalon Mountains",
+    "coordinates": "58.2, 51.7",
+    "zone": "Shadowfang Keep",
+    "name": "Goblin Lockpicks",
+    "level": 23,
+    "stage": "Shadowfang Keep preparation",
+    "faction": "Both",
+    "objective": "With The Horn of Xelthos active, pickpocket a Venture Co. Work Order from a Venture Co. goblin in Windshear Crag and trade it to Veenix for a Breaching Charge.",
+    "sources": [
+      "https://foreverchanges.pro/quest/78270/goblin-lockpicks",
+      "https://github.com/Questie/QuestieDB/tree/47a4756b775e8c73687fd3066d6c13f0bc43a55e",
+      "https://polestar.guide/guides/class/rogue/the-horn-of-xelthos",
+      "https://pullcall.com/forever/db/quest/78270-goblin-lockpicks",
+      "https://www.warcrafttavern.com/forever/guides/shadowfang-keep/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [
+      {
+        "id": "78261",
+        "name": "The Horn of Xelthos",
+        "evidence": "forever-records",
+        "sources": [
+          "https://polestar.guide/guides/class/rogue/the-horn-of-xelthos"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "The quest record specifies a minimum of 1. The heist takes place in the level-23 Shadowfang Keep chain.",
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "78307",
+    "giver": "Dead Drop",
+    "area": "Near Pyrewood Village, Silverpine Forest",
+    "coordinates": "47.2, 71.1",
+    "zone": "Shadowfang Keep",
+    "name": "The Horn of Xelthos",
+    "level": 23,
+    "stage": "Shadowfang Keep reward",
+    "faction": "Both",
+    "objective": "After turning in the horn, check your mail for C’s letter and revisit the Dead Drop to collect the Pyrewood Signet Ring.",
+    "sources": [
+      "https://foreverchanges.pro/quest/78307/the-horn-of-xelthos",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/",
+      "https://polestar.guide/guides/class/rogue/the-horn-of-xelthos",
+      "https://www.warcrafttavern.com/forever/guides/shadowfang-keep/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 1,
+    "prerequisites": [
+      {
+        "id": "78261",
+        "name": "The Horn of Xelthos",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/78307/the-horn-of-xelthos",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "The quest record specifies a minimum of 1. The heist takes place in the level-23 Shadowfang Keep chain.",
+    "classes": [
+      "Rogue"
+    ]
   }
 ]
