@@ -1,4 +1,4 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=7";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=8";
 import { slotEnchant } from "./enchants.js?v=3";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
@@ -88,6 +88,14 @@ export const GEAR_ITEMS = [
   {
     id: "280029", icon: "inv_axe_09", name: "Cinderedge Crescent", slot: "weapon", attackPower: 14, crit: 0.5,
     weapon: { type: "axe", minDamage: 69, maxDamage: 129, speed: 2.4 },
+  },
+  {
+    id: "280012", icon: "inv_sword_35", name: "Talon of Tor’Rel", slot: "weapon", attackPower: 16, weaponDamage: 2,
+    weapon: { type: "sword", minDamage: 52, maxDamage: 97, speed: 1.8 },
+  },
+  {
+    id: "280021", icon: "spell_shadow_vampiricaura", name: "Tooth of the Matriarch", slot: "weapon", agility: 10, crit: 0.5,
+    weapon: { type: "dagger", minDamage: 49, maxDamage: 92, speed: 1.7 },
   },
   { id: "18323", icon: "inv_weapon_bow_03", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
   // Stratholme Live

@@ -84,7 +84,8 @@ export const GUIDE_ITEMS = [
   },
   { id: "2100", icon: "inv_weapon_rifle_06", name: "Precisely Calibrated Boomstick", slot: "ranged", agility: 7, crit: 0.5 },
   { id: "12651", icon: "inv_weapon_crossbow_04", name: "Blackcrow", slot: "ranged", agility: 3, hit: 0.9 },
-  { id: "280020", icon: "inv_weapon_rifle_04", name: "Deep Jungle Rifle", slot: "ranged", attackPower: 14, hit: 0.5 },
+  { id: "280020", icon: "inv_weapon_rifle_04", name: "Deep Jungle Rifle", slot: "ranged", attackPower: 14, hit: 0.5,
+    weapon: { type: "gun", minDamage: 70, maxDamage: 130, speed: 3.1 } },
 ];
 
 export const GUIDE_LOADOUTS = [
