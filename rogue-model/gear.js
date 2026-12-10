@@ -78,6 +78,18 @@ export const GEAR_ITEMS = [
     weapon: { type: "mace", minDamage: 89, maxDamage: 167, speed: 2.8 },
   },
   {
+    id: "13006", icon: "inv_hammer_17", name: "Mass of McGowan", slot: "weapon", mainHandOnly: true, strength: 10,
+    weapon: { type: "mace", minDamage: 80, maxDamage: 149, speed: 2.8 },
+  },
+  {
+    id: "5267", icon: "inv_weapon_shortblade_03", name: "Scarlet Kris", slot: "weapon", unique: true, agility: 10,
+    weapon: { type: "dagger", minDamage: 43, maxDamage: 81, speed: 1.5 },
+  },
+  {
+    id: "12794", icon: "inv_hammer_04", name: "Masterwork Stormhammer", slot: "weapon",
+    weapon: { type: "mace", minDamage: 46, maxDamage: 86, speed: 1.6, itemProc: "stormhammerChainLightning" },
+  },
+  {
     id: "2244", icon: "inv_sword_18", name: "Krol Blade", slot: "weapon", mainHandOnly: true, strength: 7, crit: 1,
     weapon: { type: "sword", minDamage: 80, maxDamage: 149, speed: 2.8 },
   },
