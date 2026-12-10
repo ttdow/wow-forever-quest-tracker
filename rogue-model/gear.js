@@ -85,6 +85,10 @@ export const GEAR_ITEMS = [
     id: "811", icon: "inv_axe_07", name: "Axe of the Deep Woods", slot: "weapon", mainHandOnly: true,
     weapon: { type: "axe", minDamage: 78, maxDamage: 146, speed: 2.7, itemProc: "deepWoodsWrath" },
   },
+  {
+    id: "280029", icon: "inv_axe_09", name: "Cinderedge Crescent", slot: "weapon", attackPower: 14, crit: 0.5,
+    weapon: { type: "axe", minDamage: 69, maxDamage: 129, speed: 2.4 },
+  },
   { id: "18323", icon: "inv_weapon_bow_03", name: "Satyr’s Bow", slot: "ranged", attackPower: 4, hit: 1, elementalAp: 6 },
   // Stratholme Live
   { id: "13408", icon: "inv_weapon_halberd_05", name: "Soul Breaker", slot: "weapon", mainHandOnly: true,
