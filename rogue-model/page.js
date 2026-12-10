@@ -3,7 +3,7 @@ import {
   NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=38";
 import { withStatChanges } from "./gear.js?v=27";
-import { mountGearPanel } from "./gear-panel.js?v=40";
+import { mountGearPanel } from "./gear-panel.js?v=41";
 import { mountTalentPanel } from "./talent-panel.js?v=22";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 

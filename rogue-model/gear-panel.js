@@ -11,6 +11,7 @@ const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, m
 const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
 const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
 const formatAttackPower = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const gearItemCollator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
 const WOW_ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
 
@@ -164,7 +165,8 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   }
 
   function refreshChoices() {
-    const items = [...GEAR_ITEMS, ...customItems.values()];
+    const items = [...GEAR_ITEMS, ...customItems.values()]
+      .sort((first, second) => gearItemCollator.compare(itemLabel(first), itemLabel(second)));
     for (const { slot, side, select, edit, note } of columns) {
       const equipped = side === "equipped";
       const eligible = items.filter((item) => fitsGearSlot(item, slot));
