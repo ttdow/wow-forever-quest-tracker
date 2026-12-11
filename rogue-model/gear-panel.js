@@ -1,16 +1,15 @@
-import { effectiveMeleeStats, estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=38";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=40";
 import {
-  ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary, gearSheetStats,
+  ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=27";
+} from "./gear.js?v=30";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=8";
+import { statTooltip } from "./stat-tooltip.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
-const LEVEL_60_AGILITY_PER_CRIT = 28.9855;
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatChange = new Intl.NumberFormat(undefined, { signDisplay: "exceptZero", maximumFractionDigits: 2 });
 const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
-const formatAttackPower = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const gearItemCollator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
 const WOW_ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
@@ -51,10 +50,8 @@ function itemDetails(item) {
   return details.join(" · ");
 }
 
-export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedChange, presetTalentReference, readTalentReference, readEnchants }) {
+export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   const form = document.getElementById("gear-comparison");
-  const calibrationForm = document.getElementById("gear-calibration");
-  const calibrationStatus = document.getElementById("gear-calibration-status");
   const equipSwaps = document.getElementById("gear-equip-swaps");
   const slotTemplate = document.getElementById("gear-slot-template");
   const slotDialog = document.getElementById("gear-slot-dialog");
@@ -86,20 +83,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   const columns = [];
   const slotCards = [];
   const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
-  const sheetFields = Object.keys(presetSheet);
-  const storedCalibration = saved?.calibration;
-  let calibration = sheetFields.every((key) => Number.isFinite(storedCalibration?.sheet?.[key]))
-    && Object.keys(GEAR_STATS).every((key) => Number.isFinite(storedCalibration?.referenceStats?.[key]))
-    ? storedCalibration : undefined;
-  const defaultCalibration = {
-    sheet: presetSheet,
-    referenceStats: gearSheetStats(Object.fromEntries(Object.entries(preset).map(([slot, id]) => [slot, assignedItem(id)]))),
-  };
-  for (const key of sheetFields) {
-    calibrationForm.elements.namedItem(key).value = (calibration ?? defaultCalibration).sheet[key];
-  }
   const assumptionDefaults = {
-    agilityPerCrit: LEVEL_60_AGILITY_PER_CRIT,
     armorEnergizePpm: ARMOR_ENERGIZE_REFERENCE_PPM,
     defiasProcPercent: "",
     frostboltProcPercent: HAMMER_FROSTBOLT.procPercent,
@@ -112,7 +96,6 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     adaptiveBreakDelay: 0,
   };
   const previousDefaults = {
-    agilityPerCrit: saved?.agilityPerCritDefault ?? 25,
     flameLashPpm: saved?.flameLashDefaults?.ppm ?? 0.4,
     flameLashCritPercent: saved?.flameLashDefaults?.critPercent ?? 0,
   };
@@ -144,8 +127,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
         return field.validity.valid ? [[key, field.value]] : [];
       }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        preset, choices, items: [...customItems.values()], calibration, assumptions,
-        agilityPerCritDefault: LEVEL_60_AGILITY_PER_CRIT,
+        preset, choices, items: [...customItems.values()], assumptions,
         flameLashDefaults: { ppm: FLAME_LASH.ppm, critPercent: FLAME_LASH.critPercent },
       }));
     } catch {
@@ -158,7 +140,6 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
   }
 
   function equippedChanged() {
-    calibrationStatus.hidden = true;
     clearResults();
     refreshEquipmentStats();
     onEquippedChange();
@@ -365,19 +346,14 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
         id, choices[id].proposed ? assignedItem(choices[id].proposed) : equipped[id],
       ]));
     }
-    const anchor = calibration ?? defaultCalibration;
-    const agilityPerCrit = form.elements.agilityPerCrit.valueAsNumber;
-    const talentReference = anchor.talentReference ?? presetTalentReference;
     const weaponProcRates = Object.fromEntries(Object.keys(WEAPON_PROCS).map((key) => [key, form.elements[key].valueAsNumber]));
-    const buildSettings = { ...settings, ...anchor.sheet, talentReference, weaponProcRates,
+    const buildSettings = { ...settings, weaponProcRates,
       fireboltCritPercent: form.elements.fireboltCritPercent.valueAsNumber,
       adaptiveBreakDelay: form.elements.adaptiveBreakDelay.valueAsNumber };
     const comparison = gearComparison(buildSettings, equipped, proposed, {
       target,
       forest: area === "forest",
       swamp: area === "swamp",
-      referenceStats: anchor.referenceStats,
-      agilityPerCrit,
       armorEnergizePpm: form.elements.armorEnergizePpm.valueAsNumber,
       defiasProcPercent: form.elements.defiasProcPercent.valueAsNumber || 0,
       frostbolt: {
@@ -393,10 +369,10 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
     for (const build of [comparison.baseline, comparison.candidate]) {
       if (build.attackPower < 0 || build.attackPower > 10000
           || ["hit", "crit", "expertise"].some((key) => build[key] < 0 || build[key] > 100)) {
-        throw new RangeError("The gear choices result in invalid sheet stats. Check your equipped items and character sheet calibration.");
+        throw new RangeError("Check the stat values on your equipped and replacement items.");
       }
     }
-    return { ...comparison, equipped, agilityPerCrit };
+    return { ...comparison, equipped };
   }
 
   function refreshEquipmentStats() {
@@ -410,10 +386,9 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       expertise: document.getElementById("gear-equipped-expertise"),
     };
     try {
-      const { baseline, equipped } = readComparison(readScenario());
-      const stats = { ...effectiveMeleeStats(baseline), attackPower: baseline.attackPower };
+      const { baseline: stats, statBreakdown, equipped } = readComparison(readScenario());
       for (const [key, field] of Object.entries(totalFields)) {
-        field.textContent = key === "attackPower" ? formatAttackPower.format(stats[key]) : formatPercent.format(stats[key] / 100);
+        field.replaceChildren(...statTooltip(`${field.id}-tooltip`, key, stats[key], statBreakdown[key]));
       }
       const sets = gearSetSummary(equipped);
       list.replaceChildren(...sets.map(({ name, pieces, active }) => {
@@ -446,22 +421,6 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       error.hidden = false;
     }
   }
-
-  calibrationForm.addEventListener("input", () => { calibrationStatus.hidden = true; });
-  calibrationForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    try {
-      const referenceStats = gearSheetStats(readEquipped(), readEnchants());
-      const sheet = Object.fromEntries(sheetFields.map((key) => [key, calibrationForm.elements.namedItem(key).valueAsNumber]));
-      calibration = { sheet, referenceStats, talentReference: readTalentReference() };
-      saveChoices();
-      equippedChanged();
-      calibrationStatus.textContent = "Sheet stats saved for the equipped loadout.";
-    } catch (error) {
-      calibrationStatus.textContent = error.message;
-    }
-    calibrationStatus.hidden = false;
-  });
 
   function showGearMessage(message, error = true) {
     status.textContent = message;
@@ -524,6 +483,7 @@ export function mountGearPanel(preset, presetSheet, { readScenario, onEquippedCh
       for (const [label, uptime] of [
         ["Felstriker", (result) => result.timedBuffs?.felstrikerUptime],
         ["Argent Avenger", (result) => result.timedBuffs?.argentUptime],
+        ["Zeal", (result) => result.timedBuffs?.zealUptime],
         ["Blackhand’s Breadth", (result) => result.timedBuffs?.blackhandUptime],
       ]) {
         const start = uptime(before);

@@ -1,5 +1,7 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=8";
 import { slotEnchant } from "./enchants.js?v=3";
+import { rogueBaseStats } from "./character-stats.js?v=2";
+import { meleeTalentBonuses } from "./simulator.js?v=40";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
@@ -94,6 +96,18 @@ export const GEAR_ITEMS = [
     weapon: { type: "sword", minDamage: 80, maxDamage: 149, speed: 2.8 },
   },
   {
+    id: "279261", icon: "inv_mace_1h_raidhyjalc60_d_01", name: "Greenhammer", slot: "weapon", unique: true, agility: 8, hit: 1,
+    weapon: { type: "mace", minDamage: 76, maxDamage: 142, speed: 2.3 },
+  },
+  {
+    id: "279259", icon: "inv_sword_07", name: "Ironwood Blade", slot: "weapon", unique: true, strength: 8, hit: 1,
+    weapon: { type: "sword", minDamage: 79, maxDamage: 148, speed: 2.4 },
+  },
+  {
+    id: "6622", icon: "inv_sword_39", name: "Sword of Zeal", slot: "weapon", mainHandOnly: true,
+    weapon: { type: "sword", minDamage: 81, maxDamage: 151, speed: 2.8, itemProc: "zeal" },
+  },
+  {
     id: "811", icon: "inv_axe_07", name: "Axe of the Deep Woods", slot: "weapon", mainHandOnly: true,
     weapon: { type: "axe", minDamage: 78, maxDamage: 146, speed: 2.7, itemProc: "deepWoodsWrath" },
   },
@@ -185,7 +199,10 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
 }
 
 function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest }, enchants = {}) {
-  const stats = Object.fromEntries(Object.keys(GEAR_STATS).map((key) => [key, 0]));
+  const statKeys = Object.keys(GEAR_STATS);
+  const items = Object.fromEntries(statKeys.map((key) => [key, 0]));
+  const enchantStats = { ...items };
+  const setStats = { ...items };
   let conditionalAp = 0;
   let weaponDamage = 0;
   let meleeHaste = 0;
@@ -201,7 +218,10 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest 
     if (item.unique && seen.has(item.id)) throw new RangeError(`Equip only one ${item.name} in each set.`);
     seen.add(item.id);
     const enchant = slotEnchant(slot, enchants[slot]);
-    for (const key of Object.keys(stats)) stats[key] += (item[key] ?? 0) + (enchant?.[key] ?? 0);
+    for (const key of statKeys) {
+      items[key] += item[key] ?? 0;
+      enchantStats[key] += enchant?.[key] ?? 0;
+    }
     meleeHaste += enchant?.meleeHaste ?? 0;
     if (enchant && item.weapon) weaponEnchants[slot] = enchant;
     if (humanoid) conditionalAp += item.humanoidAp ?? 0;
@@ -216,18 +236,48 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest 
   for (const [set, count] of setCounts) {
     for (const bonus of SET_BONUSES[set]) {
       if (count < bonus.pieces) continue;
-      stats.attackPower += bonus.attackPower ?? 0;
-      stats.hit += bonus.hit ?? 0;
+      for (const key of statKeys) setStats[key] += bonus[key] ?? 0;
       swordSkill += bonus.swordSkill ?? 0;
       armorEnergize ||= Boolean(bonus.armorEnergize);
       defiasJuggernaut ||= Boolean(bonus.defiasJuggernaut);
     }
   }
-  return { stats, conditionalAp, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
+  return { items, enchantStats, setStats, conditionalAp, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
 }
 
-export function gearSheetStats(loadout, enchants) {
-  return loadoutStats(loadout, {}, enchants).stats;
+function statContributions(base, talents, { items, enchantStats, setStats, conditionalAp }) {
+  const agility = base.agility + items.agility + enchantStats.agility + setStats.agility;
+  const strength = base.strength + items.strength + enchantStats.strength + setStats.strength;
+  return {
+    attackPower: [
+      ["Class attack power", base.classAttackPower],
+      [`Strength (${strength})`, strength],
+      [`Agility (${agility})`, agility],
+      ["Flat attack power on gear", items.attackPower],
+      ["Flat attack power on enchants", enchantStats.attackPower],
+      ["Set bonuses", setStats.attackPower],
+      ["Target and area bonuses", conditionalAp],
+    ],
+    hit: [
+      ["Gear", items.hit],
+      ["Enchants", enchantStats.hit],
+      ["Set bonuses", setStats.hit],
+      ["Precision", talents.hit],
+    ],
+    crit: [
+      [`Agility (${agility})`, agility / base.agilityPerCrit],
+      ["Flat crit on gear", items.crit],
+      ["Flat crit on enchants", enchantStats.crit],
+      ["Set bonuses", setStats.crit],
+      ["Malice", talents.crit],
+    ],
+    expertise: [
+      ["Gear", items.expertise],
+      ["Enchants", enchantStats.expertise],
+      ["Set bonuses", setStats.expertise],
+      ["Weapon Expertise", talents.expertise],
+    ],
+  };
 }
 
 export function gearSetSummary(loadout) {
@@ -285,8 +335,8 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
 }
 
 export function gearComparison(settings, equipped, proposed, {
-  target, forest, swamp = false, agilityPerCrit, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
-  defiasProcPercent = 0, referenceStats, frostbolt, flameLash, numbingPainPpm,
+  target, forest, swamp = false, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
+  defiasProcPercent = 0, frostbolt, flameLash, numbingPainPpm,
 }) {
   const targetIsDwarf = target === "dwarf";
   const targetIsOrc = target === "orc";
@@ -299,17 +349,20 @@ export function gearComparison(settings, equipped, proposed, {
   const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
   const before = loadoutStats(equipped, context, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
-  const reference = referenceStats ?? before.stats;
-  function build(loadout, bonuses) {
-    const changes = Object.fromEntries(Object.keys(reference).map((key) => [key, bonuses.stats[key] - reference[key]]));
-    const stats = withStatChanges(settings, changes, agilityPerCrit);
-    return applyLoadout({ ...stats, attackPower: stats.attackPower + bonuses.conditionalAp }, loadout, bonuses, procSettings);
+  const base = rogueBaseStats(settings.level);
+  const talents = meleeTalentBonuses(settings);
+  function build(loadout, bonuses, contributions) {
+    const stats = Object.fromEntries(Object.entries(contributions).map(([key, rows]) => [
+      key, rows.reduce((sum, [, value]) => sum + value, 0),
+    ]));
+    return applyLoadout({ ...settings, ...stats }, loadout, bonuses, procSettings);
   }
-  const baseline = build(equipped, before);
-  const candidate = equipped === proposed ? baseline : build(proposed, after);
+  const statBreakdown = statContributions(base, talents, before);
+  const baseline = build(equipped, before, statBreakdown);
+  const candidate = equipped === proposed ? baseline : build(proposed, after, statContributions(base, talents, after));
   const unmodeled = [...new Set([...before.unmodeled, ...after.unmodeled])];
   if ((before.defiasJuggernaut || after.defiasJuggernaut) && !defiasProcPercent) {
     unmodeled.push("Defias Juggernaut (enter a proc chance)");
   }
-  return { baseline, candidate, unmodeled };
+  return { baseline, candidate, statBreakdown, unmodeled, agilityPerCrit: base.agilityPerCrit };
 }

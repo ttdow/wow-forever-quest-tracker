@@ -147,6 +147,39 @@
 .sim-equipment-metrics > div { padding: 8px; background: #101712; border: 1px solid #334136; border-radius: 5px; }
 .sim-equipment-metrics dt { color: #a3b3a5; font-size: 11px; }
 .sim-equipment-metrics dd { margin: 3px 0 0; color: #b9e0c2; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sim-stat-trigger {
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.sim-stat-tooltip {
+  display: none;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(19rem, calc(100vw - 16px));
+  padding: 10px 12px;
+  border: 1px solid #526857;
+  border-radius: 6px;
+  background: #17231b;
+  color: #e2eee4;
+  box-shadow: 0 6px 18px #0008;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+}
+.sim-stat-tooltip:popover-open { display: grid; gap: 4px; }
+.sim-stat-tooltip-row { display: flex; justify-content: space-between; gap: 12px; }
+.sim-stat-tooltip-row > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sim-stat-tooltip small { margin-top: 3px; color: #b9cbbd; font-size: 12px; }
 .sim-equipment-sets { margin-top: 16px; }
 .sim-equipment-sets ul { display: grid; gap: 7px; margin: 8px 0 0; padding: 0; list-style: none; }
 .sim-equipment-sets li { padding: 7px 0; border-top: 1px solid #344237; font-size: 12px; }
@@ -223,7 +256,6 @@
 .sim-talent-stepper output { min-width: 2.2ch; text-align: center; font-variant-numeric: tabular-nums; }
 .sim-talent-stepper button { width: 33px; height: 33px; border: 1px solid #567662; border-radius: 5px; background: #263d2e; color: #dce6dd; cursor: pointer; }
 .sim-talent-stepper button:disabled { opacity: .5; cursor: default; }
-.sim-talent-calibration { margin-top: 14px; font-size: 13px; }
 .sim-mechanics { padding: 20px; }
 .sim-stat-guide { margin-top: 14px; padding: 14px; border: 1px solid #344237; border-radius: 6px; background: #141c16; }
 .sim-stat-guide ul { margin: 8px 0 0; padding-inline-start: 20px; font-size: 13px; }

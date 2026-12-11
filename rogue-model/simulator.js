@@ -76,6 +76,7 @@ export const WEAPON_PROCS = {
     description: "Skullforge Brand · 21 Shadow damage per second for 10s" },
   argentAvenger: { name: "Argent Avenger", rate: 1, duration: 10, attackPower: 100, undeadMultiplier: 2,
     description: "10s · +100 AP · double against Undead" },
+  zeal: { name: "Zeal", rate: 1, duration: 15, weaponDamage: 10, description: "15s · +10 weapon damage" },
 };
 
 const DAMAGE_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => (effect.damage || effect.damageRange) && !effect.interval);
@@ -88,16 +89,16 @@ export const ROGUE_TALENTS = {
   coupDeGrace: { name: "Coup de Grace", tree: "combat", maxRank: 3, defaultRank: 3 },
   efficientStrikes: { name: "Efficient Strikes", tree: "combat", maxRank: 2, defaultRank: 2 },
   improvedSliceAndDice: { name: "Improved Slice and Dice", tree: "assassination", maxRank: 3, defaultRank: 3 },
-  precision: { name: "Precision", tree: "combat", maxRank: 3, defaultRank: 3, sheetStat: true },
+  precision: { name: "Precision", tree: "combat", maxRank: 3, defaultRank: 3 },
   aggression: { name: "Aggression", tree: "combat", maxRank: 3, defaultRank: 3 },
   flawlessExecution: { name: "Flawless Execution", tree: "combat", maxRank: 1, defaultRank: 1 },
-  weaponExpertise: { name: "Weapon Expertise", tree: "combat", maxRank: 2, defaultRank: 1, sheetStat: true },
+  weaponExpertise: { name: "Weapon Expertise", tree: "combat", maxRank: 2, defaultRank: 1 },
   dualWieldSpecialization: { name: "Dual Wield Specialization", tree: "combat", maxRank: 2, defaultRank: 2 },
   hackAndSlashRank: { name: "Hack and Slash", tree: "combat", maxRank: 5, defaultRank: 5 },
   flashOfSteel: { name: "Flash of Steel", tree: "combat", maxRank: 5, defaultRank: 5 },
   bladeFlurry: { name: "Blade Flurry", tree: "combat", maxRank: 1, defaultRank: 1 },
   adrenalineRush: { name: "Adrenaline Rush", tree: "combat", maxRank: 1, defaultRank: 1 },
-  malice: { name: "Malice", tree: "assassination", maxRank: 5, defaultRank: 0, sheetStat: true },
+  malice: { name: "Malice", tree: "assassination", maxRank: 5, defaultRank: 0 },
   ruthlessness: { name: "Ruthlessness", tree: "assassination", maxRank: 3, defaultRank: 2 },
   lethality: { name: "Lethality", tree: "assassination", maxRank: 2, defaultRank: 0 },
   vilePoisons: { name: "Vile Poisons", tree: "assassination", maxRank: 5, defaultRank: 0 },
@@ -124,6 +125,7 @@ const ELUNES_LIGHT = 1;
 const BLACKHAND_MARK = 2;
 const FELSTRIKER = 4;
 const ARGENT_AVENGER = 8;
+const ZEAL = 16;
 const TRINKET_COOLDOWN = 300 * ENERGY_PER_SECOND;
 const BLACKHAND_DURATION = 20 * ENERGY_PER_SECOND;
 const FELSTRIKER_DURATION = 3 * ENERGY_PER_SECOND;
@@ -155,25 +157,9 @@ function getTalentRanks(settings) {
   }));
 }
 
-export function sheetTalentRanks(talents = {}) {
-  return Object.fromEntries(Object.entries(ROGUE_TALENTS).flatMap(([key, talent]) => (
-    talent.sheetStat ? [[key, talents[key] ?? talent.defaultRank]] : []
-  )));
-}
-
-export function effectiveMeleeStats(settings, talents = settings.talents) {
-  const { hit, crit, expertise } = settings;
-  const reference = settings.statsBeforeTalents ? {} : settings.talentReference;
-  if (!reference) return { hit, crit, expertise };
-  const adjust = (value, key) => {
-    const rank = talents?.[key] ?? ROGUE_TALENTS[key].defaultRank;
-    return Math.max(0, Math.min(100, value + (rank - (reference[key] ?? 0))));
-  };
-  return {
-    hit: adjust(hit, "precision"),
-    crit: adjust(crit, "malice"),
-    expertise: adjust(expertise, "weaponExpertise"),
-  };
+export function meleeTalentBonuses(settings) {
+  const { precision, malice, weaponExpertise } = getTalentRanks(settings);
+  return { hit: precision, crit: malice, expertise: weaponExpertise };
 }
 
 export function isSwordOrAxe(type) {
@@ -395,11 +381,15 @@ function rollOutcome(outcomes, roll) {
   return outcomes.at(-1);
 }
 
+function timedDamageBonus({ argentDamage = 0, zealDamage = 0, finisherRanges }, buffs, points) {
+  const attackPowerBonus = buffs & ARGENT_AVENGER ? argentDamage * (finisherRanges ? points : 1) : 0;
+  return attackPowerBonus + (buffs & ZEAL ? zealDamage : 0);
+}
+
 function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0, time = 0) {
   const outcome = rollOutcome(attack.outcomeTables[buffs], random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
-  const argentDamage = buffs & ARGENT_AVENGER ? attack.argentDamage * (attack.finisherRanges ? points : 1) : 0;
-  const rolledDamage = min + random() * (max - min) + argentDamage;
+  const rolledDamage = min + random() * (max - min) + timedDamageBonus(attack, buffs, points);
   const damageScale = outcome.damageRange
     ? outcome.damageRange[0] + procs.glanceRandom() * (outcome.damageRange[1] - outcome.damageRange[0])
     : outcome.multiplier;
@@ -483,7 +473,7 @@ function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
 
 function summarizeAttack(source, index, duration, damageAfterArmour) {
   const { name, range, variants, outcomeTables, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt, flameLashChance, itemProc,
-    argentDamage = 0, countKind, periodic, damageMultiplier = damageAfterArmour } = source;
+    argentDamage, zealDamage, countKind, periodic, damageMultiplier = damageAfterArmour } = source;
   const attempts = variants.reduce((sum, { count }) => sum + count, 0);
   // A zero-attempt row still shows the default damage range and outcomes.
   const active = attempts > 0 ? variants.filter(({ count }) => count > 0) : attackCounts(1);
@@ -494,7 +484,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   let totalPoints = 0;
   for (const { count, buffs, points } of active) {
     const [baseLow, baseHigh] = (points > 0 ? finisherRanges?.[points] : undefined) ?? range;
-    const bonus = buffs & ARGENT_AVENGER ? argentDamage * (finisherRanges ? points : 1) : 0;
+    const bonus = timedDamageBonus(source, buffs, points);
     const low = baseLow + bonus;
     const high = baseHigh + bonus;
     min = Math.min(min, low);
@@ -513,7 +503,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   return {
     index, name, min, max, attempts, outcomes, procChance, type, coating, poisonRank, damageMultiplier,
     baseRange: range, baseOutcomes: outcomeTables[0], lightOutcomes: outcomeTables[1], outcomeTables, finisherRanges,
-    triggersFrostbolt, itemProc, argentDamage, countKind, periodic,
+    triggersFrostbolt, itemProc, argentDamage, zealDamage, countKind, periodic,
     ...(flameLashChance && { flameLashChance }),
     averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
     expectedDps: attempts > 0 ? damage / duration : 0,
@@ -605,7 +595,7 @@ function prepareDamage(settings) {
   const effectiveArmour = armour * (1 - effects.armourIgnored / 100);
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
-  const combatStats = { ...effectiveMeleeStats(settings, talents), position: settings.position, level, targetDefense };
+  const combatStats = { hit: settings.hit, crit: settings.crit, expertise: settings.expertise, position: settings.position, level, targetDefense };
   const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
   const offSwingTable = attackTable(combatStats, true, offTableOptions);
   const swingAvoidance = [avoidChance(mainSwingTable), avoidChance(offSwingTable)];
@@ -648,6 +638,8 @@ function prepareDamage(settings) {
   const argentChances = chancesFor("argentAvenger");
   const { attackPower: argentBuff, undeadMultiplier } = WEAPON_PROCS.argentAvenger;
   const argentAp = argentChances.some(Boolean) ? argentBuff * (settings.targetIsUndead ? undeadMultiplier : 1) : 0;
+  const zealChances = chancesFor("zeal");
+  const zealDamage = zealChances.some(Boolean) ? WEAPON_PROCS.zeal.weaponDamage : 0;
   const felstrikerChances = chancesFor("felstriker");
   const hasFelstriker = felstrikerChances.some(Boolean);
   const felstrikerStats = { ...combatStats, hit: combatStats.hit + 100, crit: combatStats.crit + 100 };
@@ -657,7 +649,8 @@ function prepareDamage(settings) {
   const felstrikerSpecial = felstrikerTable(false, mainTableOptions);
   const doubledRacialEffect = settings.targetIsOrc || settings.targetIsOgre;
   const blackhandCrit = settings.blackhandsBreadth ? (doubledRacialEffect ? 0.10 : 0.05) : 0;
-  const timedBuffs = hasFelstriker || blackhandCrit > 0 || argentAp > 0;
+  const timedBuffs = hasFelstriker || blackhandCrit > 0 || argentAp > 0 || zealDamage > 0;
+  const buffStates = zealDamage ? ZEAL * 2 : argentAp ? ARGENT_AVENGER * 2 : timedBuffs ? FELSTRIKER * 2 : 2;
   const gearEffects = { ironfoeChance, periodicChances };
   const aggressionMultiplier = 1 + 0.05 * talents.aggression;
   const durationTicks = duration * ENERGY_PER_SECOND;
@@ -679,7 +672,8 @@ function prepareDamage(settings) {
       ...(meleeHaste > 0 && { meleeHaste }),
       ...(armorEnergizePpm > 0 && { armorEnergizePpm }),
       legacyPolicy: !usesEncounterPolicy,
-      ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances, argentChances, argentAp }),
+      buffStates,
+      ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances, argentChances, argentAp, zealChances }),
       ...(hasFelstriker && { felstrikerAvoidance: [felstrikerMainSwing, felstrikerOffSwing, felstrikerSpecial].map(avoidChance) }),
     } : undefined;
   const tracksMeleeEvents = ironfoeChance || Object.keys(periodicChances).length;
@@ -708,6 +702,7 @@ function prepareDamage(settings) {
     name: "Main-hand swings",
     range: rawRange(mainHand, apDps * mainHand.speed),
     argentDamage: argentAp * mainHand.speed / 14,
+    zealDamage,
     variants: attackCounts(encounter ? timing.counts.main : swingAttempts(duration, mainHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(mainSwingTable),
     felstrikerTable: felstrikerMainSwing,
@@ -721,6 +716,7 @@ function prepareDamage(settings) {
     name: "Off-hand swings",
     range: rawRange(offHand, apDps * offHand.speed, 0, offHandDamagePercent / 100),
     argentDamage: argentAp * offHand.speed / 14 * offHandDamagePercent / 100,
+    zealDamage: zealDamage * offHandDamagePercent / 100,
     variants: attackCounts(encounter ? timing.counts.off : swingAttempts(duration, offHand.speed / (1 + meleeHaste))),
     outcomes: withDefias(offSwingTable),
     felstrikerTable: felstrikerOffSwing,
@@ -734,6 +730,7 @@ function prepareDamage(settings) {
     range: rawRange(mainHand, apDps * normalizedSpeed,
       strike.bonusDamage, aggressionMultiplier),
     argentDamage: argentAp * normalizedSpeed / 14 * aggressionMultiplier,
+    zealDamage: zealDamage * aggressionMultiplier,
     variants: attackCounts(casts.strike),
     outcomes: withDefias(strikeTable),
     felstrikerTable: felstrikerSpecial?.map((outcome, index) => ({ ...outcome, multiplier: strikeTable[index].multiplier })),
@@ -772,6 +769,7 @@ function prepareDamage(settings) {
       name: `Shank ${shank.rank}`,
       range: rawRange(offHand, apDps * offHand.speed, 0, SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100),
       argentDamage: argentAp * offHand.speed / 14 * SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100,
+      zealDamage: zealDamage * SHANK_WEAPON_MULTIPLIER * offHandDamagePercent / 100,
       variants: attackCounts(casts.shank),
       outcomes: withDefias(shankTable),
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
@@ -781,7 +779,7 @@ function prepareDamage(settings) {
     });
   }
   const setOutcomeTables = (source) => {
-    source.outcomeTables = Array.from({ length: argentAp ? 16 : timedBuffs ? 8 : 2 }, (_, buffs) =>
+    source.outcomeTables = Array.from({ length: buffStates }, (_, buffs) =>
       buffedOutcomes(source.outcomes, source.type, buffs, blackhandCrit, source.felstrikerTable));
     return source;
   };
@@ -1092,39 +1090,45 @@ function resolveDeadlyPoison(hits, duration) {
 }
 
 function trackTimedGearBuffs(encounter, random) {
-  const { felstrikerChances, argentChances, blackhandCrit, durationTicks } = encounter;
+  const { felstrikerChances, argentChances, zealChances, blackhandCrit, durationTicks } = encounter;
   const argentDuration = WEAPON_PROCS.argentAvenger.duration * ENERGY_PER_SECOND;
-  let felstrikerUntil = 0;
-  let felstrikerTicks = 0;
-  let felstrikerApplications = 0;
-  let argentUntil = 0;
-  let argentTicks = 0;
-  let argentApplications = 0;
+  const zealDuration = WEAPON_PROCS.zeal.duration * ENERGY_PER_SECOND;
+  function trackAura(chances, duration, flag) {
+    let until = 0;
+    let ticks = 0;
+    let applications = 0;
+    return {
+      at: (time) => time < until ? flag : 0,
+      onHit(time, hand) {
+        if (!chances[hand] || random() >= chances[hand]) return;
+        ticks += Math.min(durationTicks, time + duration) - Math.min(durationTicks, Math.max(time, until));
+        until = time + duration;
+        applications++;
+      },
+      get uptime() { return ticks / durationTicks; },
+      get applications() { return applications; },
+    };
+  }
+  const felstriker = trackAura(felstrikerChances, FELSTRIKER_DURATION, FELSTRIKER);
+  const argent = trackAura(argentChances, argentDuration, ARGENT_AVENGER);
+  const zeal = trackAura(zealChances, zealDuration, ZEAL);
   return {
     at(time, light) {
       const cycleTime = time % TRINKET_COOLDOWN;
       const marked = blackhandCrit && cycleTime < BLACKHAND_DURATION && time - cycleTime < durationTicks;
-      return Number(light) | (marked ? BLACKHAND_MARK : 0) | (time < felstrikerUntil ? FELSTRIKER : 0)
-        | (time < argentUntil ? ARGENT_AVENGER : 0);
+      return Number(light) | (marked ? BLACKHAND_MARK : 0) | felstriker.at(time) | argent.at(time) | zeal.at(time);
     },
     onHit(time, hand, shank = false) {
-      if (!shank && felstrikerChances[hand] && random() < felstrikerChances[hand]) {
-        felstrikerTicks += Math.min(durationTicks, time + FELSTRIKER_DURATION)
-          - Math.min(durationTicks, Math.max(time, felstrikerUntil));
-        felstrikerUntil = time + FELSTRIKER_DURATION;
-        felstrikerApplications++;
-      }
-      if (argentChances[hand] && random() < argentChances[hand]) {
-        argentTicks += Math.min(durationTicks, time + argentDuration)
-          - Math.min(durationTicks, Math.max(time, argentUntil));
-        argentUntil = time + argentDuration;
-        argentApplications++;
-      }
+      if (!shank) felstriker.onHit(time, hand);
+      argent.onHit(time, hand);
+      if (!shank) zeal.onHit(time, hand);
     },
-    get felstrikerUptime() { return felstrikerTicks / durationTicks; },
-    get felstrikerApplications() { return felstrikerApplications; },
-    get argentUptime() { return argentTicks / durationTicks; },
-    get argentApplications() { return argentApplications; },
+    get felstrikerUptime() { return felstriker.uptime; },
+    get felstrikerApplications() { return felstriker.applications; },
+    get argentUptime() { return argent.uptime; },
+    get argentApplications() { return argent.applications; },
+    get zealUptime() { return zeal.uptime; },
+    get zealApplications() { return zeal.applications; },
   };
 }
 
@@ -1133,7 +1137,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
   const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, crusaderChances, gearEffects]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
-  const newCounts = () => Array(encounter.argentAp ? 16 : encounter.orderedSwings ? 8 : 2).fill(0);
+  const newCounts = () => Array(encounter.buffStates ?? 2).fill(0);
   const counts = { main: newCounts(), off: newCounts(), strike: newCounts(), shank: newCounts() };
   if (handOfJustice) counts.handOfJustice = newCounts();
   if (ironfoeChance) counts.ironfoe = newCounts();
@@ -1148,6 +1152,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   const timedBuffs = encounter.orderedSwings && {
     ...(encounter.felstrikerChances.some(Boolean) && { felstrikerApplications: 0, felstrikerUptime: 0 }),
     ...(encounter.argentAp && { argentApplications: 0, argentUptime: 0 }),
+    ...(encounter.zealChances.some(Boolean) && { zealApplications: 0, zealUptime: 0 }),
   };
   const buffStats = Object.keys(timedBuffs || {});
   for (let trial = 0; trial < ROTATION_SAMPLES; trial++) {

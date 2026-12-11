@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=15">
-  <script type="module" src="./page.js?v=62"></script>
+  <link rel="stylesheet" href="./simulator.css?v=17">
+  <script type="module" src="./page.js?v=65"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -113,9 +113,6 @@
           <summary>Weapon assumptions</summary>
           <div class="sim-talent-groups">
             <label class="sim-option"><input name="targetBleedImmune" type="checkbox"> Target is immune to bleeds</label>
-            <label class="sim-armour-option">Off-hand damage override (%)
-              <input name="offHandDamagePercent" type="number" min="0" max="100" step="0.1" placeholder="Use talent rank">
-            </label>
             <label class="sim-option">
               <input name="offHandMaceArmour" type="checkbox">
               Allow an off-hand mace alone to reduce armour for both hands (unverified)
@@ -217,7 +214,7 @@
             <dl class="sim-equipment-metrics">
               <div><dt>Attack power</dt><dd id="gear-equipped-ap">—</dd></div>
               <div><dt>Hit</dt><dd id="gear-equipped-hit">—</dd></div>
-              <div><dt>Base crit</dt><dd id="gear-equipped-crit">—</dd></div>
+              <div><dt>Crit before Hack and Slash</dt><dd id="gear-equipped-crit">—</dd></div>
               <div><dt>Expertise</dt><dd id="gear-equipped-expertise">—</dd></div>
             </dl>
             <p id="gear-equipped-error" class="sim-muted sim-compare-help" hidden></p>
@@ -239,9 +236,6 @@
         <details class="sim-total-details">
           <summary>Gear assumptions</summary>
           <div class="sim-fields sim-gear-context">
-            <label>Agility per 1 percentage point of crit
-              <input name="agilityPerCrit" type="number" min="0.1" max="100" step="any" value="28.9855" required>
-            </label>
             <label>Armor Energize procs per minute per weapon
               <input name="armorEnergizePpm" type="number" min="0" step="0.1" required>
             </label>
@@ -287,13 +281,16 @@
             <label>Masterwork Stormhammer proc rate (PPM)
               <input name="stormhammerChainLightning" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
             </label>
+            <label>Sword of Zeal proc rate (PPM)
+              <input name="zeal" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+            </label>
             <label>Adaptive Combat Assistant time to break (seconds)
               <input name="adaptiveBreakDelay" type="number" min="0" max="14.9" step="0.1" required aria-describedby="adaptive-proc-help">
             </label>
           </div>
           <p id="heart-proc-help" class="sim-muted sim-compare-help">The Dire Maul West log supports starting estimates of 2.0 PPM and 15% base crit. Flame Lash rolls on landed attacks including Shank and uses the triggering weapon’s base speed. Damage is before Fire resistance and spell misses.</p>
           <p id="keris-proc-help" class="sim-muted sim-compare-help">Keris starts at a provisional Classic estimate of 1 proc per minute. Numbing Pain deals 10 Nature damage every second for 10 seconds. Its 11% increase to enemy swing intervals is shown as uptime.</p>
-          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash starts with a rough estimate from combat logs. Teebu’s, Flurry Axe, Felstriker, Bonechill Hammer, and Masterwork Stormhammer start with Classic rates. The Stormhammer estimate counts the primary target. Axe of the Deep Woods starts at an estimated 1 proc per minute.</p>
+          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash starts with a rough estimate from combat logs. Teebu’s, Flurry Axe, Felstriker, Bonechill Hammer, Masterwork Stormhammer, and Sword of Zeal start with Classic estimates. The Stormhammer estimate counts the primary target. Axe of the Deep Woods starts at an estimated 1 proc per minute.</p>
           <p id="adaptive-proc-help" class="sim-muted sim-compare-help">Enter how many seconds incoming damage takes to deplete the 450-point shield. Leave it at 0 for fights where the shield stays up. A successful break deals Nature damage to the target.</p>
           <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
           <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
@@ -311,21 +308,7 @@
           </details>
         </details>
       </form>
-      <details class="sim-total-details">
-        <summary>Character sheet calibration</summary>
-        <p class="sim-muted sim-compare-help">Match your equipped gear, enchantments, and talent ranks to the game, then enter your unbuffed sheet totals outside Forest and Grassland areas, with crit before Hack and Slash.</p>
-        <form id="gear-calibration">
-          <div class="sim-fields sim-gear-context">
-            <label>Attack power<input name="attackPower" type="number" min="0" max="10000" step="1" required></label>
-            <label>Crit before Hack and Slash (%)<input name="crit" type="number" min="0" max="100" step="0.01" required></label>
-            <label>Bonus hit (%)<input name="hit" type="number" min="0" max="100" step="0.01" required></label>
-            <label>Expertise (%)<input name="expertise" type="number" min="0" max="100" step="0.01" required></label>
-          </div>
-          <div class="sim-actions"><button type="submit">Save sheet stats for equipped gear</button></div>
-          <p id="gear-calibration-status" class="sim-muted sim-compare-help" role="status" hidden></p>
-        </form>
-      </details>
-      <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices, custom items, and calibration are saved in this browser.</p>
+      <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices and custom items are saved in this browser.</p>
     </section>
     <section id="enchants" class="quest-panel sim-enchants" role="tabpanel" aria-labelledby="enchants-tab" hidden>
       <h2>Endgame Rogue enchantments</h2>
@@ -339,7 +322,7 @@
         <div id="enchant-slots" class="sim-enchant-slots"></div>
       </form>
       <p class="sim-muted sim-compare-help">DPS assumes a stationary melee fight. Dodge, movement speed, resistances, healing, threat, and ranged scopes are outside this estimate. Crusader uses Classic proc assumptions and reports its average AP over the fight.</p>
-      <p class="sim-muted sim-compare-help">Selections save in this browser. If your in-game sheet stats already include enchants, match them here before <a href="#gear">saving calibration in Gear</a>.</p>
+      <p class="sim-muted sim-compare-help">Selections save in this browser and apply to your equipped gear in the Simulator.</p>
     </section>
     <template id="enchant-template">
       <div class="sim-enchant-slot">
@@ -368,15 +351,11 @@
         </div>
       </section>
       <div id="talent-trees" class="sim-talent-trees"></div>
-      <label class="sim-option sim-talent-calibration">
-        <input type="checkbox" id="talents-before-sheet">
-        My calibrated sheet stats exclude talent bonuses
-      </label>
       <div class="sim-actions">
         <button id="talent-clear" type="button">Clear points</button>
         <button id="talent-reset" type="button">Reset talent preset</button>
       </div>
-      <p id="talent-storage-status" class="sim-muted sim-compare-help" hidden>Talent changes will last until you reload.</p>
+      <p id="talent-storage-status" class="sim-muted sim-compare-help" role="status">Talent changes save in this browser.</p>
     </section>
     <section id="mechanics" class="quest-panel sim-mechanics" role="tabpanel" aria-labelledby="mechanics-tab" hidden>
       <h2>Combat mechanics</h2>
@@ -386,7 +365,7 @@
           <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. A 75% off hand needs about 18.67 AP for +1 raw off-hand DPS.</li>
           <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 2/2 Dual Wield Specialization, the off hand uses the full-damage conversion. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
           <li><strong>Sinister Strike.</strong> The AP term uses a normalized speed of 1.70 for daggers and 2.40 for other one-handers. Before talents and armour, that’s about 8.24 or 5.83 AP per +1 damage, respectively.</li>
-          <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. At level 60, 1 Agility gives a Rogue +0.0345 percentage points of melee crit, so it takes about 28.99 Agility for +1 percentage point. You can change the conversion for other levels in <a href="#gear">Gear assumptions</a>.</li>
+          <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. At level 60, 1 Agility gives a Rogue +0.0345 percentage points of melee crit, so it takes about 28.99 Agility for +1 percentage point. The Simulator uses the conversion for the selected Rogue level.</li>
           <li><strong>Hit and expertise.</strong> Each effective percentage point of hit removes 1 point of miss chance. Each +1% expertise subtracts 1 percentage point from dodge and from frontal parry, until each chance reaches zero.</li>
           <li><strong>Total expected DPS.</strong> The AP needed for +1 total DPS depends on your weapons, rotation, and target. The current build estimate includes both hands, abilities, and procs.</li>
         </ul>
@@ -499,7 +478,7 @@
     </dialog>
     <details id="sim-assumptions" class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
-      <p>Base weapon skills default to 5 × Rogue level. The Gear tab applies changes from the loadout used for character sheet calibration, then adds conditional effects for your target. Talent ranks can be set independently for damage experiments.</p>
+      <p>Base weapon skills default to 5 × Rogue level. Melee stats start from level-based Night Elf Rogue attributes and include equipped gear, enchantments, set bonuses, and selected talents. Conditional AP applies to the selected target and area.</p>
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>

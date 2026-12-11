@@ -1,11 +1,12 @@
 import {
-  attackTable, DEADLY_POISON_RANKS, effectiveMeleeStats, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
-  NUMBING_PAIN, SHANK_RANKS, sheetTalentRanks, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=38";
-import { withStatChanges } from "./gear.js?v=27";
-import { mountGearPanel } from "./gear-panel.js?v=41";
-import { mountTalentPanel } from "./talent-panel.js?v=22";
+  attackTable, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
+  NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
+} from "./simulator.js?v=40";
+import { withStatChanges } from "./gear.js?v=30";
+import { mountGearPanel } from "./gear-panel.js?v=44";
+import { mountTalentPanel } from "./talent-panel.js?v=24";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
+import { statTooltip } from "./stat-tooltip.js?v=1";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -213,10 +214,8 @@ function attackRows(attack) {
   return [row, detail];
 }
 
-function formatSheetStats(settings) {
-  const { attackPower } = settings;
-  const { hit, crit, expertise } = effectiveMeleeStats(settings);
-  return `${formatDamage.format(attackPower)} AP · ${formatProbability.format(hit / 100)} hit · ${formatProbability.format(crit / 100)} base crit · ${formatProbability.format(expertise / 100)} expertise`;
+function formatSheetStats({ attackPower, hit, crit, expertise }) {
+  return `${formatDamage.format(attackPower)} AP · ${formatOutcomeProbability.format(hit / 100)} hit · ${formatOutcomeProbability.format(crit / 100)} base crit · ${formatOutcomeProbability.format(expertise / 100)} expertise`;
 }
 
 function setComparisonError(message) {
@@ -228,7 +227,7 @@ function setComparisonError(message) {
 function renderComparison() {
   if (!comparisonBaseline) return;
   if (!comparisonForm.checkValidity()) {
-    setComparisonError("Enter valid numbers for the gear changes and Agility conversion.");
+    setComparisonError("Enter valid numbers for the gear changes.");
     return;
   }
 
@@ -331,16 +330,20 @@ function readScenario({ focusInvalid = false } = {}) {
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandMaceArmour: fields.offHandMaceArmour.checked,
     maceArmourIgnored: fields.maceArmourIgnored.value === "" ? undefined : fields.maceArmourIgnored.valueAsNumber,
-    offHandDamagePercent: fields.offHandDamagePercent.value === "" ? undefined : fields.offHandDamagePercent.valueAsNumber,
   };
   return { settings, target: fields.target.value, area: fields.area.value };
 }
 
-function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
+function render({ baseline: settings, statBreakdown, equipped, unmodeled, agilityPerCrit }) {
   const result = simulate(settings);
   const items = [equipped.mainHand, equipped.offHand, equipped.trinket1, equipped.trinket2];
   document.getElementById("sim-equipped").textContent = items.filter(Boolean).map(({ name }) => name).join(" · ");
-  document.getElementById("sim-equipped-stats").textContent = formatSheetStats(settings);
+  const equippedStats = document.getElementById("sim-equipped-stats");
+  equippedStats.replaceChildren();
+  for (const [key, suffix] of Object.entries({ attackPower: " AP", hit: " hit", crit: " base crit", expertise: " expertise" })) {
+    if (key !== "attackPower") equippedStats.append(" · ");
+    equippedStats.append(...statTooltip(`sim-equipped-${key}-tooltip`, key, settings[key], statBreakdown[key], suffix));
+  }
   document.getElementById("sim-summary").textContent = `${formatDps.format(result.expectedDps)} expected DPS`;
   document.getElementById("sim-range").textContent =
     `${formatDps.format(result.lowDps)}–${formatDps.format(result.highDps)} DPS across the middle 90% of ${result.trials.toLocaleString()} simulated fights`;
@@ -376,6 +379,10 @@ function render({ baseline: settings, equipped, unmodeled, agilityPerCrit }) {
   if (result.timedBuffs?.argentAp) {
     const { argentAp, argentApplications, argentUptime } = result.timedBuffs;
     gearEffects.push(`Argent Avenger · +${formatDamage.format(argentAp)} AP while active · ${formatDamage.format(argentApplications)} applications · ${formatProbability.format(argentUptime)} uptime`);
+  }
+  if (result.timedBuffs?.zealUptime !== undefined) {
+    const { zealApplications, zealUptime } = result.timedBuffs;
+    gearEffects.push(`Zeal · ${formatDamage.format(zealApplications)} applications · ${formatProbability.format(zealUptime)} uptime`);
   }
   if (result.timedBuffs?.blackhandCrit) {
     const { blackhandCrit, blackhandUptime } = result.timedBuffs;
@@ -620,7 +627,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=9", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=10", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -714,16 +721,8 @@ async function loadPreset() {
     });
   });
   gearPanel = mountGearPanel(character.gear ?? {}, {
-    attackPower: character.attack_power,
-    crit: character.melee_critical_strike_percent,
-    hit: character.melee_hit_bonus_percent,
-    expertise: character.expertise_avoidance_reduction_percentage_points,
-  }, {
     readScenario,
-    readEnchants,
     onEquippedChange: invalidateSimulation,
-    presetTalentReference: sheetTalentRanks(character.talents),
-    readTalentReference: () => sheetTalentRanks(talentPanel.getSettings().talents),
   });
   form.hidden = false;
   mountMechanicsExample();

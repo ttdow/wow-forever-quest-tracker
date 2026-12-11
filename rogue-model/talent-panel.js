@@ -1,4 +1,4 @@
-import { ROGUE_TALENTS } from "./simulator.js?v=38";
+import { ROGUE_TALENTS } from "./simulator.js?v=40";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-talents-v1";
@@ -35,7 +35,7 @@ export function mountTalentPanel(preset, onChange) {
   const detailLink = document.getElementById("talent-spell");
   const add = document.getElementById("talent-add");
   const remove = document.getElementById("talent-remove");
-  const beforeTalents = document.getElementById("talents-before-sheet");
+  const storageStatus = document.getElementById("talent-storage-status");
   const talents = TALENT_TREES.flatMap(({ name, talents }) => talents.map((talent) => ({ ...talent, tree: name })));
   const byKey = new Map(talents.map((talent) => [talent.key, talent]));
   const defaults = Object.fromEntries(talents.map(({ key }) => [key, preset[key] ?? ROGUE_TALENTS[key]?.defaultRank ?? 0]));
@@ -53,7 +53,6 @@ export function mountTalentPanel(preset, onChange) {
   let selected = "coupDeGrace";
   const cards = new Map();
   const totals = new Map();
-  beforeTalents.checked = saved?.statsBeforeTalents === true;
 
   function renderSelection() {
     const talent = byKey.get(selected);
@@ -93,9 +92,10 @@ export function mountTalentPanel(preset, onChange) {
 
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ranks, statsBeforeTalents: beforeTalents.checked }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ranks }));
+      storageStatus.textContent = "Talent ranks saved in this browser.";
     } catch {
-      document.getElementById("talent-storage-status").hidden = false;
+      storageStatus.textContent = "Browser storage is unavailable. Talent changes will last until you reload.";
     }
     renderRanks();
     onChange();
@@ -168,18 +168,16 @@ export function mountTalentPanel(preset, onChange) {
 
   add.addEventListener("click", () => changeRank(selected, 1));
   remove.addEventListener("click", () => changeRank(selected, -1));
-  beforeTalents.addEventListener("change", save);
   panel.querySelector("#talent-clear").addEventListener("click", () => {
     ranks = Object.fromEntries(talents.map(({ key }) => [key, 0]));
     save();
   });
   panel.querySelector("#talent-reset").addEventListener("click", () => {
     ranks = { ...defaults };
-    beforeTalents.checked = false;
     save();
   });
   return {
-    getSettings: () => ({ talents: { ...ranks }, statsBeforeTalents: beforeTalents.checked }),
+    getSettings: () => ({ talents: { ...ranks } }),
     setLevel(value) {
       if (value === level) return;
       level = value;
