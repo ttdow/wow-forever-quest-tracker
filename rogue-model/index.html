@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=17">
-  <script type="module" src="./page.js?v=65"></script>
+  <script type="module" src="./page.js?v=66"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -212,11 +212,12 @@
           <section class="sim-equipment-stats" aria-labelledby="gear-stats-heading">
             <h3 id="gear-stats-heading">Equipped stats</h3>
             <dl class="sim-equipment-metrics">
-              <div><dt>Attack power</dt><dd id="gear-equipped-ap">—</dd></div>
+              <div><dt>Base attack power</dt><dd id="gear-equipped-ap">—</dd></div>
               <div><dt>Hit</dt><dd id="gear-equipped-hit">—</dd></div>
               <div><dt>Crit before Hack and Slash</dt><dd id="gear-equipped-crit">—</dd></div>
               <div><dt>Expertise</dt><dd id="gear-equipped-expertise">—</dd></div>
             </dl>
+            <p id="gear-conditional-ap" class="sim-muted sim-compare-help" hidden></p>
             <p id="gear-equipped-error" class="sim-muted sim-compare-help" hidden></p>
             <section id="gear-equipped-sets" class="sim-equipment-sets" aria-labelledby="gear-sets-heading" hidden>
               <h4 id="gear-sets-heading">Set bonuses</h4>

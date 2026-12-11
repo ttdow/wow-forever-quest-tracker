@@ -182,6 +182,14 @@ const SET_BONUSES = {
   defias: [{ pieces: 4, swordSkill: 1 }, { pieces: 5, defiasJuggernaut: true }],
 };
 
+const CONDITIONAL_AP_LABELS = {
+  humanoidAp: "vs. Humanoids",
+  elementalAp: "vs. Elementals",
+  dragonkinAp: "vs. Dragonkin",
+  undeadAp: "vs. Undead",
+  forestAp: "in Forest or Grassland",
+};
+
 export function fitsGearSlot(item, slot) {
   return item.slot === slot.slot
     && (!item.mainHandOnly || slot.id === "mainHand")
@@ -198,12 +206,13 @@ export function withStatChanges(settings, changes, agilityPerCrit) {
   };
 }
 
-function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest }, enchants = {}) {
+function loadoutStats(loadout, enchants = {}) {
   const statKeys = Object.keys(GEAR_STATS);
   const items = Object.fromEntries(statKeys.map((key) => [key, 0]));
   const enchantStats = { ...items };
   const setStats = { ...items };
-  let conditionalAp = 0;
+  const conditionalApKeys = Object.keys(CONDITIONAL_AP_LABELS);
+  const conditionalAp = Object.fromEntries(conditionalApKeys.map((key) => [key, 0]));
   let weaponDamage = 0;
   let meleeHaste = 0;
   const weaponEnchants = {};
@@ -224,11 +233,7 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest 
     }
     meleeHaste += enchant?.meleeHaste ?? 0;
     if (enchant && item.weapon) weaponEnchants[slot] = enchant;
-    if (humanoid) conditionalAp += item.humanoidAp ?? 0;
-    if (elemental) conditionalAp += item.elementalAp ?? 0;
-    if (dragonkin) conditionalAp += item.dragonkinAp ?? 0;
-    if (undead) conditionalAp += item.undeadAp ?? 0;
-    if (forest) conditionalAp += item.forestAp ?? 0;
+    for (const key of conditionalApKeys) conditionalAp[key] += item[key] ?? 0;
     weaponDamage += item.weaponDamage ?? 0;
     if (item.unmodeled) unmodeled.push(`${item.name} (${item.unmodeled})`);
     if (item.set) setCounts.set(item.set, (setCounts.get(item.set) ?? 0) + 1);
@@ -245,7 +250,7 @@ function loadoutStats(loadout, { humanoid, elemental, dragonkin, undead, forest 
   return { items, enchantStats, setStats, conditionalAp, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
 }
 
-function statContributions(base, talents, { items, enchantStats, setStats, conditionalAp }) {
+function statContributions(base, talents, { items, enchantStats, setStats }) {
   const agility = base.agility + items.agility + enchantStats.agility + setStats.agility;
   const strength = base.strength + items.strength + enchantStats.strength + setStats.strength;
   return {
@@ -256,7 +261,6 @@ function statContributions(base, talents, { items, enchantStats, setStats, condi
       ["Flat attack power on gear", items.attackPower],
       ["Flat attack power on enchants", enchantStats.attackPower],
       ["Set bonuses", setStats.attackPower],
-      ["Target and area bonuses", conditionalAp],
     ],
     hit: [
       ["Gear", items.hit],
@@ -289,7 +293,7 @@ export function gearSetSummary(loadout) {
     darkmantleAlternate: "Darkmantle (alternate)",
     defias: "Defias Enforcer’s Garb",
   };
-  const { setCounts } = loadoutStats(loadout, {});
+  const { setCounts } = loadoutStats(loadout);
   return [...setCounts].map(([set, pieces]) => ({
     name: names[set], pieces, active: SET_BONUSES[set].filter((bonus) => pieces >= bonus.pieces),
   }));
@@ -343,26 +347,41 @@ export function gearComparison(settings, equipped, proposed, {
   const targetIsOgre = target === "ogre";
   const targetIsUndead = target === "undead";
   const context = {
-    humanoid: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid", elemental: target === "elemental",
-    dragonkin: target === "dragonkin", undead: targetIsUndead, forest,
+    humanoidAp: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid",
+    elementalAp: target === "elemental",
+    dragonkinAp: target === "dragonkin",
+    undeadAp: targetIsUndead,
+    forestAp: forest,
   };
   const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
-  const before = loadoutStats(equipped, context, settings.enchants);
-  const after = equipped === proposed ? before : loadoutStats(proposed, context, settings.enchants);
+  const before = loadoutStats(equipped, settings.enchants);
+  const after = equipped === proposed ? before : loadoutStats(proposed, settings.enchants);
   const base = rogueBaseStats(settings.level);
   const talents = meleeTalentBonuses(settings);
-  function build(loadout, bonuses, contributions) {
-    const stats = Object.fromEntries(Object.entries(contributions).map(([key, rows]) => [
+  function build(loadout, bonuses) {
+    const sheetStatBreakdown = statContributions(base, talents, bonuses);
+    const sheetStats = Object.fromEntries(Object.entries(sheetStatBreakdown).map(([key, rows]) => [
       key, rows.reduce((sum, [, value]) => sum + value, 0),
     ]));
-    return applyLoadout({ ...settings, ...stats }, loadout, bonuses, procSettings);
+    const apBonuses = Object.entries(bonuses.conditionalAp).flatMap(([key, amount]) => (
+      amount ? [{ label: CONDITIONAL_AP_LABELS[key], amount, applies: context[key] }] : []
+    ));
+    const activeApBonuses = apBonuses.filter(({ applies }) => applies);
+    const fightSettings = applyLoadout({
+      ...settings, ...sheetStats,
+      attackPower: activeApBonuses.reduce((total, { amount }) => total + amount, sheetStats.attackPower),
+    }, loadout, bonuses, procSettings);
+    return { sheetStats, sheetStatBreakdown, apBonuses, activeApBonuses, fightSettings };
   }
-  const statBreakdown = statContributions(base, talents, before);
-  const baseline = build(equipped, before, statBreakdown);
-  const candidate = equipped === proposed ? baseline : build(proposed, after, statContributions(base, talents, after));
+  const { sheetStats, sheetStatBreakdown, apBonuses, activeApBonuses, fightSettings: baseline } = build(equipped, before);
+  const candidate = equipped === proposed ? baseline : build(proposed, after).fightSettings;
+  const statBreakdown = activeApBonuses.length ? {
+    ...sheetStatBreakdown,
+    attackPower: [...sheetStatBreakdown.attackPower, ...activeApBonuses.map(({ label, amount }) => [`AP ${label}`, amount])],
+  } : sheetStatBreakdown;
   const unmodeled = [...new Set([...before.unmodeled, ...after.unmodeled])];
   if ((before.defiasJuggernaut || after.defiasJuggernaut) && !defiasProcPercent) {
     unmodeled.push("Defias Juggernaut (enter a proc chance)");
   }
-  return { baseline, candidate, statBreakdown, unmodeled, agilityPerCrit: base.agilityPerCrit };
+  return { baseline, candidate, sheetStats, sheetStatBreakdown, apBonuses, statBreakdown, unmodeled, agilityPerCrit: base.agilityPerCrit };
 }

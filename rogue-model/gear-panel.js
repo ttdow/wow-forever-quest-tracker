@@ -2,7 +2,7 @@ import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROC
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=30";
+} from "./gear.js?v=31";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=8";
 import { statTooltip } from "./stat-tooltip.js?v=1";
 
@@ -377,6 +377,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
 
   function refreshEquipmentStats() {
     const error = document.getElementById("gear-equipped-error");
+    const conditionalAp = document.getElementById("gear-conditional-ap");
     const setsPanel = document.getElementById("gear-equipped-sets");
     const list = document.getElementById("gear-sets-list");
     const totalFields = {
@@ -386,10 +387,12 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       expertise: document.getElementById("gear-equipped-expertise"),
     };
     try {
-      const { baseline: stats, statBreakdown, equipped } = readComparison(readScenario());
+      const { sheetStats, sheetStatBreakdown, apBonuses, equipped } = readComparison(readScenario());
       for (const [key, field] of Object.entries(totalFields)) {
-        field.replaceChildren(...statTooltip(`${field.id}-tooltip`, key, stats[key], statBreakdown[key]));
+        field.replaceChildren(...statTooltip(`${field.id}-tooltip`, key, sheetStats[key], sheetStatBreakdown[key]));
       }
+      conditionalAp.textContent = apBonuses.map(({ label, amount }) => `${formatChange.format(amount)} AP ${label}`).join(" · ");
+      conditionalAp.hidden = !apBonuses.length;
       const sets = gearSetSummary(equipped);
       list.replaceChildren(...sets.map(({ name, pieces, active }) => {
         const row = document.createElement("li");
@@ -416,6 +419,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       error.hidden = true;
     } catch (failure) {
       for (const field of Object.values(totalFields)) field.textContent = "—";
+      conditionalAp.hidden = true;
       setsPanel.hidden = true;
       error.textContent = failure.message;
       error.hidden = false;
@@ -461,7 +465,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       const after = estimateDamage(comparison.candidate);
       document.getElementById("gear-dps").textContent =
         `${formatDps.format(before.expectedDps)} → ${formatDps.format(after.expectedDps)} expected DPS (${formatChange.format(after.expectedDps - before.expectedDps)} DPS)`;
-      const stats = [["attackPower", "AP"], ["hit", "hit"], ["crit", "crit"], ["expertise", "expertise"]];
+      const stats = [["attackPower", "AP for this fight"], ["hit", "hit"], ["crit", "crit"], ["expertise", "expertise"]];
       const changes = stats.flatMap(([key, label]) => {
         const change = comparison.candidate[key] - comparison.baseline[key];
         return Math.abs(change) < 0.005 ? [] : [`${formatChange.format(change)}${key === "attackPower" ? "" : " pp"} ${label}`];
