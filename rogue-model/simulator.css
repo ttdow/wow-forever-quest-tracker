@@ -94,10 +94,12 @@
 }
 .sim-equipment-left { grid-area: left; }
 .sim-equipment-right { grid-area: right; }
-.sim-equipment-left, .sim-equipment-right { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.sim-equipment-left, .sim-equipment-right { display: grid; gap: 6px; min-width: 0; }
 .sim-equipment-weapons { grid-area: weapons; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sim-gear-card { display: flex; flex-direction: column; min-width: 0; }
 .sim-gear-slot {
   display: grid;
+  flex: 1;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
   gap: 9px;
@@ -111,6 +113,14 @@
   text-align: left;
   cursor: pointer;
 }
+.sim-gear-card:has(.sim-slot-enchant) .sim-gear-slot {
+  min-height: 49px;
+  padding-block: 5px;
+  border-radius: 6px 6px 0 0;
+}
+.sim-gear-card .sim-stat-tooltip { overflow-wrap: anywhere; }
+.sim-gear-card .sim-stat-tooltip strong { color: #ebc785; }
+.sim-gear-card .sim-stat-tooltip small { border-top: 1px solid #405046; padding-top: 5px; color: #adddb9; }
 .sim-gear-slot:hover { border-color: #70947a; background: #202b22; }
 .sim-gear-slot:focus-visible { outline: 2px solid #adddb9; outline-offset: 2px; }
 .sim-gear-slot[data-swap] { border-color: #927543; }
@@ -276,13 +286,32 @@
 .sim-mechanics-table tbody + tbody td { color: #adddb9; }
 .sim-mechanics p.sim-mechanics-sources { margin-top: 20px; }
 .sim-mechanics a, .sim-result-note a { color: #adddb9; text-underline-offset: 3px; }
-.sim-enchants { padding: 20px; }
-.sim-enchants a { color: #adddb9; }
-.sim-enchant-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; margin: 16px 0; }
-.sim-enchant-slot { min-width: 0; padding: 12px; border: 1px solid #344237; border-radius: 6px; background: #141c16; }
-.sim-enchant-slot label { display: grid; gap: 6px; font-weight: 650; }
-.sim-enchant-slot select { min-width: 0; width: 100%; font-weight: normal; }
-@media (max-width: 780px) {
+.sim-slot-enchant {
+  display: flex;
+  align-items: center;
+  background: #101712;
+  border: 1px solid #354437;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+.sim-slot-enchant select {
+  flex: 1;
+  min-width: 0;
+  height: 29px;
+  padding: 0 5px;
+  border: 0;
+  background-color: #101712;
+  color: #adddb9;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.sim-slot-enchant select:has(option:first-child:checked) { color: #a3b3a5; }
+.sim-slot-enchant a { padding: 3px 8px; text-decoration: none; }
+.sim-slot-enchant a:hover { color: #e2eee4; }
+.sim-enchant-actions { margin-top: 14px; padding-top: 12px; border-top: 1px solid #344237; }
+.sim-enchant-actions .sim-actions { margin-top: 8px; gap: 6px; }
+.sim-enchant-actions button { font-size: 12px; padding: 7px 9px; }
+@media (max-width: 780px)@media (max-width: 780px) {
   .sim-talent-trees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
@@ -299,7 +328,7 @@
 @media (max-width: 470px) {
   .sim-gear { padding: 12px; }
   .sim-tabs button { padding-inline: 8px; }
-  .sim-mechanics, .sim-enchants { padding: 12px; }
+  .sim-mechanics { padding: 12px; }
   .sim-equipment { gap: 6px; padding: 6px; }
   .sim-equipment-stats { padding: 12px; }
   .sim-equipment-weapons, .sim-gear-slot-fields { grid-template-columns: minmax(0, 1fr); }

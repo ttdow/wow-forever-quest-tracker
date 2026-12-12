@@ -1,0 +1,144 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { gearComparison, GEAR_ITEMS } from "./gear.js";
+import { attackTable, estimateDamage, simulate } from "./simulator.js";
+
+const item = (id) => GEAR_ITEMS.find((entry) => entry.id === id);
+const weapons = { mainHand: item("280068"), offHand: item("13246") };
+const settings = {
+  level: 60, armour: 1000, duration: 60, position: "behind",
+  strikeRank: "VIII", energyCap: 100, talents: {},
+};
+
+test("a gear swap rebuilds sheet stats, target bonuses and procs from the current loadout", () => {
+  const equipped = { ...weapons, trinket1: item("13209"), trinket2: item("11815") };
+  const scenario = {
+    ...settings, attackPower: 999, hit: 99, crit: 99, expertise: 99,
+    enchants: { mainHand: "weaponAgility", chest: "greaterStats" },
+    talents: { precision: 3, malice: 5, weaponExpertise: 2 },
+  };
+  const { baseline, candidate, sheetStats } = gearComparison(scenario, equipped, weapons, { target: "undead" });
+  // Level 60 Night Elf, two weapons, Hand of Justice and the occupied weapon enchant.
+  assert.equal(sheetStats.attackPower, 100 + 77 + 135 + 8 + 14 + 12 + 15);
+  assert.equal(sheetStats.hit, 3);
+  assert.equal(sheetStats.expertise, 2);
+  assert.equal(sheetStats.crit, (135 + 15) * 0.0345 + 0.5 + 5);
+  assert.equal(baseline.attackPower, sheetStats.attackPower + 78 + 12);
+  assert.equal(candidate.attackPower, baseline.attackPower - 78 - 12);
+  assert.equal(candidate.handOfJustice, false);
+  const rebuilt = gearComparison(baseline, weapons, weapons, { target: "other" }).baseline;
+  assert.equal(rebuilt.attackPower, sheetStats.attackPower - 12);
+  assert.equal(rebuilt.handOfJustice, false);
+});
+
+test("Slice and Dice alone keeps building past the minimum and striking at the cap", () => {
+  const { baseline } = gearComparison({
+    ...settings, sliceAndDiceRank: "II", sliceAndDicePoints: 1, shankRank: "II",
+    talents: { improvedSliceAndDice: 3, efficientStrikes: 2, flashOfSteel: 5 },
+  }, weapons, weapons, {});
+  const result = estimateDamage({ ...baseline, hit: 100, expertise: 100 });
+  assert.equal(result.attacks[2].attempts, 22);
+  assert.equal(result.sliceAndDice.casts, 3);
+  assert.ok(result.sliceAndDice.uptime > 0.95);
+});
+
+test("100 Energy and Vigor builds both spend remaining points on a final Eviscerate", () => {
+  for (const vigor of [0, 1, 2]) {
+    const { baseline } = gearComparison({
+      // Four builders and a finisher cost 215 Energy without cost reductions.
+      ...settings, talents: { vigor }, duration: 11.5, eviscerateRank: "VIII", evisceratePoints: 5,
+    }, weapons, weapons, {});
+    const result = estimateDamage({ ...baseline, hit: 100, expertise: 100 });
+    assert.equal(result.energyCap, 100 + 5 * vigor);
+    const finisher = result.attacks.find(({ type }) => type === "finisher");
+    assert.equal(finisher.attempts, 1);
+    assert.equal(finisher.averageComboPoints, 4);
+  }
+});
+
+test("cleared talents remove specializations and stale overrides cannot change hand damage", () => {
+  const { baseline } = gearComparison(settings, weapons, weapons, {});
+  for (const rank of [0, 1, 2]) {
+    const result = estimateDamage({
+      ...baseline, offHandDamagePercent: 37, hackAndSlash: false,
+      talents: { dualWieldSpecialization: rank, hackAndSlashRank: rank },
+    });
+    const expected = (62 + baseline.attackPower * 2.2 / 14) * (0.5 + rank * 0.25);
+    assert.equal(result.attacks[1].min, expected);
+    assert.equal(result.attacks[1].procChance, rank / 100);
+    assert.equal(result.attacks[0].procChance, 0);
+  }
+});
+
+test("a mixed-poison comparison matches the sum of the simulated damage sources", () => {
+  const { baseline } = gearComparison({
+    ...settings, shankRank: "II", talents: { hackAndSlashRank: 5, flashOfSteel: 5 },
+    mainHand: { poisonRank: "VI" }, offHand: { poisonRank: "deadly:IV" },
+  }, weapons, weapons, { target: "undead" });
+  const result = simulate(baseline);
+  assert.equal(estimateDamage(baseline).expectedDps, result.expectedDps);
+  assert.equal(result.attacks.reduce((sum, attack) => sum + attack.expectedDps, 0), result.expectedDps);
+  for (const type of ["extraSwing", "poison", "deadlyPoison", "shank"]) {
+    assert.ok(result.attacks.find((attack) => attack.type === type).expectedDps > 0);
+  }
+});
+
+test("the Classic boss table distinguishes base skill and bonus skill", () => {
+  const stats = { level: 60, targetDefense: 315, position: "front", expertise: 6.5, hit: 1, crit: 20 };
+  for (const weaponSkill of [300, 305]) {
+    const table = attackTable(stats, true, { weaponSkill });
+    const outcome = (name) => table.find((entry) => entry.name === name);
+    assert.equal(outcome("Glancing blow").probability, 0.4);
+    assert.equal(outcome("Miss").probability, weaponSkill === 300 ? 0.27 : 0.24);
+    assert.equal(outcome("Dodge").probability, 0);
+    assert.equal(outcome("Parry").probability, 0.075);
+    assert.ok(Math.abs(outcome("Glancing blow").multiplier - (weaponSkill === 300 ? 0.65 : 0.85)) < 1e-10);
+  }
+});
+
+test("Shank rolls only off-hand Crusader and the triggering attack gets no bonus", () => {
+  const { baseline } = gearComparison({ ...settings, shankRank: "II" }, weapons, weapons, {});
+  // Before either auto, the opener lands at 0s and Shank at 1s.
+  const result = simulate({
+    ...baseline, duration: 2, hit: 100, expertise: 100,
+    offHand: { ...baseline.offHand, crusader: true },
+  });
+  assert.equal(result.timedBuffs.mainCrusaderApplications, 0);
+  const applications = result.timedBuffs.offCrusaderApplications;
+  assert.ok(Math.abs(applications - 2.2 / 60) < 0.003);
+  assert.equal(result.crusaderUptime[1], applications / 2);
+  const shank = result.attacks.find((attack) => attack.type === "shank");
+  assert.equal(shank.max, shank.baseRange[1]);
+  assert.ok(result.attacks[2].max > result.attacks[2].baseRange[1]);
+});
+
+test("both Crusader buffs can overlap, refresh and expire independently", () => {
+  const enchants = { mainHand: "crusader", offHand: "crusader" };
+  const plain = { mainHand: weapons.mainHand, offHand: item("24222") };
+  const { baseline } = gearComparison({ ...settings, enchants }, plain, plain, {});
+  const result = simulate({ ...baseline, hit: 100, expertise: 100 });
+  const [main, off] = result.crusaderUptime;
+  assert.equal(result.crusaderAp, 100 * (main + off));
+  assert.ok(main > off && off > 0);
+  const swing = result.attacks[0];
+  assert.equal(swing.min, swing.baseRange[0]);
+  assert.equal(swing.max, swing.baseRange[1] + 200 * baseline.mainHand.speed / 14);
+  // The off hand has exactly one eligible hit every 1.8 seconds.
+  const p = baseline.offHand.speed / 60;
+  let expectedUptime = 0;
+  for (let tick = 0; tick < 600; tick++) {
+    const activeRolls = Math.floor(tick / 18) - Math.max(0, Math.floor((tick - 150) / 18));
+    expectedUptime += (1 - (1 - p) ** activeRolls) / 600;
+  }
+  assert.ok(Math.abs(off - expectedUptime) < 0.01);
+});
+
+test("Hack and Slash extra swings can proc main-hand Crusader", () => {
+  const scenario = { ...settings, enchants: { mainHand: "crusader" }, talents: { hackAndSlashRank: 5 } };
+  const { baseline } = gearComparison(scenario, weapons, weapons, {});
+  const result = estimateDamage({ ...baseline, hit: 100, expertise: 100 });
+  const attempts = result.attacks[0].attempts + result.attacks[2].attempts;
+  const extra = result.attacks.find((attack) => attack.type === "extraSwing").attempts;
+  const chance = baseline.mainHand.speed / 60;
+  assert.ok(Math.abs(result.timedBuffs.mainCrusaderApplications - (attempts + extra) * chance) < 0.04);
+});

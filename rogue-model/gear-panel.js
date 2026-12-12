@@ -1,10 +1,11 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=40";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=42";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=31";
+} from "./gear.js?v=33";
 import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=8";
-import { statTooltip } from "./stat-tooltip.js?v=1";
+import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
+import { slotEnchant } from "./enchants.js?v=3";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -19,12 +20,17 @@ function itemLabel(item) {
 }
 
 function itemDetails(item) {
-  if (!item) return "";
+  if (!item) return [];
   const details = Object.entries(GEAR_STATS).filter(([key]) => item[key]).map(([key, label]) => {
     const percent = label.endsWith(" (%)");
     return `+${item[key]}${percent ? "%" : ""} ${percent ? label.slice(0, -4) : label}`;
   });
-  if (item.weapon) details.push(`${item.weapon.minDamage}–${item.weapon.maxDamage} damage · ${item.weapon.speed}s`);
+  if (item.weapon) {
+    const { type, minDamage, maxDamage, speed } = item.weapon;
+    const weaponType = type === "fist" ? "Fist weapon" : type && type !== "oneHand"
+      ? type[0].toUpperCase() + type.slice(1) : "One-handed";
+    details.push(`${weaponType} · ${minDamage}–${maxDamage} damage · ${speed}s`);
+  }
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
   if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
@@ -47,7 +53,27 @@ function itemDetails(item) {
   if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
   if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
   if (item.set === "defias") details.push("Defias Enforcer’s Garb (4 pieces grant +1 Swords)");
-  return details.join(" · ");
+  return details;
+}
+
+function renderItemTooltip(tooltip, item, enchant) {
+  tooltip.replaceChildren();
+  if (!item) return;
+  const heading = document.createElement("strong");
+  heading.textContent = itemLabel(item);
+  tooltip.append(heading);
+  const details = itemDetails(item);
+  if (!details.length) details.push("No modeled damage stats");
+  for (const detail of details) {
+    const row = document.createElement("span");
+    row.textContent = detail;
+    tooltip.append(row);
+  }
+  if (enchant) {
+    const note = document.createElement("small");
+    note.textContent = `Enchant · ${enchant.name} · ${enchant.stats}`;
+    tooltip.append(note);
+  }
 }
 
 export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
@@ -72,10 +98,15 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   } catch {
     saved = null;
   }
-  const customItems = new Map((Array.isArray(saved?.items) ? saved.items : []).map((item) => [item.id, item]));
+  const customItems = new Map();
+  for (const item of Array.isArray(saved?.items) ? saved.items : []) {
+    if (!item?.id || typeof item.name !== "string" || GEAR_ITEMS.some(({ id }) => id === item.id)) continue;
+    if (Object.keys(GEAR_STATS).some((key) => !Number.isFinite(item[key] ?? 0))) continue;
+    customItems.set(item.id, item);
+  }
   const choices = Object.fromEntries(GEAR_SLOTS.map(({ id, slot }) => {
     const previous = saved?.choices?.[id];
-    const previousDefault = saved?.preset?.[id] ?? "";
+    const previousDefault = saved?.preset?.[id];
     const equipped = previous?.equipped === previousDefault ? undefined : previous?.equipped;
     const fallback = slot === "weapon" && !equipped ? preset[id] : equipped;
     return [id, { equipped: fallback ?? preset[id] ?? "", proposed: previous?.proposed ?? "" }];
@@ -161,7 +192,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       select.value = Array.from(select.options).some((option) => option.value === value && value !== "add") ? value : "";
       choices[slot.id][side] = select.value;
       const item = eligible.find(({ id }) => id === select.value);
-      note.textContent = itemDetails(item);
+      note.textContent = itemDetails(item).join(" · ");
       edit.hidden = !customItems.has(select.value);
     }
     let swapCount = 0;
@@ -206,7 +237,11 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   }
 
   for (const slot of GEAR_SLOTS) {
+    const card = document.createElement("div");
+    card.className = "sim-gear-card";
     const button = slotTemplate.content.firstElementChild.cloneNode(true);
+    const tooltip = attachTooltip(button, `gear-item-${slot.id}-tooltip`);
+    card.append(button, tooltip);
     button.dataset.slot = slot.id;
     button.querySelector(".sim-gear-slot-label").textContent = slot.name;
     const icon = button.querySelector(".sim-gear-slot-icon");
@@ -215,7 +250,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     image.addEventListener("error", () => icon.removeAttribute("data-loaded"));
     const controls = [];
     slotCards.push({
-      slot, button, icon, image,
+      slot, button, icon, image, tooltip,
       equippedName: button.querySelector(".sim-gear-slot-name"),
       proposedName: button.querySelector(".sim-gear-slot-swap"),
     });
@@ -253,7 +288,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     }
     const group = slot.slot === "weapon" || slot.id === "ranged" ? "weapons"
       : (upperBodySlots.has(slot.id) ? "left" : "right");
-    document.getElementById(`gear-slots-${group}`).append(button);
+    document.getElementById(`gear-slots-${group}`).append(card);
     button.addEventListener("click", () => {
       activeSlotButton = button;
       document.getElementById("gear-slot-title").textContent = slot.name;
@@ -338,10 +373,6 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     const equipped = readEquipped();
     let proposed = equipped;
     if (includeReplacements) {
-      const missing = GEAR_SLOTS.filter(({ id }) => choices[id].proposed && !choices[id].equipped);
-      if (missing.length) {
-        throw new RangeError(`Choose the equipped item for ${missing.map(({ name }) => name).join(", ")} before comparing.`);
-      }
       proposed = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [
         id, choices[id].proposed ? assignedItem(choices[id].proposed) : equipped[id],
       ]));
@@ -368,7 +399,8 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     });
     for (const build of [comparison.baseline, comparison.candidate]) {
       if (build.attackPower < 0 || build.attackPower > 10000
-          || ["hit", "crit", "expertise"].some((key) => build[key] < 0 || build[key] > 100)) {
+          || !Number.isFinite(build.attackPower)
+          || ["hit", "crit", "expertise"].some((key) => !Number.isFinite(build[key]) || build[key] < 0 || build[key] > 100)) {
         throw new RangeError("Check the stat values on your equipped and replacement items.");
       }
     }
@@ -376,6 +408,11 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   }
 
   function refreshEquipmentStats() {
+    const enchants = document.getElementById("enchant-settings").elements;
+    for (const { slot, tooltip } of slotCards) {
+      const item = assignedItem(choices[slot.id].equipped);
+      renderItemTooltip(tooltip, item, slotEnchant(slot.id, enchants.namedItem(slot.id)?.value));
+    }
     const error = document.getElementById("gear-equipped-error");
     const conditionalAp = document.getElementById("gear-conditional-ap");
     const setsPanel = document.getElementById("gear-equipped-sets");
@@ -509,5 +546,5 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   });
 
   refreshChoices();
-  return { readComparison, clearResults, refreshEquipmentStats };
+  return { readComparison, clearResults, refreshEquipmentStats, equippedChanged };
 }

@@ -1,4 +1,3 @@
-import { ROGUE_TALENTS } from "./simulator.js?v=40";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-talents-v1";
@@ -9,8 +8,8 @@ const effects = {
   improvedSliceAndDice: "Extends Slice and Dice by 15% per rank.",
   lethality: "Increases the Sinister Strike crit damage bonus.",
   vigor: "Adds 5 maximum Energy per rank.",
-  vilePoisons: "Increases Instant Poison damage by 4% per rank.",
-  improvedPoisons: "Increases the Instant Poison proc chance by 2 percentage points per rank.",
+  vilePoisons: "Increases Instant and Deadly Poison damage by 4% per rank.",
+  improvedPoisons: "Increases the Instant and Deadly Poison proc chances by 2 percentage points per rank.",
   coupDeGrace: "Increases Eviscerate damage by 7%, 13%, or 20%.",
   efficientStrikes: "Lowers the Sinister Strike Energy cost by 3 or 5.",
   precision: "Adds 1 percentage point of melee hit per rank.",
@@ -38,7 +37,7 @@ export function mountTalentPanel(preset, onChange) {
   const storageStatus = document.getElementById("talent-storage-status");
   const talents = TALENT_TREES.flatMap(({ name, talents }) => talents.map((talent) => ({ ...talent, tree: name })));
   const byKey = new Map(talents.map((talent) => [talent.key, talent]));
-  const defaults = Object.fromEntries(talents.map(({ key }) => [key, preset[key] ?? ROGUE_TALENTS[key]?.defaultRank ?? 0]));
+  const defaults = Object.fromEntries(talents.map(({ key }) => [key, preset[key] ?? 0]));
   let saved;
   try {
     saved = JSON.parse(localStorage.getItem(STORAGE_KEY));

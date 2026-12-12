@@ -1,12 +1,12 @@
 import {
-  attackTable, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
+  attackTable, BASE_ENERGY, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=40";
-import { withStatChanges } from "./gear.js?v=31";
-import { mountGearPanel } from "./gear-panel.js?v=45";
-import { mountTalentPanel } from "./talent-panel.js?v=24";
+} from "./simulator.js?v=42";
+import { withStatChanges } from "./gear.js?v=33";
+import { mountGearPanel } from "./gear-panel.js?v=48";
+import { mountTalentPanel } from "./talent-panel.js?v=25";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
-import { statTooltip } from "./stat-tooltip.js?v=1";
+import { statTooltip } from "./stat-tooltip.js?v=2";
 
 const form = document.getElementById("sim-settings");
 const fields = form.elements;
@@ -359,12 +359,16 @@ function render({ baseline: settings, statBreakdown, equipped, unmodeled, agilit
   const area = fields.area.value === "other" ? "" : ` · ${fields.area.selectedOptions[0].textContent}`;
   const [mainSkill, offSkill] = result.effectiveWeaponSkills;
   document.getElementById("sim-scenario").textContent =
-    `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
+    `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${result.energyCap} maximum Energy · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
   const gearEffects = [];
   if (settings.meleeHaste) gearEffects.push(`Enchant haste · ${formatProbability.format(settings.meleeHaste)}`);
   if (result.crusaderUptime) {
     const [main, off] = result.crusaderUptime;
-    gearEffects.push(`Crusader · ${formatProbability.format(main)} main-hand uptime · ${formatProbability.format(off)} off-hand uptime · +${formatDamage.format(result.crusaderAp)} average AP`);
+    const { mainCrusaderApplications, offCrusaderApplications } = result.timedBuffs;
+    const hands = [];
+    if (settings.mainHand.crusader) hands.push(`Main hand ${formatDamage.format(mainCrusaderApplications)} procs, ${formatProbability.format(main)} uptime`);
+    if (settings.offHand.crusader) hands.push(`Off hand ${formatDamage.format(offCrusaderApplications)} procs, ${formatProbability.format(off)} uptime`);
+    gearEffects.push(`Crusader · ${hands.join(" · ")} · +${formatDamage.format(result.crusaderAp)} average AP`);
   }
   if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.restored)} Energy restored`);
   if (result.defiasUptime !== undefined) gearEffects.push(`Defias Juggernaut · ${formatProbability.format(result.defiasUptime)} estimated uptime`);
@@ -417,8 +421,7 @@ function runSimulation({ focusInvalid = false } = {}) {
     simulationNeedsRun = false;
     runError.hidden = true;
   } catch (error) {
-    simulationNeedsRun = true;
-    results.hidden = true;
+    invalidateSimulation();
     runError.textContent = error.message;
     runError.hidden = false;
   }
@@ -438,6 +441,7 @@ function syncCooldownTiming() {
 
 function invalidateSimulation() {
   simulationNeedsRun = true;
+  comparisonBaseline = undefined;
   results.hidden = true;
   runError.hidden = true;
 }
@@ -448,48 +452,61 @@ function readEnchants() {
 
 function renderEnchantComparison() {
   const summary = document.getElementById("enchant-summary");
+  if (document.getElementById("gear").hidden) return;
+  summary.hidden = false;
   try {
     const scenario = readScenario();
     const base = gearPanel.readComparison({ ...scenario, settings: { ...scenario.settings, enchants: {} } }).baseline;
     const before = estimateDamage(base).expectedDps;
-    const selected = Object.values(scenario.settings.enchants).some(Boolean);
-    const after = selected ? estimateDamage(gearPanel.readComparison(scenario).baseline).expectedDps : before;
+    const after = estimateDamage(gearPanel.readComparison(scenario).baseline).expectedDps;
     summary.textContent = `${formatDps.format(before)} → ${formatDps.format(after)} expected DPS (${formatDpsChange.format(after - before)} with enchants)`;
   } catch (error) {
     summary.textContent = error.message;
   }
 }
 
-function mountEnchantPanel() {
-  const grid = document.getElementById("enchant-slots");
+let enchantPreviewTimer;
+function scheduleEnchantComparison() {
+  clearTimeout(enchantPreviewTimer);
+  document.getElementById("enchant-summary").hidden = true;
+  if (Object.values(readEnchants()).some(Boolean)) {
+    enchantPreviewTimer = setTimeout(renderEnchantComparison, 150);
+  }
+}
+
+function mountGearEnchants() {
   const template = document.getElementById("enchant-template");
   const rows = ENCHANT_SLOTS.map(({ id, name, options }) => {
     const row = template.content.firstElementChild.cloneNode(true);
-    const label = row.querySelector("label");
     const select = row.querySelector("select");
-    label.prepend(name);
     select.name = id;
-    for (const enchant of options) select.add(new Option(enchant.name, enchant.key));
-    grid.append(row);
-    return { id, options, select, detail: row.querySelector("p"), link: row.querySelector("a") };
+    select.setAttribute("aria-label", `${name} enchant`);
+    for (const enchant of options) {
+      const label = enchant.stats.endsWith(` ${enchant.name}`) ? enchant.stats : `${enchant.name} · ${enchant.stats}`;
+      select.add(new Option(label, enchant.key));
+    }
+    const button = enchantForm.querySelector(`[data-slot="${id}"]`);
+    button.after(row);
+    return { id, options, select, link: row.querySelector("a") };
   });
   rememberFormSettings(enchantForm);
 
   function renderChoices() {
-    for (const { id, options, select, detail, link } of rows) {
-      const enchant = slotEnchant(id, select.value) ?? options[0];
-      const optionName = select.value ? "" : `${enchant.name} · `;
-      detail.textContent = `${enchant.utility ? "Utility · " : ""}${optionName}${enchant.stats}`;
-      link.textContent = enchant.source;
+    for (const { id, select, link } of rows) {
+      const enchant = slotEnchant(id, select.value);
+      const description = enchant ? `${enchant.name} · ${enchant.stats}` : "No enchant";
+      select.title = description;
+      link.hidden = !enchant;
+      if (!enchant) continue;
+      link.title = `${description} · ${enchant.source}`;
+      link.setAttribute("aria-label", `${enchant.name} from ${enchant.source} on Wowhead`);
       link.href = `https://www.wowhead.com/forever/${enchant.item ? `item=${enchant.item}` : `spell=${enchant.spell}`}`;
     }
   }
 
   function changed() {
     renderChoices();
-    invalidateSimulation();
-    gearPanel.clearResults();
-    renderEnchantComparison();
+    gearPanel.equippedChanged();
   }
 
   document.getElementById("enchant-endgame").addEventListener("click", () => {
@@ -593,8 +610,10 @@ function mountTabs() {
       url.hash = panel === "simulator" ? "" : panel;
       history.replaceState(null, "", url);
     }
-    if (panel === "gear") gearPanel.refreshEquipmentStats();
-    if (panel === "enchants") renderEnchantComparison();
+    if (panel === "gear") {
+      gearPanel.refreshEquipmentStats();
+      scheduleEnchantComparison();
+    }
     if (panel === "talents" && fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
     if (panel === "mechanics") renderStatConversions();
     if (panel === "simulator" && simulationNeedsRun) runSimulation();
@@ -614,7 +633,11 @@ function mountTabs() {
       tabs[next].focus();
     });
   });
-  const selectFromHash = () => select(Math.max(0, panels.findIndex((panel) => `#${panel.id}` === location.hash)), false);
+  const selectFromHash = () => {
+    const legacyEnchants = location.hash === "#enchants";
+    const hash = legacyEnchants ? "#gear" : location.hash;
+    select(Math.max(0, panels.findIndex((panel) => `#${panel.id}` === hash)), legacyEnchants);
+  };
   window.addEventListener("hashchange", selectFromHash);
   selectFromHash();
   tabList.hidden = false;
@@ -627,14 +650,14 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=10", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=11", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
   const abilities = character.abilities ?? {};
   const defaults = {
     level: character.level,
-    energyCap: character.energy_cap ?? 105,
+    energyCap: character.energy_cap ?? BASE_ENERGY,
     armour: encounter.target_armour ?? 0,
     duration: encounter.duration_seconds ?? 180,
   };
@@ -684,7 +707,6 @@ async function loadPreset() {
   }
   rememberFormSettings(form);
   rememberFormSettings(comparisonForm);
-  mountEnchantPanel();
   talentPanel = mountTalentPanel(character.talents ?? {}, () => {
     syncCooldownTiming();
     invalidateSimulation();
@@ -694,7 +716,7 @@ async function loadPreset() {
   syncRanks();
   syncCooldownTiming();
   form.addEventListener("input", () => {
-    simulationNeedsRun = true;
+    invalidateSimulation();
     gearPanel.clearResults();
   });
   fields.level.addEventListener("input", () => {
@@ -722,8 +744,12 @@ async function loadPreset() {
   });
   gearPanel = mountGearPanel(character.gear ?? {}, {
     readScenario,
-    onEquippedChange: invalidateSimulation,
+    onEquippedChange() {
+      invalidateSimulation();
+      scheduleEnchantComparison();
+    },
   });
+  mountGearEnchants();
   form.hidden = false;
   mountMechanicsExample();
   mountTabs();

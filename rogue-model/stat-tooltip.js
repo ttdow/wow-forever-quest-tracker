@@ -15,13 +15,7 @@ export function statTooltip(id, stat, total, contributions, suffix = "") {
   const value = isPower ? number.format(total) : percent.format(total / 100);
   trigger.textContent = value + suffix;
   trigger.setAttribute("aria-label", `${labels[stat]}, ${value}`);
-  trigger.setAttribute("aria-describedby", id);
-
-  const tooltip = document.createElement("span");
-  tooltip.id = id;
-  tooltip.className = "sim-stat-tooltip";
-  tooltip.setAttribute("role", "tooltip");
-  tooltip.setAttribute("popover", "auto");
+  const tooltip = attachTooltip(trigger, id, true);
   const heading = document.createElement("strong");
   heading.textContent = labels[stat];
   tooltip.append(heading);
@@ -41,15 +35,36 @@ export function statTooltip(id, stat, total, contributions, suffix = "") {
     tooltip.append(note);
   }
 
+  return [trigger, tooltip];
+}
+
+export function attachTooltip(trigger, id, openOnClick = false) {
+  trigger.setAttribute("aria-describedby", id);
+  const tooltip = document.createElement("span");
+  tooltip.id = id;
+  tooltip.className = "sim-stat-tooltip";
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.setAttribute("popover", "auto");
+
   function show() {
-    if (tooltip.matches(":popover-open")) return;
+    if (!tooltip.hasChildNodes() || tooltip.matches(":popover-open")) return;
     tooltip.showPopover({ source: trigger });
     const bounds = trigger.getBoundingClientRect();
-    const left = Math.max(8, Math.min(bounds.left, document.documentElement.clientWidth - tooltip.offsetWidth - 8));
-    const top = bounds.bottom + tooltip.offsetHeight + 8 > window.innerHeight && bounds.top >= tooltip.offsetHeight
-      ? bounds.top - tooltip.offsetHeight : bounds.bottom;
+    const rightLimit = document.documentElement.clientWidth - tooltip.offsetWidth - 8;
+    let left = Math.max(8, Math.min(bounds.left, rightLimit));
+    let top = bounds.bottom;
+    // Keep the enchant selector and neighbouring slots available while inspecting gear.
+    if (!openOnClick && bounds.right <= rightLimit) {
+      left = bounds.right;
+      top = bounds.top;
+    } else if (!openOnClick && bounds.left >= tooltip.offsetWidth + 8) {
+      left = bounds.left - tooltip.offsetWidth;
+      top = bounds.top;
+    } else if (bounds.top >= tooltip.offsetHeight + 8 && (!openOnClick || top + tooltip.offsetHeight + 8 > window.innerHeight)) {
+      top = bounds.top - tooltip.offsetHeight;
+    }
     tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
+    tooltip.style.top = `${Math.max(8, Math.min(top, window.innerHeight - tooltip.offsetHeight - 8))}px`;
   }
   function leave(event) {
     if (!trigger.contains(event.relatedTarget) && !tooltip.contains(event.relatedTarget) && !trigger.matches(":focus-visible")) {
@@ -65,6 +80,7 @@ export function statTooltip(id, stat, total, contributions, suffix = "") {
     if (trigger.matches(":focus-visible")) show();
   });
   trigger.addEventListener("blur", () => tooltip.hidePopover());
-  trigger.addEventListener("click", show);
-  return [trigger, tooltip];
+  if (openOnClick) trigger.addEventListener("click", show);
+  else trigger.addEventListener("click", () => tooltip.hidePopover());
+  return tooltip;
 }

@@ -1,13 +1,14 @@
-const TICKS_PER_SECOND = 10;
-const GCD = 10;
-const REFRESH_WINDOW = 10;
-const FINISHER_WINDOW = 30;
+// At 10 Energy per second, each tick restores one Energy before Adrenaline Rush.
+export const TICKS_PER_SECOND = 10;
+const GCD = TICKS_PER_SECOND;
+const REFRESH_WINDOW = GCD;
+const FINISHER_WINDOW = 3 * GCD;
 const ARMOR_ENERGY_PER_PROC = 20;
 
 export const DAMAGE_COOLDOWNS = {
-  bladeFlurry: { name: "Blade Flurry", cooldown: 1200, duration: 150, cost: 25, haste: 0.20 },
-  adrenalineRush: { name: "Adrenaline Rush", cooldown: 3000, duration: 150, cost: 0 },
-  elunesLight: { name: "Elune's Light", cooldown: 1800, duration: 150, crit: 10 },
+  bladeFlurry: { name: "Blade Flurry", cooldown: 120 * TICKS_PER_SECOND, duration: 15 * TICKS_PER_SECOND, cost: 25, haste: 0.20 },
+  adrenalineRush: { name: "Adrenaline Rush", cooldown: 300 * TICKS_PER_SECOND, duration: 15 * TICKS_PER_SECOND, cost: 0 },
+  elunesLight: { name: "Elune's Light", cooldown: 180 * TICKS_PER_SECOND, duration: 15 * TICKS_PER_SECOND, crit: 10 },
 };
 
 function forecastEnergy(energy, from, to, rushUntil, cap) {
@@ -15,7 +16,7 @@ function forecastEnergy(energy, from, to, rushUntil, cap) {
 }
 
 function canEviscerate(state, encounter, finisherCost) {
-  if (state.sliceUntil > encounter.end) return true;
+  if (state.sliceUntil >= encounter.durationTicks) return true;
   let energy = state.energy - finisherCost;
   let castAt = state.time;
   // Budget for the builders even if Ruthlessness fails after Eviscerate.
@@ -36,26 +37,24 @@ function chooseAction(state, encounter) {
   const { rotation, selected, energyCap, end, finisherPoints } = encounter;
   const { time, energy, points, sliceUntil, shankReady, next } = state;
   const remaining = sliceUntil - time;
-  const slice = rotation.slice?.finishers[points];
+  const slice = sliceUntil < encounter.durationTicks ? rotation.slice?.finishers[points] : undefined;
   const builder = encounter.builders[points];
   const finisher = points > 0 ? encounter.finishers?.[points] : undefined;
-  if (!encounter.legacyPolicy && finisher && time + GCD > end && energy >= finisher.energyCost) return finisher;
+  if (finisher && time + GCD > end && energy >= finisher.energyCost) return finisher;
+  if (rotation.slice && time === 0) return builder;
   if (slice && remaining <= REFRESH_WINDOW && energy >= slice.energyCost) return slice;
 
-  const reserveGcd = rotation.slice && remaining > 0
+  const reserveGcd = rotation.slice && sliceUntil < encounter.durationTicks && remaining > 0
     && remaining <= GCD * (1 + Math.max(0, encounter.slicePoints - points));
   const shank = rotation.shank;
   const needsEnergyToRefresh = slice && remaining <= REFRESH_WINDOW
     && forecastEnergy(energy, time, time + GCD, state.rushUntil, energyCap) < slice.energyCost;
   if (shank && time >= shankReady && energy >= shank.energyCost
-      && energy <= energyCap - (shank.energyCost - shank.landed.cost)
+      && energy - shank.landed.cost <= energyCap
       && (!reserveGcd || needsEnergyToRefresh)) return shank;
-  if (encounter.legacyPolicy) {
-    const planned = rotation.actions[points];
-    return energy >= planned.energyCost ? planned : undefined;
-  }
   if (slice && remaining <= REFRESH_WINDOW) return undefined;
-  if (!reserveGcd && selected.adrenalineRush && time >= next.adrenalineRush && energy <= energyCap - 20 && time < end) {
+  // Leave room for a full global cooldown of doubled regeneration.
+  if (!reserveGcd && selected.adrenalineRush && time >= next.adrenalineRush && energy <= energyCap - 2 * GCD && time < end) {
     return DAMAGE_COOLDOWNS.adrenalineRush;
   }
   if (!reserveGcd && selected.bladeFlurry && time >= next.bladeFlurry
@@ -65,7 +64,10 @@ function chooseAction(state, encounter) {
   if (finisher && energy >= finisher.energyCost
       && (points >= finisherPoints || (rotation.slice && remaining > 0 && remaining <= FINISHER_WINDOW))
       && (!rotation.slice || canEviscerate(state, encounter, finisher.energyCost))) return finisher;
-  if ((slice && remaining <= FINISHER_WINDOW) || (points >= rotation.actions.length - 1 && points > 0)) return undefined;
+  // A refresh threshold is a minimum. Keep striking while Slice and Dice is active,
+  // even at five points when there is no damaging finisher to spend them on.
+  if (slice && remaining <= FINISHER_WINDOW) return undefined;
+  if (finisher && points >= finisherPoints && (!rotation.slice || slice)) return undefined;
   return energy >= builder.energyCost ? builder : undefined;
 }
 

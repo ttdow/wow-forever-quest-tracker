@@ -1,7 +1,7 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=8";
 import { slotEnchant } from "./enchants.js?v=3";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=40";
+import { meleeTalentBonuses } from "./simulator.js?v=42";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
@@ -302,11 +302,10 @@ export function gearSetSummary(loadout) {
 function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead };
-  if (meleeHaste > 0) result.meleeHaste = meleeHaste;
+  result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
-    const selected = loadout[hand]?.weapon;
-    if (!selected && !weaponDamage) continue;
-    const weapon = selected ?? settings[hand];
+    const weapon = loadout[hand]?.weapon;
+    if (!weapon) throw new RangeError("Choose a main-hand and an off-hand weapon in Gear.");
     const enchant = weaponEnchants[hand];
     const bonusDamage = weaponDamage + (enchant?.weaponDamage ?? 0);
     result[hand] = {
@@ -314,8 +313,8 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
       minDamage: weapon.minDamage + bonusDamage,
       maxDamage: weapon.maxDamage + bonusDamage,
       ...(enchant?.crusader && { crusader: true }),
-      poisonRank: settings[hand].poisonRank,
-      frostbolt: weapon.frostbolt && (frostbolt ?? settings[hand].frostbolt ?? weapon.frostbolt),
+      poisonRank: settings[hand]?.poisonRank,
+      frostbolt: weapon.frostbolt && (frostbolt ?? weapon.frostbolt),
     };
   }
   if (swordSkill) {
@@ -323,18 +322,15 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
     // The attack tables share item skill bonuses when both weapons have the same type.
     if (hand) result[hand] = { ...result[hand], skillBonus: (result[hand].skillBonus ?? 0) + swordSkill };
   }
-  if (bonuses.armorEnergize) result.armorEnergizePpm = armorEnergizePpm;
-  if (numbingPainPpm !== undefined) result.numbingPainPpm = numbingPainPpm;
-  if (bonuses.defiasJuggernaut && defiasProcPercent > 0) {
-    result.defiasJuggernaut = { chance: defiasProcPercent / 100, swamp };
-  }
+  result.armorEnergizePpm = bonuses.armorEnergize ? armorEnergizePpm : 0;
+  result.numbingPainPpm = numbingPainPpm;
+  result.defiasJuggernaut = bonuses.defiasJuggernaut && defiasProcPercent > 0
+    ? { chance: defiasProcPercent / 100, swamp } : undefined;
   const trinkets = [loadout.trinket1, loadout.trinket2];
-  if (trinkets.some((item) => item !== undefined)) {
-    result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
-    result.heartOfWyrmthalak = trinkets.some((item) => item?.heartOfWyrmthalak) ? flameLash ?? {} : undefined;
-    result.blackhandsBreadth = trinkets.some((item) => item?.blackhandsBreadth);
-    result.adaptiveCombatAssistant = trinkets.some((item) => item?.adaptiveCombatAssistant);
-  }
+  result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
+  result.heartOfWyrmthalak = trinkets.some((item) => item?.heartOfWyrmthalak) ? flameLash ?? {} : undefined;
+  result.blackhandsBreadth = trinkets.some((item) => item?.blackhandsBreadth);
+  result.adaptiveCombatAssistant = trinkets.some((item) => item?.adaptiveCombatAssistant);
   return result;
 }
 

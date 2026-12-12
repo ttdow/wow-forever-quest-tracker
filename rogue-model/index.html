@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=17">
-  <script type="module" src="./page.js?v=66"></script>
+  <link rel="stylesheet" href="./simulator.css?v=18">
+  <script type="module" src="./page.js?v=69"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -24,7 +24,6 @@
     <div id="sim-tabs" class="sim-tabs" role="tablist" aria-label="Rogue simulator views" hidden>
       <button id="simulator-tab" type="button" role="tab" aria-controls="simulator" aria-selected="true">Simulator</button>
       <button id="gear-tab" type="button" role="tab" aria-controls="gear" aria-selected="false" tabindex="-1">Gear</button>
-      <button id="enchants-tab" type="button" role="tab" aria-controls="enchants" aria-selected="false" tabindex="-1">Enchantments</button>
       <button id="talents-tab" type="button" role="tab" aria-controls="talents" aria-selected="false" tabindex="-1">Talents</button>
       <button id="mechanics-tab" type="button" role="tab" aria-controls="mechanics" aria-selected="false" tabindex="-1">Mechanics</button>
     </div>
@@ -33,8 +32,7 @@
         <h2>Character and target</h2>
         <p id="sim-equipped" class="sim-muted sim-compare-baseline"></p>
         <p id="sim-equipped-stats" class="sim-muted sim-compare-baseline"></p>
-        <a class="sim-gear-link" href="#gear">Edit equipped gear</a>
-        <a class="sim-gear-link" href="#enchants">Edit enchantments</a>
+        <a class="sim-gear-link" href="#gear">Edit gear and enchants</a>
         <p id="sim-run-error" class="sim-compare-error" role="status" hidden></p>
         <div class="sim-fields">
           <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" required></label>
@@ -193,47 +191,55 @@
     </div>
     <section id="gear" class="quest-panel sim-gear" role="tabpanel" aria-labelledby="gear-tab" hidden>
       <h2>Equipment</h2>
-      <p class="sim-muted sim-compare-help">Select a slot to change equipped gear or stage a swap. <a href="#simulator">Edit encounter</a></p>
-      <form id="gear-comparison">
-        <div class="sim-gear-toolbar">
-          <label>Loadout
-            <select name="guideLoadout"><option value="">Choose a guide or armor set</option></select>
-          </label>
-          <div class="sim-actions">
-            <button type="button" id="gear-use-guide" disabled>Load list</button>
-            <button type="button" id="gear-clear-swaps">Clear swaps</button>
-            <button type="submit">Compare gear</button>
-            <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
-          </div>
+      <p class="sim-muted sim-compare-help">Select an item to change it or stage a swap. Enchants apply to both items in a slot. <a href="#simulator">Edit encounter</a></p>
+      <div class="sim-gear-toolbar">
+        <label>Loadout
+          <select name="guideLoadout" form="gear-comparison"><option value="">Choose a guide or armor set</option></select>
+        </label>
+        <div class="sim-actions">
+          <button type="button" id="gear-use-guide" disabled>Load list</button>
+          <button type="button" id="gear-clear-swaps">Clear swaps</button>
+          <button type="submit" form="gear-comparison">Compare gear</button>
+          <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
         </div>
-        <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
-        <div class="sim-equipment">
-          <div id="gear-slots-left" class="sim-equipment-left" role="group" aria-label="Head and upper body"></div>
-          <section class="sim-equipment-stats" aria-labelledby="gear-stats-heading">
-            <h3 id="gear-stats-heading">Equipped stats</h3>
-            <dl class="sim-equipment-metrics">
-              <div><dt>Base attack power</dt><dd id="gear-equipped-ap">—</dd></div>
-              <div><dt>Hit</dt><dd id="gear-equipped-hit">—</dd></div>
-              <div><dt>Crit before Hack and Slash</dt><dd id="gear-equipped-crit">—</dd></div>
-              <div><dt>Expertise</dt><dd id="gear-equipped-expertise">—</dd></div>
-            </dl>
-            <p id="gear-conditional-ap" class="sim-muted sim-compare-help" hidden></p>
-            <p id="gear-equipped-error" class="sim-muted sim-compare-help" hidden></p>
-            <section id="gear-equipped-sets" class="sim-equipment-sets" aria-labelledby="gear-sets-heading" hidden>
-              <h4 id="gear-sets-heading">Set bonuses</h4>
-              <ul id="gear-sets-list"></ul>
-            </section>
-            <p id="gear-swap-count" class="sim-equipment-swap-count" hidden></p>
-            <div id="gear-results" class="sim-gear-results" hidden>
-              <p id="gear-dps" class="sim-compare-summary" role="status"></p>
-              <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
-              <p id="gear-set-procs" class="sim-muted sim-compare-help" hidden></p>
-              <p id="gear-effects" class="sim-muted sim-compare-help" hidden></p>
-            </div>
+      </div>
+      <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
+      <form id="enchant-settings" class="sim-equipment">
+        <div id="gear-slots-left" class="sim-equipment-left" role="group" aria-label="Head and upper body"></div>
+        <section class="sim-equipment-stats" aria-labelledby="gear-stats-heading">
+          <h3 id="gear-stats-heading">Equipped stats</h3>
+          <dl class="sim-equipment-metrics">
+            <div><dt>Base attack power</dt><dd id="gear-equipped-ap">—</dd></div>
+            <div><dt>Hit</dt><dd id="gear-equipped-hit">—</dd></div>
+            <div><dt>Crit before Hack and Slash</dt><dd id="gear-equipped-crit">—</dd></div>
+            <div><dt>Expertise</dt><dd id="gear-equipped-expertise">—</dd></div>
+          </dl>
+          <p id="gear-conditional-ap" class="sim-muted sim-compare-help" hidden></p>
+          <p id="gear-equipped-error" class="sim-muted sim-compare-help" hidden></p>
+          <section id="gear-equipped-sets" class="sim-equipment-sets" aria-labelledby="gear-sets-heading" hidden>
+            <h4 id="gear-sets-heading">Set bonuses</h4>
+            <ul id="gear-sets-list"></ul>
           </section>
-          <div id="gear-slots-right" class="sim-equipment-right" role="group" aria-label="Armor and accessories"></div>
-          <div id="gear-slots-weapons" class="sim-equipment-weapons" role="group" aria-label="Weapons"></div>
-        </div>
+          <section class="sim-enchant-actions" aria-labelledby="gear-enchant-heading">
+            <h4 id="gear-enchant-heading">Enchantments</h4>
+            <div class="sim-actions">
+              <button id="enchant-endgame" type="button">Load endgame picks</button>
+              <button type="reset">Clear enchants</button>
+            </div>
+            <p id="enchant-summary" class="sim-muted sim-compare-help" role="status" hidden></p>
+          </section>
+          <p id="gear-swap-count" class="sim-equipment-swap-count" hidden></p>
+          <div id="gear-results" class="sim-gear-results" hidden>
+            <p id="gear-dps" class="sim-compare-summary" role="status"></p>
+            <p id="gear-stats" class="sim-muted sim-compare-baseline"></p>
+            <p id="gear-set-procs" class="sim-muted sim-compare-help" hidden></p>
+            <p id="gear-effects" class="sim-muted sim-compare-help" hidden></p>
+          </div>
+        </section>
+        <div id="gear-slots-right" class="sim-equipment-right" role="group" aria-label="Armor and accessories"></div>
+        <div id="gear-slots-weapons" class="sim-equipment-weapons" role="group" aria-label="Weapons"></div>
+      </form>
+      <form id="gear-comparison">
         <details class="sim-total-details">
           <summary>Gear assumptions</summary>
           <div class="sim-fields sim-gear-context">
@@ -309,27 +315,12 @@
           </details>
         </details>
       </form>
-      <p id="gear-storage" class="sim-muted sim-compare-help">Gear choices and custom items are saved in this browser.</p>
-    </section>
-    <section id="enchants" class="quest-panel sim-enchants" role="tabpanel" aria-labelledby="enchants-tab" hidden>
-      <h2>Endgame Rogue enchantments</h2>
-      <p class="sim-muted sim-compare-help">Load the WoW Forever endgame picks, then change any slot to compare. The shoulder slot has a resistance option and is left empty in the damage preset.</p>
-      <form id="enchant-settings">
-        <div class="sim-actions">
-          <button id="enchant-endgame" type="button">Load endgame picks</button>
-          <button type="reset">Clear enchantments</button>
-        </div>
-        <p id="enchant-summary" class="sim-compare-summary" role="status"></p>
-        <div id="enchant-slots" class="sim-enchant-slots"></div>
-      </form>
-      <p class="sim-muted sim-compare-help">DPS assumes a stationary melee fight. Dodge, movement speed, resistances, healing, threat, and ranged scopes are outside this estimate. Crusader uses Classic proc assumptions and reports its average AP over the fight.</p>
-      <p class="sim-muted sim-compare-help">Selections save in this browser and apply to your equipped gear in the Simulator.</p>
+      <p id="gear-storage" class="sim-muted sim-compare-help">Gear, enchants and custom items are saved in this browser. Empty slots contribute no stats.</p>
     </section>
     <template id="enchant-template">
-      <div class="sim-enchant-slot">
-        <label><select><option value="">None</option></select></label>
-        <p class="sim-muted sim-compare-help"></p>
-        <a class="sim-gear-link" target="_blank" rel="noopener"></a>
+      <div class="sim-slot-enchant">
+        <select><option value="">No enchant</option></select>
+        <a target="_blank" rel="noopener" hidden>&#8599;</a>
       </div>
     </template>
     <section id="talents" class="quest-panel sim-talents" role="tabpanel" aria-labelledby="talents-tab" hidden>
@@ -337,7 +328,7 @@
         <h2>Rogue talents</h2>
         <output id="talent-points"></output>
       </div>
-      <p class="sim-muted sim-compare-help">Click to add a rank. Right-click or use the minus button to remove one. Ranks can be tested independently.</p>
+      <p class="sim-muted sim-compare-help">Click to add a rank. Right-click or use the minus button to remove one. Ranks can be tested independently. Talents marked “Build tracking” only count toward the point totals.</p>
       <section class="sim-talent-detail" aria-labelledby="talent-name">
         <div>
           <h3 id="talent-name"></h3>
@@ -363,7 +354,7 @@
       <section class="sim-stat-guide" aria-labelledby="mechanics-stats-heading">
         <h3 id="mechanics-stats-heading">Stat conversions</h3>
         <ul class="sim-muted">
-          <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. A 75% off hand needs about 18.67 AP for +1 raw off-hand DPS.</li>
+          <li><strong>Weapon DPS.</strong> 14 Attack Power gives +1 raw DPS per weapon at full damage, before haste, armour, and the attack roll. For +1 raw off-hand DPS, Dual Wield Specialization requires 28 AP at 0/2, about 18.67 AP at 1/2, or 14 AP at 2/2.</li>
           <li><strong>Damage per swing.</strong> The AP bonus to a full-damage swing is <code>AP × weapon speed ÷ 14</code>. For +1 damage, that’s about 5.38 AP at 2.60 speed or 7.78 AP at 1.80 speed. At 2/2 Dual Wield Specialization, the off hand uses the full-damage conversion. Flat +1 weapon damage adds <code>1 ÷ weapon speed</code> raw DPS at full damage.</li>
           <li><strong>Sinister Strike.</strong> The AP term uses a normalized speed of 1.70 for daggers and 2.40 for other one-handers. Before talents and armour, that’s about 8.24 or 5.83 AP per +1 damage, respectively.</li>
           <li><strong>Agility and Strength.</strong> Each point of either stat gives 1 AP. At level 60, 1 Agility gives a Rogue +0.0345 percentage points of melee crit, so it takes about 28.99 Agility for +1 percentage point. The Simulator uses the conversion for the selected Rogue level.</li>
@@ -483,9 +474,10 @@
       <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
-      <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation refreshes in the last second. With Eviscerate enabled, it can finish below the selected point target in the last three seconds of haste if there is enough time and Energy to rebuild and refresh without a Ruthlessness proc.</p>
-      <p>Shank takes priority when ready and its full Energy gain fits. It costs 5 Energy, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
-      <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy on a hit. A landed Shank can trigger the off-hand poison and Hand of Justice.</p>
+      <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation opens with Sinister Strike and refreshes in the last second. The selected minimum allows longer refreshes when more points are available. With Eviscerate enabled, it can finish below the selected point target in the last three seconds of haste if there is enough time and Energy to rebuild and refresh without a Ruthlessness proc.</p>
+      <p>Shank takes priority when ready and its full Energy gain fits. It spends 5 Energy before the gain, uses half of the off-hand swing’s damage including your off-hand multiplier, and shares the one-second global cooldown. A hit grants 15/25 Energy at ranks I/II. Flash of Steel adds 3 Energy and removes 0.4 seconds from the 10-second cooldown per talent point.</p>
+      <p>Shank has zero ordinary miss chance. The model uses estimated dodge and parry chances and grants Energy on a hit. A landed Shank can trigger the off-hand poison, off-hand Crusader and Hand of Justice.</p>
+      <p>Crusader rolls on landed swings from the enchanted weapon. Sinister Strike, Eviscerate and Hack and Slash extra swings use the main hand. Shank uses the off hand. The chance per hit is unhasted weapon speed divided by 60. Each proc starts or refreshes that hand’s Holy Strength buff. Haste and extra attacks can raise actual procs per minute.</p>
       <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
       <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses. Instant Poison can crit for 1.5× damage with Malice or Elune’s Light.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against the selected target Defense. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
@@ -498,7 +490,7 @@
       <p>Keris of Zul’Serak applies Numbing Pain on eligible hits by the dagger. The damage estimate assumes ticks before Nature resistance and resets the 10-second effect and its tick timer on reapplication. Only ticks within the fight count.</p>
       <p>Instant Poison has a 20% chance per eligible landed hit to deal immediate Nature damage, adding 1% of attack power to each proc. Deadly Poison has a 30% chance to apply or refresh a 12-second debuff. It deals Nature damage every 3 seconds, adding 0.9% of attack power per stack per tick. Both hands share the five-stack limit. Rank V requires the Handbook of Deadly Poison V.</p>
       <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
-      <p>Item procs such as Thrash Blade, Poised, other finishers, buffs, and target death are outside the simulation. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
+      <p>Thrash Blade and Flurry Axe can grant extra main-hand swings. The model excludes Poised, other finishers, external buffs such as Windfury Totem, and target death. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
 </body>
