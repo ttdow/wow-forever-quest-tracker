@@ -101,9 +101,14 @@ async function show() {
   status.hidden = false;
   status.textContent = 'Loading gear rankings…';
   try {
-    const response = await fetch('./data/rogue-bis.json?v=1');
+    const response = await fetch('./data/rogue-bis.json?v=2');
     if (!response.ok) throw new Error('Gear rankings unavailable');
     data = await response.json();
+    const { level, defense, armour, seconds } = data.boss;
+    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds`;
+    $('#bis-target-dps').textContent = data.targetDps.toFixed(1);
+    $('#bis-reference-dps').textContent = data.referenceDps.toFixed(1);
+    $('#bis-comparison').hidden = false;
     slotFilter.replaceChildren(new Option('All slots', ''), ...data.slots.map(slot => new Option(slot.name, slot.name)));
     render();
   } catch {
