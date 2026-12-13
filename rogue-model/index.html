@@ -254,66 +254,66 @@
               <input name="frostboltCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
             <label>Heart of Wyrmthalak proc rate (PPM)
-              <input name="flameLashPpm" type="number" min="0" step="0.01" required aria-describedby="heart-proc-help">
+              <input name="flameLashPpm" type="number" min="0" step="0.01" required>
             </label>
             <label>Flame Lash crit chance (%)
-              <input name="flameLashCritPercent" type="number" min="0" max="100" step="0.1" required aria-describedby="heart-proc-help">
+              <input name="flameLashCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
             <label>Keris Numbing Pain proc rate (PPM)
-              <input name="numbingPainPpm" type="number" min="0" step="0.01" required aria-describedby="keris-proc-help">
+              <input name="numbingPainPpm" type="number" min="0" step="0.01" required>
             </label>
             <label>Thrash Blade chance per landed hit (%)
-              <input name="thrashBlade" type="number" min="0" max="100" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="thrashBlade" type="number" min="0" max="100" step="0.01" required>
             </label>
             <label>Flurry Axe proc rate (PPM)
-              <input name="flurryAxe" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="flurryAxe" type="number" min="0" step="0.01" required>
             </label>
             <label>Teebu’s Firebolt proc rate (PPM)
-              <input name="firebolt" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="firebolt" type="number" min="0" step="0.01" required>
             </label>
             <label>Firebolt base crit chance (%)
-              <input name="fireboltCritPercent" type="number" min="0" max="100" step="0.1" required aria-describedby="weapon-proc-help">
+              <input name="fireboltCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
             <label>Felstriker proc rate (PPM)
-              <input name="felstriker" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="felstriker" type="number" min="0" step="0.01" required>
             </label>
             <label>Axe of the Deep Woods proc rate (PPM)
-              <input name="deepWoodsWrath" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="deepWoodsWrath" type="number" min="0" step="0.01" required>
             </label>
             <label>Bonechill Hammer proc rate (PPM)
-              <input name="bonechillFrostBlast" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="bonechillFrostBlast" type="number" min="0" step="0.01" required>
             </label>
             <label>Masterwork Stormhammer proc rate (PPM)
-              <input name="stormhammerChainLightning" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="stormhammerChainLightning" type="number" min="0" step="0.01" required>
             </label>
             <label>Sword of Zeal proc rate (PPM)
-              <input name="zeal" type="number" min="0" step="0.01" required aria-describedby="weapon-proc-help">
+              <input name="zeal" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Soul Breaker proc rate (PPM)
+              <input name="soulBreaker" type="number" min="0" step="0.01" required>
+            </label>
+            <label>The Cruel Hand of Timmy proc rate (PPM)
+              <input name="handOfTimmy" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Lightcrest Hammer proc rate (PPM)
+              <input name="lightcrestSmite" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Gargoyle Shredder Talons proc rate (PPM)
+              <input name="gargoyleRend" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Skullforge Reaver proc rate (PPM)
+              <input name="skullforgeBrand" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Argent Avenger proc rate (PPM)
+              <input name="argentAvenger" type="number" min="0" step="0.01" required>
             </label>
             <label>Adaptive Combat Assistant time to break (seconds)
-              <input name="adaptiveBreakDelay" type="number" min="0" max="14.9" step="0.1" required aria-describedby="adaptive-proc-help">
+              <input name="adaptiveBreakDelay" type="number" min="0" max="14.9" step="0.1" required>
             </label>
           </div>
-          <p id="heart-proc-help" class="sim-muted sim-compare-help">The Dire Maul West log supports starting estimates of 2.0 PPM and 15% base crit. Flame Lash rolls on landed attacks including Shank and uses the triggering weapon’s base speed. Damage is before Fire resistance and spell misses.</p>
-          <p id="keris-proc-help" class="sim-muted sim-compare-help">Keris starts at a provisional Classic estimate of 1 proc per minute. Numbing Pain deals 10 Nature damage every second for 10 seconds. Its 11% increase to enemy swing intervals is shown as uptime.</p>
-          <p id="weapon-proc-help" class="sim-muted sim-compare-help">Thrash starts with a rough estimate from combat logs. Teebu’s, Flurry Axe, Felstriker, Bonechill Hammer, Masterwork Stormhammer, and Sword of Zeal start with Classic estimates. The Stormhammer estimate counts the primary target. Axe of the Deep Woods starts at an estimated 1 proc per minute.</p>
-          <p id="adaptive-proc-help" class="sim-muted sim-compare-help">Enter how many seconds incoming damage takes to deplete the 450-point shield. Leave it at 0 for fights where the shield stays up. A successful break deals Nature damage to the target.</p>
-          <p class="sim-muted sim-compare-help">Armor Energize starts with the Classic auto-attack rate. Defias Juggernaut uses your entered rate to estimate melee crit uptime. Leave it blank until you have a rate to test.</p>
-          <p class="sim-muted sim-compare-help">Item stats use Forever tooltips. Gear comparisons apply your selected enchant to either item in its slot. <a href="https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear">Forever Phase 1 guide</a> · <a href="https://wowtbc.gg/classic/bis-list/combat-rogue/">Classic pre-raid guide</a></p>
-          <details class="sim-total-details">
-            <summary>Stratholme weapon proc rates</summary>
-            <div class="sim-fields sim-gear-context" aria-describedby="stratholme-proc-help">
-              <label>Soul Breaker (PPM)<input name="soulBreaker" type="number" min="0" step="0.01" required></label>
-              <label>The Cruel Hand of Timmy (PPM)<input name="handOfTimmy" type="number" min="0" step="0.01" required></label>
-              <label>Lightcrest Hammer (PPM)<input name="lightcrestSmite" type="number" min="0" step="0.01" required></label>
-              <label>Gargoyle Shredder Talons (PPM)<input name="gargoyleRend" type="number" min="0" step="0.01" required></label>
-              <label>Skullforge Reaver (PPM)<input name="skullforgeBrand" type="number" min="0" step="0.01" required></label>
-              <label>Argent Avenger (PPM)<input name="argentAvenger" type="number" min="0" step="0.01" required></label>
-            </div>
-            <p id="stratholme-proc-help" class="sim-muted sim-compare-help">Rates are estimates in procs per minute at unhasted weapon speed. Select Undead in Simulator to test the bonuses against Undead. Set bleed immunity independently in Weapon assumptions.</p>
-          </details>
         </details>
       </form>
-      <p id="gear-storage" class="sim-muted sim-compare-help">Gear, enchants and custom items are saved in this browser. Empty slots contribute no stats.</p>
+      <div id="gear-storage" class="sim-muted" role="status"></div>
     </section>
     <template id="enchant-template">
       <div class="sim-slot-enchant">
