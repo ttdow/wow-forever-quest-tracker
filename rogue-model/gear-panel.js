@@ -2,8 +2,7 @@ import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROC
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=33";
-import { ARMOR_LOADOUTS, GUIDE_LOADOUTS } from "./gear-guides.js?v=8";
+} from "./gear.js?v=34";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=3";
 
@@ -329,36 +328,14 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   document.getElementById("gear-editor-cancel").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => activeEdit?.column.select.focus());
 
-  const guideField = form.elements.guideLoadout;
-  const loadGuide = document.getElementById("gear-use-guide");
-  for (const [label, loadouts] of [["Gear guides", GUIDE_LOADOUTS], ["Armor sets", ARMOR_LOADOUTS]]) {
-    const group = document.createElement("optgroup");
-    group.label = label;
-    for (const loadout of loadouts) group.append(new Option(loadout.name, loadout.id));
-    guideField.append(group);
-  }
-  const syncGuideControl = () => { loadGuide.disabled = !guideField.value; };
-  guideField.addEventListener("change", syncGuideControl);
-  syncGuideControl();
-
-  function setReplacements(items = {}) {
-    for (const { id } of GEAR_SLOTS) {
-      choices[id].proposed = items[id] === choices[id].equipped ? "" : items[id] ?? "";
-    }
+  function clearSwaps() {
+    for (const { id } of GEAR_SLOTS) choices[id].proposed = "";
     refreshChoices();
     saveChoices();
     clearResults();
   }
 
-  loadGuide.addEventListener("click", () => {
-    const loadout = [...GUIDE_LOADOUTS, ...ARMOR_LOADOUTS].find(({ id }) => id === guideField.value);
-    if (loadout) setReplacements(loadout.items);
-  });
-  document.getElementById("gear-clear-swaps").addEventListener("click", () => {
-    guideField.value = "";
-    syncGuideControl();
-    setReplacements();
-  });
+  document.getElementById("gear-clear-swaps").addEventListener("click", clearSwaps);
 
   function readEquipped() {
     const equipped = Object.fromEntries(GEAR_SLOTS.map(({ id }) => [id, assignedItem(choices[id].equipped)]));
@@ -477,7 +454,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
         const row = choices[id];
         if (row.proposed) row.equipped = row.proposed;
       }
-      setReplacements();
+      clearSwaps();
       equippedChanged();
       showGearMessage("Replacements equipped.", false);
     } catch (error) {

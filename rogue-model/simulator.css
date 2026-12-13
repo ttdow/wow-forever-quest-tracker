@@ -74,10 +74,7 @@
 .sim-gear, .sim-gear-editor { padding: 20px; }
 .sim-gear-context { max-width: 36rem; align-items: end; }
 .sim-gear a { color: #adddb9; }
-.sim-gear-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin-top: 16px; }
-.sim-gear-toolbar > label { display: grid; gap: 5px; flex: 1 1 220px; max-width: 320px; min-width: 0; font-size: 13px; }
-.sim-gear-toolbar select { width: 100%; min-width: 0; }
-.sim-gear-toolbar .sim-actions { margin-top: 0; }
+.sim-gear-toolbar { margin-top: 16px; }
 .sim-gear-toolbar button:disabled { opacity: .55; cursor: default; }
 .sim-gear-toolbar button[type="submit"] { background: #365941; }
 .sim-gear-toolbar button[type="submit"]:hover { background: #416d4f; }

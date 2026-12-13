@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=18">
-  <script type="module" src="./page.js?v=69"></script>
+  <link rel="stylesheet" href="./simulator.css?v=19">
+  <script type="module" src="./page.js?v=70"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -190,16 +190,10 @@
     </div>
     <section id="gear" class="quest-panel sim-gear" role="tabpanel" aria-labelledby="gear-tab" hidden>
       <h2>Equipment</h2>
-      <div class="sim-gear-toolbar">
-        <label>Loadout
-          <select name="guideLoadout" form="gear-comparison"><option value="">Choose a guide or armor set</option></select>
-        </label>
-        <div class="sim-actions">
-          <button type="button" id="gear-use-guide" disabled>Load list</button>
-          <button type="button" id="gear-clear-swaps">Clear swaps</button>
-          <button type="submit" form="gear-comparison">Compare gear</button>
-          <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
-        </div>
+      <div class="sim-actions sim-gear-toolbar">
+        <button type="button" id="gear-clear-swaps">Clear swaps</button>
+        <button type="submit" form="gear-comparison">Compare gear</button>
+        <button type="button" id="gear-equip-swaps" disabled>Equip replacements</button>
       </div>
       <p id="gear-message" class="sim-compare-error" role="status" hidden></p>
       <form id="enchant-settings" class="sim-equipment">
