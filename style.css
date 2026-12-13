@@ -91,6 +91,23 @@ tr.completed { background: #1b261e; }
 .bis-header { border: 0; background: #1e2821; padding-bottom: 4px; font-size: 11px; color: #a3b3a5; }
 .bis-header h3 { grid-column: span 2; margin: 0; color: #e1ebe2; font-size: 14px; }
 .bis-reference { padding: 0 12px 10px; background: #1e2821; font-size: 12px; color: #bdcbbf; }
+.bis-equipped, .bis-info { padding: 0; background: none; border: 0; color: inherit; cursor: help; }
+.bis-equipped { text-decoration: underline dotted #799080; text-underline-offset: 3px; }
+.bis-info { display: none; min-width: 28px; min-height: 28px; font-size: 16px; color: #adddb9; vertical-align: middle; }
+@media (any-pointer: coarse), (hover: none) {
+  .bis-info { display: inline-block; }
+}
+.bis-tooltip {
+  position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(302px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px); overflow: auto; overflow-wrap: anywhere;
+  padding: 11px 13px; border: 1px solid #5e7863; border-radius: 6px; background: #111b15;
+  color: #e1ebe2; box-shadow: 0 6px 20px #0009; font-size: 13px; line-height: 1.4; text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.bis-tooltip:popover-open { display: grid; gap: 3px; }
+.bis-tooltip strong { color: #efcd8f; font-size: 14px; }
+.bis-stat, .bis-effect { color: #99e5ae; }
+.bis-effect { border-top: 1px solid #344237; margin-top: 3px; padding-top: 6px; }
 .bis-value, .bis-header span { text-align: right; }
 .bis-rank, .bis-other { color: #a3b3a5; }
 .bis-row[value="1"] .bis-rank, .bis-row[value="1"] .bis-name { color: #efcd8f; }

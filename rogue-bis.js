@@ -9,6 +9,8 @@ const sort = $('#bis-sort');
 const limit = 5;
 let data;
 let loading = false;
+let attachTooltip;
+let tooltipId = 0;
 
 function element(tag, className, text) {
   const el = document.createElement(tag);
@@ -17,16 +19,45 @@ function element(tag, className, text) {
   return el;
 }
 
+function itemName(id, reference = false) {
+  const { name, weapon = [], stats = [], effect } = data.items[id];
+  const group = document.createDocumentFragment();
+  const trigger = reference ? element('button', 'bis-equipped', name) : element('a', 'bis-name', name);
+  if (reference) trigger.type = 'button';
+  else {
+    trigger.href = 'https://foreverdb.net/item/' + id;
+    trigger.target = '_blank';
+    trigger.rel = 'noopener noreferrer';
+  }
+  group.append(trigger);
+  if (!attachTooltip) {
+    trigger.title = [...weapon, ...stats, effect].filter(Boolean).join('\n');
+    return group;
+  }
+  // Keep the item link a direct link even on screens without hover.
+  let info;
+  if (!reference) {
+    info = element('button', 'bis-info', 'ⓘ');
+    info.type = 'button';
+    info.setAttribute('aria-label', 'Stats for ' + name);
+    group.append(info);
+  }
+  const tip = attachTooltip(trigger, 'bis-tip-' + ++tooltipId, reference, info);
+  tip.classList.add('bis-tooltip');
+  tip.append(element('strong', '', name));
+  for (const text of weapon) tip.append(element('span', 'bis-weapon', text));
+  for (const text of stats) tip.append(element('span', 'bis-stat', text));
+  if (effect) tip.append(element('span', 'bis-effect', effect));
+  group.append(tip);
+  return group;
+}
+
 function itemLine(id) {
   const item = data.items[id];
   const line = element('div', 'bis-item');
-  const link = element('a', 'bis-name', item.name);
-  link.href = 'https://foreverdb.net/item/' + id;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
   const source = element(item.zone ? 'a' : 'span', 'bis-source', item.source);
   if (item.zone) source.href = '#' + new URLSearchParams({ zone: item.zone, view: 'drops' });
-  line.append(link, source);
+  line.append(itemName(id), source);
   return line;
 }
 
@@ -51,19 +82,24 @@ function slotCard(slot, matches) {
   const card = element('section', 'bis-card');
   const header = element('div', 'bis-row bis-header');
   header.append(element('h3', '', slot.name), element('span', '', 'BiS DPS'), element('span', '', 'Gain'));
-  const reference = slot.reference.map(id => data.items[id].name).join(' + ');
+  const reference = element('div', 'bis-reference', 'Dec 12 · ');
+  slot.reference.forEach((id, index) => {
+    if (index) reference.append(' + ');
+    reference.append(itemName(id, true));
+  });
   const list = element('ol', 'bis-list');
-  const rows = matches.map(({ option, rank }) => optionRow(option, rank));
-  list.append(...rows.slice(0, limit));
-  card.append(header, element('div', 'bis-reference', 'Dec 12 · ' + reference), list);
-  if (rows.length > limit) {
-    const more = element('button', 'bis-more', 'Show all ' + rows.length);
+  const makeRow = ({ option, rank }) => optionRow(option, rank);
+  list.append(...matches.slice(0, limit).map(makeRow));
+  card.append(header, reference, list);
+  if (matches.length > limit) {
+    const more = element('button', 'bis-more', 'Show all ' + matches.length);
     more.type = 'button';
     more.setAttribute('aria-expanded', 'false');
     more.addEventListener('click', () => {
       const expand = more.getAttribute('aria-expanded') === 'false';
-      list.replaceChildren(...(expand ? rows : rows.slice(0, limit)));
-      more.textContent = expand ? 'Show fewer' : 'Show all ' + rows.length;
+      if (expand) list.append(...matches.slice(limit).map(makeRow));
+      else while (list.childElementCount > limit) list.lastElementChild.remove();
+      more.textContent = expand ? 'Show fewer' : 'Show all ' + matches.length;
       more.setAttribute('aria-expanded', String(expand));
       if (!expand) card.scrollIntoView({ block: 'nearest' });
     });
@@ -101,7 +137,11 @@ async function show() {
   status.hidden = false;
   status.textContent = 'Loading gear rankings…';
   try {
-    const response = await fetch('./data/rogue-bis.json?v=3');
+    const [response, tooltips] = await Promise.all([
+      fetch('./data/rogue-bis.json?v=4'),
+      import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
+    ]);
+    if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     if (!response.ok) throw new Error('Gear rankings unavailable');
     data = await response.json();
     const { level, defense, armour, seconds } = data.boss;
@@ -121,6 +161,12 @@ async function show() {
   }
 }
 
+function closeTooltip() {
+  if (attachTooltip) grid.querySelector('.bis-tooltip:popover-open')?.hidePopover();
+}
+window.addEventListener('scroll', closeTooltip, { passive: true });
+window.addEventListener('resize', closeTooltip);
+window.addEventListener('hashchange', closeTooltip);
 search.addEventListener('input', render);
 slotFilter.addEventListener('change', render);
 sort.addEventListener('change', render);

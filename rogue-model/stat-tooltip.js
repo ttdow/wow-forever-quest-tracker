@@ -38,7 +38,7 @@ export function statTooltip(id, stat, total, contributions, suffix = "") {
   return [trigger, tooltip];
 }
 
-export function attachTooltip(trigger, id, openOnClick = false) {
+export function attachTooltip(trigger, id, openOnClick = false, infoButton) {
   trigger.setAttribute("aria-describedby", id);
   const tooltip = document.createElement("span");
   tooltip.id = id;
@@ -82,5 +82,10 @@ export function attachTooltip(trigger, id, openOnClick = false) {
   trigger.addEventListener("blur", () => tooltip.hidePopover());
   if (openOnClick) trigger.addEventListener("click", show);
   else trigger.addEventListener("click", () => tooltip.hidePopover());
+  if (infoButton) {
+    infoButton.setAttribute("aria-describedby", id);
+    infoButton.addEventListener("click", show);
+    infoButton.addEventListener("blur", () => tooltip.hidePopover());
+  }
   return tooltip;
 }
