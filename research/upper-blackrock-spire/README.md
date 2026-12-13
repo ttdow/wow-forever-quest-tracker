@@ -14,3 +14,5 @@ Open **Map** for the upper route from the Dragonspine Door to the Rookery, Black
 ## Drops
 
 The nine cards list 70 distinct pieces of equipment, of which 42 are Rogue-equipable. Gyth and Rend have separate cards. Jed Runewatcher is a rare and the Solakar Flamewreath and Lord Valthalak encounters are summoned. Older loot tables list Bonespike Shoulder from Rend, but it lacks a current Forever tooltip or corroborated drop record. [Player loot reports](https://patchvaultapp.com/forever/dungeons/upper-blackrock-spire/) · [Forever loot records](https://foreverdb.net/dungeon/229-blackrock-spire#loot)
+
+The **Wowhead rate** column shows the boss-specific chance for all 70 listed drops. The rates for Jed Runewatcher and summoned encounters apply when that encounter is defeated. [Briarwood Reed tooltip](https://nether.wowhead.com/forever/tooltip/item/12930) · [Felstriker tooltip](https://nether.wowhead.com/forever/tooltip/item/12590) · [Shadowcraft Tunic tooltip](https://nether.wowhead.com/forever/tooltip/item/16721)
