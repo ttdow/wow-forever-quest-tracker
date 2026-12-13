@@ -8,14 +8,15 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=69">
+  <link rel="stylesheet" href="./style.css?v=70">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=89" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=91" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./app.js?v=101" defer></script>
+  <script src="./rogue-bis.js?v=1" defer></script>
+  <script src="./app.js?v=102" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -41,6 +42,7 @@
         <button type="button" data-zone-group="dungeons" aria-expanded="false" aria-controls="dungeons-list" disabled>Dungeons</button>
         <button type="button" data-zone-group="classes" aria-expanded="false" aria-controls="classes-list" disabled>Class</button>
         <button type="button" id="tier-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
+        <button type="button" id="bis-tab" aria-controls="bis-panel" aria-pressed="false">Rogue BiS</button>
         <button type="button" data-zone-group="professions" aria-expanded="false" aria-controls="professions-list">Professions</button>
         <a class="tool-link" href="./rogue-model/">Rogue simulator</a>
         <span id="selected-zone">Teldrassil (1–10)</span>
@@ -78,6 +80,36 @@
         <p id="empty" class="empty" role="status" hidden>No quests match your filters.</p>
       </div>
       <footer class="panel-footer"><span id="result-count" aria-live="polite"></span><span id="save-state" role="status">Saved in this browser</span></footer>
+    </section>
+    <section id="bis-panel" class="quest-panel" aria-labelledby="bis-heading" hidden>
+      <div class="bis-intro">
+        <h2 id="bis-heading">Combat Rogue · Pre-raid BiS</h2>
+        <p>Level 60 · Alliance · 45 seconds · 305 Defense · 2,500 armour · Single target from behind</p>
+        <p><b>BiS DPS</b> swaps one slot in the 541.0 DPS set. <b>Gain</b> shows the same swap against the Dec 12 reference gear (469.3 DPS). Rings and trinkets are ranked in pairs.</p>
+      </div>
+      <div class="toolbar">
+        <input id="bis-search" type="search" aria-label="Search Rogue gear or sources" placeholder="Search items, bosses, dungeons, IDs…">
+        <div class="filters">
+          <select id="bis-slot" aria-label="Equipment slot"><option value="">All slots</option></select>
+          <select id="bis-sort" aria-label="Rank gear by"><option value="bis">Best in slot</option><option value="gain">Biggest upgrades</option></select>
+        </div>
+      </div>
+      <div id="bis-error" class="error" role="alert" hidden>Could not load gear rankings. <button type="button" id="bis-retry">Retry</button></div>
+      <p id="bis-status" class="empty" role="status">Loading gear rankings…</p>
+      <div id="bis-slots"></div>
+      <details class="bis-notes">
+        <summary>Set bonuses, weapon pairs and situational swaps</summary>
+        <p><b>Armour.</b> Use six Darkmantle pieces (Alternate set in the simulator) with Devilsaur gloves and legs. Four Darkmantle pieces with Dawn Armor and Assassin’s Waistguard reach 539.9 DPS. Breaking the reference set’s three-piece Shadowcraft bonus for Darkmantle bracers alone costs 5.7 DPS.</p>
+        <p><b>Weapons.</b> Ironfoe and Felstriker reach 541.0 DPS. Persuader and Felstriker reach 537.6. Persuader with Argent Avenger and Blackstone Ring in place of Don Julio’s Band reaches 527.0.</p>
+        <p><b>Trinkets.</b> Keep Heart of Wyrmthalak. Pair it with Seal of the Dawn against Undead, Blackhand’s Breadth against Orcs or Behemoth Bones for a 180-second generic fight.</p>
+      </details>
+      <details class="bis-notes">
+        <summary>Simulation settings and sources</summary>
+        <p>December 13, 2026 snapshot · 177 items · 2,019 weapon pairs screened · 1,980 armour combinations · 4,096 rotation samples per listed result. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p>Dual Crusader, Instant Poison VI, 110 Energy, 1-point Slice and Dice, 2-point Eviscerate threshold and cooldowns ready. No group buffs or cleave. The reference set uses Seal of the Dawn against a generic target, where its Undead bonus is inactive.</p>
+        <p>Felstriker and Darkmantle each assume one proc per minute per eligible weapon. Ironfoe assumes 6% on eligible hits. Flamebreak uses average Agility. Small differences can reverse with fight length, armour and proc rates.</p>
+        <p><a href="https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/" target="_blank" rel="noopener">Dungeon Set 2</a> · <a href="https://foreverwow.gg/rogue/combat/pre-raid/" target="_blank" rel="noopener">Pre-raid candidates</a> · <a href="./rogue-model/#gear">Simulator gear</a></p>
+      </details>
     </section>
     <section id="drops-panel" class="quest-panel" aria-label="Dungeon drops" hidden>
       <div class="toolbar">

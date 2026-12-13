@@ -10,6 +10,7 @@ const tierList = name => `${name} Tier 0.5`;
 const tierLists = classLists.map(tierList);
 const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
 const tierTab = $('#tier-tab');
+const bisTab = $('#bis-tab');
 let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
@@ -111,7 +112,8 @@ function completionCounts(quests) {
 }
 
 function renderZoneNavigation() {
-  const selection = state.section === 'professions' ? state.profession : state.zone;
+  const selection = state.section === 'bis' ? 'Combat Rogue · Pre-raid' :
+    state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);
   const activeTier = tierList(activeClass());
@@ -119,6 +121,7 @@ function renderZoneNavigation() {
   tierTab.dataset.zone = activeTier;
   tierTab.disabled = !state.loaded;
   tierTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === activeTier));
+  bisTab.setAttribute('aria-pressed', String(state.section === 'bis'));
   const professionToggle = $('[data-zone-group="professions"]');
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
@@ -155,7 +158,7 @@ function renderZoneNavigation() {
     for (const button of list.children) {
       const quests = state.quests.filter(quest => quest.zone === button.dataset.zone);
       const progress = completionCounts(quests);
-      button.setAttribute('aria-pressed', String(state.section !== 'professions' && button.dataset.zone === state.zone));
+      button.setAttribute('aria-pressed', String(state.section === 'quests' && button.dataset.zone === state.zone));
       const count = button.querySelector('.zone-count');
       count.textContent = `${progress.completed}/${progress.total}`;
       count.setAttribute('aria-label', `${count.textContent} quests completed`);
@@ -167,7 +170,7 @@ function selectZone(zone, updateHistory = true) {
   zone = profileList(zone);
   if (!(zones.includes(zone) || classLists.includes(zone) || tierLists.includes(zone))) return;
   navigation.open = null;
-  if (!updateHistory || zone !== state.zone || state.section === 'professions') {
+  if (!updateHistory || zone !== state.zone || state.section !== 'quests') {
     state.section = 'quests';
     state.zone = zone;
     if (!updateHistory || !supportsView(state.zone, state.view)) state.view = 'quests';
@@ -181,6 +184,13 @@ function selectZone(zone, updateHistory = true) {
     const toggle = tierLists.includes(zone) ? tierTab : $(`[data-zone-group="${questListGroup(zone)}"]`);
     toggle.focus({ preventScroll: true });
   }
+}
+
+function selectBiS() {
+  state.section = 'bis';
+  navigation.open = null;
+  if (location.hash !== '#rogue-bis') history.pushState({ section: 'bis' }, '', '#rogue-bis');
+  render();
 }
 
 function selectProfession(profession, updateHistory = true, itemId = null) {
@@ -268,6 +278,10 @@ function revealQuest(id, zone, updateHistory = true) {
 }
 
 function revealHashRoute() {
+  if (location.hash === '#rogue-bis') {
+    selectBiS();
+    return true;
+  }
   const params = new URLSearchParams(location.hash.slice(1));
   if (selectProfession(params.get('profession'), false, params.get('item'))) return true;
   const className = params.get('class');
@@ -394,16 +408,18 @@ function referenceRow(quest) {
 
 function render() {
   renderZoneNavigation();
-  if (state.section === 'professions') {
+  $('#bis-panel').hidden = state.section !== 'bis';
+  if (state.section !== 'professions') globalThis.ProfessionGuide?.hide();
+  if (state.section !== 'quests') {
     $('#quest-panel').hidden = true;
     $('#views').hidden = true;
     $('.progress-block').hidden = true;
     globalThis.DungeonDrops?.hide();
     globalThis.ZoneMap?.hide();
-    globalThis.ProfessionGuide.show(state.profession);
+    if (state.section === 'bis') RogueBiS.show();
+    else globalThis.ProfessionGuide.show(state.profession);
     return;
   }
-  globalThis.ProfessionGuide?.hide();
   const zoneQuests = state.quests.filter(quest => quest.zone === state.zone);
   const progress = completionCounts(zoneQuests);
   $('#progress-text').textContent = `${progress.completed} / ${progress.total} completed`;
@@ -587,9 +603,10 @@ characterSelect.addEventListener('change', () => {
     }
     state.zone = zone;
   }
-  if (state.loaded || state.section === 'professions') render();
+  if (state.loaded || state.section !== 'quests') render();
 });
 
+bisTab.addEventListener('click', selectBiS);
 $('#zone-navigation').addEventListener('click', event => {
   const toggle = event.target.closest('[data-zone-group]');
   if (toggle && (state.loaded || toggle.dataset.zoneGroup === 'professions')) {
@@ -611,7 +628,7 @@ $('#zone-navigation').addEventListener('keydown', event => {
 });
 $('#views').addEventListener('click', event => {
   const button = event.target.closest('button[data-view]');
-  if (!button || state.section === 'professions' || !supportsView(state.zone, button.dataset.view)) return;
+  if (!button || state.section !== 'quests' || !supportsView(state.zone, button.dataset.view)) return;
   state.view = button.dataset.view;
   history.pushState({ zone: state.zone, view: state.view }, '', viewURL(state.zone, state.view));
   render();
@@ -621,8 +638,9 @@ $('#status').addEventListener('change', render);
 $('#sort').addEventListener('change', render);
 
 renderZoneNavigation();
-// Profession references load independently of the quest list and its saves.
-selectProfession(new URLSearchParams(location.hash.slice(1)).get('profession'), false, new URLSearchParams(location.hash.slice(1)).get('item'));
+// Reference panels load independently of the quest list and its saves.
+if (location.hash === '#rogue-bis') selectBiS();
+else selectProfession(new URLSearchParams(location.hash.slice(1)).get('profession'), false, new URLSearchParams(location.hash.slice(1)).get('item'));
 
 try {
   const response = await fetch('./data/quests.json', { cache: 'no-store' });
@@ -665,7 +683,7 @@ window.addEventListener('storage', event => {
 });
 
 window.addEventListener('hashchange', () => {
-  if (state.loaded || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
+  if (state.loaded || location.hash === '#rogue-bis' || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
 });
 window.addEventListener('popstate', () => {
   if (revealHashRoute() || !state.loaded) return;
