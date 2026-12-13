@@ -101,11 +101,12 @@ async function show() {
   status.hidden = false;
   status.textContent = 'Loading gear rankings…';
   try {
-    const response = await fetch('./data/rogue-bis.json?v=2');
+    const response = await fetch('./data/rogue-bis.json?v=3');
     if (!response.ok) throw new Error('Gear rankings unavailable');
     data = await response.json();
     const { level, defense, armour, seconds } = data.boss;
-    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds`;
+    const { mainHand, offHand } = data.poisons;
+    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds · MH ${mainHand} · OH ${offHand}`;
     $('#bis-target-dps').textContent = data.targetDps.toFixed(1);
     $('#bis-reference-dps').textContent = data.referenceDps.toFixed(1);
     $('#bis-comparison').hidden = false;
