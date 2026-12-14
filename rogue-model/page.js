@@ -3,7 +3,7 @@ import {
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=42";
 import { withStatChanges } from "./gear.js?v=34";
-import { mountGearPanel } from "./gear-panel.js?v=49";
+import { mountGearPanel } from "./gear-panel.js?v=50";
 import { mountTalentPanel } from "./talent-panel.js?v=25";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 import { statTooltip } from "./stat-tooltip.js?v=2";
@@ -474,7 +474,7 @@ function scheduleEnchantComparison() {
   }
 }
 
-function mountGearEnchants() {
+function mountGearEnchants(defaults = {}) {
   const template = document.getElementById("enchant-template");
   const rows = ENCHANT_SLOTS.map(({ id, name, options }) => {
     const row = template.content.firstElementChild.cloneNode(true);
@@ -485,6 +485,7 @@ function mountGearEnchants() {
       const label = enchant.stats.endsWith(` ${enchant.name}`) ? enchant.stats : `${enchant.name} · ${enchant.stats}`;
       select.add(new Option(label, enchant.key));
     }
+    if (slotEnchant(id, defaults[id])) setDefaultOption(select, defaults[id]);
     const button = enchantForm.querySelector(`[data-slot="${id}"]`);
     button.after(row);
     return { id, options, select, link: row.querySelector("a") };
@@ -513,8 +514,11 @@ function mountGearEnchants() {
     for (const { options, select } of rows) select.value = options.find((enchant) => !enchant.utility)?.key ?? "";
     enchantForm.dispatchEvent(new Event("input"));
   });
+  document.getElementById("enchant-clear").addEventListener("click", () => {
+    for (const { select } of rows) select.value = "";
+    enchantForm.dispatchEvent(new Event("input"));
+  });
   enchantForm.addEventListener("input", changed);
-  enchantForm.addEventListener("reset", () => requestAnimationFrame(changed));
   enchantForm.addEventListener("submit", (event) => event.preventDefault());
   renderChoices();
 }
@@ -650,7 +654,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=11", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=12", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -749,7 +753,7 @@ async function loadPreset() {
       scheduleEnchantComparison();
     },
   });
-  mountGearEnchants();
+  mountGearEnchants(character.enchants);
   form.hidden = false;
   mountMechanicsExample();
   mountTabs();

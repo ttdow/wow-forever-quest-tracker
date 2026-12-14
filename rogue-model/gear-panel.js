@@ -113,6 +113,11 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   const columns = [];
   const slotCards = [];
   const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
+  // Keep the old pair if the new preset weapon is already equipped in the other hand.
+  if (choices.mainHand.equipped === choices.offHand.equipped && assignedItem(choices.mainHand.equipped)?.unique
+      && saved?.choices?.mainHand?.equipped === saved?.preset?.mainHand && saved?.preset?.mainHand) {
+    choices.mainHand.equipped = saved.preset.mainHand;
+  }
   const assumptionDefaults = {
     armorEnergizePpm: ARMOR_ENERGIZE_REFERENCE_PPM,
     defiasProcPercent: "",

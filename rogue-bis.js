@@ -72,7 +72,7 @@ function optionRow(option, rank) {
   const change = element('span', 'bis-value ' + (delta.startsWith('+') ? 'bis-up' : 'bis-other'), delta);
   // Unique-equipped weapons may already occupy the other hand in one comparison.
   if (option.bis === null) total.title = 'Already in the BiS off hand';
-  if (gain === null) change.title = 'Already in the reference off hand';
+  if (gain === null) change.title = 'Already equipped in the other hand of the reference set';
   row.append(element('span', 'bis-rank', rank), names,
     total, change);
   return row;
@@ -82,7 +82,7 @@ function slotCard(slot, matches) {
   const card = element('section', 'bis-card');
   const header = element('div', 'bis-row bis-header');
   header.append(element('h3', '', slot.name), element('span', '', 'BiS DPS'), element('span', '', 'Gain'));
-  const reference = element('div', 'bis-reference', 'Dec 12 · ');
+  const reference = element('div', 'bis-reference', 'Reference · ');
   slot.reference.forEach((id, index) => {
     if (index) reference.append(' + ');
     reference.append(itemName(id, true));
@@ -138,7 +138,7 @@ async function show() {
   status.textContent = 'Loading gear rankings…';
   try {
     const [response, tooltips] = await Promise.all([
-      fetch('./data/rogue-bis.json?v=4'),
+      fetch('./data/rogue-bis.json?v=5'),
       import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
     ]);
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
