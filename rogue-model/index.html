@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=19">
-  <script type="module" src="./page.js?v=71"></script>
+  <script type="module" src="./page.js?v=72"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -57,7 +57,7 @@
             </select>
           </label>
           <label>Shank rank<select name="shankRank"><option value="" selected>None</option></select></label>
-          <label>Maximum Energy before Vigor<input name="energyCap" type="number" min="100" max="200" step="1" required></label>
+          <label>Maximum Energy<input id="sim-energy-cap" type="number" readonly title="100 base Energy plus 5 per rank of Vigor. Change Vigor in Talents."></label>
           <label>Target type
             <select name="target">
               <option value="other">Other creature</option>

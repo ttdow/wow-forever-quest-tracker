@@ -102,7 +102,7 @@ const EVISCERATE_AP_PER_POINT = 0.03;
 const SHANK_ENERGY_COST = 5;
 const SLICE_AND_DICE_ENERGY_COST = 25;
 const SHANK_WEAPON_MULTIPLIER = 0.50;
-export const BASE_ENERGY = 100;
+const BASE_ENERGY = 100;
 const COMBO_POINT_CAP = 5;
 const ELUNES_LIGHT = 1;
 const BLACKHAND_MARK = 2;
@@ -136,6 +136,10 @@ function getTalentRanks(settings) {
     }
     return [key, rank];
   }));
+}
+
+export function maximumEnergy({ vigor = 0 }) {
+  return BASE_ENERGY + 5 * vigor;
 }
 
 export function meleeTalentBonuses(settings) {
@@ -414,14 +418,11 @@ function prepareDamage(settings) {
   const {
     attackPower, armour, duration, level, strikeRank, mainHand, offHand, targetDefense = level * 5, weaponSkills = {},
     eviscerateRank, evisceratePoints = 5, shankRank, sliceAndDiceRank, sliceAndDicePoints = 1,
-    energyCap: baseEnergyCap = BASE_ENERGY, cooldowns: requestedCooldowns = {}, cooldownTiming = "immediate",
+    cooldowns: requestedCooldowns = {}, cooldownTiming = "immediate",
     armorEnergizePpm = 0, defiasJuggernaut, meleeHaste = 0, numbingPainPpm = NUMBING_PAIN.ppm,
   } = settings;
   if (!Number.isSafeInteger(targetDefense) || targetDefense < 5) {
     throw new RangeError("Set target Defense to a whole number of at least 5.");
-  }
-  if (!Number.isInteger(baseEnergyCap) || baseEnergyCap < BASE_ENERGY || baseEnergyCap > 200) {
-    throw new RangeError("Set maximum Energy before Vigor to 100–200.");
   }
   if (!Number.isFinite(armorEnergizePpm) || armorEnergizePpm < 0) {
     throw new RangeError("Enter a nonnegative Armor Energize rate.");
@@ -431,7 +432,7 @@ function prepareDamage(settings) {
     throw new RangeError("Set the Defias Juggernaut proc chance to 0–100%.");
   }
   const talents = getTalentRanks(settings);
-  const energyCap = baseEnergyCap + 5 * talents.vigor;
+  const energyCap = maximumEnergy(talents);
   const cooldowns = {
     ...requestedCooldowns,
     ...(talents.bladeFlurry === 0 && { bladeFlurry: false }),

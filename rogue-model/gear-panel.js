@@ -1,8 +1,8 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=42";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=43";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=34";
+} from "./gear.js?v=35";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=3";
 

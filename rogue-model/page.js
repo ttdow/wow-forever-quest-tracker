@@ -1,9 +1,9 @@
 import {
-  attackTable, BASE_ENERGY, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS,
+  attackTable, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=42";
-import { withStatChanges } from "./gear.js?v=34";
-import { mountGearPanel } from "./gear-panel.js?v=50";
+} from "./simulator.js?v=43";
+import { withStatChanges } from "./gear.js?v=35";
+import { mountGearPanel } from "./gear-panel.js?v=51";
 import { mountTalentPanel } from "./talent-panel.js?v=25";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 import { statTooltip } from "./stat-tooltip.js?v=2";
@@ -291,7 +291,7 @@ function dpsPerAttackPower(settings, baselineDps) {
 
 function readScenario({ focusInvalid = false } = {}) {
   syncRanks();
-  syncCooldownTiming();
+  syncTalentSettings();
   const invalid = Array.from(fields).find((field) => field.willValidate && !field.validity.valid);
   if (invalid) {
     if (focusInvalid) {
@@ -314,7 +314,6 @@ function readScenario({ focusInvalid = false } = {}) {
     sliceAndDiceRank: fields.sliceAndDiceRank.value,
     sliceAndDicePoints: Number(fields.sliceAndDicePoints.value),
     shankRank: fields.shankRank.value,
-    energyCap: fields.energyCap.valueAsNumber,
     cooldowns: {
       bladeFlurry: !fields.bladeFlurry.disabled && fields.bladeFlurry.checked,
       adrenalineRush: !fields.adrenalineRush.disabled && fields.adrenalineRush.checked,
@@ -427,8 +426,9 @@ function runSimulation({ focusInvalid = false } = {}) {
   }
 }
 
-function syncCooldownTiming() {
+function syncTalentSettings() {
   const { talents } = talentPanel.getSettings();
+  document.getElementById("sim-energy-cap").value = maximumEnergy(talents);
   for (const key of ["bladeFlurry", "adrenalineRush"]) {
     fields.namedItem(key).disabled = talents[key] === 0;
   }
@@ -654,14 +654,13 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=12", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=13", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
   const abilities = character.abilities ?? {};
   const defaults = {
     level: character.level,
-    energyCap: character.energy_cap ?? BASE_ENERGY,
     armour: encounter.target_armour ?? 0,
     duration: encounter.duration_seconds ?? 180,
   };
@@ -712,13 +711,13 @@ async function loadPreset() {
   rememberFormSettings(form);
   rememberFormSettings(comparisonForm);
   talentPanel = mountTalentPanel(character.talents ?? {}, () => {
-    syncCooldownTiming();
+    syncTalentSettings();
     invalidateSimulation();
     gearPanel?.clearResults();
   });
   talentPanel.setLevel(fields.level.valueAsNumber);
   syncRanks();
-  syncCooldownTiming();
+  syncTalentSettings();
   form.addEventListener("input", () => {
     invalidateSimulation();
     gearPanel.clearResults();
@@ -731,7 +730,7 @@ async function loadPreset() {
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);
   fields.shankRank.addEventListener("change", syncRanks);
   for (const field of [fields.bladeFlurry, fields.adrenalineRush, fields.elunesLight]) {
-    field.addEventListener("change", syncCooldownTiming);
+    field.addEventListener("change", syncTalentSettings);
   }
   form.addEventListener("submit", (event) => {
     event.preventDefault();

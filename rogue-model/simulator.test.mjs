@@ -7,7 +7,7 @@ const item = (id) => GEAR_ITEMS.find((entry) => entry.id === id);
 const weapons = { mainHand: item("280068"), offHand: item("13246") };
 const settings = {
   level: 60, armour: 1000, duration: 60, position: "behind",
-  strikeRank: "VIII", energyCap: 100, talents: {},
+  strikeRank: "VIII", talents: {},
 };
 
 test("a gear swap rebuilds sheet stats, target bonuses and procs from the current loadout", () => {
@@ -40,6 +40,16 @@ test("Slice and Dice alone keeps building past the minimum and striking at the c
   assert.equal(result.attacks[2].attempts, 22);
   assert.equal(result.sliceAndDice.casts, 3);
   assert.ok(result.sliceAndDice.uptime > 0.95);
+});
+
+test("Vigor alone sets maximum Energy even with an old saved 110 Energy setting", () => {
+  for (const [vigor, cap] of [[0, 100], [1, 105], [2, 110]]) {
+    const { baseline } = gearComparison({
+      ...settings, energyCap: 110, talents: { vigor },
+    }, weapons, weapons, {});
+    assert.equal(estimateDamage(baseline).energyCap, cap);
+    assert.equal(simulate(baseline).energyCap, cap);
+  }
 });
 
 test("100 Energy and Vigor builds both spend remaining points on a final Eviscerate", () => {
