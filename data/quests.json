@@ -72257,5 +72257,759 @@
         "relation": "Same vault encounter"
       }
     ]
+  },
+  {
+    "id": "7261",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "The Sovereign Imperative",
+    "stage": "Stormpike introduction",
+    "giver": "Lieutenant Rotimer",
+    "coordinates": "32.8, 64.6",
+    "area": "Ironforge",
+    "objective": "Speak with Lieutenant Haggerdin outside the Alliance entrance to Alterac Valley.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7261/the-sovereign-imperative",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7162",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Proving Grounds",
+    "stage": "Stormpike Insignia · rank 1",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Recover the Stormpike Banner from Icewing Cavern southwest of Dun Baldar. Return it to Lieutenant Haggerdin.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7162/proving-grounds",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "7261",
+        "name": "The Sovereign Imperative",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ],
+        "relation": "Optional introduction"
+      }
+    ]
+  },
+  {
+    "id": "7168",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Rise and Be Recognized",
+    "stage": "Stormpike Insignia · rank 2",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Reach Friendly with the Stormpike Guard and trade in your rank 1 insignia for rank 2.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7168/rise-and-be-recognized",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7162",
+        "name": "Proving Grounds",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7169",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Honored Amongst the Guard",
+    "stage": "Stormpike Insignia · rank 3",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Reach Honored with the Stormpike Guard and trade in your rank 2 insignia for rank 3.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7169/honored-amongst-the-guard",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7168",
+        "name": "Rise and Be Recognized",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7170",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Earned Reverence",
+    "stage": "Stormpike Insignia · rank 4",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Reach Revered with the Stormpike Guard and trade in your rank 3 insignia for rank 4.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7170/earned-reverence",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7169",
+        "name": "Honored Amongst the Guard",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7171",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Legendary Heroes",
+    "stage": "Stormpike Insignia · rank 5",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Reach Exalted with the Stormpike Guard and trade in your rank 4 insignia for rank 5.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7171/legendary-heroes",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7170",
+        "name": "Earned Reverence",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7172",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "The Eye of Command",
+    "stage": "Stormpike Insignia · rank 6",
+    "giver": "Lieutenant Haggerdin",
+    "coordinates": "39.5, 81.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Reach 999/1,000 Exalted with the Stormpike Guard and trade in your rank 5 insignia for rank 6.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7172/the-eye-of-command",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7171",
+        "name": "Legendary Heroes",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7141",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "The Battle of Alterac",
+    "stage": "",
+    "giver": "Prospector Stonehewer",
+    "coordinates": "40.7, 79.6",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Defeat Drek’Thar in Frostwolf Keep during Alterac Valley and report to Prospector Stonehewer.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7141/the-battle-of-alterac",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8271",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Hero of the Stormpike",
+    "stage": "The Battle of Alterac · reward",
+    "giver": "Prospector Stonehewer",
+    "coordinates": "40.7, 79.6",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Speak with Prospector Stonehewer after defeating Drek’Thar to choose your weapon reward.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8271/hero-of-the-stormpike",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7141",
+        "name": "The Battle of Alterac",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7081",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Alterac Valley Graveyards",
+    "stage": "",
+    "giver": "Sergeant Durgen Stormpike",
+    "coordinates": "36.8, 77.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Assault a Horde-held graveyard by taking its banner, then report to Sergeant Durgen Stormpike.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7081/alterac-valley-graveyards",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7102",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Towers and Bunkers",
+    "stage": "",
+    "giver": "Sergeant Durgen Stormpike",
+    "coordinates": "36.8, 77.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Assault an enemy tower or bunker by pulling its banner, then report to Sergeant Durgen Stormpike.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7102/towers-and-bunkers",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7122",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Capture a Mine",
+    "stage": "",
+    "giver": "Sergeant Durgen Stormpike",
+    "coordinates": "36.8, 77.2",
+    "area": "Stormpike camp, Alterac Mountains",
+    "objective": "Capture a mine by defeating its current leader, then report to Sergeant Durgen Stormpike.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7122/capture-a-mine",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7121",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "The Quartermaster",
+    "stage": "",
+    "giver": "Mountaineer Boombellow",
+    "coordinates": "45.6, 16.7",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Speak with the Stormpike Quartermaster at Dun Baldar.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7121/the-quartermaster",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5892",
+    "zone": "Alterac Valley",
+    "level": 55,
+    "minimumLevel": 51,
+    "name": "Irondeep Supplies",
+    "stage": "",
+    "giver": "Stormpike Quartermaster",
+    "coordinates": "43.1, 17.6",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Collect 10 Irondeep Supplies from the Irondeep Mine crates and deliver them to the Stormpike Quartermaster.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/5892/irondeep-supplies",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7121",
+        "name": "The Quartermaster",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "6982",
+    "zone": "Alterac Valley",
+    "level": 55,
+    "minimumLevel": 51,
+    "name": "Coldtooth Supplies",
+    "stage": "",
+    "giver": "Stormpike Quartermaster",
+    "coordinates": "43.1, 17.6",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Collect 10 Coldtooth Supplies from the Coldtooth Mine crates and deliver them to the Stormpike Quartermaster.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6982/coldtooth-supplies",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7121",
+        "name": "The Quartermaster",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7223",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Armor Scraps",
+    "stage": "",
+    "giver": "Murgot Deepforge",
+    "coordinates": "43.5, 15.5",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Bring 20 Armor Scraps from defeated enemies to Murgot Deepforge.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7223/armor-scraps",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6781",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "More Armor Scraps",
+    "stage": "",
+    "giver": "Murgot Deepforge",
+    "coordinates": "43.5, 15.5",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Bring another 20 Armor Scraps to Murgot Deepforge to help upgrade Stormpike troops.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6781/more-armor-scraps",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7223",
+        "name": "Armor Scraps",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7027",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Empty Stables",
+    "stage": "",
+    "giver": "Stormpike Stable Master",
+    "coordinates": "42.6, 16.8",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Use the Stormpike Training Collar on an Alterac Ram. Lead it back to the Stormpike Stable Master.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7027/empty-stables",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7026",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Ram Riding Harnesses",
+    "stage": "",
+    "giver": "Stormpike Ram Rider Commander",
+    "coordinates": "42.1, 17.2",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Bring a Frostwolf Hide to the Stormpike Ram Rider Commander to supply the cavalry.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7026/ram-riding-harnesses",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7301",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Fallen Sky Lords",
+    "stage": "",
+    "giver": "Commander Duffy",
+    "coordinates": "49.0, 14.6",
+    "area": "Dun Baldar garrison, Alterac Valley",
+    "objective": "Locate Wing Commanders Slidore, Vipore, and Ichman in Frostwolf territory, then return to Commander Duffy.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7301/fallen-sky-lords",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6942",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Call of Air - Slidore's Fleet",
+    "stage": "",
+    "giver": "Wing Commander Slidore",
+    "coordinates": "",
+    "area": "Dun Baldar, after the wing commander returns",
+    "objective": "Rescue Slidore and let the wing commander return to Dun Baldar. Turn in a Frostwolf Soldier’s Medal to help launch an air strike.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6942/call-of-air-slidores-fleet",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "6941",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Call of Air - Vipore's Fleet",
+    "stage": "",
+    "giver": "Wing Commander Vipore",
+    "coordinates": "",
+    "area": "Dun Baldar, after the wing commander returns",
+    "objective": "Rescue Vipore and let the wing commander return to Dun Baldar. Turn in a Frostwolf Lieutenant’s Medal to help launch an air strike.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6941/call-of-air-vipores-fleet",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "6943",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Call of Air - Ichman's Fleet",
+    "stage": "",
+    "giver": "Wing Commander Ichman",
+    "coordinates": "",
+    "area": "Dun Baldar, after the wing commander returns",
+    "objective": "Rescue Ichman and let the wing commander return to Dun Baldar. Turn in a Frostwolf Commander’s Medal to help launch an air strike.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6943/call-of-air-ichmans-fleet",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "6881",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Ivus the Forest Lord",
+    "stage": "",
+    "giver": "Arch Druid Renferal",
+    "coordinates": "43.9, 12.6",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Bring a Storm Crystal to Arch Druid Renferal to help summon Ivus the Forest Lord.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6881/ivus-the-forest-lord",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7386",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Crystal Cluster",
+    "stage": "",
+    "giver": "Arch Druid Renferal",
+    "coordinates": "43.9, 12.6",
+    "area": "Dun Baldar, Alterac Valley",
+    "objective": "Bring 5 Storm Crystals to Arch Druid Renferal to help summon Ivus the Forest Lord.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7386/crystal-cluster",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "7282",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Brotherly Love",
+    "stage": "",
+    "giver": "Commander Karl Philips",
+    "coordinates": "50.9, 30.8",
+    "area": "Stormpike territory near the Field of Strife, Alterac Valley",
+    "objective": "Defeat Commander Louis Philips in Frostwolf territory and report back to Commander Karl Philips.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7282/brotherly-love",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8375",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Remember Alterac Valley!",
+    "stage": "First Alterac Valley mark turn-in",
+    "giver": "Alliance Brigadier General",
+    "coordinates": "39.3, 82.3",
+    "area": "Near the Stormpike entrance, Alterac Mountains",
+    "objective": "Bring 3 Alterac Valley Marks of Honor to an Alliance Brigadier General near the battleground entrance or in a capital city.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8375/remember-alterac-valley",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverNpcDB.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8383",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Remember Alterac Valley!",
+    "stage": "Repeatable Alterac Valley mark turn-in",
+    "giver": "Alliance Brigadier General",
+    "coordinates": "39.3, 82.3",
+    "area": "Near the Stormpike entrance, Alterac Mountains",
+    "objective": "Bring 3 Alterac Valley Marks of Honor to an Alliance Brigadier General near the battleground entrance or in a capital city.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8383/remember-alterac-valley",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverNpcDB.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "8375",
+        "name": "Remember Alterac Valley!",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/alterac%20valley.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "8371",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Concerted Efforts",
+    "stage": "First multi-battleground mark turn-in",
+    "giver": "Alliance Brigadier General",
+    "coordinates": "39.3, 82.3",
+    "area": "Near the Stormpike entrance, Alterac Mountains",
+    "objective": "Bring 3 Marks of Honor from each of Alterac Valley, Arathi Basin, and Warsong Gulch to an Alliance Brigadier General near the battleground entrance or in a capital city.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8371/concerted-efforts",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverNpcDB.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8385",
+    "zone": "Alterac Valley",
+    "level": 60,
+    "minimumLevel": 51,
+    "name": "Concerted Efforts",
+    "stage": "Repeatable multi-battleground mark turn-in",
+    "giver": "Alliance Brigadier General",
+    "coordinates": "39.3, 82.3",
+    "area": "Near the Stormpike entrance, Alterac Mountains",
+    "objective": "Bring 3 Marks of Honor from each of Alterac Valley, Arathi Basin, and Warsong Gulch to an Alliance Brigadier General near the battleground entrance or in a capital city.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8385/concerted-efforts",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverNpcDB.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "8371",
+        "name": "Concerted Efforts",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
   }
 ]
