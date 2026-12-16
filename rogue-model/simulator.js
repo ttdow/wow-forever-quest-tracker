@@ -52,6 +52,8 @@ export const DEADLY_POISON_RANKS = [
 ];
 
 export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
+// Forever spells 23686/23687. Use WoWSims Classic's 1 PPM until we have a measured rate.
+export const MAELSTROM = { minDamage: 200, maxDamage: 300, ppm: 1, critPercent: 15 };
 export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 2, critPercent: 15 };
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
 export const WEAPON_PROCS = {
@@ -114,7 +116,7 @@ const OFF_CRUSADER = 64;
 const TRINKET_COOLDOWN = 300 * TICKS_PER_SECOND;
 const BLACKHAND_DURATION = 20 * TICKS_PER_SECOND;
 const FELSTRIKER_DURATION = 3 * TICKS_PER_SECOND;
-const PROC_ATTACK_TYPES = ["poison", "frostbolt", "flameLash", ...DAMAGE_PROCS.map(([type]) => type)];
+const PROC_ATTACK_TYPES = ["poison", "frostbolt", "flameLash", "maelstrom", ...DAMAGE_PROCS.map(([type]) => type)];
 const HAND_OF_JUSTICE_COOLDOWN = 2 * TICKS_PER_SECOND;
 const IRONFOE_COOLDOWN = 0.1 * TICKS_PER_SECOND;
 const IRONFOE_EXTRA_SWINGS = 2;
@@ -312,6 +314,9 @@ function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs =
   if (landed && attack.flameLashChance && procs.flameLashRandom() < attack.flameLashChance) {
     recordAttack(procs.flameLash, procs.flameLashRandom, damageBySource, undefined, undefined, buffs);
   }
+  if (landed && attack.maelstromChance && procs.maelstromRandom() < attack.maelstromChance) {
+    recordAttack(procs.maelstrom, procs.maelstromRandom, damageBySource, undefined, undefined, buffs);
+  }
   if (landed && attack.itemProc && procs.weaponRandom() < attack.itemProc.chance) {
     recordAttack(procs.itemAttacks.get(attack.itemProc.type), procs.weaponRandom, damageBySource, undefined, procs, buffs, 0, time);
   }
@@ -375,7 +380,7 @@ function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
 }
 
 function summarizeAttack(source, index, duration, damageAfterArmour) {
-  const { name, range, variants, outcomeTables, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt, flameLashChance, itemProc,
+  const { name, range, variants, outcomeTables, procChance, type, coating, poisonRank, finisherRanges, triggersFrostbolt, flameLashChance, maelstromChance, itemProc,
     apCoefficient, argentAp, zealDamage, countKind, periodic, damageMultiplier = damageAfterArmour } = source;
   const attempts = variants.reduce((sum, { count }) => sum + count, 0);
   // A zero-attempt row still shows the default damage range and outcomes.
@@ -408,6 +413,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
     baseRange: range, baseOutcomes: outcomeTables[0], lightOutcomes: outcomeTables[1], outcomeTables, finisherRanges,
     triggersFrostbolt, itemProc, apCoefficient, argentAp, zealDamage, countKind, periodic,
     ...(flameLashChance && { flameLashChance }),
+    ...(maelstromChance && { maelstromChance }),
     averageComboPoints: finisherRanges && attempts > 0 ? totalPoints / attempts : undefined,
     expectedDps: attempts > 0 ? damage / duration : 0,
     meanDamagePerLandedHit: landedChance > 0 ? damage / (attempts || 1) / landedChance : 0,
@@ -489,12 +495,17 @@ function prepareDamage(settings) {
     throw new RangeError("Set Frostbolt proc and crit chances to 0–100%.");
   }
   const flameLash = settings.heartOfWyrmthalak && { ...FLAME_LASH, ...settings.heartOfWyrmthalak };
-  if (flameLash && (!Number.isFinite(flameLash.ppm) || flameLash.ppm < 0 ||
-      !Number.isFinite(flameLash.critPercent) || flameLash.critPercent < 0 || flameLash.critPercent > 100)) {
-    throw new RangeError("Enter a nonnegative Flame Lash proc rate and a 0–100% crit chance.");
+  const maelstrom = settings.maelstrom && { ...MAELSTROM, ...settings.maelstrom };
+  for (const [name, effect] of [["Flame Lash", flameLash], ["Maelstrom", maelstrom]]) {
+    if (effect && (!Number.isFinite(effect.ppm) || effect.ppm < 0 ||
+        !Number.isFinite(effect.critPercent) || effect.critPercent < 0 || effect.critPercent > 100)) {
+      throw new RangeError(`Enter a nonnegative ${name} proc rate and a 0–100% crit chance.`);
+    }
   }
-  const mainFlameLashChance = flameLash && Math.min(1, flameLash.ppm * mainHand.speed / 60);
-  const offFlameLashChance = flameLash && Math.min(1, flameLash.ppm * offHand.speed / 60);
+  const trinketChances = ({ speed }) => ({
+    flameLashChance: flameLash && Math.min(1, flameLash.ppm * speed / 60),
+    maelstromChance: maelstrom && Math.min(1, maelstrom.ppm * speed / 60),
+  });
   const normalizedSpeed = mainHand.type === "dagger" ? 1.7 : 2.4;
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
   const mainTableOptions = { critBonus: effects.mainCrit, weaponSkill: mainSkill };
@@ -607,7 +618,7 @@ function prepareDamage(settings) {
     itemProc: procFor(0),
     coating: mainHand.poisonRank,
     triggersFrostbolt: Boolean(frostbolt),
-    flameLashChance: mainFlameLashChance,
+    ...trinketChances(mainHand),
   };
   const offSwing = {
     name: "Off-hand swings",
@@ -620,7 +631,7 @@ function prepareDamage(settings) {
     procChance: effects.offProc,
     itemProc: procFor(1),
     coating: offHand.poisonRank,
-    flameLashChance: offFlameLashChance,
+    ...trinketChances(offHand),
   };
   const sinisterStrike = {
     name: `Sinister Strike ${strike.rank}`,
@@ -635,7 +646,7 @@ function prepareDamage(settings) {
     itemProc: procFor(0),
     coating: mainHand.poisonRank,
     triggersFrostbolt: Boolean(frostbolt),
-    flameLashChance: mainFlameLashChance,
+    ...trinketChances(mainHand),
   };
   const sources = [mainSwing, offSwing, sinisterStrike];
   if (eviscerate) {
@@ -655,7 +666,7 @@ function prepareDamage(settings) {
       itemProc: procFor(0),
       coating: mainHand.poisonRank,
       triggersFrostbolt: Boolean(frostbolt),
-      flameLashChance: mainFlameLashChance,
+      ...trinketChances(mainHand),
     });
   }
   if (shank) {
@@ -670,7 +681,7 @@ function prepareDamage(settings) {
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
       coating: offHand.poisonRank,
       procChance: effects.offProc,
-      flameLashChance: offFlameLashChance,
+      ...trinketChances(offHand),
     });
   }
   const setOutcomeTables = (source) => {
@@ -726,24 +737,27 @@ function prepareDamage(settings) {
       damageMultiplier: 1,
     });
   }
-  if (flameLash) {
-    const crit = flameLash.critPercent / 100;
-    const orcMultiplier = settings.targetIsOrc ? 3 : 1;
-    const expectedProcs = landedCounts(sources, (attack) => attack.flameLashChance ?? 0);
+  function addTrinketProc(type, item, spell, effect, multiplier, chance) {
+    if (!effect) return;
+    const crit = effect.critPercent / 100;
+    const expectedProcs = landedCounts(sources, (attack) => chance(attack) ?? 0);
     addSource({
-      type: "flameLash",
-      name: "Heart of Wyrmthalak · Flame Lash",
-      range: [FLAME_LASH.minDamage * orcMultiplier, FLAME_LASH.maxDamage * orcMultiplier],
+      type, name: `${item} · ${spell}`, countKind: "proc",
+      range: [effect.minDamage * multiplier, effect.maxDamage * multiplier],
       variants: attackCounts(expectedProcs),
       outcomes: [
         { name: "No proc", probability: 0, multiplier: 0 },
-        { name: "Flame Lash hit", probability: 1 - crit, multiplier: 1 },
-        { name: "Critical Flame Lash", probability: crit, multiplier: 1.5 },
+        { name: `${spell} hit`, probability: 1 - crit, multiplier: 1 },
+        { name: `Critical ${spell}`, probability: crit, multiplier: 1.5 },
       ],
       procChance: 0,
       damageMultiplier: 1,
     });
   }
+  addTrinketProc("flameLash", "Heart of Wyrmthalak", "Flame Lash", flameLash,
+    settings.targetIsOrc ? 3 : 1, (attack) => attack.flameLashChance);
+  addTrinketProc("maelstrom", "Darkmoon Card: Maelstrom", "Lightning Strike", maelstrom,
+    settings.targetIsAquatic ? 2 : 1, (attack) => attack.maelstromChance);
   for (const [type, effect] of DAMAGE_PROCS) {
     if (!chancesFor(type).some(Boolean)) continue;
     const { name, school, damage, damageRange = [damage, damage], undeadMultiplier = 1 } = effect;
@@ -1173,6 +1187,7 @@ function sampleDamage(settings, estimate, seed) {
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
     crusaderUptime, crusaderAp, ironfoeChance, periodicChances, numbingPain, deadlyByRank, deadlyChance } = estimate;
   const random = seededRandom(seed);
+  const maelstrom = attacks.find((attack) => attack.type === "maelstrom");
   const flameLash = attacks.find((attack) => attack.type === "flameLash");
   const deadlyAttack = attacks.find(({ type }) => type === "deadlyPoison");
   const deadlyTotals = deadlyAttack && { ticks: 0, stackTicks: 0, applications: 0, uptime: 0, damage: 0 };
@@ -1186,6 +1201,8 @@ function sampleDamage(settings, estimate, seed) {
     frostbolt: attacks.find((attack) => attack.type === "frostbolt"),
     flameLash,
     flameLashRandom: flameLash && seededRandom(seed ^ 0x94d049bb),
+    maelstrom,
+    maelstromRandom: maelstrom && seededRandom(seed ^ 0x76b1dc1f),
     itemAttacks: new Map(attacks.filter(({ type }) => INSTANT_WEAPON_PROCS.has(type))
       .map((attack) => [attack.type, attack])),
     weaponRandom: seededRandom(seed ^ 0x4e4cf79b),

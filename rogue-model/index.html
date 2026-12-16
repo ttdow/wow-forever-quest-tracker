@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=19">
-  <script type="module" src="./page.js?v=72"></script>
+  <script type="module" src="./page.js?v=73"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -61,6 +61,7 @@
           <label>Target type
             <select name="target">
               <option value="other">Other creature</option>
+              <option value="aquatic">Aquatic</option>
               <option value="humanoid">Humanoid</option>
               <option value="dwarf">Dwarf</option>
               <option value="orc">Orc</option>
@@ -252,6 +253,12 @@
             </label>
             <label>Flame Lash crit chance (%)
               <input name="flameLashCritPercent" type="number" min="0" max="100" step="0.1" required>
+            </label>
+            <label>Maelstrom proc rate (PPM, estimated)
+              <input name="maelstromPpm" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Lightning Strike crit chance (%, estimated)
+              <input name="maelstromCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
             <label>Keris Numbing Pain proc rate (PPM)
               <input name="numbingPainPpm" type="number" min="0" step="0.01" required>

@@ -93,6 +93,34 @@ test("a mixed-poison comparison matches the sum of the simulated damage sources"
   }
 });
 
+test("Maelstrom uses landed hits and each triggering hand's speed, independently of Flame Lash", () => {
+  const card = item("19289");
+  const heart = item("22321");
+  const equipped = { ...weapons, trinket1: heart };
+  const pair = { ...equipped, trinket2: card };
+  const scenario = { ...settings, shankRank: "II", eviscerateRank: "VIII", talents: { hackAndSlashRank: 5 } };
+  const { baseline, candidate } = gearComparison(scenario, equipped, pair, {});
+  const lightning = (result) => result.attacks.find((attack) => attack.type === "maelstrom");
+  const normal = estimateDamage(candidate);
+  const proc = lightning(normal);
+  assert.equal(lightning(estimateDamage(baseline)), undefined);
+  assert.deepEqual(proc.baseRange, [200, 300]);
+  const melee = normal.attacks.filter((a) => !["flameLash", "maelstrom"].includes(a.type));
+  const procs = melee.reduce((sum, attack) => {
+    const hand = attack.index === 1 || attack.type === "shank" ? candidate.offHand : candidate.mainHand;
+    const landed = attack.outcomes.reduce((n, o) => n + (o.multiplier ? o.probability : 0), 0);
+    return sum + attack.attempts * landed * hand.speed / 60;
+  }, 0);
+  assert.ok(Math.abs(proc.attempts - procs) < 1e-8);
+  assert.ok(Math.abs(proc.expectedDps - procs * 250 * 1.075 / settings.duration) < 1e-8);
+  const aquatic = gearComparison(scenario, { ...weapons, trinket1: card, trinket2: heart }, equipped,
+    { target: "aquatic" }).baseline;
+  assert.equal(lightning(simulate(aquatic)).expectedDps, 2 * lightning(simulate(candidate)).expectedDps);
+  assert.equal(lightning(estimateDamage({ ...candidate, maelstrom: { ppm: 0 } })).expectedDps, 0);
+  assert.throws(() => gearComparison(scenario, pair, { ...pair, trinket1: card }, {}), /only one Darkmoon/);
+  assert.throws(() => estimateDamage({ ...candidate, maelstrom: { critPercent: 101 } }), /Maelstrom/);
+});
+
 test("the Classic boss table distinguishes base skill and bonus skill", () => {
   const stats = { level: 60, targetDefense: 315, position: "front", expertise: 6.5, hit: 1, crit: 20 };
   for (const weaponSkill of [300, 305]) {

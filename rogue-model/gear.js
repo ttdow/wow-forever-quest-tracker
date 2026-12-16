@@ -1,7 +1,7 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=9";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=10";
 import { slotEnchant } from "./enchants.js?v=3";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=43";
+import { meleeTalentBonuses } from "./simulator.js?v=44";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
@@ -299,9 +299,9 @@ export function gearSetSummary(loadout) {
   }));
 }
 
-function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm }) {
+function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, maelstrom, targetIsAquatic, numbingPainPpm }) {
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
-  const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead };
+  const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, targetIsAquatic };
   result.meleeHaste = meleeHaste;
   for (const hand of ["mainHand", "offHand"]) {
     const weapon = loadout[hand]?.weapon;
@@ -330,17 +330,19 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
   result.handOfJustice = trinkets.some((item) => item?.handOfJustice);
   result.heartOfWyrmthalak = trinkets.some((item) => item?.heartOfWyrmthalak) ? flameLash ?? {} : undefined;
   result.blackhandsBreadth = trinkets.some((item) => item?.blackhandsBreadth);
+  result.maelstrom = trinkets.some((item) => item?.maelstrom) ? maelstrom ?? {} : undefined;
   result.adaptiveCombatAssistant = trinkets.some((item) => item?.adaptiveCombatAssistant);
   return result;
 }
 
 export function gearComparison(settings, equipped, proposed, {
   target, forest, swamp = false, armorEnergizePpm = ARMOR_ENERGIZE_REFERENCE_PPM,
-  defiasProcPercent = 0, frostbolt, flameLash, numbingPainPpm,
+  defiasProcPercent = 0, frostbolt, flameLash, maelstrom, numbingPainPpm,
 }) {
   const targetIsDwarf = target === "dwarf";
   const targetIsOrc = target === "orc";
   const targetIsOgre = target === "ogre";
+  const targetIsAquatic = target === "aquatic";
   const targetIsUndead = target === "undead";
   const context = {
     humanoidAp: targetIsDwarf || targetIsOrc || targetIsOgre || target === "humanoid",
@@ -349,7 +351,7 @@ export function gearComparison(settings, equipped, proposed, {
     undeadAp: targetIsUndead,
     forestAp: forest,
   };
-  const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, numbingPainPpm };
+  const procSettings = { targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, armorEnergizePpm, defiasProcPercent, swamp, frostbolt, flameLash, maelstrom, targetIsAquatic, numbingPainPpm };
   const before = loadoutStats(equipped, settings.enchants);
   const after = equipped === proposed ? before : loadoutStats(proposed, settings.enchants);
   const base = rogueBaseStats(settings.level);

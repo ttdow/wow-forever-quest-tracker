@@ -1,8 +1,8 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=43";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=44";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=35";
+} from "./gear.js?v=36";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=3";
 
@@ -42,6 +42,7 @@ function itemDetails(item) {
   if (item.undeadAp) details.push(`+${item.undeadAp} AP vs. Undead`);
   if (item.forestAp) details.push(`+${item.forestAp} additional AP in Forest or Grassland`);
   if (item.handOfJustice) details.push("Extra main-hand attack · 1% on landed melee hits · 3% vs. Dwarves · 2s cooldown");
+  if (item.maelstrom) details.push("Lightning Strike · 200–300 Nature damage · double against Aquatic enemies");
   if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
   if (item.blackhandsBreadth) details.push("Use · +5 pp crit against the target for 20s · double against Orcs and Ogres");
   if (item.adaptiveCombatAssistant) details.push("Use · absorb 450 damage for 15s · 90–110 Nature damage when depleted early");
@@ -123,6 +124,8 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     defiasProcPercent: "",
     frostboltProcPercent: HAMMER_FROSTBOLT.procPercent,
     frostboltCritPercent: HAMMER_FROSTBOLT.critPercent,
+    maelstromPpm: MAELSTROM.ppm,
+    maelstromCritPercent: MAELSTROM.critPercent,
     flameLashPpm: FLAME_LASH.ppm,
     flameLashCritPercent: FLAME_LASH.critPercent,
     numbingPainPpm: NUMBING_PAIN.ppm,
@@ -372,6 +375,10 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       frostbolt: {
         procPercent: form.elements.frostboltProcPercent.valueAsNumber,
         critPercent: form.elements.frostboltCritPercent.valueAsNumber,
+      },
+      maelstrom: {
+        ppm: form.elements.maelstromPpm.valueAsNumber,
+        critPercent: form.elements.maelstromCritPercent.valueAsNumber,
       },
       flameLash: {
         ppm: form.elements.flameLashPpm.valueAsNumber,
