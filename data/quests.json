@@ -73011,5 +73011,406 @@
     ],
     "previousQuests": [],
     "repeatable": true
+  },
+  {
+    "id": "7022",
+    "zone": "Feast of Winter Veil",
+    "name": "Greatfather Winter is Here!",
+    "stage": "The Commons, Ironforge",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Wulmort Jinglepocket",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.2, 67.7",
+    "objective": "Speak to Greatfather Winter beside the Winter Veil tree in Ironforge.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7022/greatfather-winter-is-here",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7023",
+    "zone": "Feast of Winter Veil",
+    "name": "Greatfather Winter is Here!",
+    "stage": "Trade District, Stormwind",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Khole Jinglepocket",
+    "area": "Trade District, Stormwind",
+    "coordinates": "62.2, 70.3",
+    "objective": "Speak to Greatfather Winter beside the Winter Veil tree in Ironforge.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7023/greatfather-winter-is-here",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "7022"
+  },
+  {
+    "id": "7025",
+    "zone": "Feast of Winter Veil",
+    "name": "Treats for Greatfather Winter",
+    "stage": "",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Greatfather Winter",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.1, 65.7",
+    "objective": "Bring 5 Gingerbread Cookies and 1 Ice Cold Milk to Greatfather Winter.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7025/treats-for-greatfather-winter",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7062",
+    "zone": "Feast of Winter Veil",
+    "name": "The Reason for the Season",
+    "stage": "",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Goli Krumn",
+    "area": "The Commons, Ironforge",
+    "coordinates": "30.3, 59.4",
+    "objective": "Speak to Historian Karnik in the Hall of Explorers in Ironforge (77.5, 11.8).",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7062/the-reason-for-the-season",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7063",
+    "zone": "Feast of Winter Veil",
+    "name": "The Feast of Winter Veil",
+    "stage": "",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Historian Karnik",
+    "area": "Hall of Explorers, Ironforge",
+    "coordinates": "77.5, 11.8",
+    "objective": "Deliver The Feast of Winter Veil book to King Magni Bronzebeard at the High Seat.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7063/the-feast-of-winter-veil",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7062",
+        "name": "The Reason for the Season",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7042",
+    "zone": "Feast of Winter Veil",
+    "name": "Stolen Winter Veil Treats",
+    "stage": "",
+    "level": 30,
+    "minimumLevel": 30,
+    "giver": "Wulmort Jinglepocket",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.2, 67.7",
+    "objective": "Find the Strange Snowman in the Alterac Mountains (35.4, 72.5).",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7042/stolen-winter-veil-treats",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7043",
+    "zone": "Feast of Winter Veil",
+    "name": "You're a Mean One...",
+    "stage": "",
+    "level": 35,
+    "minimumLevel": 30,
+    "giver": "Strange Snowman",
+    "area": "Alterac Mountains",
+    "coordinates": "35.4, 72.5",
+    "objective": "Available at level 30. Defeat the elite Abominable Greench, loot the Stolen Treats, and return them to Wulmort Jinglepocket in Ironforge.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7043/youre-a-mean-one",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7042",
+        "name": "Stolen Winter Veil Treats",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7045",
+    "zone": "Feast of Winter Veil",
+    "name": "A Smokywood Pastures' Thank You!",
+    "stage": "",
+    "level": 30,
+    "minimumLevel": 30,
+    "giver": "Wulmort Jinglepocket",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.2, 67.7",
+    "objective": "Speak to Greatfather Winter to receive the Smokywood Pastures Special Gift.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7045/a-smokywood-pastures-thank-you",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7043",
+        "name": "You're a Mean One...",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8762",
+    "zone": "Feast of Winter Veil",
+    "name": "Metzen the Reindeer",
+    "stage": "",
+    "level": 40,
+    "minimumLevel": 40,
+    "giver": "Wulmort Jinglepocket",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.2, 67.7",
+    "objective": "Free Metzen with the Pouch of Reindeer Dust in Searing Gorge (68.8, 34.2) or Tanaris (73.3, 48.1). Return the pouch to Wulmort Jinglepocket.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8762/metzen-the-reindeer",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8763",
+    "zone": "Feast of Winter Veil",
+    "name": "The Hero of the Day",
+    "stage": "",
+    "level": 40,
+    "minimumLevel": 40,
+    "giver": "Wulmort Jinglepocket",
+    "area": "The Commons, Ironforge",
+    "coordinates": "33.2, 67.7",
+    "objective": "Requires Cooking 300. Bring 1 Deeprock Salt and 5 gold to a Holly Preserver, such as the one in Ironforge (35.0, 68.2).",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8763/the-hero-of-the-day",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "8762",
+        "name": "Metzen the Reindeer",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8827",
+    "zone": "Feast of Winter Veil",
+    "name": "Winter's Presents",
+    "stage": "",
+    "level": 1,
+    "minimumLevel": 1,
+    "giver": "Wonderform Operator",
+    "area": "Stormwind",
+    "coordinates": "67.9, 71.4",
+    "objective": "Speak to Greatfather Winter beside the Winter Veil tree in Ironforge.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8827/winters-presents",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8744",
+    "zone": "Feast of Winter Veil",
+    "name": "A Carefully Wrapped Present",
+    "stage": "",
+    "level": 1,
+    "minimumLevel": 1,
+    "giver": "Carefully Wrapped Present",
+    "area": "Winter Veil tree, Ironforge",
+    "coordinates": "33.9, 65.7",
+    "objective": "Claim the Carefully Wrapped Present under the tree.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/8744/a-carefully-wrapped-present",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8767",
+    "zone": "Feast of Winter Veil",
+    "name": "A Gently Shaken Gift",
+    "stage": "",
+    "level": 1,
+    "minimumLevel": 1,
+    "giver": "Gently Shaken Gift",
+    "area": "Winter Veil tree, Ironforge",
+    "coordinates": "33.5, 65.6",
+    "objective": "Claim the Gently Shaken Gift under the tree.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/8767/a-gently-shaken-gift",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Rogue",
+      "Warrior"
+    ]
+  },
+  {
+    "id": "8803",
+    "zone": "Feast of Winter Veil",
+    "name": "A Festive Gift",
+    "stage": "",
+    "level": 10,
+    "minimumLevel": 10,
+    "giver": "Festive Gift",
+    "area": "Winter Veil tree, Ironforge",
+    "coordinates": "34.0, 65.9",
+    "objective": "Claim the Festive Gift under the tree.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/8803/a-festive-gift",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8768",
+    "zone": "Feast of Winter Veil",
+    "name": "A Gaily Wrapped Present",
+    "stage": "",
+    "level": 20,
+    "minimumLevel": 20,
+    "giver": "Gaily Wrapped Present",
+    "area": "Winter Veil tree, Ironforge",
+    "coordinates": "33.8, 66.4",
+    "objective": "Claim the Gaily Wrapped Present under the tree.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/8768/a-gaily-wrapped-present",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8769",
+    "zone": "Feast of Winter Veil",
+    "name": "A Ticking Present",
+    "stage": "",
+    "level": 40,
+    "minimumLevel": 40,
+    "giver": "Ticking Present",
+    "area": "Winter Veil tree, Ironforge",
+    "coordinates": "33.9, 66.7",
+    "objective": "Claim the Ticking Present under the tree.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/8769/a-ticking-present",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "8860",
+    "zone": "Feast of Winter Veil",
+    "name": "New Year Celebrations!",
+    "stage": "",
+    "level": 1,
+    "minimumLevel": 1,
+    "giver": "Wonderform Operator",
+    "area": "Stormwind",
+    "coordinates": "67.9, 71.4",
+    "objective": "During the New Year celebration, deliver the Smokywood Supplies to Innkeeper Allison at the Gilded Rose in Stormwind.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/8860/new-year-celebrations",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/holidays/feast%20of%20the%20winter%20veil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99145",
+    "zone": "Feast of Winter Veil",
+    "name": "A Winter Veil Gift",
+    "stage": "",
+    "level": 1,
+    "minimumLevel": 1,
+    "giver": "",
+    "area": "",
+    "coordinates": "",
+    "objective": "The client lists A Winter Veil Gift as the reward. The pickup and objective are unconfirmed.",
+    "faction": "Alliance and Horde",
+    "sources": [
+      "https://foreverchanges.pro/quest/99145/a-winter-veil-gift",
+      "https://foreverdb.net/events/feast-of-winter-veil",
+      "https://foreverdb.net/article/winter-veil-full-guide-wow-forever"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
   }
 ]

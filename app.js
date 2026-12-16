@@ -6,6 +6,7 @@ const rows = $('#quests');
 const characterSelect = $('#character-select');
 characterSelect.value = CharacterSelection.active;
 const classLists = ['Rogue', 'Warrior', 'Shaman'];
+const seasonalLists = ['Feast of Winter Veil'];
 const tierList = name => `${name} Tier 0.5`;
 const tierLists = classLists.map(tierList);
 const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
@@ -84,6 +85,7 @@ function zoneLabel(zone) {
 
 function questListGroup(zone) {
   if (classLists.includes(zone)) return 'classes';
+  if (seasonalLists.includes(zone)) return 'seasonal';
   return isDungeon(zone) ? 'dungeons' : 'zones';
 }
 
@@ -127,7 +129,7 @@ function renderZoneNavigation() {
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
   for (const button of document.querySelectorAll('[data-profession]')) button.setAttribute('aria-pressed', String(state.section === 'professions' && state.profession === button.dataset.profession));
-  for (const group of ['zones', 'dungeons', 'classes']) {
+  for (const group of ['zones', 'dungeons', 'classes', 'seasonal']) {
     const toggle = $(`[data-zone-group="${group}"]`);
     const list = $(`#${group}-list`);
     toggle.disabled = !state.loaded;
@@ -135,7 +137,7 @@ function renderZoneNavigation() {
     list.hidden = navigation.open !== group;
     if (!list.childElementCount || (group === 'classes' && list.firstElementChild.dataset.zone !== activeClass())) {
       list.replaceChildren();
-      const entries = group === 'classes' ? [activeClass()] : zones.filter(zone => questListGroup(zone) === group);
+      const entries = [activeClass(), ...zones, ...seasonalLists].filter(zone => questListGroup(zone) === group);
       const unranked = [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER];
       entries.sort((a, b) => {
         const [minA, maxA] = suggestedLevels[a] ?? unranked;
@@ -169,7 +171,7 @@ function renderZoneNavigation() {
 
 function selectZone(zone, updateHistory = true) {
   zone = profileList(zone);
-  if (!(zones.includes(zone) || classLists.includes(zone) || tierLists.includes(zone))) return;
+  if (!(zones.includes(zone) || classLists.includes(zone) || tierLists.includes(zone) || seasonalLists.includes(zone))) return;
   navigation.open = null;
   if (!updateHistory || zone !== state.zone || state.section !== 'quests') {
     state.section = 'quests';
@@ -242,7 +244,7 @@ function supportsView(zone, view) {
 
 function viewURL(zone, view) {
   if (classLists.includes(zone)) return `#${new URLSearchParams({ class: zone })}`;
-  if (tierLists.includes(zone)) return `#${new URLSearchParams({ zone })}`;
+  if (tierLists.includes(zone) || seasonalLists.includes(zone)) return `#${new URLSearchParams({ zone })}`;
   return view === 'quests' ? location.pathname + location.search : `#${new URLSearchParams({ zone, view })}`;
 }
 
@@ -316,7 +318,7 @@ function revealHashRoute() {
       return revealQuest(id, activeTier, false);
     }
   }
-  if (state.loaded && zones.includes(zone)) {
+  if (state.loaded && (zones.includes(zone) || seasonalLists.includes(zone))) {
     if (id) history.replaceState(history.state, '', `#${new URLSearchParams({ zone })}`);
     selectZone(zone, false);
     return true;
