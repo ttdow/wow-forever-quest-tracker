@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { gearComparison, GEAR_ITEMS } from "./gear.js";
-import { attackTable, estimateDamage, simulate } from "./simulator.js";
+import { attackTable, DEADLY_POISON_RANKS, estimateDamage, INSTANT_POISON_RANKS, simulate } from "./simulator.js";
 
 const item = (id) => GEAR_ITEMS.find((entry) => entry.id === id);
 const weapons = { mainHand: item("280068"), offHand: item("13246") };
@@ -78,6 +78,70 @@ test("cleared talents remove specializations and stale overrides cannot change h
     assert.equal(result.attacks[1].procChance, rank / 100);
     assert.equal(result.attacks[0].procChance, 0);
   }
+});
+
+test("Forever poison ranks use tooltip damage before AP and talents", () => {
+  assert.deepEqual(INSTANT_POISON_RANKS.map(p => [p.minDamage, p.maxDamage]),
+    [[16, 20], [25, 31], [35, 45], [54, 68], [74, 96], [91, 121]]);
+  assert.deepEqual(DEADLY_POISON_RANKS.map(p => p.tickDamage), [8, 12, 19, 24, 31]);
+});
+
+function mixedPoisons(overrides = {}) {
+  const { baseline } = gearComparison({
+    ...settings, mainHand: { poisonRank: "VI" }, offHand: { poisonRank: "deadly:IV" }, ...overrides,
+  }, weapons, weapons, {});
+  const { attacks } = simulate(baseline);
+  return [attacks.find(a => a.type === "poison"), attacks.find(a => a.type === "deadlyPoison")];
+}
+
+test("AP scales Instant procs and each stack of a Deadly tick before Vile Poisons", () => {
+  const { baseline } = gearComparison({
+    ...settings, mainHand: { poisonRank: "VI" }, offHand: { poisonRank: "deadly:IV" },
+    talents: { vilePoisons: 5 }, poisonBaseCrit: 0,
+  }, weapons, weapons, {});
+  const at = attackPower => simulate({ ...baseline, attackPower }).attacks;
+  const low = at(700);
+  const high = at(800);
+  for (const [type, delta] of [["poison", 1], ["deadlyPoison", 1.25]]) {
+    const get = rows => rows.find(a => a.type === type);
+    const difference = get(high).meanDamagePerLandedHit - get(low).meanDamagePerLandedHit;
+    const stacks = get(low).periodic?.averageStacks ?? 1;
+    assert.ok(Math.abs(difference - delta * 1.2 * stacks) < 1e-8);
+  }
+});
+
+test("poison crit changes damage independently of application and stacking", () => {
+  const normal = mixedPoisons({ poisonBaseCrit: 0 });
+  const critical = mixedPoisons({ poisonBaseCrit: 100 });
+  assert.deepEqual(normal[1].periodic, critical[1].periodic);
+  for (const [index, source] of normal.entries()) {
+    assert.ok(source.expectedDps > 0);
+    assert.equal(source.attempts, critical[index].attempts);
+    for (const key of ["expectedDps", "meanDps", "meanDamagePerLandedHit"]) {
+      assert.ok(Math.abs(critical[index][key] / source[key] - 1.5) < 1e-9);
+    }
+  }
+  for (const poisonBaseCrit of [NaN, -1, 101]) {
+    assert.throws(() => mixedPoisons({ poisonBaseCrit }), /base poison crit/);
+  }
+});
+
+test("both poisons add Malice once and use live crit buffs at damage time", () => {
+  const talents = { malice: 5, improvedPoisons: 5, vilePoisons: 5 };
+  const checkCrit = ([instant, deadly], chance) => {
+    const proc = instant.outcomes.find(o => o.name === "Critical poison proc");
+    assert.ok(Math.abs(proc.probability - 0.30 * chance) < 1e-9);
+    assert.ok(Math.abs(deadly.outcomes[1].probability - chance) < 1e-9);
+  };
+  checkCrit(mixedPoisons({ talents }), 0.12);
+  const cooldowns = { elunesLight: true };
+  checkCrit(mixedPoisons({ talents, cooldowns, duration: 12 }), 0.22);
+  const [, long] = mixedPoisons({ talents, cooldowns, duration: 60 });
+  assert.ok(long.outcomes[1].probability > 0.12 && long.outcomes[1].probability < 0.15);
+  const [, short] = mixedPoisons({ duration: 2 });
+  assert.equal(short.attempts, 0);
+  assert.equal(short.expectedDps, 0);
+  assert.equal(short.outcomes[1].probability, 0);
 });
 
 test("a mixed-poison comparison matches the sum of the simulated damage sources", () => {

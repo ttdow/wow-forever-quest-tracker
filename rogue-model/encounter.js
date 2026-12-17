@@ -104,6 +104,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
   const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const uptime = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const lightWindows = [];
+  const lightStarts = [];
   let progress = 0;
   let lightStart = 0;
   const swingPeriods = speeds.map((speed) => speed * TICKS_PER_SECOND / (1 + meleeHaste));
@@ -145,6 +146,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     if (shouldUseElune(state, encounter)) {
       const elune = DAMAGE_COOLDOWNS.elunesLight;
       casts.elunesLight++;
+      lightStarts.push(time);
       state.next.elunesLight = time + elune.cooldown;
       state.lightUntil = time + elune.duration;
       lightStart = progress;
@@ -204,5 +206,5 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     const buffed = lightWindows.reduce((sum, [start, stop]) => sum + count(stop) - count(start), 0);
     return [count(progress) - buffed, buffed];
   });
-  return { swings, casts, uptime, armorEnergize };
+  return { swings, casts, uptime, armorEnergize, lightStarts };
 }

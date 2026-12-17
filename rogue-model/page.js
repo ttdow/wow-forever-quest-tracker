@@ -1,10 +1,10 @@
 import {
-  attackTable, DEADLY_POISON_RANKS, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
+  attackTable, DEADLY_POISON_RANKS, DEFAULT_POISON_BASE_CRIT, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=46";
-import { withStatChanges } from "./gear.js?v=38";
-import { mountGearPanel } from "./gear-panel.js?v=55";
-import { mountTalentPanel } from "./talent-panel.js?v=25";
+} from "./simulator.js?v=47";
+import { withStatChanges } from "./gear.js?v=39";
+import { mountGearPanel } from "./gear-panel.js?v=56";
+import { mountTalentPanel } from "./talent-panel.js?v=26";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 import { statTooltip } from "./stat-tooltip.js?v=2";
 
@@ -168,6 +168,10 @@ function attackRows(attack) {
   if (isProc) {
     const procChance = outcomes.reduce((sum, outcome) => sum + (outcome.multiplier > 0 ? outcome.probability : 0), 0);
     stats.append(metric({ label: "Expected procs per fight", value: formatDamage.format(attempts * procChance) }));
+    if (type === "poison" && procChance > 0) {
+      const critical = outcomes.find(({ name }) => name === "Critical poison proc")?.probability ?? 0;
+      stats.append(metric({ label: "Crit per proc", value: formatOutcomeProbability.format(critical / procChance) }));
+    }
   }
   if (attack.periodic) {
     stats.append(metric({ label: "Expected applications", value: formatDamage.format(attack.periodic.applications) }),
@@ -325,6 +329,7 @@ function readScenario({ focusInvalid = false } = {}) {
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
     targetBleedImmune: fields.targetBleedImmune.checked,
+    poisonBaseCrit: fields.poisonBaseCrit.valueAsNumber,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandMaceArmour: fields.offHandMaceArmour.checked,
@@ -708,6 +713,7 @@ async function loadPreset() {
     }
     setDefaultOption(field, weapon.poison_rank ?? "");
   }
+  fields.poisonBaseCrit.defaultValue = String(DEFAULT_POISON_BASE_CRIT);
   rememberFormSettings(form);
   rememberFormSettings(comparisonForm);
   talentPanel = mountTalentPanel(character.talents ?? {}, () => {

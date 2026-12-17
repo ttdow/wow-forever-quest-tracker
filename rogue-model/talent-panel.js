@@ -3,7 +3,7 @@ import { TALENT_TREES } from "./talent-data.js?v=1";
 const STORAGE_KEY = "forever-rogue-talents-v1";
 const ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
 const effects = {
-  malice: "Adds melee and Instant Poison crit per rank.",
+  malice: "Adds melee, Instant Poison and Deadly Poison crit per rank.",
   ruthlessness: "Gives landed finishers a chance to return a combo point.",
   improvedSliceAndDice: "Extends Slice and Dice by 15% per rank.",
   lethality: "Increases the Sinister Strike crit damage bonus.",

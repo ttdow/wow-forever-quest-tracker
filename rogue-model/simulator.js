@@ -1,4 +1,4 @@
-import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=6";
+import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=7";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 export const SINISTER_STRIKE_RANKS = [
@@ -34,21 +34,23 @@ export const SLICE_AND_DICE_RANKS = [
   { rank: "II", level: 42, haste: 0.30 },
 ];
 
+// Estimated before Malice and temporary buffs. See research.md for the log sample.
+export const DEFAULT_POISON_BASE_CRIT = 7;
 export const INSTANT_POISON_RANKS = [
-  { rank: "I", level: 20, minDamage: 13, maxDamage: 17 },
-  { rank: "II", level: 28, minDamage: 20, maxDamage: 26 },
-  { rank: "III", level: 36, minDamage: 29, maxDamage: 37 },
-  { rank: "IV", level: 44, minDamage: 45, maxDamage: 57 },
-  { rank: "V", level: 52, minDamage: 62, maxDamage: 80 },
-  { rank: "VI", level: 60, minDamage: 76, maxDamage: 100 },
+  { rank: "I", level: 20, minDamage: 16, maxDamage: 20 },
+  { rank: "II", level: 28, minDamage: 25, maxDamage: 31 },
+  { rank: "III", level: 36, minDamage: 35, maxDamage: 45 },
+  { rank: "IV", level: 44, minDamage: 54, maxDamage: 68 },
+  { rank: "V", level: 52, minDamage: 74, maxDamage: 96 },
+  { rank: "VI", level: 60, minDamage: 91, maxDamage: 121 },
 ];
 
 export const DEADLY_POISON_RANKS = [
-  { rank: "I", value: "deadly:I", level: 30, tickDamage: 6 },
-  { rank: "II", value: "deadly:II", level: 38, tickDamage: 9 },
-  { rank: "III", value: "deadly:III", level: 46, tickDamage: 14 },
-  { rank: "IV", value: "deadly:IV", level: 54, tickDamage: 18 },
-  { rank: "V", value: "deadly:V", level: 60, tickDamage: 23 },
+  { rank: "I", value: "deadly:I", level: 30, tickDamage: 8 },
+  { rank: "II", value: "deadly:II", level: 38, tickDamage: 12 },
+  { rank: "III", value: "deadly:III", level: 46, tickDamage: 19 },
+  { rank: "IV", value: "deadly:IV", level: 54, tickDamage: 24 },
+  { rank: "V", value: "deadly:V", level: 60, tickDamage: 31 },
 ];
 
 export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17, critPercent: 12 };
@@ -100,7 +102,8 @@ const HACK_AND_SLASH_MAX = talentDefinitions.find(({ key }) => key === "hackAndS
 const INSTANT_POISON_PROC_CHANCE = 0.20;
 const INSTANT_POISON_AP_COEFFICIENT = 0.01;
 const DEADLY_POISON_PROC_CHANCE = 0.30;
-const DEADLY_POISON_AP_COEFFICIENT = 0.009;
+// Estimated from adjacent equal-stack ticks across Holy Strength changes (research.md).
+const DEADLY_POISON_AP_COEFFICIENT = 0.0125;
 const DEADLY_POISON_INTERVAL = 3;
 const DEADLY_POISON_DURATION = 12;
 const DEADLY_POISON_STACK_LIMIT = 5;
@@ -371,10 +374,14 @@ function meleeCritOutcomes(outcomes, bonus, uptime = 1) {
   });
 }
 
-function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
-  if (PERIODIC_PROCS[type] || type === "adaptiveBurst") return outcomes;
-  const bonus = (buffs & ELUNES_LIGHT ? DAMAGE_COOLDOWNS.elunesLight.crit / 100 : 0)
+function temporaryCritBonus(buffs, blackhandCrit) {
+  return (buffs & ELUNES_LIGHT ? DAMAGE_COOLDOWNS.elunesLight.crit / 100 : 0)
     + (buffs & BLACKHAND_MARK ? blackhandCrit : 0);
+}
+
+function buffedOutcomes(outcomes, type, buffs, blackhandCrit, felstrikerTable) {
+  if (PERIODIC_PROCS[type] || type === "adaptiveBurst" || type === "deadlyPoison") return outcomes;
+  const bonus = temporaryCritBonus(buffs, blackhandCrit);
   if (!PROC_ATTACK_TYPES.includes(type)) {
     return buffs & FELSTRIKER && felstrikerTable ? felstrikerTable : meleeCritOutcomes(outcomes, bonus);
   }
@@ -792,7 +799,12 @@ function prepareDamage(settings) {
   }
   const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
   const poisonDamageMultiplier = 1 + 0.04 * talents.vilePoisons;
-  const poisonCrit = poisonChance * talents.malice / 100;
+  const poisonBaseCrit = settings.poisonBaseCrit ?? DEFAULT_POISON_BASE_CRIT;
+  if (!Number.isFinite(poisonBaseCrit) || poisonBaseCrit < 0 || poisonBaseCrit > 100) {
+    throw new RangeError("Enter a base poison crit chance from 0 to 100%.");
+  }
+  const poisonCritChance = Math.min(1, (poisonBaseCrit + talents.malice) / 100);
+  const poisonCrit = poisonChance * poisonCritChance;
   const poisonOutcomes = [
     { name: "No proc", probability: 1 - poisonChance, multiplier: 0 },
     { name: "Poison proc", probability: poisonChance - poisonCrit, multiplier: 1 },
@@ -826,7 +838,7 @@ function prepareDamage(settings) {
       range: [Math.min(...tickDamage), (Math.max(...tickDamage) + maxBuffAp * deadlyCoefficient) * DEADLY_POISON_STACK_LIMIT],
       apCoefficient: deadlyCoefficient,
       variants: attackCounts(0),
-      outcomes: [{ name: "Nature damage", probability: 1, multiplier: 1 }],
+      outcomes: deadlyOutcomes(poisonCritChance),
       procChance: 0, damageMultiplier: 1,
     });
   }
@@ -844,7 +856,7 @@ function prepareDamage(settings) {
     damageAfterArmour,
     rotation,
     encounter,
-    ...(deadlyByRank.size && { deadlyByRank, deadlyChance: DEADLY_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons }),
+    ...(deadlyByRank.size && { deadlyByRank, poisonCritChance, deadlyChance: DEADLY_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons }),
     ...(handOfJustice && { handOfJustice }),
     ...(ironfoeChance && { ironfoeChance }),
     periodicChances,
@@ -949,7 +961,15 @@ function resolvePeriodicProc(events, chances, random, duration, effect) {
   return { applications, ticks, uptime: uptimeTicks / duration };
 }
 
-function resolveDeadlyPoison(hits, duration, apCoefficient, apWindows = []) {
+function deadlyOutcomes(crit) {
+  return [
+    { name: "Normal tick", probability: 1 - crit, multiplier: 1 },
+    { name: "Critical tick", probability: crit, multiplier: 1.5 },
+  ];
+}
+
+function resolveDeadlyPoison(hits, encounter, apCoefficient, critChance, critRandom, lightStarts, apWindows = []) {
+  const { durationTicks: duration, blackhandCrit = 0 } = encounter;
   hits.sort((first, second) => first.time - second.time);
   const interval = DEADLY_POISON_INTERVAL * TICKS_PER_SECOND;
   const lifetime = DEADLY_POISON_DURATION * TICKS_PER_SECOND;
@@ -960,7 +980,9 @@ function resolveDeadlyPoison(hits, duration, apCoefficient, apWindows = []) {
   let uptime = 0;
   let ticks = 0;
   let stackTicks = 0;
+  let expectedCritTicks = 0;
   let damage = 0;
+  let rolledDamage = 0;
 
   function tickThrough(time) {
     while (nextTick <= Math.min(time, expiry) + 1e-8) {
@@ -971,7 +993,15 @@ function resolveDeadlyPoison(hits, duration, apCoefficient, apWindows = []) {
         if (start > nextTick) break;
         if (nextTick < end) bonusAp += amount;
       }
-      damage += stacks * (damagePerStack + bonusAp * apCoefficient);
+      const light = lightStarts.some(start => start <= nextTick && nextTick < start + DAMAGE_COOLDOWNS.elunesLight.duration);
+      const marked = nextTick % TRINKET_COOLDOWN < BLACKHAND_DURATION;
+      const buffs = (light ? ELUNES_LIGHT : 0) | (marked ? BLACKHAND_MARK : 0);
+      const crit = Math.min(1, critChance + temporaryCritBonus(buffs, blackhandCrit));
+      const base = stacks * (damagePerStack + bonusAp * apCoefficient);
+      // Average the crit roll for comparisons, sample once per whole tick for fight variance.
+      expectedCritTicks += crit;
+      damage += base * (1 + 0.5 * crit);
+      rolledDamage += base * (critRandom() < crit ? 1.5 : 1);
       nextTick += interval;
     }
   }
@@ -989,7 +1019,7 @@ function resolveDeadlyPoison(hits, duration, apCoefficient, apWindows = []) {
     expiry = hit.time + lifetime;
   }
   tickThrough(duration);
-  return { applications: hits.length, ticks, stackTicks, uptime: uptime / duration, damage };
+  return { applications: hits.length, ticks, stackTicks, uptime: uptime / duration, damage, rolledDamage, expectedCritTicks };
 }
 
 function trackTimedGearBuffs(encounter, random, crusaderRandom, trackPoisonTicks = false) {
@@ -1197,7 +1227,8 @@ function sampleDamage(settings, estimate, seed) {
   const maelstrom = attacks.find((attack) => attack.type === "maelstrom");
   const flameLash = attacks.find((attack) => attack.type === "flameLash");
   const deadlyAttack = attacks.find(({ type }) => type === "deadlyPoison");
-  const deadlyTotals = deadlyAttack && { ticks: 0, stackTicks: 0, applications: 0, uptime: 0, damage: 0 };
+  const deadlyCritRandom = deadlyAttack && seededRandom(seed ^ 0x907a35cf);
+  const deadlyTotals = deadlyAttack && { ticks: 0, stackTicks: 0, applications: 0, uptime: 0, damage: 0, expectedCritTicks: 0 };
   // Separate proc rolls preserve physical rolls and let each proc be toggled independently.
   const procs = {
     glanceRandom: seededRandom(seed ^ 0xc2b2ae35 ^ 0x85ebca6b),
@@ -1308,9 +1339,10 @@ function sampleDamage(settings, estimate, seed) {
       damageBySource[attack.index] += ticks * effect.damage;
     }
     if (deadlyAttack) {
-      const result = resolveDeadlyPoison(procs.deadlyHits, encounter.durationTicks, deadlyAttack.apCoefficient, buffState?.apWindows);
+      const result = resolveDeadlyPoison(procs.deadlyHits, encounter, deadlyAttack.apCoefficient,
+        estimate.poisonCritChance, deadlyCritRandom, timeline.lightStarts, buffState?.apWindows);
       for (const key of Object.keys(deadlyTotals)) deadlyTotals[key] += result[key];
-      damageBySource[deadlyAttack.index] = result.damage;
+      damageBySource[deadlyAttack.index] = result.rolledDamage;
     }
     if (adaptiveBurst) {
       for (let use = 0; use < adaptiveBurst.attempts; use++) {
@@ -1331,6 +1363,7 @@ function sampleDamage(settings, estimate, seed) {
     const { ticks, stackTicks, applications, uptime, damage } = deadlyTotals;
     Object.assign(deadlyAttack, {
       attempts: ticks / TRIALS,
+      outcomes: deadlyOutcomes(ticks ? deadlyTotals.expectedCritTicks / ticks : 0),
       periodic: {
         applications: applications / TRIALS, uptime: uptime / TRIALS, averageStacks: ticks ? stackTicks / ticks : 0,
       },
