@@ -1,6 +1,6 @@
 {
   "zone": "Felwood",
-  "updated": "2026-11-29",
+  "updated": "2026-12-17",
   "map": {
     "image": "./assets/maps/felwood.webp",
     "width": 1002,
@@ -16,6 +16,14 @@
     "attribution": "World of Warcraft © Blizzard Entertainment; client map via ForeverDB"
   },
   "note": "Classic locations unless labeled otherwise. Shadow Hold objectives are below ground. Nearby entries share approximate pins.",
+  "layerFocus": {
+    "whipper-root": [
+      26,
+      4,
+      59,
+      94
+    ]
+  },
   "points": [
     {
       "id": "npc-9116",
@@ -695,14 +703,14 @@
     {
       "id": "object-164888",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
-      "x": 40.1,
+      "category": "whipper-root",
+      "x": 40.2,
       "y": 85.2,
-      "verification": "classic-derived",
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-164888",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "164888",
       "aliases": [
@@ -863,14 +871,14 @@
     {
       "id": "object-173284",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
+      "category": "whipper-root",
       "x": 50.6,
-      "y": 18.3,
-      "verification": "classic-derived",
+      "y": 18.2,
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-173284",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "173284",
       "aliases": [
@@ -884,14 +892,14 @@
     {
       "id": "object-174605",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
+      "category": "whipper-root",
       "x": 49.4,
       "y": 12.2,
-      "verification": "classic-derived",
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-174605",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "174605",
       "aliases": [
@@ -900,19 +908,20 @@
       "note": "Requires 3 Cenarion Plant Salves to cleanse. The cleansed plant provides Whipper Root Tuber.",
       "questIds": [
         "4444"
-      ]
+      ],
+      "labelDirection": "top"
     },
     {
       "id": "object-174606",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
+      "category": "whipper-root",
       "x": 40.7,
-      "y": 19.1,
-      "verification": "classic-derived",
+      "y": 19.2,
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-174606",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "174606",
       "aliases": [
@@ -921,19 +930,20 @@
       "note": "Requires 3 Cenarion Plant Salves to cleanse. The cleansed plant provides Whipper Root Tuber.",
       "questIds": [
         "4445"
-      ]
+      ],
+      "labelDirection": "left"
     },
     {
       "id": "object-174607",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
+      "category": "whipper-root",
       "x": 43.0,
-      "y": 47.0,
-      "verification": "classic-derived",
+      "y": 46.9,
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-174607",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "174607",
       "aliases": [
@@ -989,14 +999,14 @@
     {
       "id": "object-174686",
       "name": "Corrupted Whipper Root",
-      "category": "quest-plant",
+      "category": "whipper-root",
       "x": 34.1,
-      "y": 60.2,
-      "verification": "classic-derived",
+      "y": 60.3,
+      "verification": "forever-confirmed",
       "sources": [
-        "plant-pages",
-        "quests",
-        "bounds"
+        "root-174686",
+        "felwood-plants",
+        "plant-pages"
       ],
       "objectId": "174686",
       "aliases": [
@@ -2092,6 +2102,34 @@
     "vendor-11557": {
       "name": "Meilosh vendor stock and location",
       "url": "https://bindonforever.com/npc/11557"
+    },
+    "felwood-plants": {
+      "name": "All The Things Felwood plant locations",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+    },
+    "root-164888": {
+      "name": "Wowhead Forever object #164888",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/164888"
+    },
+    "root-173284": {
+      "name": "Wowhead Forever object #173284",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/173284"
+    },
+    "root-174605": {
+      "name": "Wowhead Forever object #174605",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174605"
+    },
+    "root-174606": {
+      "name": "Wowhead Forever object #174606",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174606"
+    },
+    "root-174607": {
+      "name": "Wowhead Forever object #174607",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174607"
+    },
+    "root-174686": {
+      "name": "Wowhead Forever object #174686",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174686"
     }
   }
 }

@@ -87,6 +87,34 @@
     "vendor-11557": {
       "name": "Meilosh vendor stock and location",
       "url": "https://bindonforever.com/npc/11557"
+    },
+    "felwood-plants": {
+      "name": "All The Things Felwood plant locations",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+    },
+    "root-164888": {
+      "name": "Wowhead Forever object #164888",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/164888"
+    },
+    "root-173284": {
+      "name": "Wowhead Forever object #173284",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/173284"
+    },
+    "root-174605": {
+      "name": "Wowhead Forever object #174605",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174605"
+    },
+    "root-174606": {
+      "name": "Wowhead Forever object #174606",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174606"
+    },
+    "root-174607": {
+      "name": "Wowhead Forever object #174607",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174607"
+    },
+    "root-174686": {
+      "name": "Wowhead Forever object #174686",
+      "url": "https://nether.wowhead.com/forever/tooltip/object/174686"
     }
   },
   "image": {
@@ -108,22 +136,25 @@
     "databaseSha256": "bfcfa547ca56e0dcaa52b7d7e483f43f22badf5805cab2c1568e902aa5eabc57"
   },
   "coverage": {
-    "entries": 78,
-    "trackedQuestIds": 80,
+    "entries": 79,
+    "trackedQuestIds": 72,
     "categories": {
       "entrance": 1,
       "landmark": 1,
       "quest-chest": 1,
-      "quest-giver": 15,
+      "quest-giver": 14,
       "quest-material": 4,
       "quest-object": 12,
-      "quest-plant": 30,
-      "rare": 14
+      "quest-plant": 24,
+      "rare": 14,
+      "vendor": 2,
+      "whipper-root": 6
     },
     "sharedMarkerGroups": [
       "Emerald Sanctuary",
       "Timbermaw Hold",
-      "Shadow Hold equipment room"
+      "Shadow Hold equipment room",
+      "Talonbranch Glade"
     ]
   },
   "randomChests": {
@@ -177,5 +208,17 @@
       "14522": "Warlock-only stock"
     },
     "note": "Talonbranch vendors use current Forever tooltip coordinates. The Timbermaw vendors retain the Classic coordinates corroborated by the current vendor records."
+  },
+  "whipperRoots": {
+    "checked": "2026-12-17",
+    "note": "One pin per cleansing quest. Each position matches both the Wowhead Forever object tooltip and All The Things. Nearby reports for one object are grouped at that position.",
+    "objectIds": [
+      "164888",
+      "173284",
+      "174605",
+      "174606",
+      "174607",
+      "174686"
+    ]
   }
 }

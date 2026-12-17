@@ -14,7 +14,8 @@ const categories = {
   'quest-object': { label: 'Quest objects', symbol: '?', color: '#e3e7df' },
   'quest-jewel': { label: 'Quest jewels', symbol: '◈', color: '#91d9dc' },
   'quest-material': { label: 'Quest materials', symbol: '+', color: '#b7d9ed' },
-  'quest-plant': { label: 'Corrupted plants', symbol: '✿', color: '#a8d998' },
+  'whipper-root': { label: 'Whipper Roots', symbol: '✦', color: '#ffad65' },
+  'quest-plant': { label: 'Other corrupted plants', symbol: '✿', color: '#a8d998' },
   'quest-chest': { label: 'Quest chests', symbol: '▣', color: '#f4d484' },
   'dungeon-chest': { label: 'Chest spawns', symbol: '▣', color: '#f4d484' },
   'supply-crate': { label: 'Supply crates', symbol: '▤', color: '#edbb78' },
@@ -178,7 +179,7 @@ function rememberSettings() {
   saved.evidence = $('#map-evidence').value;
 }
 
-function viewportKey() { return `${state.zone}:${state.floor?.id}`; }
+function viewportKey() { return `${state.zone}:${state.floor?.id}:${state.context.onlyLayer || ''}`; }
 
 function rememberViewport() {
   if (state.map && state.fitted) viewports.set(viewportKey(), { center: state.map.getCenter(), zoom: state.map.getZoom() });
@@ -273,7 +274,7 @@ function fit() {
   state.map.invalidateSize({ pan: false });
   const padding = [12, 12];
   const wholeMapZoom = state.map.getBoundsZoom(state.bounds, false, padding);
-  const focus = state.floor.focus;
+  const focus = state.data.layerFocus?.[state.context.onlyLayer] ?? state.floor.focus;
   let bounds = state.bounds;
   if (Array.isArray(focus) && focus.length === 4 &&
       focus.every(value => Number.isFinite(value) && value >= 0 && value <= 100)) {
@@ -420,9 +421,10 @@ function popup(points) {
 
 function render() {
   if (!state.active || panel.hidden || !state.data || !state.map || state.failed) return;
-  const query = $('#map-search').value.trim().toLocaleLowerCase();
-  const evidence = $('#map-evidence').value;
-  const selected = preferences().enabled;
+  const { onlyLayer } = state.context;
+  const query = onlyLayer ? '' : $('#map-search').value.trim().toLocaleLowerCase();
+  const evidence = onlyLayer ? 'all' : $('#map-evidence').value;
+  const selected = onlyLayer ? new Set([onlyLayer]) : preferences().enabled;
   const activeQuests = new Map((state.context.quests ?? [])
     .filter(quest => quest.zone === state.data.zone)
     .map(quest => [quest.id, quest.name]));
@@ -462,8 +464,13 @@ function render() {
     });
     const title = group.map(point => point.name).join(' / ');
     const popupWidth = Math.max(160, Math.min(320, $('#zone-map').clientWidth - 70));
-    L.marker(pointPosition(point), { icon, title, alt: title, keyboard: true })
-      .bindTooltip(element('span', `${title} · ${point.x.toFixed(1)}, ${point.y.toFixed(1)}`), { direction: 'top' })
+    const coords = `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
+    const tooltip = onlyLayer ? coords : `${title} · ${coords}`;
+    const direction = onlyLayer ? point.labelDirection || 'right' : 'top';
+    const offsets = { top: [0, -8], left: [-8, 0], right: [8, 0] };
+    const markerTitle = onlyLayer ? `${title} · ${coords}` : title;
+    L.marker(pointPosition(point), { icon, title: markerTitle, alt: markerTitle, keyboard: true })
+      .bindTooltip(element('span', tooltip), { direction, offset: onlyLayer ? offsets[direction] : [0, 0], permanent: Boolean(onlyLayer) })
       .bindPopup(() => popup(group), { maxWidth: popupWidth, minWidth: Math.min(220, popupWidth), maxHeight: 330, autoPanPadding: [20, 20] })
       .addTo(state.markers);
   }
@@ -481,7 +488,8 @@ function render() {
   const total = available.filter(point => point.floor === state.floor.id).length;
   $('#map-empty').hidden = points.length > 0 || total === 0;
   $('#map-empty').textContent = evidence === 'forever' ? 'No Forever-confirmed locations recorded.' : 'No locations match your filters on this map.';
-  $('#map-result-count').textContent = `${points.length} of ${total} entries${state.data.floors.length > 1 ? ` · ${available.length} across all sections` : ''}`;
+  $('#map-result-count').textContent = onlyLayer ? `${points.length} ${categories[onlyLayer].label}`
+    : `${points.length} of ${total} entries${state.data.floors.length > 1 ? ` · ${available.length} across all sections` : ''}`;
 }
 
 function resizeMap(version) {
@@ -505,6 +513,7 @@ function changeFloor(id) {
 
 async function show(zone, context = {}) {
   if (!Object.hasOwn(zones, zone)) return;
+  if (zone === state.zone && state.context.onlyLayer !== context.onlyLayer) destroyMap();
   if (zone !== state.zone) {
     rememberSettings(); destroyMap();
     state.zone = zone; state.data = null; state.floor = null;
@@ -516,6 +525,11 @@ async function show(zone, context = {}) {
   }
   state.active = true;
   state.context = context;
+  $('#map-root-info').hidden = context.onlyLayer !== 'whipper-root';
+  $('#map-note').hidden = Boolean(context.onlyLayer);
+  $('#map-layers').hidden = Boolean(context.onlyLayer);
+  $('#map-search').closest('.search-wrap').hidden = Boolean(context.onlyLayer);
+  $('#map-evidence').hidden = Boolean(context.onlyLayer);
   panel.hidden = false;
   const version = ++state.version;
   if (state.failed && state.map) {

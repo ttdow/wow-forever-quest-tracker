@@ -239,6 +239,7 @@ function hasMap(zone) {
 }
 
 function supportsView(zone, view) {
+  if (view === 'whipper-roots') return zone === 'Felwood' && hasMap(zone);
   return view === 'quests' || (view === 'drops' && isDungeon(zone)) || (view === 'map' && hasMap(zone));
 }
 
@@ -301,7 +302,7 @@ function revealHashRoute() {
     return true;
   }
   const view = params.get('view');
-  if (['drops', 'map'].includes(view) && supportsView(zone, view)) {
+  if (['drops', 'map', 'whipper-roots'].includes(view) && supportsView(zone, view)) {
     state.section = 'quests';
     state.zone = zone;
     state.view = view;
@@ -439,14 +440,18 @@ function render() {
   });
   $('#quest-panel').hidden = state.view !== 'quests';
   $('.progress-block').hidden = state.view !== 'quests';
-  if (state.view !== 'map') globalThis.ZoneMap?.hide();
+  const showMap = state.view === 'map' || state.view === 'whipper-roots';
+  if (!showMap) globalThis.ZoneMap?.hide();
   if (state.view !== 'drops') globalThis.DungeonDrops?.hide();
   if (state.view === 'drops') {
     globalThis.DungeonDrops.show(state.zone);
     return;
   }
-  if (state.view === 'map') {
-    globalThis.ZoneMap.show(state.zone, { quests: state.quests, completed: state.completed, onQuest: revealQuest });
+  if (showMap) {
+    globalThis.ZoneMap.show(state.zone, {
+      quests: state.quests, completed: state.completed, onQuest: revealQuest,
+      onlyLayer: state.view === 'whipper-roots' ? 'whipper-root' : null,
+    });
     return;
   }
 
