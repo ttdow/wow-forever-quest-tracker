@@ -15,7 +15,7 @@
   <script src="./map.js?v=92" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./rogue-bis.js?v=8" defer></script>
+  <script src="./rogue-bis.js?v=9" defer></script>
   <script src="./app.js?v=105" defer></script>
 </head>
 <body>
@@ -88,7 +88,7 @@
       <div class="bis-intro">
         <h2 id="bis-heading">Combat Rogue · Pre-raid BiS</h2>
         <p id="bis-encounter"></p>
-        <p id="bis-comparison" hidden><b>BiS DPS</b> swaps one slot in the <span id="bis-target-dps"></span> DPS set. <b>Gain</b> compares each swap with the reference set using Persuader and Argent Avenger, both with Crusader (<span id="bis-reference-dps"></span> DPS). Rings and trinkets are ranked in pairs.</p>
+        <p id="bis-comparison" hidden><b>BiS DPS</b> swaps one slot in the <span id="bis-target-dps"></span> DPS set. <b>Gain</b> compares each swap with the reference set using Persuader and Ironwood Blade, both with Crusader (<span id="bis-reference-dps"></span> DPS). Rings and trinkets are ranked in pairs.</p>
       </div>
       <div class="toolbar">
         <input id="bis-search" type="search" aria-label="Search Rogue gear or sources" placeholder="Search items, bosses, dungeons, IDs…">
@@ -104,12 +104,12 @@
         <summary>Set bonuses, weapon pairs and situational swaps</summary>
         <p><b>Armour.</b> Use Darkmantle cap, shoulders, bracers and footpads (Alternate set), Dawn Armor, Assassin’s Waistguard and both Devilsaur pieces. Switching the chest and belt to Darkmantle costs less than 1 DPS.</p>
         <p><b>Weapons.</b> Ironfoe and Felstriker lead. Persuader with Felstriker trails by 2.2 DPS. With heavy armour debuffs the order can change. At 336 remaining armour, Teebu’s Blazing Longsword beats Ironfoe by 8.1 DPS with the same off hand.</p>
-        <p><b>Poisons.</b> Switching the off hand from Instant VI to Deadly IV adds 18.7 DPS to the BiS set and 18.5 DPS to the reference set over three minutes. Frequent target swaps can cost Deadly Poison stacks.</p>
+        <p><b>Poisons.</b> Switching the off hand from Instant VI to Deadly IV adds 18.7 DPS to the BiS set and 17.2 DPS to the reference set over three minutes. Frequent target swaps can cost Deadly Poison stacks.</p>
         <p><b>Trinkets.</b> Darkmoon Card: Maelstrom and Heart of Wyrmthalak lead by 9.3 DPS over Heart and Behemoth Bones. Maelstrom uses the <a href="https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go" target="_blank" rel="noopener">WoWSims Classic</a> estimate of 1 PPM per weapon and an assumed 15% spell crit chance. Both values are adjustable in Gear. The rankings use these defaults.</p>
       </details>
       <details class="bis-notes">
         <summary>Simulation settings and sources</summary>
-        <p>December 16, 2026 snapshot · 180 non-raid items · 66 trinket pairs · 2,020 weapon pairs and 1,980 armour combinations screened before the Maelstrom update · 4,096 rotation samples and 1,000 Deadly Poison trials per listed result. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p>December 17, 2026 snapshot · 180 non-raid items · 66 trinket pairs · 2,020 weapon pairs and 1,980 armour combinations screened before the Maelstrom update · 4,096 rotation samples and 1,000 Deadly Poison trials per listed result. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
         <p>Level 60 Alliance Rogue attacking one raid boss from behind. Armour is a Classic estimate before raid debuffs. No external buffs, cleave or creature-type bonuses. Seal of the Dawn in the reference set grants no AP here.</p>
         <p>Dual Crusader, 110 Energy, 1-point Slice and Dice, 2-point Eviscerate threshold and cooldowns ready.</p>
         <p>Both sets use Instant Poison VI on the main hand and Deadly Poison IV on the off hand. The model assumes a poisonable boss with continuous melee uptime. Spell misses and resistance are excluded.</p>

@@ -3,7 +3,7 @@ import {
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
 } from "./simulator.js?v=46";
 import { withStatChanges } from "./gear.js?v=38";
-import { mountGearPanel } from "./gear-panel.js?v=54";
+import { mountGearPanel } from "./gear-panel.js?v=55";
 import { mountTalentPanel } from "./talent-panel.js?v=25";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
 import { statTooltip } from "./stat-tooltip.js?v=2";
@@ -654,7 +654,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=13", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=14", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
