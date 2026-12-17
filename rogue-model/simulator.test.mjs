@@ -145,6 +145,27 @@ test("The Lobotomizer is unique and Brain Damage uses its own hand and target ar
   assert.throws(() => gearComparison(settings, mh, { ...mh, offHand: dagger }, {}), /only one The Lobotomizer/);
 });
 
+test("Sunrazor can proc in either hand independently of Teebu’s Firebolt", () => {
+  const dagger = item("14555");
+  const mixed = { mainHand: item("1728"), offHand: dagger };
+  const dual = { mainHand: dagger, offHand: dagger };
+  const { baseline, candidate } = gearComparison(settings, mixed, dual, {});
+  const proc = (result) => result.attacks.find((a) => a.type === "sunrazorFirebolt");
+  const result = estimateDamage(baseline);
+  assert.equal(result.attacks[1].itemProc.chance, 1.3 / 60);
+  assert.deepEqual(proc(result).baseRange, [95, 116]);
+  assert.equal(proc(result).damageMultiplier, 1);
+  const disabled = estimateDamage({ ...baseline, weaponProcRates: { sunrazorFirebolt: 0 } });
+  assert.equal(proc(disabled), undefined);
+  assert.deepEqual(disabled.attacks.find((a) => a.type === "firebolt").baseRange, [140, 140]);
+  const both = estimateDamage(candidate);
+  for (const attack of both.attacks.slice(0, 3)) assert.equal(attack.itemProc.chance, 1.3 / 60);
+  assert.ok(proc(both).attempts > proc(result).attempts);
+  assert.ok(proc(simulate(candidate)).meanDps > 0);
+  const critical = proc(estimateDamage({ ...candidate, sunrazorFireboltCritPercent: 100 }));
+  assert.ok(Math.abs(critical.meanDamagePerLandedHit - 105.5 * 1.5) < 1e-8);
+});
+
 test("the Classic boss table distinguishes base skill and bonus skill", () => {
   const stats = { level: 60, targetDefense: 315, position: "front", expertise: 6.5, hit: 1, crit: 20 };
   for (const weaponSkill of [300, 305]) {

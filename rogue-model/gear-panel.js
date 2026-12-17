@@ -1,8 +1,8 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=45";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=46";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=37";
+} from "./gear.js?v=38";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=3";
 
@@ -31,6 +31,7 @@ function itemDetails(item) {
     details.push(`${weaponType} · ${minDamage}–${maxDamage} damage · ${speed}s`);
   }
   if (item.weapon?.skillBonus) details.push(`+${item.weapon.skillBonus} weapon skill`);
+  if (item.fireResistance) details.push(`+${item.fireResistance} Fire Resistance`);
   if (item.weaponDamage) details.push(`+${item.weaponDamage} melee weapon damage`);
   if (item.weapon?.frostbolt) details.push("Frostbolt");
   if (item.weapon?.ironfoe) details.push("Two extra attacks · 6% per eligible main-hand hit · 12% vs. Orcs");
@@ -132,6 +133,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     ...Object.fromEntries(Object.entries(WEAPON_PROCS).map(([key, { rate }]) => [key, rate])),
     fireboltCritPercent: 0,
     brainDamageCritPercent: 0,
+    sunrazorFireboltCritPercent: 0,
     adaptiveBreakDelay: 0,
   };
   const previousDefaults = {
@@ -367,6 +369,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     const buildSettings = { ...settings, weaponProcRates,
       fireboltCritPercent: form.elements.fireboltCritPercent.valueAsNumber,
       brainDamageCritPercent: form.elements.brainDamageCritPercent.valueAsNumber,
+      sunrazorFireboltCritPercent: form.elements.sunrazorFireboltCritPercent.valueAsNumber,
       adaptiveBreakDelay: form.elements.adaptiveBreakDelay.valueAsNumber };
     const comparison = gearComparison(buildSettings, equipped, proposed, {
       target,
