@@ -60,6 +60,9 @@ export const WEAPON_PROCS = {
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
   deepWoodsWrath: { name: "Axe of the Deep Woods · Wrath", rate: 1, school: "Nature", damageRange: [105, 147],
     description: "Wrath · 105–147 Nature damage" },
+  // Forever spell 1290950. Physical damage and 0.4 PPM follow WoWSims Classic pending log data.
+  brainDamage: { name: "The Lobotomizer · Brain Damage", rate: 0.4, school: "Physical", damageRange: [200, 300],
+    description: "Brain Damage · 200–300 Physical damage · increases spell cast times by 25% for 30s" },
   bonechillFrostBlast: { name: "Bonechill Hammer · Frost Blast", rate: 1, school: "Frost", damage: 105,
     description: "Frost Blast · 105 Frost damage" },
   stormhammerChainLightning: { name: "Masterwork Stormhammer · Chain Lightning", rate: 0.5, school: "Nature", damageRange: [105, 145],
@@ -761,11 +764,12 @@ function prepareDamage(settings) {
   for (const [type, effect] of DAMAGE_PROCS) {
     if (!chancesFor(type).some(Boolean)) continue;
     const { name, school, damage, damageRange = [damage, damage], undeadMultiplier = 1 } = effect;
-    const crit = type === "firebolt" ? (settings.fireboltCritPercent ?? 0) : 0;
-    if (!Number.isFinite(crit) || crit < 0 || crit > 100) throw new RangeError("Enter a Firebolt crit chance from 0 to 100%.");
+    const crit = settings[`${type}CritPercent`] ?? 0;
+    if (!Number.isFinite(crit) || crit < 0 || crit > 100) throw new RangeError(`Enter a crit chance from 0 to 100% for ${name}.`);
     const multiplier = settings.targetIsUndead ? undeadMultiplier : 1;
     const label = type === "firebolt" ? "Firebolt" : school;
-    addSource({ type, name, countKind: "proc", range: damageRange.map((amount) => amount * multiplier), damageMultiplier: 1,
+    addSource({ type, name, countKind: "proc", range: damageRange.map((amount) => amount * multiplier),
+      damageMultiplier: school === "Physical" ? damageAfterArmour : 1,
       variants: attackCounts(countWeaponProc(type)), outcomes: [
         { name: "No proc", probability: 0, multiplier: 0 },
         { name: `${label} hit`, probability: 1 - crit / 100, multiplier: 1 },

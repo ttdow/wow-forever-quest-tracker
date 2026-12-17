@@ -138,7 +138,7 @@ async function show() {
   status.textContent = 'Loading gear rankings…';
   try {
     const [response, tooltips] = await Promise.all([
-      fetch('./data/rogue-bis.json?v=6'),
+      fetch('./data/rogue-bis.json?v=7'),
       import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
     ]);
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;

@@ -1,7 +1,7 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=10";
 import { slotEnchant } from "./enchants.js?v=3";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=44";
+import { meleeTalentBonuses } from "./simulator.js?v=45";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
 
@@ -58,6 +58,10 @@ export const GEAR_ITEMS = [
   {
     id: "13198", icon: "inv_gauntlets_11", name: "Hurd Smasher", slot: "weapon",
     weapon: { type: "fist", minDamage: 49, maxDamage: 93, speed: 1.8 },
+  },
+  {
+    id: "19324", icon: "inv_sword_29", name: "The Lobotomizer", slot: "weapon", unique: true,
+    weapon: { type: "dagger", minDamage: 54, maxDamage: 102, speed: 1.8, itemProc: "brainDamage" },
   },
   {
     id: "24222", icon: "inv_weapon_shortblade_18", name: "The Shadowfoot Stabber", slot: "weapon", attackPower: 18,

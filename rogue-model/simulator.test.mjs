@@ -121,6 +121,30 @@ test("Maelstrom uses landed hits and each triggering hand's speed, independently
   assert.throws(() => estimateDamage({ ...candidate, maelstrom: { critPercent: 101 } }), /Maelstrom/);
 });
 
+test("The Lobotomizer is unique and Brain Damage uses its own hand and target armour", () => {
+  const dagger = item("19324");
+  const mh = { ...weapons, mainHand: dagger };
+  const oh = { ...weapons, offHand: dagger };
+  const scenario = { ...settings, shankRank: "II", eviscerateRank: "VIII" };
+  const { baseline, candidate } = gearComparison(scenario, mh, oh, {});
+  const proc = (result) => result.attacks.find((a) => a.type === "brainDamage");
+  for (const [build, hand] of [[baseline, 0], [candidate, 1]]) {
+    const result = estimateDamage(build);
+    const effect = proc(result);
+    assert.deepEqual(effect.baseRange, [200, 300]);
+    assert.equal(result.attacks[hand].itemProc.chance, 0.4 * 1.8 / 60);
+    assert.equal(result.attacks[1 - hand].itemProc, undefined);
+    assert.equal(Boolean(result.attacks[2].itemProc), hand === 0);
+    assert.equal(effect.damageMultiplier, result.damageAfterArmour);
+    assert.ok(Math.abs(effect.expectedDps - 250 * effect.attempts * result.damageAfterArmour / build.duration) < 1e-8);
+    assert.ok(proc(simulate(build)).meanDps > 0);
+    assert.equal(proc(estimateDamage({ ...build, weaponProcRates: { brainDamage: 0 } })), undefined);
+    const critical = proc(estimateDamage({ ...build, brainDamageCritPercent: 100, armour: 0 }));
+    assert.ok(Math.abs(critical.meanDamagePerLandedHit - 375) < 1e-8);
+  }
+  assert.throws(() => gearComparison(settings, mh, { ...mh, offHand: dagger }, {}), /only one The Lobotomizer/);
+});
+
 test("the Classic boss table distinguishes base skill and bonus skill", () => {
   const stats = { level: 60, targetDefense: 315, position: "front", expertise: 6.5, hit: 1, crit: 20 };
   for (const weaponSkill of [300, 305]) {

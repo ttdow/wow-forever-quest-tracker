@@ -1,8 +1,8 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=44";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=45";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=36";
+} from "./gear.js?v=37";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=3";
 
@@ -131,6 +131,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     numbingPainPpm: NUMBING_PAIN.ppm,
     ...Object.fromEntries(Object.entries(WEAPON_PROCS).map(([key, { rate }]) => [key, rate])),
     fireboltCritPercent: 0,
+    brainDamageCritPercent: 0,
     adaptiveBreakDelay: 0,
   };
   const previousDefaults = {
@@ -365,6 +366,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     const weaponProcRates = Object.fromEntries(Object.keys(WEAPON_PROCS).map((key) => [key, form.elements[key].valueAsNumber]));
     const buildSettings = { ...settings, weaponProcRates,
       fireboltCritPercent: form.elements.fireboltCritPercent.valueAsNumber,
+      brainDamageCritPercent: form.elements.brainDamageCritPercent.valueAsNumber,
       adaptiveBreakDelay: form.elements.adaptiveBreakDelay.valueAsNumber };
     const comparison = gearComparison(buildSettings, equipped, proposed, {
       target,

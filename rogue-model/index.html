@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=19">
-  <script type="module" src="./page.js?v=73"></script>
+  <script type="module" src="./page.js?v=74"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -274,6 +274,12 @@
             </label>
             <label>Firebolt base crit chance (%)
               <input name="fireboltCritPercent" type="number" min="0" max="100" step="0.1" required>
+            </label>
+            <label>The Lobotomizer proc rate (PPM, estimated)
+              <input name="brainDamage" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Brain Damage base crit chance (%, estimated)
+              <input name="brainDamageCritPercent" type="number" min="0" max="100" step="0.1" required>
             </label>
             <label>Felstriker proc rate (PPM)
               <input name="felstriker" type="number" min="0" step="0.01" required>
