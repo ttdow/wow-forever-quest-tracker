@@ -81,6 +81,8 @@ tr.completed { background: #1b261e; }
 .panel-footer a { color: #a3b3a5; text-underline-offset: 3px; }
 .bis-intro { padding: 18px 20px 0; }
 .bis-intro h2 { margin: 0; font-size: 18px; }
+.bis-key { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.bis-key b { color: #adddb9; }
 .bis-intro p, .bis-notes p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: #bdcbbf; }
 #bis-search { max-width: 400px; padding-left: 12px; flex: 1 1 220px; min-width: 0; }
 #bis-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 365px), 1fr)); gap: 12px; align-items: start; padding: 16px; background: #101512; }
@@ -109,6 +111,13 @@ tr.completed { background: #1b261e; }
 .bis-stat, .bis-effect { color: #99e5ae; }
 .bis-effect { border-top: 1px solid #344237; margin-top: 3px; padding-top: 6px; }
 .bis-value, .bis-header span { text-align: right; }
+.bis-poisons {
+  display: block; margin: 3px 0 0 auto; padding: 0; background: none; border: 0;
+  color: #adddb9; font-size: 11px; font-weight: 500; line-height: 1.5; white-space: nowrap;
+  text-decoration: underline dotted #799080; text-underline-offset: 3px; cursor: help;
+}
+.bis-poisons:hover, .bis-poisons:focus-visible { color: #e1ebe2; }
+.bis-value .bis-tooltip { font-weight: 400; }
 .bis-rank, .bis-other { color: #a3b3a5; }
 .bis-row[value="1"] .bis-rank, .bis-row[value="1"] .bis-name { color: #efcd8f; }
 .bis-up { color: #99e5ae; font-weight: 600; }

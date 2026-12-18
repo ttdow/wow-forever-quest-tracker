@@ -61,20 +61,59 @@ function itemLine(id) {
   return line;
 }
 
+// A pair is ordered main hand, then off hand. Keep full precision until display.
+function poisonResults(scores, baseline = 0) {
+  if (!scores) return [];
+  return Object.entries(scores).map(([pair, dps]) => ({ pair, value: dps - baseline }))
+    .sort((a, b) => b.value - a.value);
+}
+
+function pairLabel(pair) {
+  return data.poisons[pair[0]] + ' / ' + data.poisons[pair[1]];
+}
+
+function formatScore(value, gain) {
+  if (!gain) return value.toFixed(1);
+  if (Math.abs(value) < 0.05) return '0.0';
+  return (value > 0 ? '+' : '') + value.toFixed(1);
+}
+
+function scoreCell(results, gain) {
+  const cell = element('span', 'bis-value');
+  if (!results.length) {
+    cell.textContent = '—';
+    cell.title = 'Already equipped in the other hand of the ' + (gain ? 'reference' : 'BiS') + ' set';
+    return cell;
+  }
+  const { pair, value } = results[0];
+  if (gain) cell.classList.add(value >= 0.05 ? 'bis-up' : 'bis-other');
+  cell.append(formatScore(value, gain));
+  const label = pair[0] + 'P/' + pair[1] + 'P';
+  const trigger = element(attachTooltip ? 'button' : 'span', 'bis-poisons', label);
+  const heading = gain ? 'Gain vs. optimized reference (DPS)' : 'BiS set DPS';
+  const lines = results.map(r => pairLabel(r.pair) + ' · ' + formatScore(r.value, gain));
+  cell.append(trigger);
+  if (attachTooltip) {
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', heading + ', main hand ' + data.poisons[pair[0]] + ', off hand ' + data.poisons[pair[1]]);
+    const tip = attachTooltip(trigger, 'bis-tip-' + ++tooltipId, true);
+    tip.classList.add('bis-tooltip');
+    tip.append(element('strong', '', heading), element('span', 'bis-weapon', 'Main hand / Off hand'));
+    lines.forEach((line, i) => tip.append(element('span', i === 0 ? 'bis-stat' : '', line)));
+    cell.append(tip);
+  } else {
+    trigger.title = [heading, 'Main hand / Off hand', ...lines].join('\n');
+  }
+  return cell;
+}
+
 function optionRow(option, rank) {
   const row = element('li', 'bis-row');
   row.value = rank;
   const names = element('div', 'bis-items');
   names.append(...option.items.map(itemLine));
-  const gain = option.gain;
-  const delta = gain === null ? '—' : Math.abs(gain) < 0.05 ? '0.0' : (gain > 0 ? '+' : '') + gain.toFixed(1);
-  const total = element('span', 'bis-value', option.bis?.toFixed(1) ?? '—');
-  const change = element('span', 'bis-value ' + (delta.startsWith('+') ? 'bis-up' : 'bis-other'), delta);
-  // Unique-equipped weapons may already occupy the other hand in one comparison.
-  if (option.bis === null) total.title = 'Already in the BiS off hand';
-  if (gain === null) change.title = 'Already equipped in the other hand of the reference set';
   row.append(element('span', 'bis-rank', rank), names,
-    total, change);
+    scoreCell(option.bis, false), scoreCell(option.gain, true));
   return row;
 }
 
@@ -117,7 +156,8 @@ function render() {
   const cards = [];
   for (const slot of data.slots) {
     if (slotFilter.value && slot.name !== slotFilter.value) continue;
-    const ranked = slot.options.filter(option => option[metric] !== null).sort((a, b) => b[metric] - a[metric]);
+    const ranked = slot.options.filter(option => option[metric].length)
+      .sort((a, b) => b[metric][0].value - a[metric][0].value);
     const matches = ranked.map((option, index) => ({ option, rank: index + 1 }))
       .filter(({ option }) => !query || option.items.some(id => {
         const { name, source } = data.items[id];
@@ -138,17 +178,23 @@ async function show() {
   status.textContent = 'Loading gear rankings…';
   try {
     const [response, tooltips] = await Promise.all([
-      fetch('./data/rogue-bis.json?v=10'),
+      fetch('./data/rogue-bis.json?v=11'),
       import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
     ]);
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     if (!response.ok) throw new Error('Gear rankings unavailable');
     data = await response.json();
     const { level, defense, armour, seconds } = data.boss;
-    const { mainHand, offHand } = data.poisons;
-    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds · MH ${mainHand} · OH ${offHand}`;
-    $('#bis-target-dps').textContent = data.targetDps.toFixed(1);
-    $('#bis-reference-dps').textContent = data.referenceDps.toFixed(1);
+    const target = poisonResults(data.targetDps)[0];
+    const reference = poisonResults(data.referenceDps)[0];
+    for (const slot of data.slots) {
+      slot.options = slot.options.map(({ items, bisDps, referenceDps }) => ({
+        items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
+      }));
+    }
+    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds`;
+    $('#bis-target-dps').textContent = target.value.toFixed(1) + ' DPS · ' + pairLabel(target.pair);
+    $('#bis-reference-dps').textContent = reference.value.toFixed(1) + ' DPS · ' + pairLabel(reference.pair);
     $('#bis-comparison').hidden = false;
     slotFilter.replaceChildren(new Option('All slots', ''), ...data.slots.map(slot => new Option(slot.name, slot.name)));
     render();

@@ -8,14 +8,14 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=72">
+  <link rel="stylesheet" href="./style.css?v=73">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=91" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=92" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./rogue-bis.js?v=10" defer></script>
+  <script src="./rogue-bis.js?v=11" defer></script>
   <script src="./app.js?v=107" defer></script>
 </head>
 <body>
@@ -90,7 +90,10 @@
       <div class="bis-intro">
         <h2 id="bis-heading">Combat Rogue · Pre-raid BiS</h2>
         <p id="bis-encounter"></p>
-        <p id="bis-comparison" hidden><b>BiS DPS</b> swaps one slot in the <span id="bis-target-dps"></span> DPS set. <b>Gain</b> compares each swap with the reference set using Persuader and Ironwood Blade, both with Crusader (<span id="bis-reference-dps"></span> DPS). Rings and trinkets are ranked in pairs.</p>
+        <div id="bis-comparison" hidden>
+          <p><b>BiS DPS</b> swaps one slot in the Ironfoe and Felstriker set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from the Persuader and Ironwood Blade set (<span id="bis-reference-dps"></span>).</p>
+          <p class="bis-key"><b>Best poisons · Main hand / Off hand</b> <span>IP = Instant VI</span> <span>DP = Deadly IV</span> <span>Select a poison pair to compare all four combinations.</span></p>
+        </div>
       </div>
       <div class="toolbar">
         <input id="bis-search" type="search" aria-label="Search Rogue gear or sources" placeholder="Search items, bosses, dungeons, IDs…">
@@ -106,15 +109,15 @@
         <summary>Set bonuses, weapon pairs and situational swaps</summary>
         <p><b>Armour.</b> Use Darkmantle cap, shoulders, bracers and footpads (Alternate set), Dawn Armor, Assassin’s Waistguard and both Devilsaur pieces. Switching the chest and belt to Darkmantle costs less than 1 DPS.</p>
         <p><b>Weapons.</b> Ironfoe and Felstriker lead. Persuader with Felstriker trails by 2.7 DPS. With heavy armour debuffs the order can change. At 336 remaining armour, Teebu’s Blazing Longsword beats Ironfoe by 7.6 DPS with the same off hand.</p>
-        <p><b>Poisons.</b> With Instant VI on the main hand, switching the off hand from Instant VI to Deadly IV adds 29.8 DPS to the BiS set and 27.0 DPS to the reference set over three minutes. Reversing the coatings on Persuader and Ironwood Blade adds a further 3.3 DPS in the reference set. Frequent target swaps can cost Deadly Poison stacks.</p>
+        <p><b>Poisons.</b> Each swap tests Instant VI and Deadly IV on each hand, including using the same poison twice. Each column uses its own best pair. Gain includes any benefit from changing poisons and compares against the optimized reference set. Frequent target swaps can cost Deadly Poison stacks.</p>
         <p><b>Trinkets.</b> Darkmoon Card: Maelstrom and Heart of Wyrmthalak lead by 9.1 DPS over Heart and Behemoth Bones. Maelstrom uses the <a href="https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go" target="_blank" rel="noopener">WoWSims Classic</a> estimate of 1 PPM per weapon and an assumed 15% spell crit chance. Both values are adjustable in Gear. The rankings use these defaults.</p>
       </details>
       <details class="bis-notes">
         <summary>Simulation settings and sources</summary>
-        <p>December 17, 2026 snapshot · 180 non-raid items · 66 trinket pairs · 2,020 weapon pairs and 1,980 armour combinations screened before the Maelstrom update · 4,096 rotation samples and 1,000 Deadly Poison trials per listed result. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p>December 18, 2026 snapshot · 180 non-raid items · 317 swaps · 4,096 rotation samples and 1,000 trials for each setup using Deadly Poison. Rings and trinkets are ranked in pairs. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
         <p>Level 60 Alliance Rogue attacking one raid boss from behind. Armour is a Classic estimate before raid debuffs. No external buffs, cleave or creature-type bonuses. Seal of the Dawn in the reference set grants no AP here.</p>
         <p>Dual Crusader, 110 Energy, 1-point Slice and Dice, 2-point Eviscerate threshold and cooldowns ready.</p>
-        <p>Both sets use Instant Poison VI on the main hand and Deadly Poison IV on the off hand. Both poisons use an estimated 12% crit chance including Malice, plus active buffs. Deadly uses an estimated 1.25% of AP per stack per tick. The model assumes a poisonable boss with continuous melee uptime. Spell misses and resistance are excluded.</p>
+        <p>Both poisons use an estimated 12% crit chance including Malice, plus active buffs. Deadly uses an estimated 1.25% of AP per stack per tick. The model assumes a poisonable boss with continuous melee uptime. Spell misses and resistance are excluded.</p>
         <p>Felstriker and Darkmantle each assume one proc per minute per eligible weapon. Ironfoe assumes 6% on eligible hits. Flamebreak uses average Agility. Small differences can reverse with fight length, armour and proc rates.</p>
         <p><a href="https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/" target="_blank" rel="noopener">Dungeon Set 2</a> · <a href="https://foreverwow.gg/rogue/combat/pre-raid/" target="_blank" rel="noopener">Pre-raid candidates</a> · <a href="./rogue-model/#gear">Simulator gear</a></p>
       </details>
