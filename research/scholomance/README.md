@@ -4,6 +4,16 @@ Scholomance is a five-player dungeon on Caer Darrow in the Western Plaguelands. 
 
 Open **Map** for the entrance halls, Jandice’s crypt, and both levels of the Headmaster’s Study. [Scholomance map notes](../scholomance-ubrs-maps/README.md)
 
+## Enemies
+
+The [Enemies view](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Scholomance&view=enemies) lists 16 bosses, 26 trash mobs and 14 encounter adds. Search by name, effect, school, NPC ID or spell ID. The [data file](../../data/enemies/scholomance.json) stores each spell once, with separate IDs for variants that have different effects or cast times.
+
+- **Roster.** The [Forever encounter list](https://foreverdb.net/dungeon/289-scholomance) and [All The Things](https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua) include the regular encounters and summons. The tracker includes the Blood Steward and the optional Darkreaver encounter. The [zone roster](https://classicdb.ch/?zone=2057) and scripted summons supply the remaining enemies. Critters, invisible triggers and Scourge Invasion boss Lord Blackwood are excluded.
+- **Forever records.** Each NPC and named move links to its Wowhead Forever entry. NPC names, types, ranks and levels come from the [NPC tooltips](https://nether.wowhead.com/forever/tooltip/npc/1853). Questie supplies the Skeletal Scholomance Student level and the combat range for Risen Lackey, whose Wowhead range starts at level 1. Cast times and effects use [Forever spell tooltips](https://nether.wowhead.com/forever/tooltip/spell/17950), including linked effects where applicable. A spell record confirms the spell exists but cannot establish how often an NPC uses it.
+- **Combat references.** Health ranges match [Questie’s Forever NPC database](https://github.com/Questie/QuestieDB/blob/3ceed63714c6ed31eed86e6c0ce2f3aaf597dad0/data/Forever/foreverNpcDB.lua) and Classic templates. Kormok uses the upper endpoint for level 60. Mana, armor, base swing intervals, resistances, schools and move assignments use [CMaNGOS Classic](https://github.com/cmangos/classic-db/releases/tag/latest) and the [Scholomance scripts](https://github.com/cmangos/mangos-classic/tree/e3e1c6872e2e9e5b9f97562dcef586d4bfec0a7a/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance). These are reference values. Live Forever tuning and encounter behavior can differ.
+
+Reviewed December 18, 2026 using the [GPL-3.0](../desolace-map/LICENSE-GPL-3.0.txt) Classic SQLite release, SHA-256 `efd8f9540b9ab2f273d760259228685f0811af4caa54b14d6caf053cfac5d136`. The roster and move lists use creature templates, map 289 spawns, AI actions, auras, spell lists, scripted fights and spell triggers. Internal targeting and visual effects are folded into the corresponding moves.
+
 ## Quests
 
 - The Alliance **Skeleton Key** chain starts at Chillwind Camp. **Fire Plume Forged** shares completion with Un’Goro Crater. [Forever quest chain](https://foreverchanges.pro/quest/5505/the-key-to-scholomance)

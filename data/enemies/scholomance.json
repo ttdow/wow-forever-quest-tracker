@@ -1,0 +1,2098 @@
+{
+  "zone": "Scholomance",
+  "enemies": [
+    {
+      "id": 14861,
+      "name": "Blood Steward of Kirtonos",
+      "group": "boss",
+      "level": "61",
+      "type": "Demon",
+      "rank": "Elite",
+      "health": [
+        15090,
+        15090
+      ],
+      "mana": [
+        14916,
+        14916
+      ],
+      "armor": 3316,
+      "swing": 2.0,
+      "note": "Drops Blood of Innocents for the Kirtonos summon.",
+      "moves": [
+        22371,
+        12493,
+        3609,
+        4086
+      ]
+    },
+    {
+      "id": 10506,
+      "name": "Kirtonos the Herald",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        29304,
+        29304
+      ],
+      "mana": [
+        7302,
+        7302
+      ],
+      "armor": 3075,
+      "swing": 3.0,
+      "note": "Summoned at the porch brazier with Blood of Innocents.",
+      "moves": [
+        18144,
+        6016,
+        12882,
+        8379,
+        16467,
+        17228,
+        12889,
+        14515
+      ]
+    },
+    {
+      "id": 10503,
+      "name": "Jandice Barov",
+      "group": "boss",
+      "level": "61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        30180,
+        30180
+      ],
+      "mana": [
+        7458,
+        7458
+      ],
+      "armor": 3316,
+      "swing": 2.0,
+      "moves": [
+        16098,
+        8994,
+        17773
+      ]
+    },
+    {
+      "id": 11622,
+      "name": "Rattlegore",
+      "group": "boss",
+      "level": "61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        30180,
+        30180
+      ],
+      "mana": [
+        7458,
+        7458
+      ],
+      "armor": 3316,
+      "swing": 2.0,
+      "moves": [
+        10101,
+        18368,
+        16727
+      ]
+    },
+    {
+      "id": 14516,
+      "name": "Death Knight Darkreaver",
+      "group": "boss",
+      "level": "62",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        38850,
+        38850
+      ],
+      "mana": [
+        10272,
+        10272
+      ],
+      "armor": 3555,
+      "swing": 2.0,
+      "note": "Optional Paladin mount encounter in the Great Ossuary.",
+      "moves": [
+        22644,
+        17393,
+        15754,
+        7645
+      ]
+    },
+    {
+      "id": 10433,
+      "name": "Marduk Blackpool",
+      "group": "boss",
+      "level": "58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        22970,
+        22970
+      ],
+      "mana": [
+        4578,
+        4578
+      ],
+      "armor": 2788,
+      "swing": 2.5,
+      "resistance": "174 Shadow",
+      "moves": [
+        17695,
+        17228,
+        15754,
+        12040
+      ]
+    },
+    {
+      "id": 10432,
+      "name": "Vectus",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        24420,
+        24420
+      ],
+      "mana": [
+        4868,
+        4868
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "resistance": "180 Frost",
+      "moves": [
+        13377,
+        16046,
+        18399
+      ]
+    },
+    {
+      "id": 16118,
+      "name": "Kormok",
+      "group": "boss",
+      "level": "60",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        36630,
+        36630
+      ],
+      "mana": [
+        36510,
+        36510
+      ],
+      "armor": 3075,
+      "swing": 2.4,
+      "note": "Optional Tier 0.5 summon. Enrages at 20% health.",
+      "moves": [
+        27688,
+        17228,
+        27687,
+        27695,
+        8269,
+        27689
+      ]
+    },
+    {
+      "id": 10508,
+      "name": "Ras Frostwhisper",
+      "group": "boss",
+      "level": "62",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        33670,
+        33670
+      ],
+      "mana": [
+        15408,
+        15408
+      ],
+      "armor": 3555,
+      "swing": 2.0,
+      "resistance": "186 Frost",
+      "moves": [
+        18100,
+        18099,
+        18763,
+        12096,
+        8398,
+        11130
+      ]
+    },
+    {
+      "id": 10505,
+      "name": "Instructor Malicia",
+      "group": "boss",
+      "level": "60",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        34188,
+        34188
+      ],
+      "mana": [
+        7302,
+        7302
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "moves": [
+        17831,
+        18376,
+        8362,
+        13747,
+        17843,
+        15586
+      ]
+    },
+    {
+      "id": 11261,
+      "name": "Doctor Theolen Krastinov",
+      "group": "boss",
+      "level": "60",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        30520,
+        30520
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 1.5,
+      "note": "Enrages at 50% health.",
+      "moves": [
+        8269,
+        16509,
+        18103
+      ]
+    },
+    {
+      "id": 10901,
+      "name": "Lorekeeper Polkelt",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        27468,
+        27468
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        18151,
+        18149,
+        8245
+      ]
+    },
+    {
+      "id": 10507,
+      "name": "The Ravenian",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        36624,
+        36624
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        18670,
+        17963,
+        15550,
+        15584
+      ]
+    },
+    {
+      "id": 10504,
+      "name": "Lord Alexei Barov",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        27468,
+        27468
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        17467,
+        15506,
+        17820
+      ]
+    },
+    {
+      "id": 10502,
+      "name": "Lady Illucia Barov",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        26862,
+        26862
+      ],
+      "mana": [
+        7302,
+        7302
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "moves": [
+        12528,
+        17289,
+        18671,
+        12542,
+        14515
+      ]
+    },
+    {
+      "id": 1853,
+      "name": "Darkmaster Gandling",
+      "group": "boss",
+      "level": "61",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        50300,
+        50300
+      ],
+      "mana": [
+        7458,
+        7458
+      ],
+      "armor": 3316,
+      "swing": 2.0,
+      "moves": [
+        15790,
+        12040,
+        18702,
+        17950
+      ]
+    },
+    {
+      "id": 10495,
+      "name": "Diseased Ghoul",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 1.4,
+      "moves": [
+        12627,
+        8247,
+        17742
+      ]
+    },
+    {
+      "id": 11258,
+      "name": "Frail Skeleton",
+      "group": "trash",
+      "level": "1",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        10,
+        10
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 15,
+      "swing": 2.0,
+      "note": "Raised by Scholomance Dark Summoners outside combat.",
+      "moves": []
+    },
+    {
+      "id": 11551,
+      "name": "Necrofiend",
+      "group": "trash",
+      "level": "58–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        10022,
+        15474
+      ]
+    },
+    {
+      "id": 10678,
+      "name": "Plagued Hatchling",
+      "group": "trash",
+      "level": "57–59",
+      "type": "Dragonkin",
+      "rank": "Normal",
+      "health": [
+        3758,
+        3997
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "resistance": "165 Arcane",
+      "moves": [
+        17745
+      ]
+    },
+    {
+      "id": 10481,
+      "name": "Reanimated Corpse",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        1436,
+        1480
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "moves": [
+        18270,
+        23965
+      ]
+    },
+    {
+      "id": 10485,
+      "name": "Risen Aberration",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        2088,
+        2153
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3435,
+      "swing": 2.0,
+      "immune": "Fire, Frost, Nature, Shadow, Arcane",
+      "moves": [
+        12021
+      ]
+    },
+    {
+      "id": 10491,
+      "name": "Risen Bonewarder",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        6867,
+        7107
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "moves": [
+        16431,
+        17715,
+        17620
+      ]
+    },
+    {
+      "id": 10488,
+      "name": "Risen Construct",
+      "group": "trash",
+      "level": "58–61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        14355,
+        15720
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4091,
+      "swing": 2.0,
+      "note": "Enrages at 30% health.",
+      "moves": [
+        8269,
+        16169,
+        3391
+      ]
+    },
+    {
+      "id": 10489,
+      "name": "Risen Guard",
+      "group": "trash",
+      "level": "57–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8352,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 5234,
+      "swing": 2.0,
+      "moves": [
+        21727,
+        15655,
+        15572
+      ]
+    },
+    {
+      "id": 10482,
+      "name": "Risen Lackey",
+      "group": "trash",
+      "level": "55–56",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        261,
+        270
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3327,
+      "swing": 2.0,
+      "note": "Summoned by Scholomance Dark Summoners. Level from Questie. Wowhead also lists level 1.",
+      "moves": []
+    },
+    {
+      "id": 10487,
+      "name": "Risen Protector",
+      "group": "trash",
+      "level": "58–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7326
+      ],
+      "mana": [
+        6867,
+        7302
+      ],
+      "armor": 4612,
+      "swing": 2.0,
+      "moves": [
+        6726,
+        17439,
+        15654
+      ]
+    },
+    {
+      "id": 10486,
+      "name": "Risen Warrior",
+      "group": "trash",
+      "level": "59–61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        14805,
+        15720
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4091,
+      "swing": 2.4,
+      "moves": [
+        11428,
+        16509,
+        14516,
+        15588
+      ]
+    },
+    {
+      "id": 10471,
+      "name": "Scholomance Acolyte",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6681,
+        6891
+      ],
+      "mana": [
+        6723,
+        6867
+      ],
+      "armor": 2788,
+      "swing": 2.0,
+      "moves": [
+        16592,
+        17613,
+        17615,
+        17165,
+        11443
+      ]
+    },
+    {
+      "id": 10469,
+      "name": "Scholomance Adept",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        6867,
+        7107
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "note": "Flees at low health and can pull nearby groups.",
+      "moves": [
+        15499,
+        15244,
+        15043
+      ]
+    },
+    {
+      "id": 11582,
+      "name": "Scholomance Dark Summoner",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        6867,
+        7107
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "moves": [
+        16531,
+        12279,
+        17618
+      ]
+    },
+    {
+      "id": 11257,
+      "name": "Scholomance Handler",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        7107,
+        7326
+      ],
+      "mana": [
+        4738,
+        4868
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "moves": [
+        10833,
+        17145,
+        15244
+      ]
+    },
+    {
+      "id": 10476,
+      "name": "Scholomance Necrolyte",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6681,
+        6891
+      ],
+      "mana": [
+        6723,
+        6867
+      ],
+      "armor": 2788,
+      "swing": 2.0,
+      "moves": [
+        17151,
+        17234,
+        12739
+      ]
+    },
+    {
+      "id": 10477,
+      "name": "Scholomance Necromancer",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        6867,
+        7107
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "note": "Flees at low health. Move away from corpses before they explode.",
+      "moves": [
+        14887,
+        17616,
+        12020
+      ]
+    },
+    {
+      "id": 10470,
+      "name": "Scholomance Neophyte",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        5847,
+        6030
+      ],
+      "mana": [
+        16020,
+        16383
+      ],
+      "armor": 1742,
+      "swing": 2.0,
+      "moves": [
+        17165,
+        12542,
+        12739
+      ]
+    },
+    {
+      "id": 10472,
+      "name": "Scholomance Occultist",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        6867,
+        7107
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "note": "Starts with Counterspell. In shade form, uses Shadow Bolt Volley and Drain Mana.",
+      "moves": [
+        16431,
+        15122,
+        17674,
+        17228,
+        17682
+      ]
+    },
+    {
+      "id": 10475,
+      "name": "Scholomance Student",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        17226,
+        17766
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 1.2,
+      "note": "Neutral until provoked. Dawn's Gambit turns the students into skeletons.",
+      "moves": []
+    },
+    {
+      "id": 10499,
+      "name": "Spectral Researcher",
+      "group": "trash",
+      "level": "58–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7326
+      ],
+      "mana": [
+        6867,
+        7302
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "moves": [
+        17630,
+        17631
+      ]
+    },
+    {
+      "id": 10500,
+      "name": "Spectral Teacher",
+      "group": "trash",
+      "level": "58–61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7545
+      ],
+      "mana": [
+        6867,
+        7458
+      ],
+      "armor": 3316,
+      "swing": 2.0,
+      "moves": [
+        17630,
+        17633
+      ]
+    },
+    {
+      "id": 10498,
+      "name": "Spectral Tutor",
+      "group": "trash",
+      "level": "58–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7326
+      ],
+      "mana": [
+        6867,
+        7302
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "moves": [
+        17630,
+        12528,
+        17651
+      ]
+    },
+    {
+      "id": 10478,
+      "name": "Splintered Skeleton",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8883,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 1.0,
+      "moves": [
+        11838
+      ]
+    },
+    {
+      "id": 10480,
+      "name": "Unstable Corpse",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        3876,
+        3997
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "moves": [
+        18270,
+        17689
+      ]
+    },
+    {
+      "id": 14518,
+      "name": "Aspect of Banality",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        14652,
+        14652
+      ],
+      "mana": [
+        9736,
+        9736
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        8140,
+        16244,
+        16247
+      ]
+    },
+    {
+      "id": 14519,
+      "name": "Aspect of Corruption",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        17766,
+        18312
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        23245,
+        23268
+      ]
+    },
+    {
+      "id": 14520,
+      "name": "Aspect of Malice",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        18312,
+        18312
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        23255,
+        13738,
+        16098
+      ]
+    },
+    {
+      "id": 14521,
+      "name": "Aspect of Shadow",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        14652,
+        14652
+      ],
+      "mana": [
+        9736,
+        9736
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        22417,
+        15245,
+        22575,
+        12739
+      ]
+    },
+    {
+      "id": 14514,
+      "name": "Banal Spirit",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        4120,
+        4120
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        23262
+      ]
+    },
+    {
+      "id": 16120,
+      "name": "Bone Mage",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        4884,
+        4884
+      ],
+      "mana": [
+        2434,
+        2434
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "note": "Summoned by Kormok at 60% and 30% health.",
+      "moves": [
+        16102,
+        17145,
+        15063,
+        15043
+      ]
+    },
+    {
+      "id": 16119,
+      "name": "Bone Minion",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        1526,
+        1526
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 1.5,
+      "note": "Summoned by Kormok.",
+      "moves": []
+    },
+    {
+      "id": 14512,
+      "name": "Corrupted Spirit",
+      "group": "add",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8883,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        23245
+      ]
+    },
+    {
+      "id": 11439,
+      "name": "Illusion of Jandice Barov",
+      "group": "add",
+      "level": "61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        3144,
+        3144
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4091,
+      "swing": 2.0,
+      "note": "Jandice's copies scatter around the room and attack for up to 30 sec.",
+      "moves": []
+    },
+    {
+      "id": 14513,
+      "name": "Malicious Spirit",
+      "group": "add",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8883,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        23255,
+        13738
+      ]
+    },
+    {
+      "id": 11598,
+      "name": "Risen Guardian",
+      "group": "add",
+      "level": "59–61",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        711,
+        754
+      ],
+      "mana": [
+        2369,
+        2486
+      ],
+      "armor": 3316,
+      "swing": 2.4,
+      "note": "Guards Gandling's portal rooms. Individual guardians use different combinations of these spells.",
+      "moves": [
+        7068,
+        16583,
+        7289,
+        4974,
+        11443
+      ]
+    },
+    {
+      "id": 14511,
+      "name": "Shadowed Spirit",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        7326,
+        7326
+      ],
+      "mana": [
+        4868,
+        4868
+      ],
+      "armor": 3075,
+      "swing": 2.0,
+      "note": "Death Knight Darkreaver encounter in the Great Ossuary.",
+      "moves": [
+        22417,
+        15245,
+        22575,
+        12739
+      ]
+    },
+    {
+      "id": 11547,
+      "name": "Skeletal Scholomance Student",
+      "group": "add",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        2871,
+        2961
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "note": "Weaker form of a Scholomance Student after Dawn's Gambit. Level from Questie.",
+      "moves": []
+    },
+    {
+      "id": 11263,
+      "name": "Spectral Projection",
+      "group": "add",
+      "level": "58–60",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        2871,
+        3052
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Summoned in groups of five. Survivors sacrifice themselves to heal the Spectral Tutor after 6 sec.",
+      "moves": []
+    }
+  ],
+  "spells": {
+    "3391": {
+      "name": "Thrash",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Grants two extra attacks."
+    },
+    "3609": {
+      "name": "Paralyzing Poison",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Stuns the target for 8 sec."
+    },
+    "4086": {
+      "name": "Evasion",
+      "school": "Physical",
+      "cast": "Aura",
+      "effect": "Increases dodge chance by 25%."
+    },
+    "4974": {
+      "name": "Wither Touch",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Reduces Stamina and Spirit for 2 min."
+    },
+    "6016": {
+      "name": "Pierce Armor",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Reduces armor by 50% for 20 sec."
+    },
+    "6726": {
+      "name": "Silence",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Silences one enemy for 6 sec."
+    },
+    "7068": {
+      "name": "Veil of Shadow",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Reduces healing received by one target by 75% for 15 sec."
+    },
+    "7289": {
+      "name": "Shrink",
+      "school": "Physical",
+      "cast": "3s cast",
+      "effect": "Reduces Strength and Stamina for 2 min."
+    },
+    "7645": {
+      "name": "Dominate Mind",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Controls a player for 10 sec and doubles the time between their attacks."
+    },
+    "8140": {
+      "name": "Befuddlement",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces one enemy's casting speed by 50% for 15 sec."
+    },
+    "8245": {
+      "name": "Corrosive Acid",
+      "school": "Nature",
+      "cast": "1.5s cast",
+      "effect": "Reduces nearby enemies' armor for 5 min."
+    },
+    "8247": {
+      "name": "Wandering Plague",
+      "school": "Shadow",
+      "cast": "On hit",
+      "effect": "Lowers Stamina and increases physical damage taken. Can spread to nearby allies when struck."
+    },
+    "8269": {
+      "name": "Enrage",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Increases attack speed by 60% and raises physical damage."
+    },
+    "8362": {
+      "name": "Renew",
+      "school": "Holy",
+      "cast": "2s cast",
+      "effect": "Heals an ally every 3 sec for 20 sec."
+    },
+    "8379": {
+      "name": "Disarm",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Disarms the target for 10 sec."
+    },
+    "8398": {
+      "name": "Frostbolt Volley",
+      "school": "Frost",
+      "cast": "2s cast",
+      "effect": "Deals Frost damage to the group and halves movement speed for 8 sec."
+    },
+    "8994": {
+      "name": "Banish",
+      "school": "Shadow",
+      "cast": "1s cast",
+      "effect": "Removes a target from combat for up to 15 sec. The target cannot act or take damage."
+    },
+    "10022": {
+      "name": "Deadly Poison",
+      "school": "Nature",
+      "cast": "On hit",
+      "effect": "Attacks can apply a poison that deals Nature damage every 10 sec for 2 min."
+    },
+    "10101": {
+      "name": "Knock Away",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Deals melee damage and knocks the target back."
+    },
+    "10833": {
+      "name": "Arcane Blast",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Deals Arcane damage and knocks the target back."
+    },
+    "11130": {
+      "name": "Knock Away",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Strikes nearby enemies and knocks them back."
+    },
+    "11428": {
+      "name": "Knockdown",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Knocks the target down and stuns it for 2 sec."
+    },
+    "11443": {
+      "name": "Cripple",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Halves Strength and movement speed and doubles the time between attacks for 15 sec."
+    },
+    "11838": {
+      "name": "Hate to Zero",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Can reset threat and force a target change."
+    },
+    "12020": {
+      "name": "Call of the Grave",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals delayed Shadow damage to nearby enemies after 60 sec."
+    },
+    "12021": {
+      "name": "Fixate",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Fixates on a target and gains 50% attack speed for 10 sec."
+    },
+    "12040": {
+      "name": "Shadow Shield",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Absorbs damage for up to 30 sec and deals Shadow damage back to melee attackers."
+    },
+    "12096": {
+      "name": "Fear",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Makes one target flee for up to 8 sec."
+    },
+    "12279": {
+      "name": "Curse of Blood",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Increases the target's physical damage taken for 10 min."
+    },
+    "12493": {
+      "name": "Curse of Weakness",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces the target's physical damage for 2 min."
+    },
+    "12528": {
+      "name": "Silence",
+      "school": "Nature",
+      "cast": "1.5s cast",
+      "effect": "Silences nearby enemies for 10 sec."
+    },
+    "12542": {
+      "name": "Fear",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Makes one target flee for 4 sec."
+    },
+    "12627": {
+      "name": "Disease Cloud",
+      "school": "Nature",
+      "cast": "Aura",
+      "effect": "Deals Nature damage every 3 sec within 5 yards."
+    },
+    "12739": {
+      "name": "Shadow Bolt",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Deals Shadow damage to one target."
+    },
+    "12882": {
+      "name": "Wing Flap",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Knocks back enemies in front."
+    },
+    "12889": {
+      "name": "Curse of Tongues",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Slows nearby enemies' casting by 50% for 15 sec."
+    },
+    "13377": {
+      "name": "Fire Shield",
+      "school": "Fire",
+      "cast": "Aura",
+      "effect": "Periodically deals Fire damage to nearby enemies."
+    },
+    "13738": {
+      "name": "Rend",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Causes a bleed every 3 sec for 15 sec."
+    },
+    "13747": {
+      "name": "Slow",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Slows nearby enemies' attacks and cuts movement speed by 60% for 10 sec."
+    },
+    "14515": {
+      "name": "Dominate Mind",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Takes control of a player for 15 sec."
+    },
+    "14516": {
+      "name": "Strike",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Deals increased melee damage."
+    },
+    "14887": {
+      "name": "Shadow Bolt Volley",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Hits nearby enemies with Shadow bolts."
+    },
+    "15043": {
+      "name": "Frostbolt",
+      "school": "Frost",
+      "cast": "3s cast",
+      "effect": "Deals Frost damage and slows movement for 4 sec."
+    },
+    "15063": {
+      "name": "Frost Nova",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Deals Frost damage and roots nearby enemies for up to 8 sec."
+    },
+    "15122": {
+      "name": "Counterspell",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Interrupts a cast and locks out that spell for 15 sec."
+    },
+    "15244": {
+      "name": "Cone of Cold",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Deals Frost damage in a frontal cone and slows movement for 8 sec."
+    },
+    "15245": {
+      "name": "Shadow Bolt Volley",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Hits nearby enemies with Shadow bolts."
+    },
+    "15474": {
+      "name": "Web Explosion",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Roots nearby players for 10 sec."
+    },
+    "15499": {
+      "name": "Frost Shock",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Hits one target with Frost damage and slows movement for 8 sec."
+    },
+    "15506": {
+      "name": "Immolate",
+      "school": "Fire",
+      "cast": "On hit",
+      "effect": "Attacks can ignite the target, dealing Fire damage on impact and every 3 sec for 21 sec."
+    },
+    "15550": {
+      "name": "Trample",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Deals physical damage to nearby enemies."
+    },
+    "15572": {
+      "name": "Sunder Armor",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces armor for 30 sec. Stacks five times."
+    },
+    "15584": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits the target and up to two nearby allies."
+    },
+    "15586": {
+      "name": "Heal",
+      "school": "Holy",
+      "cast": "3.5s cast",
+      "effect": "Restores health to a friendly target."
+    },
+    "15588": {
+      "name": "Thunderclap",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Hits nearby players, slows movement by 40% and increases time between attacks by 33% for 10 sec."
+    },
+    "15654": {
+      "name": "Shadow Word: Pain",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals Shadow damage every 3 sec for 18 sec."
+    },
+    "15655": {
+      "name": "Shield Slam",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Strikes the target with a shield and stuns for 2 sec."
+    },
+    "15754": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Strikes the target and up to two nearby allies."
+    },
+    "15790": {
+      "name": "Arcane Missiles",
+      "school": "Arcane",
+      "cast": "5s channel",
+      "effect": "Fires a missile every second at one target for 5 sec."
+    },
+    "16046": {
+      "name": "Blast Wave",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Deals Fire damage around the caster and slows movement for 6 sec."
+    },
+    "16098": {
+      "name": "Curse of Blood",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Increases physical damage taken by nearby enemies for 10 min."
+    },
+    "16102": {
+      "name": "Flamestrike",
+      "school": "Fire",
+      "cast": "3s cast",
+      "effect": "Burns an area, then deals Fire damage every 2 sec to players who stay in it."
+    },
+    "16169": {
+      "name": "Arcing Smash",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits enemies in a frontal arc for increased melee damage."
+    },
+    "16244": {
+      "name": "Demoralizing Shout",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces the melee attack power of nearby enemies for 30 sec."
+    },
+    "16247": {
+      "name": "Curse of Thorns",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "For 3 min, the cursed player's attacks have a 50% chance to hurt them."
+    },
+    "16431": {
+      "name": "Bone Armor",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Absorbs damage for up to 1 min and prevents physical hits from delaying casts."
+    },
+    "16467": {
+      "name": "Kirtonos Transform",
+      "school": "Physical",
+      "cast": "Phase change",
+      "effect": "Switches between melee attacks and spellcasting."
+    },
+    "16509": {
+      "name": "Rend",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Causes a bleed every 3 sec for 15 sec."
+    },
+    "16531": {
+      "name": "Summon Frail Skeleton",
+      "school": "Physical",
+      "cast": "10s cast",
+      "effect": "Creates a Frail Skeleton before combat."
+    },
+    "16583": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Instantly deals Shadow damage to one target."
+    },
+    "16592": {
+      "name": "Shadowform",
+      "school": "Shadow",
+      "cast": "Aura",
+      "effect": "Increases Shadow damage by 20% and reduces melee damage taken by 20%."
+    },
+    "16727": {
+      "name": "War Stomp",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Knocks back nearby enemies and stuns them for 5 sec."
+    },
+    "17145": {
+      "name": "Blast Wave",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Deals Fire damage around the caster and slows movement for 6 sec."
+    },
+    "17151": {
+      "name": "Shadow Barrier",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces Shadow damage taken by an ally for 10 min."
+    },
+    "17165": {
+      "name": "Mind Flay",
+      "school": "Shadow",
+      "cast": "3s channel",
+      "effect": "Channels Shadow damage and slows the target for 3 sec."
+    },
+    "17228": {
+      "name": "Shadow Bolt Volley",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Hits nearby enemies with Shadow bolts."
+    },
+    "17234": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Instantly deals Shadow damage to one target."
+    },
+    "17289": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Instantly deals Shadow damage to one target."
+    },
+    "17393": {
+      "name": "Shadow Bolt",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Deals Shadow damage to one target."
+    },
+    "17439": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Instantly deals Shadow damage to one target."
+    },
+    "17467": {
+      "name": "Unholy Aura",
+      "school": "Shadow",
+      "cast": "Aura",
+      "effect": "Deals Shadow damage every 2 sec around Alexei."
+    },
+    "17613": {
+      "name": "Dark Mending",
+      "school": "Holy",
+      "cast": "3.5s cast",
+      "effect": "Restores health to an injured ally."
+    },
+    "17615": {
+      "name": "Mana Burn",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Burns mana and deals damage equal to half the mana lost."
+    },
+    "17616": {
+      "name": "Corpse Explosion",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Detonates a corpse for 1,500 Shadow damage to nearby players."
+    },
+    "17618": {
+      "name": "Summon Risen Lackey",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Summons a Risen Lackey for 1 min."
+    },
+    "17620": {
+      "name": "Drain Life",
+      "school": "Shadow",
+      "cast": "5s channel",
+      "effect": "Drains health from a player over 5 sec to heal the caster."
+    },
+    "17630": {
+      "name": "Mana Burn",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Burns mana and deals damage equal to half the mana lost."
+    },
+    "17631": {
+      "name": "Wail of Souls",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals Shadow damage, burns mana and knocks nearby players back."
+    },
+    "17633": {
+      "name": "Arcane Focus",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Increases an ally's casting speed by 66% for 30 sec."
+    },
+    "17651": {
+      "name": "Image Projection",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Becomes invisible and immune. After 6 sec, surviving Spectral Projections heal the tutor."
+    },
+    "17674": {
+      "name": "Immune: Physical",
+      "school": "Physical",
+      "cast": "Phase change",
+      "effect": "At 40% health, turns into a shade immune to physical damage."
+    },
+    "17682": {
+      "name": "Drain Mana",
+      "school": "Arcane",
+      "cast": "5s channel",
+      "effect": "Drains a player's mana over 5 sec and transfers it to the caster."
+    },
+    "17689": {
+      "name": "Disease Burst",
+      "school": "Nature",
+      "cast": "On death",
+      "effect": "Explodes on death, dealing Nature damage to nearby players."
+    },
+    "17695": {
+      "name": "Defiling Aura",
+      "school": "Shadow",
+      "cast": "Aura",
+      "effect": "Reduces nearby enemies' Shadow resistance by 100."
+    },
+    "17715": {
+      "name": "Consuming Shadows",
+      "school": "Shadow",
+      "cast": "15s channel",
+      "effect": "Channels a damaging Shadow zone that reduces movement speed to 30% for 15 sec."
+    },
+    "17742": {
+      "name": "Cloud of Disease",
+      "school": "Nature",
+      "cast": "On death",
+      "effect": "Leaves a damaging disease cloud on death."
+    },
+    "17745": {
+      "name": "Diseased Spit",
+      "school": "Nature",
+      "cast": "3s cast",
+      "effect": "Deals Nature damage and lowers Stamina for 10 sec."
+    },
+    "17773": {
+      "name": "Summon Illusions",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Creates 15 copies for 30 sec. Jandice and her illusions spread out."
+    },
+    "17820": {
+      "name": "Veil of Shadow",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Reduces healing received by nearby enemies by 75% for 15 sec."
+    },
+    "17831": {
+      "name": "Call of the Grave",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals delayed Shadow damage to nearby enemies after 60 sec."
+    },
+    "17843": {
+      "name": "Flash Heal",
+      "school": "Holy",
+      "cast": "1.5s cast",
+      "effect": "Quickly heals a friendly target."
+    },
+    "17950": {
+      "name": "Shadow Portal",
+      "school": "Physical",
+      "cast": "1s cast",
+      "effect": "Teleports a player to one of six locked rooms. Kill the Risen Guardians to reopen the door."
+    },
+    "17963": {
+      "name": "Sundering Cleave",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Shreds armor on up to three targets. Stacks five times and lasts 30 sec."
+    },
+    "18099": {
+      "name": "Chill Nova",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Deals Frost damage nearby, knocks players back and slows them for up to 10 sec."
+    },
+    "18100": {
+      "name": "Frost Armor",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Raises armor and chills melee attackers, slowing movement and attacks."
+    },
+    "18103": {
+      "name": "Backhand",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Stuns the target for 2 sec."
+    },
+    "18144": {
+      "name": "Swoop",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Strikes a frontal cone and stuns for 2 sec."
+    },
+    "18149": {
+      "name": "Volatile Infection",
+      "school": "Nature",
+      "cast": "2s cast",
+      "effect": "Infects a player for 2 min. Nearby allies take Nature damage every 15 sec."
+    },
+    "18151": {
+      "name": "Noxious Catalyst",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Lowers Nature resistance by 90 for 2 min."
+    },
+    "18270": {
+      "name": "Dark Plague",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Applies a disease that deals Nature damage on impact and every 5 sec for 90 sec."
+    },
+    "18368": {
+      "name": "Strike",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Deals increased melee damage."
+    },
+    "18376": {
+      "name": "Corruption",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Deals Shadow damage to nearby enemies every 3 sec for 24 sec."
+    },
+    "18399": {
+      "name": "Flamestrike",
+      "school": "Fire",
+      "cast": "3s cast",
+      "effect": "Burns an area, then deals Fire damage every 2 sec to players who stay in it."
+    },
+    "18670": {
+      "name": "Knock Away",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Strikes one target and knocks it back."
+    },
+    "18671": {
+      "name": "Curse of Agony",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Curses nearby enemies, dealing Shadow damage every 3 sec for 30 sec."
+    },
+    "18702": {
+      "name": "Curse of the Darkmaster",
+      "school": "Physical",
+      "cast": "2s cast",
+      "effect": "Reduces Strength and Stamina by 50 each for 1 min."
+    },
+    "18763": {
+      "name": "Freeze",
+      "school": "Frost",
+      "cast": "3.5s cast",
+      "effect": "Stuns one target and deals Frost damage every 3 sec for 15 sec."
+    },
+    "21727": {
+      "name": "Summon Player",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Pulls an unreachable player to the guard."
+    },
+    "22371": {
+      "name": "Curse of Impotence",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces the target's spell damage for 2 min."
+    },
+    "22417": {
+      "name": "Shadow Shield",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Absorbs damage for up to 30 sec and retaliates against melee attackers."
+    },
+    "22575": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Instantly deals Shadow damage to one target."
+    },
+    "22644": {
+      "name": "Blood Leech",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Drains nearby enemies' health to heal the caster."
+    },
+    "23245": {
+      "name": "Corrupted Stamina Passive",
+      "school": "Physical",
+      "cast": "Aura",
+      "effect": "Periodically applies a disease that reduces Stamina."
+    },
+    "23255": {
+      "name": "Deep Wounds",
+      "school": "Physical",
+      "cast": "On crit",
+      "effect": "Critical strikes cause bleeding."
+    },
+    "23262": {
+      "name": "Demoralize",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces the target's melee attack power for 30 sec."
+    },
+    "23268": {
+      "name": "Shadow Word: Pain",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals Shadow damage every 3 sec for 18 sec."
+    },
+    "23965": {
+      "name": "Instant Heal",
+      "school": "Holy",
+      "cast": "Phase change",
+      "effect": "Collapses at low health, then stands back up with full health once."
+    },
+    "27687": {
+      "name": "Summon Bone Minions",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Summons Bone Minions to attack the group."
+    },
+    "27688": {
+      "name": "Bone Shield",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Absorbs damage and retaliates against melee and ranged attackers."
+    },
+    "27689": {
+      "name": "Bloodlust",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Doubles an ally's attack speed for 30 sec."
+    },
+    "27695": {
+      "name": "Summon Bone Mages",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Summons Bone Mages at 60% and 30% health."
+    }
+  }
+}

@@ -245,6 +245,7 @@ function hasMap(zone) {
 }
 
 function supportsView(zone, view) {
+  if (view === 'enemies') return zone === 'Scholomance' && Boolean(globalThis.EnemyGuide);
   if (view === 'whipper-roots') return zone === 'Felwood' && hasMap(zone);
   return view === 'quests' || (view === 'drops' && hasDrops(zone)) || (view === 'map' && hasMap(zone));
 }
@@ -308,7 +309,7 @@ function revealHashRoute() {
     return true;
   }
   const view = params.get('view');
-  if (['drops', 'map', 'whipper-roots'].includes(view) && supportsView(zone, view)) {
+  if (view !== 'quests' && supportsView(zone, view)) {
     state.section = 'quests';
     state.zone = zone;
     state.view = view;
@@ -418,6 +419,7 @@ function referenceRow(quest) {
 
 function render() {
   renderZoneNavigation();
+  $('#enemies-panel').hidden = state.section !== 'quests' || state.view !== 'enemies' || !supportsView(state.zone, 'enemies');
   $('#bis-panel').hidden = state.section !== 'bis';
   if (state.section !== 'professions') globalThis.ProfessionGuide?.hide();
   if (state.section !== 'quests') {
@@ -449,6 +451,10 @@ function render() {
   const showMap = state.view === 'map' || state.view === 'whipper-roots';
   if (!showMap) globalThis.ZoneMap?.hide();
   if (state.view !== 'drops') globalThis.DungeonDrops?.hide();
+  if (state.view === 'enemies') {
+    globalThis.EnemyGuide.show();
+    return;
+  }
   if (state.view === 'drops') {
     globalThis.DungeonDrops.show(state.zone);
     return;

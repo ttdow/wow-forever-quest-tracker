@@ -8,15 +8,16 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=73">
+  <link rel="stylesheet" href="./style.css?v=74">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=91" defer></script>
+  <script src="./enemies.js?v=1" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=92" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
   <script src="./rogue-bis.js?v=11" defer></script>
-  <script src="./app.js?v=107" defer></script>
+  <script src="./app.js?v=108" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -64,6 +65,7 @@
     <nav id="views" aria-label="Zone view" hidden>
       <button type="button" data-view="quests" aria-pressed="true">Quests</button>
       <button type="button" data-view="drops" aria-pressed="false">Drops</button>
+      <button type="button" data-view="enemies" aria-pressed="false" hidden>Enemies</button>
       <button type="button" data-view="map" aria-pressed="false" hidden>Map</button>
       <button type="button" data-view="whipper-roots" aria-pressed="false" hidden>Whipper Roots</button>
     </nav>
@@ -134,6 +136,30 @@
       <div id="drops" class="drop-cards"></div>
       <p id="drops-empty" class="empty" role="status" hidden>No drops match your filters.</p>
       <footer class="panel-footer"><span id="drop-result-count" aria-live="polite"></span><a id="drop-reference" target="_blank" rel="noopener noreferrer">Guide: ForeverDB</a></footer>
+    </section>
+    <section id="enemies-panel" class="quest-panel" aria-label="Scholomance enemies" hidden>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="enemy-search" type="search" placeholder="Search enemies, moves, effects, IDs…" aria-label="Search enemies and abilities">
+        </div>
+        <div class="filters">
+          <select id="enemy-group" aria-label="Enemy group">
+            <option value="all">All enemies</option>
+            <option value="boss">Bosses</option>
+            <option value="trash">Trash mobs</option>
+            <option value="add">Encounter adds</option>
+          </select>
+          <button type="button" id="enemy-expand" disabled>Expand all</button>
+        </div>
+      </div>
+      <div class="enemy-caption">
+        <span id="enemy-count" role="status">Loading enemies…</span>
+        <span>Combat stats and move lists use Classic references. <a href="https://github.com/ttdow/wow-forever-quest-tracker/tree/main/research/scholomance#enemies" target="_blank" rel="noopener noreferrer">Sources</a></span>
+      </div>
+      <div id="enemies-error" class="error" role="alert" hidden>Could not load enemies.<button type="button" id="enemies-retry">Retry</button></div>
+      <div id="enemies"></div>
+      <p id="enemies-empty" class="empty" hidden>No enemies match your filters.</p>
     </section>
     <section id="map-panel" class="quest-panel" aria-label="Desolace map" hidden>
       <div class="toolbar">
