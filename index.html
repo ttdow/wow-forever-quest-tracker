@@ -10,13 +10,13 @@
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./style.css?v=72">
   <script src="./progress.js?v=63" defer></script>
-  <script src="./drops.js?v=89" defer></script>
+  <script src="./drops.js?v=90" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=92" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
   <script src="./rogue-bis.js?v=10" defer></script>
-  <script src="./app.js?v=105" defer></script>
+  <script src="./app.js?v=106" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -40,6 +40,7 @@
       <div class="zone-groups">
         <button type="button" data-zone-group="zones" aria-expanded="false" aria-controls="zones-list" disabled>Zones</button>
         <button type="button" data-zone-group="dungeons" aria-expanded="false" aria-controls="dungeons-list" disabled>Dungeons</button>
+        <button type="button" data-zone-group="raids" aria-expanded="false" aria-controls="raids-list" disabled>Raids</button>
         <button type="button" data-zone-group="seasonal" aria-expanded="false" aria-controls="seasonal-list" disabled>Seasonal</button>
         <button type="button" data-zone-group="classes" aria-expanded="false" aria-controls="classes-list" disabled>Class</button>
         <button type="button" id="tier-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
@@ -50,6 +51,7 @@
       </div>
       <div id="zones-list" class="zone-list" role="group" aria-label="Zones" hidden></div>
       <div id="dungeons-list" class="zone-list" role="group" aria-label="Dungeons" hidden></div>
+      <div id="raids-list" class="zone-list" role="group" aria-label="Raids" hidden></div>
       <div id="seasonal-list" class="zone-list" role="group" aria-label="Seasonal" hidden></div>
       <div id="classes-list" class="zone-list" role="group" aria-label="Class" hidden></div>
       <div id="professions-list" class="zone-list" role="group" aria-label="Professions" hidden>
@@ -117,7 +119,7 @@
         <p><a href="https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/" target="_blank" rel="noopener">Dungeon Set 2</a> · <a href="https://foreverwow.gg/rogue/combat/pre-raid/" target="_blank" rel="noopener">Pre-raid candidates</a> · <a href="./rogue-model/#gear">Simulator gear</a></p>
       </details>
     </section>
-    <section id="drops-panel" class="quest-panel" aria-label="Dungeon drops" hidden>
+    <section id="drops-panel" class="quest-panel" aria-label="Dungeon and raid drops" hidden>
       <div class="toolbar">
         <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="drop-search" type="search" placeholder="Search items, stats, sources, IDs…" aria-label="Search drops"></div>
         <div class="filters">

@@ -42093,7 +42093,8 @@
       "faction": "foreverchanges-and-classic"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4183",
@@ -42131,7 +42132,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4184",
@@ -42169,7 +42171,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4185",
@@ -42207,7 +42210,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4186",
@@ -42245,7 +42249,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4201",
@@ -42312,7 +42317,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4224",
@@ -42350,7 +42356,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4241",
@@ -42388,7 +42395,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4242",
@@ -42426,7 +42434,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4262",
@@ -42531,7 +42540,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4282",
@@ -42569,7 +42579,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4286",
@@ -42666,7 +42677,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "4324",
@@ -42924,7 +42936,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "6403",
@@ -42962,7 +42975,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "6501",
@@ -43000,7 +43014,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "6502",
@@ -43038,7 +43053,8 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "Onyxia's Lair"
   },
   {
     "id": "6642",
@@ -73424,5 +73440,186 @@
     ],
     "prerequisites": [],
     "previousQuests": []
+  },
+  {
+    "id": "7495",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Victory for the Alliance",
+    "stage": "Head of Onyxia",
+    "giver": "Head of Onyxia (item)",
+    "coordinates": "52.9, 77.7",
+    "area": "Raid entrance, Dustwallow Marsh",
+    "objective": "Enter the 40-player raid with your Drakefire Amulet. Defeat Onyxia and take her head to Highlord Bolvar Fordragon in Stormwind Keep (80.2, 38.3).",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7495",
+      "https://foreverchanges.pro/quest/7495/victory-for-the-alliance",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua",
+      "https://foreverdb.net/dungeon/249-onyxias-lair",
+      "https://foreverchanges.pro/raids/onyxias-lair",
+      "https://nether.wowhead.com/forever/tooltip/item/18423"
+    ],
+    "prerequisites": [
+      {
+        "id": "6502",
+        "name": "Drakefire Amulet",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7496",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Celebrating Good Times",
+    "stage": "Head of Onyxia",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.3",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Speak to Major Mattingly in the Valley of Heroes (67.2, 85.5). Choose Onyxia Tooth Pendant, Dragonslayer's Signet or Onyxia Blood Talisman.",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7496",
+      "https://foreverchanges.pro/quest/7496/celebrating-good-times",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7495",
+        "name": "Victory for the Alliance",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7497",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Journey Has Just Begun",
+    "stage": "Leatherworking 300",
+    "giver": "Major Mattingly",
+    "coordinates": "67.2, 85.5",
+    "area": "Valley of Heroes, Stormwind City",
+    "objective": "With Leatherworking 300, speak to Major Mattingly to learn how to craft the Onyxia Scale Cloak.",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7497",
+      "https://foreverchanges.pro/quest/7497/the-journey-has-just-begun",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7496",
+        "name": "Celebrating Good Times",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7507",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Nostro's Compendium",
+    "stage": "Quel'Serrar",
+    "giver": "Nostro's Compendium of Dragon Slaying (item)",
+    "coordinates": "",
+    "area": "Dire Maul",
+    "objective": "Obtain the compendium from a Dire Maul boss or the Auction House. Bring it to Lorekeeper Lydros in the Athenaeum.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7507",
+      "https://foreverchanges.pro/quest/7507/forors-compendium",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua",
+      "https://nether.wowhead.com/forever/tooltip/item/18401"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Warrior"
+    ]
+  },
+  {
+    "id": "7508",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Forging of Quel'Serrar",
+    "stage": "Quel'Serrar · Elven blade",
+    "giver": "A Dull and Flat Elven Blade (item)",
+    "coordinates": "",
+    "area": "The Athenaeum, Dire Maul",
+    "objective": "Use the blade from Nostro's Compendium to start the quest, then give it to Lorekeeper Lydros.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7508",
+      "https://foreverchanges.pro/quest/7508/the-forging-of-quelserrar",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua",
+      "https://nether.wowhead.com/forever/tooltip/item/18401"
+    ],
+    "prerequisites": [
+      {
+        "id": "7507",
+        "name": "Nostro's Compendium",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Warrior"
+    ]
+  },
+  {
+    "id": "7509",
+    "zone": "Onyxia's Lair",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Forging of Quel'Serrar",
+    "stage": "Quel'Serrar · Onyxia",
+    "giver": "Lorekeeper Lydros",
+    "coordinates": "",
+    "area": "The Athenaeum, Dire Maul",
+    "objective": "Place the Unfired Ancient Blade in Onyxia's breath and pick up the Heated Ancient Blade. Kill Onyxia, use the heated blade on her corpse, then return the Treated Ancient Blade to Lydros.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7509",
+      "https://foreverchanges.pro/quest/7509/the-forging-of-quelserrar",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua",
+      "https://nether.wowhead.com/forever/tooltip/item/18401"
+    ],
+    "prerequisites": [
+      {
+        "id": "7508",
+        "name": "The Forging of Quel'Serrar",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Warrior"
+    ],
+    "repeatable": true
   }
 ]

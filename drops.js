@@ -2,6 +2,7 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const instances = new Set(['Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"]);
+const raids = Object.freeze(["Onyxia's Lair"]);
 const panel = $('#drops-panel');
 const state = { zone: '', data: null, pending: null, openCards: new Set() };
 
@@ -20,7 +21,7 @@ async function load(zone) {
     }
     await state.pending;
   }
-  // Validate only this dungeon; unrelated records must not block its loot.
+  // Validate only the selected instance so unrelated records cannot block its loot.
   const items = state.data[zone]?.items;
   if (!Array.isArray(items) || !items.every(item => item &&
     ['id', 'name', 'slot', 'type', 'source'].every(key => typeof item[key] === 'string') &&
@@ -194,14 +195,14 @@ function itemRow(item, showRates) {
       reference.textContent = evidenceLabels.wowhead;
       evidence.replaceChildren(reference);
     }
-    row.append(name, cell(`${item.slot} · ${item.type}`, 'drop-type', 'Slot / type'), cell(String(item.requiredLevel), 'drop-level', 'Required level'), stats);
+    row.append(name, cell(`${item.slot} · ${item.type}`, 'drop-type', 'Slot / type'), cell(item.requiredLevel || '—', 'drop-level', 'Required level'), stats);
     if (showRates) row.append(wowheadRateCell(item));
     row.append(evidence);
     return row;
 }
 
 async function show(zone) {
-  if (!instances.has(zone)) return;
+  if (!hasZone(zone)) return;
   rememberCards();
   if (zone !== state.zone) $('#drop-source').value = 'all';
   state.zone = zone;
@@ -240,8 +241,13 @@ $('#drops-retry').addEventListener('click', () => {
   state.data = null;
   show(state.zone);
 });
+function hasZone(zone) {
+  return instances.has(zone) || raids.includes(zone);
+}
+
 globalThis.DungeonDrops = Object.freeze({
-  hasZone: zone => instances.has(zone),
+  raids,
+  hasZone,
   show,
   hide: () => { panel.hidden = true; },
 });

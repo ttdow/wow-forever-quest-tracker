@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-17",
   "build": "1.60.1.70862",
   "instances": {
     "Deadmines": {
@@ -32011,6 +32011,685 @@
           "wowheadDropRate": {
             "percent": 25.11,
             "source": "Durgen Dirgehammer"
+          }
+        }
+      ]
+    },
+    "Onyxia's Lair": {
+      "id": 249,
+      "build": "1.60.1.71542",
+      "source": "https://foreverchanges.pro/raids/onyxias-lair",
+      "referenceName": "ForeverChanges",
+      "items": [
+        {
+          "id": "17075",
+          "name": "Vis'kag the Bloodletter",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "One-Hand",
+          "type": "Sword",
+          "stats": [
+            "93 - 175 Damage",
+            "Speed 2.60",
+            "(51.54 damage per second)",
+            "Chance on hit: Delivers a fatal wound for 197 to 275 Physical damage. Deals 75% increased damage to targets below 25% health."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17075",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17075",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 4.91
+          }
+        },
+        {
+          "id": "17068",
+          "name": "Deathbringer",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "One-Hand",
+          "type": "Axe",
+          "stats": [
+            "104 - 195 Damage",
+            "Speed 2.90",
+            "(51.55 damage per second)",
+            "Chance on hit: Sends a shadowy bolt at the enemy, causing 105 to 175 Shadow damage."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17068",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17068",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 4.62
+          }
+        },
+        {
+          "id": "228162",
+          "name": "Deceit",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "Main Hand",
+          "type": "Dagger",
+          "stats": [
+            "57 - 107 Damage",
+            "Speed 1.60",
+            "(51.25 damage per second)",
+            "+9 Stamina",
+            "Equip: Increases your chance to Dodge an attack by 1.0%.",
+            "Use: Deceive enemies with a look-alike, causing nearby creatures to attack it for 15 sec. (10 Min Cooldown)"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=228162",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/228162",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 8.96
+          }
+        },
+        {
+          "id": "278551",
+          "name": "Matron's Call",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "Main Hand",
+          "type": "Mace",
+          "stats": [
+            "55 - 103 Damage",
+            "Speed 2.30",
+            "(34.35 damage per second)",
+            "+9 Stamina",
+            "+5 Intellect",
+            "+11 Spirit",
+            "Equip: Increases healing done by up to 184 and damage done by up to 61 for all magical spells and effects.",
+            "Equip: Healing spells have a chance to call forth an Onyxia Whelpling to protect you in battle for 15 sec. (45s cooldown)"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278551",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278551",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 10.69
+          }
+        },
+        {
+          "id": "228166",
+          "name": "Key to the Kingdom",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "Two-Hand",
+          "type": "Staff",
+          "stats": [
+            "131 - 198 Damage",
+            "Speed 3.30",
+            "(49.85 damage per second)",
+            "+22 Stamina",
+            "+23 Intellect",
+            "+18 Spirit",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 98.",
+            "Equip: Your spells pierce 5 Magical Resistance.",
+            "Use: Open a difficult lock. (2 Days Cooldown)"
+          ],
+          "rogueUsable": false,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=228166",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/228166",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 9.97
+          }
+        },
+        {
+          "id": "228165",
+          "name": "Dragonslayer's Javelin",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "Thrown",
+          "type": "Thrown",
+          "stats": [
+            "84 - 157 Damage",
+            "Speed 2.60",
+            "(46.35 damage per second)",
+            "+4 Stamina",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: +12 Attack Power.",
+            "Equip: +27 Attack Power against Dragonkin."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=228165",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/228165",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 9.68
+          }
+        },
+        {
+          "id": "17067",
+          "name": "Ancient Cornerstone Grimoire",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 70,
+          "slot": "Held In Off-hand",
+          "type": "Miscellaneous",
+          "stats": [
+            "+8 Stamina",
+            "+14 Intellect",
+            "+7 Spirit",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 21.",
+            "Use: Summons a Skeleton that will protect you for 1 min. (15 Min Cooldown)"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17067",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17067",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 9.97
+          }
+        },
+        {
+          "id": "18205",
+          "name": "Eskhandar's Collar",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Neck",
+          "type": "Necklace",
+          "stats": [
+            "+12 Stamina",
+            "Equip: Improves your chance to get a critical strike by 1.0%.",
+            "Equip: +22 Attack Power.",
+            "Equip: +27 Attack Power against Humanoids."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18205",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18205",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 8.96
+          }
+        },
+        {
+          "id": "17078",
+          "name": "Sapphiron Drape",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Back",
+          "type": "Cloth",
+          "stats": [
+            "52 Armor",
+            "+9 Stamina",
+            "+11 Intellect",
+            "+6 Arcane Resistance",
+            "+6 Frost Resistance",
+            "Equip: Improves your chance to get a critical strike by 0.5%.",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 18."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17078",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17078",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 6.79
+          }
+        },
+        {
+          "id": "278550",
+          "name": "Regent's Veil",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Back",
+          "type": "Cloth",
+          "stats": [
+            "52 Armor",
+            "+7 Strength",
+            "+21 Stamina",
+            "Equip: Increased Defense +4.",
+            "Equip: Improves your chance to hit by 1.0%."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278550",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278550",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 10.12
+          }
+        },
+        {
+          "id": "279047",
+          "name": "Black Court Bindings",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 75,
+          "slot": "Wrist",
+          "type": "Cloth",
+          "stats": [
+            "50 Armor",
+            "+10 Stamina",
+            "Equip: Improves your chance to hit by 1.0%.",
+            "Equip: Increases damage done by Fire spells and effects by up to 33."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=279047",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/279047",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 3.03
+          }
+        },
+        {
+          "id": "278549",
+          "name": "Bracers of Royal Authority",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Wrist",
+          "type": "Plate",
+          "stats": [
+            "337 Armor",
+            "+23 Strength",
+            "+10 Stamina",
+            "Equip: Improves your chance to hit by 0.5%."
+          ],
+          "rogueUsable": false,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278549",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278549",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 10.55
+          }
+        },
+        {
+          "id": "278552",
+          "name": "Grips of Influence",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "128 Armor",
+            "+8 Stamina",
+            "+14 Intellect",
+            "+5 Shadow Resistance",
+            "Equip: Increases damage and healing done by magical spells and effects by up to 18.",
+            "Equip: Your spells pierce 8 Magical Resistance."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278552",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278552",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 9.54
+          }
+        },
+        {
+          "id": "278548",
+          "name": "Sash of the Broodmother",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "59 Armor",
+            "+16 Stamina",
+            "+10 Intellect",
+            "+10 Spirit",
+            "+10 Fire Resistance",
+            "Equip: Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278548",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278548",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 7.95
+          }
+        },
+        {
+          "id": "278553",
+          "name": "Prestor's Stride",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "380 Armor",
+            "+26 Agility",
+            "+20 Stamina",
+            "+15 Intellect",
+            "+10 Fire Resistance",
+            "Equip: Improves your chance to hit by 1.0%.",
+            "Equip: +30 Attack Power against Humanoids."
+          ],
+          "rogueUsable": false,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=278553",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/278553",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 8.67
+          }
+        },
+        {
+          "id": "18813",
+          "name": "Ring of Binding",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Finger",
+          "type": "Accessory",
+          "stats": [
+            "+40 Armor",
+            "+8 to All Resistances",
+            "Equip: Increased Defense +6.",
+            "Equip: Reduces chance to be Dodged or Parried by 0.5%."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18813",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18813",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 8.09
+          }
+        },
+        {
+          "id": "17064",
+          "name": "Shard of the Scale",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Trinket",
+          "type": "Accessory",
+          "stats": [
+            "Restores +8 mana per 5 sec.",
+            "Equip: Increases damage done to Dragonkin by magical spells and effects by up to 33.",
+            "Equip: Restores 235 Mana when you kill a Dragonkin that gives experience. This effect cannot occur more than once every 10 sec. (10s cooldown)"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17064",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17064",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 11.13
+          }
+        },
+        {
+          "id": "279032",
+          "name": "Corrupted Helm of the Sentinel",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Head",
+          "type": "Tier token",
+          "stats": [
+            "Classes: Paladin, Rogue, Priest"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=279032",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/279032",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 62.86
+          }
+        },
+        {
+          "id": "279033",
+          "name": "Corrupted Helm of the Harbinger",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Head",
+          "type": "Tier token",
+          "stats": [
+            "Classes: Warrior, Shaman, Warlock"
+          ],
+          "rogueUsable": false,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=279033",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/279033",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 57.95
+          }
+        },
+        {
+          "id": "279031",
+          "name": "Corrupted Helm of the Warden",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 68,
+          "slot": "Head",
+          "type": "Tier token",
+          "stats": [
+            "Classes: Hunter, Mage, Druid"
+          ],
+          "rogueUsable": false,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=279031",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/279031",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 59.1
+          }
+        },
+        {
+          "id": "17966",
+          "name": "Onyxia Hide Backpack",
+          "quality": 2,
+          "requiredLevel": 0,
+          "itemLevel": 55,
+          "slot": "Bag",
+          "type": "Container",
+          "stats": [
+            "18 Slot Bag"
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=17966",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/17966",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 72.98
+          }
+        },
+        {
+          "id": "18423",
+          "name": "Head of Onyxia",
+          "quality": 4,
+          "requiredLevel": 60,
+          "itemLevel": 60,
+          "slot": "Quest",
+          "type": "Alliance",
+          "stats": [
+            "Starts Victory for the Alliance."
+          ],
+          "rogueUsable": true,
+          "source": "Onyxia",
+          "sourceOrder": 1,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "url": "https://www.wowhead.com/forever/item=18423",
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/18423",
+            "https://foreverchanges.pro/raids/onyxias-lair",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+          ],
+          "wowheadDropRate": {
+            "source": "Onyxia",
+            "percent": 40.61
           }
         }
       ]

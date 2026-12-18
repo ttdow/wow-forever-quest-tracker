@@ -17,6 +17,8 @@ const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
 let zoneSort = sortControl.value;
 const zones = ['Teldrassil', 'Elwynn Forest', 'Dun Morogh', 'Westfall', 'Duskwood', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Alterac Valley', 'Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
+const raids = globalThis.DungeonDrops?.raids ?? [];
+const questLists = [...zones, ...raids, ...seasonalLists];
 // Suggested leveling bands; keep the underlying names stable for routes and saves.
 const suggestedLevels = {
   'Teldrassil': [1, 10],
@@ -74,19 +76,22 @@ const suggestedLevels = {
   'Stratholme Live': [58, 60],
   'Stratholme Undead': [58, 60],
   'Scholomance': [58, 60],
+  "Onyxia's Lair": [60, 60],
 };
 const navigation = { open: null, zone: state.zone };
 let saveTimer;
 
 function zoneLabel(zone) {
   const range = suggestedLevels[zone];
+  if (range && range[0] === range[1]) return `${zone} (${range[0]})`;
   return range ? `${zone} (${range[0]}–${range[1]})` : zone;
 }
 
 function questListGroup(zone) {
   if (classLists.includes(zone)) return 'classes';
   if (seasonalLists.includes(zone)) return 'seasonal';
-  return isDungeon(zone) ? 'dungeons' : 'zones';
+  if (raids.includes(zone)) return 'raids';
+  return hasDrops(zone) ? 'dungeons' : 'zones';
 }
 
 function profileList(zone) {
@@ -129,7 +134,7 @@ function renderZoneNavigation() {
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
   for (const button of document.querySelectorAll('[data-profession]')) button.setAttribute('aria-pressed', String(state.section === 'professions' && state.profession === button.dataset.profession));
-  for (const group of ['zones', 'dungeons', 'classes', 'seasonal']) {
+  for (const group of ['zones', 'dungeons', 'raids', 'classes', 'seasonal']) {
     const toggle = $(`[data-zone-group="${group}"]`);
     const list = $(`#${group}-list`);
     toggle.disabled = !state.loaded;
@@ -137,7 +142,7 @@ function renderZoneNavigation() {
     list.hidden = navigation.open !== group;
     if (!list.childElementCount || (group === 'classes' && list.firstElementChild.dataset.zone !== activeClass())) {
       list.replaceChildren();
-      const entries = [activeClass(), ...zones, ...seasonalLists].filter(zone => questListGroup(zone) === group);
+      const entries = [activeClass(), ...questLists].filter(zone => questListGroup(zone) === group);
       const unranked = [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER];
       entries.sort((a, b) => {
         const [minA, maxA] = suggestedLevels[a] ?? unranked;
@@ -151,7 +156,7 @@ function renderZoneNavigation() {
         const name = document.createElement('span');
         name.textContent = zoneLabel(zone);
         const range = suggestedLevels[zone];
-        if (range) button.title = `Suggested levels ${range[0]}–${range[1]}`;
+        if (range) button.title = range[0] === range[1] ? `Level ${range[0]}` : `Suggested levels ${range[0]}–${range[1]}`;
         const count = document.createElement('span');
         count.className = 'zone-count';
         button.append(name, count);
@@ -171,13 +176,13 @@ function renderZoneNavigation() {
 
 function selectZone(zone, updateHistory = true) {
   zone = profileList(zone);
-  if (!(zones.includes(zone) || classLists.includes(zone) || tierLists.includes(zone) || seasonalLists.includes(zone))) return;
+  if (!(questLists.includes(zone) || classLists.includes(zone) || tierLists.includes(zone))) return;
   navigation.open = null;
   if (!updateHistory || zone !== state.zone || state.section !== 'quests') {
     state.section = 'quests';
     state.zone = zone;
     if (!updateHistory || !supportsView(state.zone, state.view)) state.view = 'quests';
-    if (isDungeon(state.zone) && !state.quests.some(quest => quest.zone === state.zone)) state.view = 'drops';
+    if (hasDrops(state.zone) && !state.quests.some(quest => quest.zone === state.zone)) state.view = 'drops';
     const routeState = { zone: state.zone, view: state.view };
     if (updateHistory) history.pushState(routeState, '', viewURL(state.zone, state.view));
     else history.replaceState(routeState, '', location.href);
@@ -230,7 +235,7 @@ function questHash(quest) {
   return `#${new URLSearchParams({ [key]: quest.zone, id: quest.id })}`;
 }
 
-function isDungeon(zone) {
+function hasDrops(zone) {
   return globalThis.DungeonDrops?.hasZone(zone) || false;
 }
 
@@ -240,12 +245,12 @@ function hasMap(zone) {
 
 function supportsView(zone, view) {
   if (view === 'whipper-roots') return zone === 'Felwood' && hasMap(zone);
-  return view === 'quests' || (view === 'drops' && isDungeon(zone)) || (view === 'map' && hasMap(zone));
+  return view === 'quests' || (view === 'drops' && hasDrops(zone)) || (view === 'map' && hasMap(zone));
 }
 
 function viewURL(zone, view) {
   if (classLists.includes(zone)) return `#${new URLSearchParams({ class: zone })}`;
-  if (tierLists.includes(zone) || seasonalLists.includes(zone)) return `#${new URLSearchParams({ zone })}`;
+  if (tierLists.includes(zone) || seasonalLists.includes(zone) || (raids.includes(zone) && view === 'quests')) return `#${new URLSearchParams({ zone })}`;
   return view === 'quests' ? location.pathname + location.search : `#${new URLSearchParams({ zone, view })}`;
 }
 
@@ -256,7 +261,7 @@ function restoreHistoryView() {
     globalThis.ProfessionGuide.filterItem(state.profession, history.state.itemId);
   }
   const zone = profileList(history.state?.zone);
-  if (isDungeon(zone) || hasMap(zone) || state.quests.some(quest => quest.zone === zone)) state.zone = zone;
+  if (hasDrops(zone) || hasMap(zone) || state.quests.some(quest => quest.zone === zone)) state.zone = zone;
   state.view = supportsView(state.zone, history.state?.view) ? history.state.view : 'quests';
 }
 
@@ -311,7 +316,7 @@ function revealHashRoute() {
     return true;
   }
   if (revealQuest(id, zone, false)) return true;
-  if (id && isDungeon(zone)) {
+  if (id && hasDrops(zone)) {
     const activeTier = tierList(activeClass());
     const moved = state.quests.find(quest => quest.id === id && quest.zone === activeTier);
     if (moved) {
@@ -319,7 +324,7 @@ function revealHashRoute() {
       return revealQuest(id, activeTier, false);
     }
   }
-  if (state.loaded && (zones.includes(zone) || seasonalLists.includes(zone))) {
+  if (state.loaded && questLists.includes(zone)) {
     if (id) history.replaceState(history.state, '', `#${new URLSearchParams({ zone })}`);
     selectZone(zone, false);
     return true;
@@ -430,10 +435,10 @@ function render() {
   $('#progress').max = progress.total || 1;
   $('#progress').value = progress.completed;
 
-  const dungeon = isDungeon(state.zone);
+  const instance = hasDrops(state.zone);
   const map = hasMap(state.zone);
   if (!supportsView(state.zone, state.view)) state.view = 'quests';
-  $('#views').hidden = !dungeon && !map;
+  $('#views').hidden = !instance && !map;
   document.querySelectorAll('[data-view]').forEach(button => {
     button.hidden = !supportsView(state.zone, button.dataset.view);
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
@@ -545,8 +550,8 @@ function render() {
   rows.replaceChildren(fragment);
   if (focusedID) rows.querySelector(`${focusedType}[data-id="${focusedID}"]`)?.focus({ preventScroll: true });
   $('#empty').hidden = visible.length > 0 || !state.loaded;
-  $('#empty').textContent = dungeon && !zoneQuests.length
-    ? 'No quests recorded for this character in this dungeon.'
+  $('#empty').textContent = instance && !zoneQuests.length
+    ? 'No quests recorded for this character in this instance.'
     : 'No quests match your filters.';
   const repeatables = visible.filter(quest => quest.repeatable === true).length;
   const visibleTotal = completionCounts(visible).total;
@@ -665,7 +670,9 @@ try {
         reference.id !== quest.id && typeof reference.name === 'string'))))) {
     throw new Error('Invalid quest data');
   }
-  questCatalog = quests;
+  // Share attunement progress by keeping the source quest ID in both lists.
+  questCatalog = quests.flatMap(quest => raids.includes(quest.attunementFor)
+    ? [quest, { ...quest, zone: quest.attunementFor }] : [quest]);
   loadProfileQuests();
   state.loaded = true;
   readQuestProgress();
