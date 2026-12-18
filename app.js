@@ -77,6 +77,7 @@ const suggestedLevels = {
   'Stratholme Undead': [58, 60],
   'Scholomance': [58, 60],
   "Onyxia's Lair": [60, 60],
+  'The Barrow Deeps': [60, 60],
 };
 const navigation = { open: null, zone: state.zone };
 let saveTimer;
@@ -670,9 +671,11 @@ try {
         reference.id !== quest.id && typeof reference.name === 'string'))))) {
     throw new Error('Invalid quest data');
   }
-  // Share attunement progress by keeping the source quest ID in both lists.
-  questCatalog = quests.flatMap(quest => raids.includes(quest.attunementFor)
-    ? [quest, { ...quest, zone: quest.attunementFor }] : [quest]);
+  // Keep the original quest ID for progress shared with a raid.
+  questCatalog = quests.flatMap(quest => {
+    const raid = quest.attunementFor ?? quest.relatedRaid;
+    return raids.includes(raid) ? [quest, { ...quest, zone: raid }] : [quest];
+  });
   loadProfileQuests();
   state.loaded = true;
   readQuestProgress();

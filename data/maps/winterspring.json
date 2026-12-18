@@ -1,6 +1,6 @@
 {
   "zone": "Winterspring",
-  "updated": "2026-11-25",
+  "updated": "2026-12-18",
   "map": {
     "image": "./assets/maps/winterspring.webp",
     "width": 1002,
@@ -669,13 +669,39 @@
       "y": 40.4,
       "verification": "forever-confirmed",
       "questIds": [
-        "96265"
+        "96265",
+        "96266",
+        "97252",
+        "97267"
       ],
       "sources": [
         "quests",
         "npc-traces"
       ],
-      "note": "Reference for the hand-in NPC; live quest availability remains unverified in the checklist."
+      "note": "Turn in the Corrupted Gemstone and Unsullied Owl Statuette here. Thera also handles the prison key repairs.",
+      "displayGroup": "The Watchers"
+    },
+    {
+      "id": "npc-266861",
+      "npcId": "266861",
+      "name": "Nelanna Keeneye",
+      "category": "quest-giver",
+      "x": 52.93,
+      "y": 40.4,
+      "verification": "forever-confirmed",
+      "questIds": [
+        "97235"
+      ],
+      "sources": [
+        "quests",
+        "nelanna"
+      ],
+      "displayGroup": "The Watchers",
+      "sourceCoordinates": {
+        "x": 52.9,
+        "y": 40.4
+      },
+      "note": "The Watchers quartermaster sells Intricate Filigree at Honored."
     },
     {
       "id": "npc-10738",
@@ -1238,19 +1264,23 @@
     "era-chests": {
       "name": "Classic chest layer cross-check",
       "url": "https://theforeverera.com/data/map-layers/k.json"
+    },
+    "nelanna": {
+      "name": "ForeverDB A Ring of Gems pickup",
+      "url": "https://foreverdb.net/quest/97235-a-ring-of-gems"
     }
   },
   "coverage": {
-    "entries": 57,
+    "entries": 58,
     "markers": 42,
     "categories": {
-      "quest-giver": 23,
+      "quest-giver": 24,
       "quest-object": 7,
       "npc": 5,
       "rare": 9,
       "dungeon-chest": 13
     },
-    "linkedQuests": 77,
+    "linkedQuests": 81,
     "unmapped": [
       {
         "id": "978",

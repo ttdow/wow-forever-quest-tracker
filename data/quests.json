@@ -35837,31 +35837,140 @@
     "id": "96265",
     "zone": "Winterspring",
     "level": 60,
-    "name": "Secret of the Barrow Deeps",
-    "giver": "Corrupted Gemstone (item)",
-    "area": "Pickup not recorded",
-    "coordinates": "",
-    "stage": "Barrow Deeps · Availability unverified",
-    "objective": "Take the Corrupted Gemstone to Thera Duskwhisper in Winterspring. The quest record shows shards combining into the gem. Pickup and live availability are unverified.",
-    "faction": "Both",
     "minimumLevel": 60,
-    "areaConfidence": "Unverified",
-    "notes": "Live quest availability is unverified.",
+    "name": "Secret of the Barrow Deeps",
+    "stage": "Vord'anaar Prison · 1 of 3",
+    "giver": "Corrupted Gemstone (item)",
+    "area": "The Barrow Deeps",
+    "coordinates": "",
+    "objective": "Combine the shards from Chillhowl, Well of Sorrow, Amethrax, Khalith the Dreadspinner and Elder Tangleclaw. Use the Corrupted Gemstone and take it to Thera Duskwhisper at Lake Kel'Theril in Winterspring (52.9, 40.4).",
+    "faction": "Both",
     "sources": [
-      "https://www.wowhead.com/forever/quest=96265/secret-of-the-barrow-deeps",
-      "https://news.blizzard.com/en-us/article/24303862/world-of-warcraft-forever-whats-next-panel-recap",
-      "https://legacyofwarcraft.com/db/forever/quest/96265.html",
-      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+      "https://nether.wowhead.com/forever/tooltip/quest/96265",
+      "https://forever-tool.com/en/quests/96265/",
+      "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/winterspring.lua",
+      "https://foreverdb.net/quest/96265-secret-of-the-barrow-deeps"
     ],
-    "evidence": {
-      "identity": "forever",
-      "objective": "forever",
-      "level": "forever",
-      "giver": "unverified",
-      "availability": "unverified"
-    },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "attunementFor": "The Barrow Deeps"
+  },
+  {
+    "id": "96266",
+    "zone": "Winterspring",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Secret of the Barrow Deeps",
+    "stage": "Vord'anaar Prison · 2 of 3",
+    "giver": "Thera Duskwhisper",
+    "area": "Lake Kel'Theril, Winterspring",
+    "coordinates": "52.9, 40.4",
+    "objective": "Bring Thera 2 Arcanite Bars, 1 Greater Eternal Essence and 1 Intricate Filigree. Buy the filigree from Nelanna Keeneye beside her at Honored with The Watchers.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96266",
+      "https://forever-tool.com/en/quests/96266/",
+      "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/winterspring.lua",
+      "https://nether.wowhead.com/forever/tooltip/item/277153"
+    ],
+    "prerequisites": [
+      {
+        "id": "96265",
+        "name": "Secret of the Barrow Deeps",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/winterspring.lua",
+          "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "attunementFor": "The Barrow Deeps"
+  },
+  {
+    "id": "97252",
+    "zone": "Winterspring",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Secret of the Barrow Deeps",
+    "stage": "Vord'anaar Prison · 3 of 3 · Handoff inferred",
+    "giver": "Thera Duskwhisper",
+    "area": "Lake Kel'Theril, Winterspring",
+    "coordinates": "52.9, 40.4",
+    "objective": "Speak with Thera to receive the Brooch of the Wardens. It opens Vord'anaar Prison inside The Barrow Deeps.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97252",
+      "https://forever-tool.com/en/quests/97252/",
+      "https://zephras.com/forever/enUS/quest/97252/",
+      "https://forever-tool.com/en/quests/96266/",
+      "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever"
+    ],
+    "prerequisites": [
+      {
+        "id": "96266",
+        "name": "Secret of the Barrow Deeps",
+        "evidence": "quest-records",
+        "sources": [
+          "https://forever-tool.com/en/quests/96266/",
+          "https://forever-tool.com/en/quests/97252/",
+          "https://zephras.com/forever/enUS/quest/97252/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "attunementFor": "The Barrow Deeps",
+    "notes": "The reward and quest text support the final step. The handoff from Thera is inferred from the preceding quest."
+  },
+  {
+    "id": "97235",
+    "zone": "Winterspring",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "A Ring of Gems",
+    "stage": "The Watchers · Friendly",
+    "giver": "Nelanna Keeneye",
+    "area": "Lake Kel'Theril, Winterspring",
+    "coordinates": "52.9, 40.4",
+    "objective": "Reach Friendly with The Watchers, then bring Nelanna 8 Enchanted Thorium Bars to choose an Initiate's Signet.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97235",
+      "https://forever-tool.com/en/quests/97235/",
+      "https://www.method.gg/wow-forever/the-watchers-reputation-guide-and-all-reputation-rewards-in-wow-forever",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/winterspring.lua",
+      "https://foreverdb.net/quest/97235-a-ring-of-gems"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "relatedRaid": "The Barrow Deeps"
+  },
+  {
+    "id": "97267",
+    "zone": "Winterspring",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Unsullied Owl Statuette",
+    "stage": "The Watchers",
+    "giver": "Unsullied Owl Statuette (item)",
+    "area": "The Barrow Deeps",
+    "coordinates": "",
+    "objective": "Loot the statuette from enemies in The Barrow Deeps. Take it to Thera Duskwhisper at Lake Kel'Theril in Winterspring (52.9, 40.4) for 1,500 reputation with The Watchers.",
+    "faction": "Both",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97267",
+      "https://forever-tool.com/en/quests/97267/",
+      "https://www.method.gg/wow-forever/the-watchers-reputation-guide-and-all-reputation-rewards-in-wow-forever",
+      "https://nether.wowhead.com/forever/tooltip/item/275985",
+      "https://foreverdb.net/quest/97267-unsullied-owl-statuette",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20barrow%20deeps.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "relatedRaid": "The Barrow Deeps",
+    "repeatable": true
   },
   {
     "id": "97490",
@@ -73621,5 +73730,24 @@
       "Warrior"
     ],
     "repeatable": true
+  },
+  {
+    "id": "97273",
+    "zone": "The Barrow Deeps",
+    "level": 60,
+    "name": "The Darkened Glaive",
+    "stage": "Umbrinoth",
+    "giver": "Pickup unverified",
+    "area": "The Barrow Deeps",
+    "coordinates": "",
+    "objective": "Defeat Sonya Darkhallow and resurrect her to open the passage to Umbrinoth. Let Quel'Shalla absorb his power, then use the glaive against him.",
+    "faction": "Unconfirmed",
+    "sources": [
+      "https://forever-tool.com/en/quests/97273/",
+      "https://foreverchanges.pro/raids/barrow-deeps/umbrinoth"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "The encounter is level 60. The pickup, minimum level and faction eligibility have not been verified."
   }
 ]
