@@ -50,6 +50,9 @@ export const ENCHANT_SLOTS = [
     { key: "bootSpeed", name: "Speed", item: 289560, stats: "8% run speed", source: merchantFavor, utility: true },
     { key: "minorSpeed", name: "Minor Speed", spell: 13890, stats: "4% run speed", source: "Enchanting", utility: true },
   ] },
+  { id: "ranged", name: "Ranged", options: [
+    { key: "sniperScope", name: "Sniper Scope", item: 10548, stats: "+7 ranged damage", source: "Engineering", utility: true },
+  ] },
   { id: "mainHand", name: "Main hand", options: weapons },
   { id: "offHand", name: "Off hand", options: [weapons[1], weapons[0], weapons[2]] },
 ];

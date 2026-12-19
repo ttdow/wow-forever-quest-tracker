@@ -84,6 +84,8 @@ export const GUIDE_ITEMS = [
     weapon: { type: "sword", minDamage: 66, maxDamage: 124, speed: 2.7, itemProc: "thrashBlade" },
   },
   { id: "2100", icon: "inv_weapon_rifle_06", name: "Precisely Calibrated Boomstick", slot: "ranged", agility: 7, crit: 0.5 },
+  { id: "12653", icon: "inv_weapon_bow_08", name: "Riphook", slot: "ranged", attackPower: 22,
+    weapon: { type: "bow", minDamage: 46, maxDamage: 87, speed: 2.2 } },
   { id: "12651", icon: "inv_weapon_crossbow_04", name: "Blackcrow", slot: "ranged", agility: 3, hit: 0.9 },
   { id: "280020", icon: "inv_weapon_rifle_04", name: "Deep Jungle Rifle", slot: "ranged", attackPower: 14, hit: 0.5,
     weapon: { type: "gun", minDamage: 70, maxDamage: 130, speed: 3.1 } },

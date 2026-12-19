@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { runEncounter } from "./encounter.js";
 import { gearComparison, GEAR_ITEMS } from "./gear.js";
 import { attackTable, DEADLY_POISON_RANKS, estimateDamage, INSTANT_POISON_RANKS, simulate } from "./simulator.js";
 
@@ -288,4 +290,56 @@ test("Hack and Slash extra swings can proc main-hand Crusader", () => {
   const extra = result.attacks.find((attack) => attack.type === "extraSwing").attempts;
   const chance = baseline.mainHand.speed / 60;
   assert.ok(Math.abs(result.timedBuffs.mainCrusaderApplications - (attempts + extra) * chance) < 0.04);
+});
+
+test("the UBRS equipment preset derives stats from six matching Darkmantle pieces and occupied enchants", () => {
+  const preset = JSON.parse(readFileSync(new URL("character.json", import.meta.url)));
+  const gear = Object.fromEntries(Object.entries(preset.gear).map(([slot, id]) => [slot, item(id)]));
+  assert.equal(Object.values(gear).filter(Boolean).length, 17);
+  const scenario = { ...settings, enchants: preset.enchants, talents: preset.talents };
+  const { baseline, sheetStats, candidate } = gearComparison(scenario, gear, { ...gear, ranged: null }, {});
+  assert.deepEqual(sheetStats, { attackPower: 733, hit: 9.8, crit: 16.4545, expertise: 2 });
+  assert.equal(baseline.attackPower - candidate.attackPower, 22);
+  assert.deepEqual(baseline.mainHand, candidate.mainHand);
+  assert.equal(baseline.armorEnergizePpm, 0.85);
+  assert.ok(baseline.mainHand.crusader && baseline.offHand.crusader && baseline.handOfJustice && baseline.heartOfWyrmthalak);
+  const shadowcraft = Object.fromEntries(GEAR_ITEMS.filter(x => x.set === "shadowcraft").slice(0, 5).map(x => [x.slot, x]));
+  const five = { ...weapons, ...shadowcraft };
+  assert.equal(gearComparison(scenario, five, five, {}).baseline.armorEnergizePpm, 0.85);
+  const four = { ...gear, wrists: null, legs: null };
+  const three = { ...four, hands: item("22006") };
+  const swap = gearComparison(scenario, four, three, { armorEnergizePpm: 0.92 });
+  assert.equal(swap.baseline.armorEnergizePpm, 0.92);
+  assert.equal(swap.candidate.armorEnergizePpm, 0);
+  assert.equal(gearComparison(scenario, gear, gear, { armorEnergizePpm: 0 }).baseline.armorEnergizePpm, 0);
+});
+
+test("both hands can energize together, capped independently, with no direct proc on specials", () => {
+  const strike = { type: "strike", energyCost: 25, landed: { cost: 25 }, avoided: { cost: 5 } };
+  const encounter = {
+    armorEnergizePpm: 0.85, speeds: [2, 2], energyCap: 110, durationTicks: 20, end: 20,
+    rotation: {}, selected: {}, builders: [strike], finisherPoints: 0,
+  };
+  const run = (swing, random, wind) => runEncounter(encounter, () => 0, () => true, swing, random, wind).armorEnergize;
+  assert.deepEqual(run(() => false, () => 0), { procs: 0, restored: 0, wasted: 0 });
+  assert.deepEqual(run(() => true, () => 0.029), { procs: 0, restored: 0, wasted: 0 });
+  assert.deepEqual(run(() => true, () => 0.028), { procs: 2, restored: 31, wasted: 9 });
+  assert.equal(run(() => false, () => 0, () => true).procs, 3);
+  assert.equal(run(() => true, () => 0, () => false).procs, 2);
+});
+
+test("optional Windfury adds a distinct attack, HoJ opportunities and Armor Energize in both simulation paths", () => {
+  const loadout = { ...weapons, trinket1: item("11815") };
+  const { baseline } = gearComparison({ ...settings, shankRank: "II" }, loadout, loadout, {});
+  const plain = { ...baseline, armorEnergizePpm: 0.85, hit: 100, expertise: 100 };
+  const unbuffed = estimateDamage(plain);
+  assert.ok(!unbuffed.attacks.some(a => a.type === "windfury"));
+  const buffed = simulate({ ...plain, windfuryTotem: true });
+  const wind = buffed.attacks.find(a => a.type === "windfury");
+  assert.ok(wind.attempts > 0 && wind.meanDps > 0);
+  assert.ok(Math.abs(wind.meanDps - wind.expectedDps) < 2);
+  assert.ok(buffed.armorEnergize.procs > unbuffed.armorEnergize.procs);
+  assert.ok(buffed.attacks.find(a => a.type === "handOfJustice").attempts >
+    unbuffed.attacks.find(a => a.type === "handOfJustice").attempts);
+  assert.equal(buffed.armorEnergize.procs * 20, buffed.armorEnergize.restored + buffed.armorEnergize.wasted);
 });

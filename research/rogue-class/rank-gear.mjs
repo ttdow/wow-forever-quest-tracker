@@ -21,15 +21,20 @@ const settings = {
   eviscerateRank: 'VIII', evisceratePoints: 2, shankRank: 'II',
   sliceAndDiceRank: 'II', sliceAndDicePoints: 1, cooldownTiming: 'align',
   cooldowns: { adrenalineRush: true, bladeFlurry: true, elunesLight: true },
-  enchants: {
-    neck: 'neckAgility', back: 'cloakAgilityForever', chest: 'greaterStats', wrists: 'bracerSuperiorAgility',
-    hands: 'greaterAgility', legs: 'ruggedKit', feet: 'bootSpeed', mainHand: 'crusader', offHand: 'crusader',
-  },
+  enchants: character.enchants,
   talents: {
     ...character.talents, weaponExpertise: 2, malice: 5, lethality: 2, vigor: 2, coldBlood: 1,
     composure: 2, improvedSprint: 2, endurance: 2, deflection: 1,
   },
 };
+// The Gain column follows the simulator's default equipment, independent of saved browser swaps.
+let nextSlot = 0;
+for (const slot of data.slots) {
+  const reference = GEAR_SLOTS.slice(nextSlot, nextSlot + slot.reference.length).map(({ id }) => character.gear[id]);
+  if (process.argv.includes('--check')) assert.deepEqual(slot.reference, reference);
+  slot.reference = reference;
+  nextSlot += reference.length;
+}
 const ranks = { I: 'VI', D: 'deadly:IV' };
 const pairs = ['II', 'ID', 'DI', 'DD'];
 const cache = new Map();

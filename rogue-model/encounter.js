@@ -94,7 +94,7 @@ function shouldUseElune(state, encounter) {
   return partnerReady > deadline;
 }
 
-export function runEncounter(encounter, random, attack, swing, armorProcRandom = random) {
+export function runEncounter(encounter, random, attack, swing, armorProcRandom = random, windfury) {
   const { rotation, durationTicks, end, energyCap, speeds, armorEnergizePpm, meleeHaste = 0, orderedSwings } = encounter;
   const state = {
     time: 0, energy: energyCap, points: 0, gcdUntil: 0, shankReady: 0,
@@ -111,25 +111,24 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
   const nextSwing = [1, 1];
   const armorProcChance = armorEnergizePpm && speeds.map((speed) => Math.min(1, armorEnergizePpm * speed / 60));
   const armorEnergize = { procs: 0, restored: 0 };
-  let pendingArmorEnergy = 0;
+  function energize(hand) {
+    // Each landed swing rolls independently, even when both hands land together.
+    if (!armorProcChance || armorProcRandom() >= armorProcChance[hand]) return;
+    const restored = Math.min(ARMOR_ENERGY_PER_PROC, energyCap - state.energy);
+    state.energy += restored;
+    armorEnergize.procs++;
+    armorEnergize.restored += restored;
+  }
   const pendingSwings = orderedSwings ? [] : undefined;
   function resolveSwing(hand, light, time) {
-    const landed = swing(hand, light, time);
-    if (landed && armorProcChance && armorProcRandom() < armorProcChance[hand]) {
-      armorEnergize.procs++;
-      pendingArmorEnergy += ARMOR_ENERGY_PER_PROC;
-    }
+    if (!swing(hand, light, time)) return;
+    energize(hand);
+    if (hand === 0 && windfury?.(light, time)) energize(0);
   }
 
   for (let time = 0; time <= end; time++) {
     state.time = time;
     if (time > 0) state.energy = forecastEnergy(state.energy, time - 1, time, state.rushUntil, energyCap);
-    if (pendingArmorEnergy) {
-      const restored = Math.min(pendingArmorEnergy, energyCap - state.energy);
-      state.energy += restored;
-      armorEnergize.restored += restored;
-      pendingArmorEnergy = 0;
-    }
     if (time > 0 && time === state.lightUntil) lightWindows.push([lightStart, progress]);
     const action = time >= state.gcdUntil ? chooseAction(state, encounter) : undefined;
     if (action === DAMAGE_COOLDOWNS.adrenalineRush) {
@@ -158,6 +157,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
       if (landed && action.comboPointReturn && random() < action.returnChance) outcome = action.comboPointReturn;
       state.energy -= outcome.cost;
       state.points = outcome.points ?? state.points;
+      if (landed && action.type !== "slice" && windfury?.(time < state.lightUntil, time)) energize(0);
       if (action.type === "shank") state.shankReady = time + action.cooldown;
       if (action.type === "slice") {
         casts.slice++;
@@ -196,10 +196,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     }
     progress = nextProgress;
   }
-  if (pendingArmorEnergy) {
-    const finalEnergy = forecastEnergy(state.energy, end, durationTicks, state.rushUntil, energyCap);
-    armorEnergize.restored += Math.min(pendingArmorEnergy, energyCap - finalEnergy);
-  }
+  armorEnergize.wasted = ARMOR_ENERGY_PER_PROC * armorEnergize.procs - armorEnergize.restored;
   if (durationTicks < state.lightUntil) lightWindows.push([lightStart, progress]);
   const swings = swingPeriods.map((period) => {
     const count = (ticks) => Math.floor(ticks / period + 1e-9);

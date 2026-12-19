@@ -1,9 +1,9 @@
-import { GUIDE_ITEMS } from "./gear-guides.js?v=10";
-import { slotEnchant } from "./enchants.js?v=3";
+import { GUIDE_ITEMS } from "./gear-guides.js?v=11";
+import { slotEnchant } from "./enchants.js?v=4";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=47";
+import { meleeTalentBonuses } from "./simulator.js?v=48";
 
-export const ARMOR_ENERGIZE_REFERENCE_PPM = 1;
+export const ARMOR_ENERGIZE_REFERENCE_PPM = 0.85;
 
 export const GEAR_SLOTS = [
   ["head", "Head"], ["neck", "Neck"], ["shoulders", "Shoulders"], ["back", "Back"],

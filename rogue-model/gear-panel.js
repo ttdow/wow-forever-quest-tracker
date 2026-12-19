@@ -1,10 +1,10 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=47";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=48";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=39";
+} from "./gear.js?v=40";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
-import { slotEnchant } from "./enchants.js?v=3";
+import { slotEnchant } from "./enchants.js?v=4";
 
 const STORAGE_KEY = "forever-rogue-gear-v1";
 const formatDps = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -47,9 +47,9 @@ function itemDetails(item) {
   if (item.heartOfWyrmthalak) details.push("Flame Lash · 112–168 Fire damage · triple against Orcs");
   if (item.blackhandsBreadth) details.push("Use · +5 pp crit against the target for 20s · double against Orcs and Ogres");
   if (item.adaptiveCombatAssistant) details.push("Use · absorb 450 damage for 15s · 90–110 Nature damage when depleted early");
-  if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP)");
+  if (item.set === "shadowcraft") details.push("Shadowcraft Armor (3 pieces grant +30 AP, 5 grant Armor Energize)");
   if (item.set === "darkmantleQuest" || item.set === "darkmantleAlternate") {
-    details.push("Darkmantle Armor (6 matching pieces grant +40 AP)");
+    details.push("Darkmantle Armor (4 matching pieces grant Armor Energize, 6 grant +40 AP)");
   }
   if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
   if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
@@ -107,7 +107,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   }
   const choices = Object.fromEntries(GEAR_SLOTS.map(({ id, slot }) => {
     const previous = saved?.choices?.[id];
-    const previousDefault = saved?.preset?.[id];
+    const previousDefault = saved?.preset?.[id] ?? "";
     const equipped = previous?.equipped === previousDefault ? undefined : previous?.equipped;
     const fallback = slot === "weapon" && !equipped ? preset[id] : equipped;
     return [id, { equipped: fallback ?? preset[id] ?? "", proposed: previous?.proposed ?? "" }];
@@ -115,11 +115,12 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   const columns = [];
   const slotCards = [];
   const assignedItem = (id) => id === "empty" ? null : customItems.get(id) ?? GEAR_ITEMS.find((item) => item.id === id);
-  // A preset change in either hand can conflict with a saved unique weapon in the other.
-  if (choices.mainHand.equipped === choices.offHand.equipped && assignedItem(choices.mainHand.equipped)?.unique) {
-    for (const hand of ["mainHand", "offHand"]) {
-      const oldDefault = saved?.preset?.[hand];
-      if (oldDefault && saved?.choices?.[hand]?.equipped === oldDefault) choices[hand].equipped = oldDefault;
+  // Keep a saved pair together if migrating one slot would duplicate a unique item.
+  for (const [first, second] of [["mainHand", "offHand"], ["ring1", "ring2"], ["trinket1", "trinket2"]]) {
+    const id = choices[first].equipped;
+    if (id !== choices[second].equipped || !assignedItem(id)?.unique) continue;
+    for (const slot of [first, second]) {
+      choices[slot].equipped = saved?.choices?.[slot]?.equipped ?? "";
     }
   }
   const assumptionDefaults = {
@@ -139,6 +140,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
     adaptiveBreakDelay: 0,
   };
   const previousDefaults = {
+    armorEnergizePpm: saved?.armorEnergizeDefault ?? 1,
     flameLashPpm: saved?.flameLashDefaults?.ppm ?? 0.4,
     flameLashCritPercent: saved?.flameLashDefaults?.critPercent ?? 0,
   };
@@ -170,6 +172,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
         return field.validity.valid ? [[key, field.value]] : [];
       }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        armorEnergizeDefault: ARMOR_ENERGIZE_REFERENCE_PPM,
         preset, choices, items: [...customItems.values()], assumptions,
         flameLashDefaults: { ppm: FLAME_LASH.ppm, critPercent: FLAME_LASH.critPercent },
       }));
@@ -437,7 +440,7 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
           bonus.attackPower && `+${bonus.attackPower} AP`,
           bonus.hit && `+${bonus.hit}% hit`,
           bonus.swordSkill && `+${bonus.swordSkill} Sword skill`,
-          bonus.armorEnergize && "Armor Energize",
+          bonus.armorEnergize && `Armor Energize · 20 Energy · ${form.elements.armorEnergizePpm.value} PPM per weapon`,
           bonus.defiasJuggernaut && "Defias Juggernaut",
         ].filter(Boolean));
         if (effects.length) {
@@ -542,5 +545,9 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
   });
 
   refreshChoices();
-  return { readComparison, clearResults, refreshEquipmentStats, equippedChanged };
+  function restorePreset() {
+    for (const { id } of GEAR_SLOTS) choices[id].equipped = preset[id] ?? "";
+    clearSwaps();
+  }
+  return { readComparison, clearResults, refreshEquipmentStats, equippedChanged, restorePreset };
 }

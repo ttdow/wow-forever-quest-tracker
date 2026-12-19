@@ -1,11 +1,11 @@
 import {
   attackTable, DEADLY_POISON_RANKS, DEFAULT_POISON_BASE_CRIT, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=47";
-import { withStatChanges } from "./gear.js?v=39";
-import { mountGearPanel } from "./gear-panel.js?v=56";
+} from "./simulator.js?v=48";
+import { withStatChanges } from "./gear.js?v=40";
+import { mountGearPanel } from "./gear-panel.js?v=57";
 import { mountTalentPanel } from "./talent-panel.js?v=26";
-import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=3";
+import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=4";
 import { statTooltip } from "./stat-tooltip.js?v=2";
 
 const form = document.getElementById("sim-settings");
@@ -328,6 +328,7 @@ function readScenario({ focusInvalid = false } = {}) {
     armour: fields.armour.valueAsNumber,
     position: fields.position.value,
     duration: fields.duration.valueAsNumber,
+    windfuryTotem: fields.windfuryTotem.checked,
     targetBleedImmune: fields.targetBleedImmune.checked,
     poisonBaseCrit: fields.poisonBaseCrit.valueAsNumber,
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
@@ -374,7 +375,7 @@ function render({ baseline: settings, statBreakdown, equipped, unmodeled, agilit
     if (settings.offHand.crusader) hands.push(`Off hand ${formatDamage.format(offCrusaderApplications)} procs, ${formatProbability.format(off)} uptime`);
     gearEffects.push(`Crusader · ${hands.join(" · ")} · +${formatDamage.format(result.crusaderAp)} average AP`);
   }
-  if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.restored)} Energy restored`);
+  if (result.armorEnergize) gearEffects.push(`Armor Energize · ${formatDamage.format(result.armorEnergize.procs)} procs · ${formatDamage.format(result.armorEnergize.restored)} Energy restored · ${formatDamage.format(result.armorEnergize.wasted)} lost to cap`);
   if (result.defiasUptime !== undefined) gearEffects.push(`Defias Juggernaut · ${formatProbability.format(result.defiasUptime)} estimated uptime`);
   if (result.numbingPain) {
     const { applications, uptime } = result.numbingPain;
@@ -659,7 +660,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=14", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=15", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};
@@ -759,6 +760,12 @@ async function loadPreset() {
     },
   });
   mountGearEnchants(character.enchants);
+  document.getElementById("gear-reset-preset").addEventListener("click", () => {
+    if (!confirm("Restore the default equipment and enchants and clear staged swaps?")) return;
+    gearPanel.restorePreset();
+    enchantForm.reset();
+    enchantForm.dispatchEvent(new Event("input"));
+  });
   form.hidden = false;
   mountMechanicsExample();
   mountTabs();

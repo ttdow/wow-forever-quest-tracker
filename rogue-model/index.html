@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=19">
-  <script type="module" src="./page.js?v=77"></script>
+  <script type="module" src="./page.js?v=78"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -113,6 +113,7 @@
         <details class="sim-weapon sim-rogue-talents">
           <summary>Weapon assumptions</summary>
           <div class="sim-talent-groups">
+            <label class="sim-option"><input name="windfuryTotem" type="checkbox"> Windfury Totem (estimated, full uptime)</label>
             <label class="sim-option"><input name="targetBleedImmune" type="checkbox"> Target is immune to bleeds</label>
             <label class="sim-option">
               <input name="offHandMaceArmour" type="checkbox">
@@ -238,9 +239,10 @@
       <form id="gear-comparison">
         <details class="sim-total-details">
           <summary>Gear assumptions</summary>
+          <button type="button" id="gear-reset-preset">Restore default gear and enchants</button>
           <div class="sim-fields sim-gear-context">
             <label>Armor Energize procs per minute per weapon
-              <input name="armorEnergizePpm" type="number" min="0" step="0.1" required>
+              <input name="armorEnergizePpm" type="number" min="0" step="0.01" required>
             </label>
             <label>Defias Juggernaut chance per landed hit (%)
               <input name="defiasProcPercent" type="number" min="0" max="100" step="0.1">
@@ -505,7 +507,8 @@
       <p>Instant Poison has a 20% chance per eligible landed hit to deal immediate Nature damage, adding 1% of attack power to each proc. Deadly Poison has a 30% chance to apply or refresh a 12-second debuff. It deals Nature damage every 3 seconds, adding an estimated 1.25% of attack power per stack per tick. Both hands share the five-stack limit. Rank V requires the Handbook of Deadly Poison V.</p>
       <p>Instant procs and Deadly ticks can crit for 1.5× damage. The adjustable 7% starting estimate gives 12% with 5/5 Malice. It represents the other sources of poison crit in the log sample and stays fixed across gear swaps. Elune’s Light and Blackhand’s Breadth apply when damage occurs.</p>
       <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
-      <p>Thrash Blade and Flurry Axe can grant extra main-hand swings. The model excludes Poised, other finishers, external buffs such as Windfury Totem, and target death. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
+      <p>Armor Energize restores up to 20 Energy per proc. Each landed autoattack rolls independently using its weapon’s base speed. Optional Windfury Totem strikes can also trigger Armor Energize and Hand of Justice.</p>
+      <p>Thrash Blade and Flurry Axe can grant extra main-hand swings. The model excludes Poised, other finishers and target death. Windfury Totem is the only optional group buff. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
   </main>
 </body>

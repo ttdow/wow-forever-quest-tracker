@@ -1,4 +1,4 @@
-import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=7";
+import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=8";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 export const SINISTER_STRIKE_RANKS = [
@@ -130,6 +130,9 @@ const HAND_OF_JUSTICE_COOLDOWN = 2 * TICKS_PER_SECOND;
 const IRONFOE_COOLDOWN = 0.1 * TICKS_PER_SECOND;
 const IRONFOE_EXTRA_SWINGS = 2;
 const DEFIAS_CRIT_DURATION = 20 * TICKS_PER_SECOND;
+// Optional rank 3 estimate. Only the bonus strike receives this AP.
+const WINDFURY_CHANCE = 0.20;
+const WINDFURY_AP = 315;
 const CRUSADER_PPM = 1;
 const CRUSADER_DURATION = 15 * TICKS_PER_SECOND;
 const CRUSADER_STRENGTH = 100;
@@ -599,12 +602,13 @@ function prepareDamage(settings) {
     selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
     ...rotationActions(specialTable, talents, eviscerate),
     meleeHaste, armorEnergizePpm, buffStates,
+    ...(settings.windfuryTotem && { windfury: { avoid: avoidChance(specialTable) } }),
     ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances, argentChances, argentAp, zealChances }),
     ...(hasCrusader && { crusaderChances, hackChances: [effects.mainProc, effects.offProc] }),
     ...(hasFelstriker && { felstrikerAvoidance: [felstrikerMainSwing, felstrikerOffSwing, felstrikerSpecial].map(avoidChance) }),
   };
   const tracksMeleeEvents = ironfoeChance || Object.keys(periodicChances).length;
-  const swingAvoidanceForProcs = armorEnergizePpm || defiasChance || handOfJustice || tracksMeleeEvents || timedBuffs
+  const swingAvoidanceForProcs = encounter.windfury || armorEnergizePpm || defiasChance || handOfJustice || tracksMeleeEvents || timedBuffs
     ? swingAvoidance : undefined;
   const timing = sampleEncounter(encounter, handOfJustice, swingAvoidanceForProcs, defiasChance, gearEffects);
   const crusaderUptime = hasCrusader && [timing.timedBuffs.mainCrusaderUptime, timing.timedBuffs.offCrusaderUptime];
@@ -705,6 +709,16 @@ function prepareDamage(settings) {
     source.outcomeTables = Array.from({ length: buffStates }, (_, buffs) => tables[buffs % tables.length]);
     return source;
   };
+  if (encounter.windfury) {
+    sources.push({
+      type: "windfury", name: "Windfury Totem",
+      range: rawRange(mainHand, (attackPower + WINDFURY_AP) * mainHand.speed / 14),
+      apCoefficient: mainHand.speed / 14, zealDamage,
+      variants: attackCounts(casts.windfury),
+      outcomes: withDefias(specialTable), felstrikerTable: felstrikerSpecial,
+      procChance: 0,
+    });
+  }
   sources.forEach(setOutcomeTables);
   const addSource = (source) => sources.push(setOutcomeTables(source));
   const bonusSwing = { ...mainSwing, procChance: 0, itemProc: undefined };
@@ -1096,12 +1110,13 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
   const newCounts = () => Array(encounter.buffStates).fill(0);
   const counts = { main: newCounts(), off: newCounts(), strike: newCounts(), shank: newCounts() };
+  if (encounter.windfury) counts.windfury = newCounts();
   if (handOfJustice) counts.handOfJustice = newCounts();
   if (ironfoeChance) counts.ironfoe = newCounts();
   for (let points = 1; points <= COMBO_POINT_CAP; points++) counts[`finisher${points}`] = newCounts();
   const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const uptime = { ...casts };
-  const armorEnergize = { procs: 0, restored: 0 };
+  const armorEnergize = { procs: 0, restored: 0, wasted: 0 };
   let defiasUptime = 0;
   const periodicEntries = Object.entries(periodicChances);
   const periodic = Object.fromEntries(periodicEntries.map(([type]) => [type, { applications: 0, ticks: 0, uptime: 0 }]));
@@ -1154,7 +1169,17 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       }
       return landed;
     };
-    const result = runEncounter(encounter, random, cast, swing, armorProcRandom);
+    const windRandom = encounter.windfury && seededRandom(149 + trial * 0x27d4eb2f);
+    const windfury = windRandom && ((light, time) => {
+      if (windRandom() >= WINDFURY_CHANCE) return false;
+      const buffs = buffState ? buffState.at(time, light) : Number(light);
+      counts.windfury[buffs]++;
+      if (windRandom() < (buffs & FELSTRIKER ? encounter.felstrikerAvoidance[2] : encounter.windfury.avoid)) return false;
+      if (handOfJustice) hits.push({ time, buffs, windfury: true });
+      return true;
+    });
+    const result = runEncounter(encounter, random, cast, swing, armorProcRandom, windfury);
+    armorEnergize.wasted += result.armorEnergize.wasted;
     armorEnergize.procs += result.armorEnergize.procs;
     armorEnergize.restored += result.armorEnergize.restored;
     for (const buff of Object.keys(casts)) {
@@ -1169,7 +1194,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       hits.sort((a, b) => a.time - b.time);
       if (handOfJustice) countHandOfJusticeProcs(hits, handOfJustice.chance, counts.handOfJustice);
       if (defiasChance) {
-        const defiasHits = handOfJustice ? hits.filter(({ shank }) => !shank) : hits;
+        const defiasHits = handOfJustice ? hits.filter(({ shank, windfury }) => !shank && !windfury) : hits;
         defiasUptime += expectedProcUptime(defiasHits, defiasChance, encounter.durationTicks, DEFIAS_CRIT_DURATION);
       }
     }
@@ -1199,6 +1224,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   }
   armorEnergize.procs /= ROTATION_SAMPLES;
   armorEnergize.restored /= ROTATION_SAMPLES;
+  armorEnergize.wasted /= ROTATION_SAMPLES;
   for (const effect of [...Object.values(periodic), ...(timedBuffs ? [timedBuffs] : [])]) {
     for (const key of Object.keys(effect)) effect[key] /= ROTATION_SAMPLES;
   }
@@ -1266,9 +1292,11 @@ function sampleDamage(settings, estimate, seed) {
   const crusaderRandom = crusaderUptime && seededRandom(seed ^ 0xd1b54a35);
   const adaptiveBurst = attacks.find((attack) => attack.type === "adaptiveBurst");
   const adaptiveRandom = adaptiveBurst && seededRandom(seed ^ 0x63ffd997);
-  const swingRandom = (handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs || deadlyAttack)
+  const swingRandom = (encounter.windfury || handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs || deadlyAttack)
     && seededRandom(seed ^ 0xc2b2ae35);
   const armorProcRandom = armorEnergize && seededRandom(seed ^ 0x4cf5ad43);
+  const windAttack = attacks.find(({ type }) => type === "windfury");
+  const windRandom = windAttack && seededRandom(seed ^ 0x722ba30b);
   const swingAttacks = [mainAttack, offAttack];
   const damageBySource = new Float64Array(attacks.length);
   const sourceDps = attacks.map(() => []);
@@ -1276,6 +1304,13 @@ function sampleDamage(settings, estimate, seed) {
   const hits = handOfJustice && [];
   const meleeEvents = ironfoeSwing || periodicAttacks.length ? [] : null;
   let buffState;
+  const windfury = windAttack && ((light, time) => {
+    if (windRandom() >= WINDFURY_CHANCE) return false;
+    const buffs = buffState ? buffState.at(time, light) : Number(light);
+    const landed = recordAttack(windAttack, windRandom, damageBySource, undefined, procs, buffs, 0, time);
+    if (landed && hits) hits.push({ time, buffs });
+    return landed;
+  });
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
     const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time);
@@ -1306,7 +1341,7 @@ function sampleDamage(settings, estimate, seed) {
       buffState = trackTimedGearBuffs(encounter, gearBuffRandom, crusaderRandom, Boolean(deadlyAttack));
       procs.buffState = buffState;
     }
-    const timeline = runEncounter(encounter, random, cast, swing, armorProcRandom);
+    const timeline = runEncounter(encounter, random, cast, swing, armorProcRandom, windfury);
     if (!swing) {
       // With no time-sensitive swing effects, only the swing count in each crit window matters.
       for (const [hand, counts] of timeline.swings.entries()) {
