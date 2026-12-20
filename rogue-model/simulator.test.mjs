@@ -12,6 +12,19 @@ const settings = {
   strikeRank: "VIII", talents: {},
 };
 
+test("Dal'Rend adds 50 AP once and only with both swords equipped", () => {
+  const ap = (mainHand, offHand) => {
+    const gear = { mainHand, offHand };
+    return gearComparison(settings, gear, gear, {}).baseline.attackPower;
+  };
+  const charge = item("12940");
+  const guardian = item("12939");
+  const unpaired = weapon => ({ ...weapon, set: undefined });
+  assert.equal(ap(charge, weapons.offHand), ap(unpaired(charge), weapons.offHand));
+  assert.equal(ap(weapons.mainHand, guardian), ap(weapons.mainHand, unpaired(guardian)));
+  assert.equal(ap(charge, guardian) - ap(unpaired(charge), unpaired(guardian)), 50);
+});
+
 test("a gear swap rebuilds sheet stats, target bonuses and procs from the current loadout", () => {
   const equipped = { ...weapons, trinket1: item("13209"), trinket2: item("11815") };
   const scenario = {

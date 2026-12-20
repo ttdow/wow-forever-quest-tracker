@@ -7,6 +7,7 @@ const search = $('#bis-search');
 const slotFilter = $('#bis-slot');
 const sort = $('#bis-sort');
 const limit = 5;
+const pairTitle = 'Weapon pairs';
 let data;
 let loading = false;
 let attachTooltip;
@@ -109,15 +110,14 @@ function scoreCell(results, gain) {
 
 function optionRow(option, rank) {
   const row = element('li', 'bis-row');
-  row.value = rank;
+  if (rank) row.value = rank;
   const names = element('div', 'bis-items');
   names.append(...option.items.map(itemLine));
-  if (option.pairedWith) {
-    const pair = element('div', 'bis-item');
-    pair.append('With ', itemName(option.pairedWith), element('span', 'bis-up bis-source', 'Pair includes +50 AP'));
-    names.append(pair);
+  if (option.bonus !== undefined) {
+    names.append(element('span', 'bis-up bis-source',
+      'Set bonus included · +50 AP once (+' + option.bonus.toFixed(1) + ' DPS in reference gear)'));
   }
-  row.append(element('span', 'bis-rank', rank), names,
+  row.append(element('span', 'bis-rank', rank ?? ''), names,
     scoreCell(option.bis, false), scoreCell(option.gain, true));
   return row;
 }
@@ -131,8 +131,17 @@ function slotCard(slot, matches) {
     if (index) reference.append(' + ');
     reference.append(itemName(id, true));
   });
-  const list = element('ol', 'bis-list');
-  const makeRow = ({ option, rank }) => optionRow(option, rank);
+  const pairs = slot.name === pairTitle;
+  if (pairs) {
+    reference.append(element('div', '', 'Selected combinations · Main hand first'));
+  } else if (data.dalRend[slot.name]) {
+    const other = data.slots.find(s => s !== slot && data.dalRend[s.name]);
+    const held = element('div', '', 'Other hand · ');
+    held.append(itemName(other.target[0], true), ' (BiS) / ', itemName(other.reference[0], true), ' (Gain)');
+    reference.append(held);
+  }
+  const list = element(pairs ? 'ul' : 'ol', 'bis-list');
+  const makeRow = ({ option, rank }) => optionRow(option, pairs ? undefined : rank);
   list.append(...matches.slice(0, limit).map(makeRow));
   card.append(header, reference, list);
   if (matches.length > limit) {
@@ -160,11 +169,12 @@ function render() {
   const metric = sort.value;
   const cards = [];
   for (const slot of data.slots) {
-    if (slotFilter.value && slot.name !== slotFilter.value) continue;
+    const showPairs = slot.name === pairTitle && data.dalRend[slotFilter.value];
+    if (slotFilter.value && slot.name !== slotFilter.value && !showPairs) continue;
     const ranked = slot.options.filter(option => option[metric].length)
       .sort((a, b) => b[metric][0].value - a[metric][0].value);
     const matches = ranked.map((option, index) => ({ option, rank: index + 1 }))
-      .filter(({ option }) => !query || option.items.concat(option.pairedWith || []).some(id => {
+      .filter(({ option }) => !query || option.items.some(id => {
         const { name, source } = data.items[id];
         return normalize([slot.name, id, name, source].join(' ')).includes(query);
       }));
@@ -189,7 +199,7 @@ async function show() {
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     const profiles = await Promise.all(Object.keys(BUILDS).map(async key => {
       const suffix = key === 'combat' ? '' : '-' + key;
-      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=14');
+      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=15');
       if (!response.ok) throw new Error('Gear rankings unavailable');
       return [key, await response.json()];
     }));
@@ -197,17 +207,21 @@ async function show() {
     const { level, defense, armour, seconds } = base.boss;
     $('#bis-encounter').textContent = 'Level ' + level + ' raid boss · ' + defense + ' Defense · ' +
       armour.toLocaleString('en-US') + ' armour · ' + seconds + ' seconds';
-    slotFilter.replaceChildren(new Option('All slots', ''), ...base.slots.map(s => new Option(s.name, s.name)));
+    slotFilter.replaceChildren(new Option('All slots', ''), ...base.slots.map(s => new Option(s.name, s.name)),
+      new Option(pairTitle, pairTitle));
     const controls = $('#bis-builds');
     controls.replaceChildren();
     const builds = new Map();
     for (const [key, snapshot] of profiles) {
-      const profile = { ...base, ...snapshot };
+      const profile = { ...base, ...snapshot, slots: [...snapshot.slots] };
+      const weapons = profile.slots.filter(s => base.dalRend[s.name]);
+      profile.slots.splice(profile.slots.indexOf(weapons[0]), 0, {
+        name: pairTitle, target: [], reference: weapons.flatMap(s => s.reference), options: snapshot.weaponPairs,
+      });
       const reference = poisonResults(profile.referenceDps)[0];
       for (const slot of profile.slots) {
-        slot.options = slot.options.map(({ items, bisDps, referenceDps }) => ({
-          pairedWith: items[0] === base.dalRend[slot.name]
-            ? Object.values(base.dalRend).find(id => id !== items[0]) : undefined,
+        slot.options = slot.options.map(({ items, bisDps, referenceDps, withoutBonusDps }) => ({
+          bonus: withoutBonusDps && poisonResults(referenceDps)[0].value - poisonResults(withoutBonusDps)[0].value,
           items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
         }));
       }

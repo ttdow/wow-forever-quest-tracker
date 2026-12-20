@@ -42,15 +42,24 @@ const ranks = { I: 'VI', D: 'deadly:IV' };
 const pairs = ['II', 'ID', 'DI', 'DD'];
 const cache = new Map();
 const rend = data.dalRend;
+const handNames = ['Main hand', 'Off hand'];
+const hands = () => handNames.map(name => data.slots.find(slot => slot.name === name));
+const rendIds = handNames.map(name => rend[name]);
 
 function scores(set, swapSlot, replacement) {
-  // Both Dal'Rend rows evaluate the same loadout. gearComparison owns the two-piece bonus.
-  const paired = swapSlot && replacement[0] === rend[swapSlot.name];
-  const ids = data.slots.flatMap(slot => {
-    if (paired && rend[slot.name]) return [rend[slot.name]];
-    return slot === swapSlot ? replacement : slot[set];
-  });
-  const key = ids.join(',');
+  // Individual weapons must keep the comparison set's opposite hand.
+  return scoreLoadout(data.slots.flatMap(slot => slot === swapSlot ? replacement : slot[set]));
+}
+
+function pairScores(set, weapons, disableBonus = false) {
+  return scoreLoadout(data.slots.flatMap(slot => {
+    const i = handNames.indexOf(slot.name);
+    return i < 0 ? slot[set] : [weapons[i]];
+  }), disableBonus);
+}
+
+function scoreLoadout(ids, disableBonus = false) {
+  const key = JSON.stringify([ids, disableBonus]);
   if (cache.has(key)) return cache.get(key);
   assert.equal(ids.length, GEAR_SLOTS.length);
   const gear = Object.fromEntries(GEAR_SLOTS.map(({ id }, i) => {
@@ -58,11 +67,14 @@ function scores(set, swapSlot, replacement) {
     return [id, items.get(ids[i])];
   }));
   if (gear.mainHand === gear.offHand && gear.mainHand.unique) return null;
+  const paired = gear.mainHand.id === rendIds[0] && gear.offHand.id === rendIds[1];
   const sheet = gearComparison(settings, gear, gear, { target: 'generic' }).baseline;
-  if (paired) {
-    const unpaired = { ...gear, offHand: { ...gear.offHand, set: undefined } };
-    const withoutBonus = gearComparison(settings, unpaired, unpaired, { target: 'generic' }).baseline;
-    assert.equal(sheet.attackPower - withoutBonus.attackPower, 50, "Dal'Rend must grant exactly 50 AP");
+  if (disableBonus) {
+    assert.ok(paired);
+    const control = { ...gear, offHand: { ...gear.offHand, set: undefined } };
+    const without = gearComparison(settings, control, control, { target: 'generic' }).baseline;
+    assert.equal(sheet.attackPower - without.attackPower, 50, "Dal'Rend must grant exactly 50 AP");
+    sheet.attackPower = without.attackPower;
   }
   // Flamebreak gives 33 Agility for 30 seconds. Replace the original 22 Agility estimate.
   if ([gear.trinket1, gear.trinket2].some(item => item.id === '280071')) {
@@ -111,7 +123,7 @@ if (workerData) {
 if (process.argv.includes('--baseline')) {
   console.time(build);
   for (const set of ['reference', 'target']) {
-    console.log(build, set, scores(set), 'Rend', scores(set, data.slots.find(s => s.name === 'Main hand'), ['12940']));
+    console.log(build, set, scores(set), 'Rend', pairScores(set, rendIds));
   }
   console.timeEnd(build);
   process.exit(0);
@@ -147,6 +159,8 @@ async function optimize() {
   for (let pass = 0; pass < 10; pass++) {
     await rank('target', slots);
     const changes = [];
+    const gain = best(pairScores('target', rendIds)) - best(scores('target'));
+    if (gain > 0) changes.push([{ name: 'Weapon pairs' }, { items: rendIds }, gain]);
     for (const slot of slots) {
       const top = slot.options.toSorted((a,b) => best(b.bisDps) - best(a.bisDps))[0];
       const old = slot.options.find(o => o.items.toSorted().join() === slot.target.toSorted().join());
@@ -157,17 +171,17 @@ async function optimize() {
     assert.ok(pass < 9, 'BiS search did not converge');
     // Re-evaluate the other slots after each change. This keeps set bonuses intact.
     const [slot, option] = changes.sort((a,b) => b[2] - a[2])[0];
-    if (option.items[0] === rend[slot.name]) {
+    if (slot.name === 'Weapon pairs') {
       for (const s of data.slots) if (rend[s.name]) s.target = [rend[s.name]];
     } else slot.target = option.items;
-    slots = rend[slot.name] ? data.slots : data.slots.filter(s => s !== slot);
+    slots = data.slots.filter(s => s !== slot);
   }
   console.log(build, 'scoring reference swaps');
   await rank('reference', data.slots);
 }
 // Keep item tooltips and individual score rows compact for review.
 function format(value, key = '', indent = '') {
-  if (key === 'slots' || key === 'options') {
+  if (key === 'slots' || key === 'options' || key === 'weaponPairs') {
     const rows = value.map(row => indent + '  ' + format(row, key === 'slots' ? 'slot' : 'option', indent + '  '));
     return '[\n' + rows.join(',\n') + '\n' + indent + ']';
   }
@@ -181,6 +195,17 @@ function format(value, key = '', indent = '') {
 
 async function generate() {
   if (!check) await optimize();
+  // These are three named comparisons, not a ranking of all possible pairs.
+  const benchmarks = [hands().map(s => s.reference[0]), hands().map(s => s.target[0]), rendIds];
+  const weaponPairs = benchmarks.filter((ids, i) => benchmarks.findIndex(p => p.join() === ids.join()) === i)
+    .map(ids => ({
+      items: ids,
+      bisDps: pairScores('target', ids),
+      referenceDps: pairScores('reference', ids),
+      ...(ids.join() === rendIds.join() && { withoutBonusDps: pairScores('reference', ids, true) }),
+    }));
+  if (check) assert.deepEqual(data.weaponPairs, weaponPairs);
+  data.weaponPairs = weaponPairs;
   for (const set of ['target', 'reference']) {
     const calculated = scores(set);
     if (check) assert.deepEqual(data[set + 'Dps'], calculated);
@@ -204,12 +229,11 @@ async function generate() {
     const equipped = slot.options.find(o => o.items.toSorted().join() === slot.reference.toSorted().join());
     assert.deepEqual(equipped.referenceDps, data.referenceDps);
   }
-  const [sacredCharge, tribalGuardian] = Object.entries(rend).map(([name, id]) =>
-    data.slots.find(slot => slot.name === name).options.find(option => option.items[0] === id));
-  assert.deepEqual(sacredCharge.bisDps, tribalGuardian.bisDps);
-  assert.deepEqual(sacredCharge.referenceDps, tribalGuardian.referenceDps);
+  assert.ok(weaponPairs.every(p => best(p.bisDps) <= best(data.targetDps)), 'Revisit weapon pair');
+  assert.deepEqual(weaponPairs[0].referenceDps, data.referenceDps);
+  assert.ok(weaponPairs.some(p => p.withoutBonusDps && best(p.referenceDps) > best(p.withoutBonusDps)));
 
-  const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots };
+  const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots, weaponPairs };
   const json = format(snapshot);
   assert.deepEqual(JSON.parse(json), snapshot);
   if (!check) writeFileSync(build === 'combat' ? path : file, json + '\n');
