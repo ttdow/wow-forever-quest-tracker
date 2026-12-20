@@ -57,6 +57,26 @@ const zones = {
     file: 'mount-hyjal', guide: 'https://foreverdb.net/maps/2482', report: 'mount-hyjal-map',
     defaultHiddenLayers: ['quest-material'],
   },
+  'Hall of Thanes': {
+    file: 'hall-of-thanes', report: 'hall-of-thanes', compactPins: true,
+    guide: 'https://www.method.gg/wow-forever/dungeons/hall-of-thanes', provider: 'Method',
+    attribution: 'Map artwork: Santiago Reyes · Atlas de Azeroth', terms: 'https://www.wowhead.com/terms-of-service',
+    sections: {
+      approach: { guide: 'https://foreverdb.net/maps/1455', attribution: 'Ironforge © Blizzard Entertainment', terms: 'https://foreverdb.net/terms' },
+      'old-ironforge': {
+        guide: 'https://www.method.gg/wow-forever/dungeons/hall-of-thanes#location', provider: 'Method',
+        attribution: 'Old Ironforge © Blizzard Entertainment · Portal overlay by Method', terms: 'https://www.method.gg/terms',
+      },
+    },
+  },
+  'Ruins of Lordaeron': {
+    file: 'ruins-of-lordaeron', report: 'lordaeron-shadowfang', compactPins: true,
+    guide: 'https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron', provider: 'Method',
+    attribution: 'Map artwork: Santiago Reyes · Atlas de Azeroth', terms: 'https://www.wowhead.com/terms-of-service',
+    sections: {
+      approach: { guide: 'https://foreverdb.net/maps/1420', attribution: 'Tirisfal Glades © Blizzard Entertainment', terms: 'https://foreverdb.net/terms' },
+    },
+  },
   Gnomeregan: { file: 'gnomeregan', guide: 'https://foreverdb.net/dungeon/90-gnomeregan', report: 'gnomeregan-map' },
   'Razorfen Kraul': { file: 'razorfen-kraul', guide: 'https://foreverdb.net/dungeon/47-razorfen-kraul', report: 'razorfen-kraul-map', defaultHiddenLayers: ['quest-object'] },
   'Razorfen Downs': { file: 'razorfen-downs', guide: 'https://foreverdb.net/dungeon/129-razorfen-downs', report: 'razorfen-downs-map' },
@@ -459,7 +479,8 @@ function render() {
     const category = categories[selected.has(point.secondaryLayer) ? point.secondaryLayer : point.category];
     const extra = group.every(point => point.coverage === 'additional-snapshot-only');
     const icon = L.divIcon({
-      className: 'map-marker', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -12],
+      className: zones[state.zone].compactPins ? 'map-marker compact-pin' : 'map-marker',
+      iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -12],
       html: `<span class="map-pin${extra ? ' map-pin-extra' : ''}${group.some(point => point.approximate) ? ' map-pin-approximate' : ''}" style="--pin:${category.color}">${category.symbol}</span>${group.length > 1 ? `<span class="map-pin-count">${group.length}</span>` : ''}`,
     });
     const title = group.map(point => point.name).join(' / ');

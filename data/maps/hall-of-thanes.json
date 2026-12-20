@@ -1,0 +1,423 @@
+{
+  "zone": "Hall of Thanes",
+  "updated": "2026-12-20",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://www.method.gg/wow-forever/dungeons/hall-of-thanes",
+    "coordinateSystem": "guide-image",
+    "attribution": "Santiago Reyes, Atlas de Azeroth"
+  },
+  "floors": [
+    {
+      "id": "interior",
+      "name": "Dungeon interior",
+      "image": "./assets/maps/hall-of-thanes.jpg",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1303242.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Enter from the south. Follow the west passage to Anvilmar's Rest, then head east to Magmatus. Interior coordinates refer to the illustration.",
+      "focus": [
+        27,
+        6,
+        77,
+        99
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Ironforge",
+      "image": "./assets/maps/ironforge.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1455.webp",
+      "coordinateSystem": "zone-percent",
+      "note": "Turn left inside the High Seat at 43.5, 52.0. Thom and Afadra are below the city in Old Ironforge.",
+      "focus": [
+        29,
+        41,
+        47.5,
+        60
+      ]
+    },
+    {
+      "id": "old-ironforge",
+      "name": "Old Ironforge",
+      "image": "./assets/maps/old-ironforge.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "https://www.method.gg/images/uploads/guides/0910443-hall-of-thanes-dungeon-entrance-map.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Follow the stairs down to the bridge on the west side. Coordinates on this view refer to the illustration."
+    }
+  ],
+  "points": [
+    {
+      "id": "entrance",
+      "name": "Dungeon entrance",
+      "category": "entrance",
+      "floor": "interior",
+      "x": 50.78,
+      "y": 93.7,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide"
+      ],
+      "note": "Take the west corridor to reach the Ghostly Attendant.",
+      "destinationFloor": "old-ironforge"
+    },
+    {
+      "id": "ghosts",
+      "name": "Tormented Souls and Enraged Apparitions",
+      "category": "npc",
+      "floor": "interior",
+      "x": 50.8,
+      "y": 82.2,
+      "verification": "community-reference",
+      "sources": [
+        "guide",
+        "quests",
+        "att"
+      ],
+      "note": "Clear the opening chambers for The Restless Dead. More ghosts surround the tomb.",
+      "questIds": [
+        "96394"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "attendant",
+      "name": "Ghostly Attendant",
+      "category": "quest-giver",
+      "floor": "interior",
+      "x": 42.8,
+      "y": 64.8,
+      "verification": "community-reference",
+      "sources": [
+        "atlas",
+        "quests",
+        "att"
+      ],
+      "note": "Pick up An Ancient Grudge before entering Anvilmar's Rest. Return after defeating Faldrim.",
+      "questIds": [
+        "96395"
+      ],
+      "npcId": "265002",
+      "approximate": true
+    },
+    {
+      "id": "faldrim",
+      "name": "Faldrim Anvilmar",
+      "category": "boss",
+      "floor": "interior",
+      "x": 50.29,
+      "y": 66.62,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Patrols the central tomb in Anvilmar's Rest. Leave by the southeast corridor after the fight.",
+      "questIds": [
+        "96395"
+      ],
+      "npcId": "261306",
+      "approximate": true,
+      "drops": true
+    },
+    {
+      "id": "heirlooms",
+      "name": "Dwarven Heirlooms",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 67.0,
+      "y": 66.4,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "att"
+      ],
+      "note": "Check raised platforms with candles along the corridors. More heirlooms are in the final vaults.",
+      "questIds": [
+        "96403"
+      ],
+      "approximate": true,
+      "objectId": "457387"
+    },
+    {
+      "id": "magmatus",
+      "name": "Magmatus",
+      "category": "boss",
+      "floor": "interior",
+      "x": 72.07,
+      "y": 47.29,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Inside the Dark Iron Ingress. Clear the summoner before engaging.",
+      "npcId": "261316",
+      "drops": true,
+      "aliases": [
+        "Infurnus",
+        "Dark Iron Ingress"
+      ]
+    },
+    {
+      "id": "plunder",
+      "name": "Plunder",
+      "category": "boss",
+      "floor": "interior",
+      "x": 50.88,
+      "y": 51.83,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Patrols the pillared hall. Keep your back to a wall to avoid the knockback.",
+      "npcId": "261311",
+      "approximate": true,
+      "drops": true
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge to the Reliquary of Kings",
+      "category": "landmark",
+      "floor": "interior",
+      "x": 51,
+      "y": 34.5,
+      "verification": "community-reference",
+      "sources": [
+        "art",
+        "guide"
+      ],
+      "note": "Cross the bridge north past the Lesser Stone Golems."
+    },
+    {
+      "id": "durgen",
+      "name": "Durgen Dirgehammer",
+      "category": "boss",
+      "floor": "interior",
+      "x": 50.78,
+      "y": 16.4,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Final boss in the Reliquary of Kings. Take his head to King Magni in Ironforge.",
+      "questIds": [
+        "96393"
+      ],
+      "npcId": "261319",
+      "drops": true,
+      "aliases": [
+        "Reliquary of Kings"
+      ]
+    },
+    {
+      "id": "vaults",
+      "name": "Reliquary vaults",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 55.1,
+      "y": 14.6,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "treaty",
+        "att"
+      ],
+      "note": "Open the vault doors around the chamber. Look for the Treaty of Understanding tablet and any remaining Dwarven Heirlooms.",
+      "questIds": [
+        "98423",
+        "96403"
+      ],
+      "approximate": true,
+      "aliases": [
+        "Treaty of Understanding",
+        "Dwarven Heirlooms"
+      ]
+    },
+    {
+      "id": "high-seat",
+      "name": "Passage to Old Ironforge",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 43.5,
+      "y": 52,
+      "verification": "community-reference",
+      "sources": [
+        "guide",
+        "registry"
+      ],
+      "note": "Face King Magni from the Great Forge. Take the webbed passage on your left as you enter the High Seat.",
+      "destinationFloor": "old-ironforge",
+      "aliases": [
+        "High Seat",
+        "Great Forge"
+      ]
+    },
+    {
+      "id": "magni",
+      "name": "King Magni Bronzebeard",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 39.4,
+      "y": 55.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "magni",
+        "att",
+        "quests"
+      ],
+      "note": "Return to the High Seat with the treaty tablet and the head of Durgen Dirgehammer.",
+      "questIds": [
+        "96393",
+        "98423"
+      ],
+      "npcId": "2784"
+    },
+    {
+      "id": "thom",
+      "name": "Thom Filch",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 32.4,
+      "y": 44.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "thom",
+        "att",
+        "quests"
+      ],
+      "note": "Below the city, by the bridge to the portal. Collect 8 Dwarven Heirlooms.",
+      "questIds": [
+        "96403"
+      ],
+      "npcId": "265003"
+    },
+    {
+      "id": "afadra",
+      "name": "Afadra Dunwall",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 33.2,
+      "y": 47.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "afadra",
+        "att",
+        "quests"
+      ],
+      "note": "Below the city, up the stairs from the entrance. Pick up The Restless Dead here.",
+      "questIds": [
+        "96394"
+      ],
+      "npcId": "264943"
+    },
+    {
+      "id": "stairs",
+      "name": "Stairs from the High Seat",
+      "category": "entrance",
+      "floor": "old-ironforge",
+      "x": 80.5,
+      "y": 63.5,
+      "verification": "community-reference",
+      "sources": [
+        "passage",
+        "guide"
+      ],
+      "note": "Follow the passage down toward the western bridge. Watch for Afadra Dunwall on the stairs.",
+      "questIds": [
+        "96394"
+      ],
+      "destinationFloor": "approach",
+      "approximate": true
+    },
+    {
+      "id": "portal",
+      "name": "Hall of Thanes portal",
+      "category": "entrance",
+      "floor": "old-ironforge",
+      "x": 18.4,
+      "y": 61.8,
+      "verification": "community-reference",
+      "sources": [
+        "passage",
+        "method",
+        "quests"
+      ],
+      "note": "Speak with Thom Filch near the bridge before entering.",
+      "questIds": [
+        "96403"
+      ],
+      "destinationFloor": "interior"
+    }
+  ],
+  "sources": {
+    "art": {
+      "name": "Santiago Reyes, Atlas de Azeroth",
+      "url": "https://wow.zamimg.com/uploads/screenshots/normal/1303242.jpg"
+    },
+    "bosses": {
+      "name": "DungeonMaps positions",
+      "url": "https://github.com/BeLikeBrett/dungeon-maps/blob/ebc189050e1e75e568adf7d7f457de7ccd1078e7/dungeonmaps/data/dungeons.json"
+    },
+    "atlas": {
+      "name": "Dungeon Quest Atlas",
+      "url": "https://github.com/Pirson-s-Addons/DungeonQuestAtlas/blob/5c070b4eedda18f29ee7827e6613b8bd535d5159/Data/MapQuests.lua"
+    },
+    "att": {
+      "name": "All The Things",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/f6a4ba50d625275fbaed7266224224792fc5c9ed/.contrib/.db/forever/dungeons%20%26%20raids/hall%20of%20thanes.lua"
+    },
+    "guide": {
+      "name": "Warcraft Tavern dungeon guide",
+      "url": "https://www.warcrafttavern.com/forever/guides/hall-of-thanes/"
+    },
+    "quests": {
+      "name": "Warcraft Tavern quest guide",
+      "url": "https://www.warcrafttavern.com/forever/guides/hall-of-thanes-quests/"
+    },
+    "method": {
+      "name": "Method guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/hall-of-thanes"
+    },
+    "registry": {
+      "name": "ForeverDB dungeon registry",
+      "url": "https://foreverdb.net/data/dungeons/3065.json"
+    },
+    "treaty": {
+      "name": "The Treaty of Understanding",
+      "url": "https://foreverchanges.pro/quest/98423/the-treaty-of-understanding"
+    },
+    "passage": {
+      "name": "Old Ironforge entrance map",
+      "url": "https://www.method.gg/images/uploads/guides/0910443-hall-of-thanes-dungeon-entrance-map.jpg"
+    },
+    "city": {
+      "name": "Ironforge client map",
+      "url": "https://foreverdb.net/maps/1455"
+    },
+    "magni": {
+      "name": "Wowhead Forever NPC",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/2784"
+    },
+    "thom": {
+      "name": "Wowhead Forever NPC",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/265003"
+    },
+    "afadra": {
+      "name": "Wowhead Forever NPC",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/264943"
+    }
+  }
+}

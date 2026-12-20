@@ -6,6 +6,14 @@
 
 The seven loot cards show 20 pieces of equipment. The Baron is the name used in the current guides and item tooltips for the encounter labeled The Butcher in the registry. The Lordaeron Captain’s Haunting Blade and Phantom Armor are reference drops. [ForeverDB encounter registry](https://foreverdb.net/data/dungeons/2999.json) · [All The Things encounter data](https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua)
 
+### Ruins of Lordaeron map
+
+The [interior](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Ruins+of+Lordaeron&view=map&floor=interior) uses [Santiago Reyes’s Atlas de Azeroth illustration](https://wow.zamimg.com/uploads/screenshots/normal/1303283.jpg). [DungeonMaps](https://github.com/BeLikeBrett/dungeon-maps/blob/ebc189050e1e75e568adf7d7f457de7ccd1078e7/dungeonmaps/data/dungeons.json) places the entrance, six bosses and the rare Lordaeron Captain. The Captain is friendly to Alliance players. [Dungeon Quest Atlas](https://github.com/Pirson-s-Addons/DungeonQuestAtlas/blob/5c070b4eedda18f29ee7827e6613b8bd535d5159/Data/MapQuests.lua) places Captain Truman just inside the entrance. [Dungeon walkthrough](https://www.warcrafttavern.com/forever/guides/the-ruins-of-lordaeron/)
+
+The five [Crest of Lordaeron locations](https://www.warcrafttavern.com/forever/guides/the-ruins-of-lordaeron-quests/) mark approximate search areas for a randomized spawn. The insignia pin indicates one group of skeletons. Other undead can drop it too. Look for Crumpled Paper beside Edward in the graveyard. The following letter quest takes place in Stormwind and Duskwood. Interior coordinates are percentages of the illustration.
+
+The [Tirisfal Glades approach](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Ruins+of+Lordaeron&view=map&floor=approach) uses [client zone art](https://foreverdb.net/maps/1420) and [portal coordinates](https://foreverdb.net/data/dungeons/2999.json) at 63.3, 67.5. Take the stairs to the left after entering the courtyard above Undercity. [Map data and sources](../../data/maps/ruins-of-lordaeron.json)
+
 ## Shadowfang Keep
 
 **Shadowfang Keep (20–30)** shows the three Rogue heist steps with their existing IDs, so progress is shared with the Rogue class list. The other listed quests are Horde, Paladin, or Warlock quests. The Warrior and Shaman profiles have access to the Drops view. [ForeverDB dungeon registry](https://foreverdb.net/data/dungeons/33.json) · [Dungeon quest guide](https://www.warcrafttavern.com/forever/guides/shadowfang-keep/) · [Rogue heist walkthrough](https://polestar.guide/guides/class/rogue/the-horn-of-xelthos)

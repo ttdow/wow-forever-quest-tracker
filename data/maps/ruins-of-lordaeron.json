@@ -1,0 +1,443 @@
+{
+  "zone": "Ruins of Lordaeron",
+  "updated": "2026-12-20",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron",
+    "coordinateSystem": "guide-image",
+    "attribution": "Santiago Reyes, Atlas de Azeroth"
+  },
+  "floors": [
+    {
+      "id": "interior",
+      "name": "Dungeon interior",
+      "image": "./assets/maps/ruins-of-lordaeron.jpg",
+      "width": 1600,
+      "height": 1067,
+      "source": "https://wow.zamimg.com/uploads/screenshots/normal/1303283.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Start at the northeast portal. The five Crest pins mark possible search areas. Interior coordinates refer to the illustration.",
+      "focus": [
+        31.8,
+        12,
+        73.2,
+        88
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Tirisfal Glades",
+      "image": "./assets/maps/tirisfal-glades.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1420.webp",
+      "coordinateSystem": "zone-percent",
+      "note": "Enter the ruins from the north. Take the stairs on the left in the courtyard, before the Undercity elevators.",
+      "focus": [
+        46,
+        50,
+        78,
+        77
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "entrance",
+      "name": "Dungeon entrance",
+      "category": "entrance",
+      "floor": "interior",
+      "x": 61.04,
+      "y": 21.96,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide"
+      ],
+      "note": "Speak with Captain Truman on the left before heading east toward King's Alley.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "truman",
+      "name": "Captain Truman",
+      "category": "quest-giver",
+      "floor": "interior",
+      "x": 61.1,
+      "y": 27.1,
+      "verification": "community-reference",
+      "sources": [
+        "atlas",
+        "quests",
+        "att"
+      ],
+      "note": "Pick up Abominable Creatures and return here with the head of The Baron.",
+      "questIds": [
+        "95250"
+      ],
+      "npcId": "265701",
+      "approximate": true
+    },
+    {
+      "id": "witherfang",
+      "name": "Witherfang",
+      "category": "boss",
+      "floor": "interior",
+      "x": 70.12,
+      "y": 39.53,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Patrols King's Alley with broodlings.",
+      "npcId": "250483",
+      "approximate": true,
+      "drops": true,
+      "aliases": [
+        "King's Alley"
+      ]
+    },
+    {
+      "id": "baron",
+      "name": "The Baron",
+      "category": "boss",
+      "floor": "interior",
+      "x": 58.89,
+      "y": 70.13,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "At Lordamere Overlook. Loot his head for Captain Truman. The broken pillar behind him leads over the wall.",
+      "questIds": [
+        "95250"
+      ],
+      "npcId": "250660",
+      "drops": true,
+      "aliases": [
+        "The Butcher",
+        "Lordamere Overlook"
+      ]
+    },
+    {
+      "id": "viktor",
+      "name": "Viktor the Vile",
+      "category": "boss",
+      "floor": "interior",
+      "x": 37.6,
+      "y": 64.42,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Activate the fireplace in the burned house. Defeat five waves to summon Viktor.",
+      "npcId": "256035",
+      "drops": true,
+      "aliases": [
+        "Fireplace"
+      ]
+    },
+    {
+      "id": "abandoned",
+      "name": "The Abandoned",
+      "category": "boss",
+      "floor": "interior",
+      "x": 40.82,
+      "y": 51.98,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Approach the red-eyed statue in the courtyard. Three waves precede the boss.",
+      "npcId": "250631",
+      "drops": true,
+      "aliases": [
+        "Statue",
+        "Market Street"
+      ]
+    },
+    {
+      "id": "bjork",
+      "name": "Bjork",
+      "category": "boss",
+      "floor": "interior",
+      "x": 40.23,
+      "y": 35.14,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Patrols northwest of Market Street. Check the nearby tower and shelter for the Crest.",
+      "npcId": "256097",
+      "approximate": true,
+      "drops": true
+    },
+    {
+      "id": "rathmael",
+      "name": "Rath'mael",
+      "category": "boss",
+      "floor": "interior",
+      "x": 46.39,
+      "y": 62.23,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Enter the fenced graveyard and look for the summoning circle. Check the graves to the west for Edward.",
+      "npcId": "250657",
+      "drops": true,
+      "aliases": [
+        "Lordaeron Graveyard",
+        "Rath’mael"
+      ]
+    },
+    {
+      "id": "captain",
+      "name": "Lordaeron Captain (rare)",
+      "category": "rare",
+      "floor": "interior",
+      "x": 34.18,
+      "y": 37.77,
+      "verification": "community-reference",
+      "sources": [
+        "bosses",
+        "guide",
+        "att"
+      ],
+      "note": "Western patrol. Only Horde players can fight this rare. Alliance players can pass by.",
+      "npcId": "255699",
+      "approximate": true,
+      "drops": true
+    },
+    {
+      "id": "letter",
+      "name": "Crumpled Paper by Edward",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 43.2,
+      "y": 57.5,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "guide",
+        "method",
+        "letter",
+        "att"
+      ],
+      "note": "Search the western graves near the ghouls. Pick up the paper by Edward's body to start Remember That I Love You. Take the Blood-Stained Letter to Stormwind.",
+      "questIds": [
+        "92415"
+      ],
+      "approximate": true,
+      "aliases": [
+        "Blood-Stained Letter",
+        "Graveyard"
+      ]
+    },
+    {
+      "id": "insignia",
+      "name": "Bloodied Insignia",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 54,
+      "y": 79,
+      "verification": "community-reference",
+      "sources": [
+        "method",
+        "quests",
+        "att"
+      ],
+      "note": "Loot skeletons throughout the ruins. Use the first insignia to start the quest and collect 10 for General Marcus Jonathan.",
+      "questIds": [
+        "95195"
+      ],
+      "approximate": true,
+      "aliases": [
+        "Skeletons",
+        "Lordamere Overlook"
+      ]
+    },
+    {
+      "id": "crest-crypt",
+      "name": "Crest of Lordaeron · Crypt by the fountain",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 63.5,
+      "y": 55,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "method",
+        "crest",
+        "att"
+      ],
+      "note": "Turn right at the fountain on the way south. Open the crypt door and check the wall behind the banshee.",
+      "questIds": [
+        "95189"
+      ],
+      "approximate": true,
+      "objectId": "614679"
+    },
+    {
+      "id": "crest-tower",
+      "name": "Crest of Lordaeron · Tower near Bjork",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 43.1,
+      "y": 27.9,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "method",
+        "crest",
+        "att"
+      ],
+      "note": "Check the floor under the stairs inside the tower to the right of the patrol.",
+      "questIds": [
+        "95189"
+      ],
+      "approximate": true,
+      "objectId": "614679"
+    },
+    {
+      "id": "crest-shelter",
+      "name": "Crest of Lordaeron · Shelter behind Bjork",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 34.7,
+      "y": 22.5,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "method",
+        "crest",
+        "att"
+      ],
+      "note": "Check the wall in the roofed shelter behind the patrol.",
+      "questIds": [
+        "95189"
+      ],
+      "approximate": true,
+      "objectId": "614679"
+    },
+    {
+      "id": "crest-spiders",
+      "name": "Crest of Lordaeron · King’s Alley tower",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 67.4,
+      "y": 28.2,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "method",
+        "crest",
+        "att"
+      ],
+      "note": "Climb the tower to the left of the spiders as you travel south. Look on the outside wall at the top.",
+      "questIds": [
+        "95189"
+      ],
+      "approximate": true,
+      "objectId": "614679"
+    },
+    {
+      "id": "crest-market",
+      "name": "Crest of Lordaeron · Tower past The Abandoned",
+      "category": "quest-object",
+      "floor": "interior",
+      "x": 37.7,
+      "y": 49.1,
+      "verification": "community-reference",
+      "sources": [
+        "quests",
+        "method",
+        "crest",
+        "att"
+      ],
+      "note": "Climb the tower after the courtyard encounter. Check the outside wall at the top by the rooftops.",
+      "questIds": [
+        "95189"
+      ],
+      "approximate": true,
+      "objectId": "614679"
+    },
+    {
+      "id": "portal",
+      "name": "Ruins of Lordaeron portal",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 63.3,
+      "y": 67.5,
+      "verification": "forever-confirmed",
+      "sources": [
+        "registry",
+        "guide",
+        "att"
+      ],
+      "note": "Above Undercity. Turn left inside the front gate and climb the stairs in the courtyard.",
+      "destinationFloor": "interior",
+      "aliases": [
+        "Undercity",
+        "Courtyard"
+      ]
+    }
+  ],
+  "sources": {
+    "art": {
+      "name": "Santiago Reyes, Atlas de Azeroth",
+      "url": "https://wow.zamimg.com/uploads/screenshots/normal/1303283.jpg"
+    },
+    "bosses": {
+      "name": "DungeonMaps positions",
+      "url": "https://github.com/BeLikeBrett/dungeon-maps/blob/ebc189050e1e75e568adf7d7f457de7ccd1078e7/dungeonmaps/data/dungeons.json"
+    },
+    "atlas": {
+      "name": "Dungeon Quest Atlas",
+      "url": "https://github.com/Pirson-s-Addons/DungeonQuestAtlas/blob/5c070b4eedda18f29ee7827e6613b8bd535d5159/Data/MapQuests.lua"
+    },
+    "att": {
+      "name": "All The Things",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/blob/f6a4ba50d625275fbaed7266224224792fc5c9ed/.contrib/.db/forever/dungeons%20%26%20raids/ruins%20of%20lordaeron.lua"
+    },
+    "guide": {
+      "name": "Warcraft Tavern dungeon guide",
+      "url": "https://www.warcrafttavern.com/forever/guides/the-ruins-of-lordaeron/"
+    },
+    "quests": {
+      "name": "Warcraft Tavern quest guide",
+      "url": "https://www.warcrafttavern.com/forever/guides/the-ruins-of-lordaeron-quests/"
+    },
+    "method": {
+      "name": "Method guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron"
+    },
+    "registry": {
+      "name": "ForeverDB dungeon registry",
+      "url": "https://foreverdb.net/data/dungeons/2999.json"
+    },
+    "crest": {
+      "name": "Crest of Lordaeron",
+      "url": "https://foreverchanges.pro/quest/95189/crest-of-lordaeron"
+    },
+    "letter": {
+      "name": "Remember That I Love You",
+      "url": "https://foreverchanges.pro/quest/92415/remember-that-i-love-you"
+    },
+    "tirisfal": {
+      "name": "Tirisfal Glades client map",
+      "url": "https://foreverdb.net/maps/1420"
+    }
+  }
+}
