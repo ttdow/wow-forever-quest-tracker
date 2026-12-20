@@ -35,7 +35,9 @@ Named spell links point to the Forever spell records. [Method](https://www.metho
 
 ## Drops
 
-The [loot list](../../data/drops.json) keeps the 21 existing boss items and adds the following groups. Search by creature, item, profession or ID. The Rogue filter shows equipment only.
+[Boss drops](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Wailing+Caverns&view=drops) has 21 items from the eight regular bosses. [Trash drops](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Wailing+Caverns&view=drops&loot=trash) groups 131 entries from the three rare spawns, Druids of the Fang, shared loot, crafting materials, skinning, quest items and recipes. Skinning stays together even when a boss can also be skinned.
+
+Search both categories by creature, item, profession or ID. The Rogue filter shows equipment only. Changing categories resets the source selector. The [loot data](../../data/drops.json) lists each dungeon’s non-boss sources under `trashSources`.
 
 - [Gloves of the Fang](https://nether.wowhead.com/forever/tooltip/item/10413) come from Druids of the Fang. The [Forever tooltip](https://nether.wowhead.com/forever/tooltip/item/5243) for each of the seven new creature-specific items and 21 existing boss items supplies its named source and rate. The Deviate Faerie Dragon is inside. Boahn and Trigore are in the outer cavern.
 - The 25 rare bind-on-equip items come from Classic world loot pools 60200 and 60201. These are shared drops with no guaranteed source or individual Forever rate. [ForeverDB](https://foreverdb.net/data/dungeons/43.json) records Ironpatch Blade from Nightmare Ectoplasm and Stormbringer Belt from Deviate Dreadfang. Generic green equipment is excluded.

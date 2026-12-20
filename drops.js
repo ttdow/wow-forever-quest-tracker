@@ -4,7 +4,8 @@ const $ = selector => document.querySelector(selector);
 const instances = new Set(['Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"]);
 const raids = Object.freeze(["Onyxia's Lair", 'The Barrow Deeps']);
 const panel = $('#drops-panel');
-const state = { zone: '', data: null, pending: null, openCards: new Set() };
+const state = { zone: '', data: null, pending: null, openCards: new Set(), loot: 'boss' };
+const groupSelect = $('#drop-groups');
 
 async function load(zone) {
   if (!state.data) {
@@ -59,6 +60,28 @@ function rememberCards() {
   }
 }
 
+function lootGroup(instance, item) {
+  return instance.trashSources?.includes(item.source) ? 'trash' : 'boss';
+}
+
+function sourceLabel(source) {
+  return source.replace(/^Trash · /, '');
+}
+
+function selectLoot(loot) {
+  const instance = state.data[state.zone];
+  const previous = state.loot === loot ? $('#drop-source').value : 'all';
+  state.loot = loot;
+  for (const button of groupSelect.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.loot === loot));
+  }
+  const sources = new Set(instance.items.filter(item => lootGroup(instance, item) === loot).map(item => item.source));
+  $('#drop-source').replaceChildren(new Option('All sources', 'all'),
+    ...Array.from(sources, source => new Option(sourceLabel(source), source)));
+  $('#drop-source').value = sources.has(previous) ? previous : 'all';
+  render();
+}
+
 function render() {
   const instance = state.data?.[state.zone];
   if (!instance || !$('#drops-error').hidden) return;
@@ -66,14 +89,23 @@ function render() {
   const search = $('#drop-search').value.trim().toLocaleLowerCase();
   const source = $('#drop-source').value;
   const rogue = $('#drop-class').value === 'rogue';
-  const visible = instance.items.filter(item =>
-    (source === 'all' || item.source === source) && (!rogue || item.rogueUsable) &&
-    (!search || [item.id, item.name, item.slot, item.type, item.requiredLevel, item.source,
-      ...item.stats, ...creatureNames(item), ...(item.mobIds || [])].join(' ').toLocaleLowerCase().includes(search)));
+  const counts = { boss: 0, trash: 0 };
+  let total = 0;
   const groups = new Map();
-  for (const item of visible) {
+  for (const item of instance.items) {
+    const kind = lootGroup(instance, item);
+    if (kind === state.loot) total++;
+    if (rogue && !item.rogueUsable) continue;
+    if (search && ![item.id, item.name, item.slot, item.type, item.requiredLevel, item.source,
+      ...item.stats, ...creatureNames(item), ...(item.mobIds || [])].join(' ').toLocaleLowerCase().includes(search)) continue;
+    if (kind === state.loot && source !== 'all' && item.source !== source) continue;
+    counts[kind]++;
+    if (kind !== state.loot) continue;
     if (!groups.has(item.source)) groups.set(item.source, []);
     groups.get(item.source).push(item);
+  }
+  for (const button of groupSelect.children) {
+    button.querySelector('span').textContent = counts[button.dataset.loot];
   }
   const fragment = document.createDocumentFragment();
   for (const [boss, items] of groups) {
@@ -92,7 +124,7 @@ function render() {
     const summary = document.createElement('summary');
     const heading = document.createElement('span');
     heading.className = 'boss-name';
-    heading.textContent = boss;
+    heading.textContent = sourceLabel(boss);
     const count = document.createElement('span');
     count.className = 'boss-item-count';
     count.textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
@@ -126,8 +158,8 @@ function render() {
     fragment.append(card);
   }
   $('#drops').replaceChildren(fragment);
-  $('#drops-empty').hidden = visible.length > 0;
-  $('#drop-result-count').textContent = `${visible.length} of ${instance.items.length} items`;
+  $('#drops-empty').hidden = groups.size > 0;
+  $('#drop-result-count').textContent = `${counts[state.loot]} of ${total} items`;
   $('#drop-reference').href = instance.source;
   $('#drop-reference').textContent = `Guide: ${typeof instance.referenceName === 'string' && instance.referenceName.trim() ? instance.referenceName : 'ForeverDB'}`;
   $('#drop-reference').hidden = false;
@@ -230,6 +262,7 @@ async function show(zone) {
   if (zone !== state.zone) $('#drop-source').value = 'all';
   state.zone = zone;
   panel.hidden = false;
+  groupSelect.hidden = true;
   $('#drops-error').hidden = true;
   $('#drops-empty').hidden = true;
   $('#drops').replaceChildren();
@@ -238,17 +271,12 @@ async function show(zone) {
   try {
     await load(zone);
     if (state.zone !== zone || panel.hidden) return;
-    const previous = $('#drop-source').value;
-    const option = document.createElement('option');
-    option.value = 'all'; option.textContent = 'All sources';
-    $('#drop-source').replaceChildren(option);
-    for (const source of new Set(state.data[zone].items.map(item => item.source))) {
-      const option = document.createElement('option');
-      option.value = source; option.textContent = source;
-      $('#drop-source').append(option);
-    }
-    $('#drop-source').value = [...$('#drop-source').options].some(option => option.value === previous) ? previous : 'all';
-    render();
+    const instance = state.data[zone];
+    const available = new Set(instance.items.map(item => lootGroup(instance, item)));
+    groupSelect.hidden = available.size < 2;
+    const route = new URLSearchParams(location.hash.slice(1));
+    const trash = route.get('zone') === zone && route.get('loot') === 'trash';
+    selectLoot(available.has('trash') && (trash || !available.has('boss')) ? 'trash' : 'boss');
   } catch {
     if (state.zone !== zone || panel.hidden) return;
     $('#drops-error span').textContent = `Could not load ${zone} drops. Retry or reload the page.`;
@@ -256,6 +284,16 @@ async function show(zone) {
     $('#drop-result-count').textContent = 'Drops unavailable';
   }
 }
+
+groupSelect.addEventListener('click', event => {
+  const loot = event.target.closest('button[data-loot]')?.dataset.loot;
+  if (!loot || loot === state.loot) return;
+  const route = { zone: state.zone, view: 'drops' };
+  const params = new URLSearchParams(route);
+  if (loot === 'trash') params.set('loot', loot);
+  history.pushState(route, '', `#${params}`);
+  selectLoot(loot);
+});
 
 $('#drop-search').addEventListener('input', render);
 $('#drop-source').addEventListener('change', render);

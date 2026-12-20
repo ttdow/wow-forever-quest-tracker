@@ -149,6 +149,11 @@ tr.completed { background: #1b261e; }
   .bis-intro { padding-bottom: 0; }
   #bis-search { max-width: none; }
 }
+#drop-groups { display: flex; gap: 4px; }
+#drop-groups button { flex: 1; padding: 8px 12px; white-space: nowrap; cursor: pointer; background: #101512; border: 1px solid #344237; border-radius: 5px; color: #a3b3a5; font-size: 12px; }
+#drop-groups button[aria-pressed="true"] { color: #dce6dd; background: #26352a; border-color: #55735b; }
+#drop-groups span { margin-left: 4px; font-size: 11px; font-variant-numeric: tabular-nums; }
+@media (max-width: 920px) { #drop-groups { flex-basis: 100%; } }
 .drop-cards { display: grid; gap: 12px; padding: 16px; background: #101512; }
 .drop-cards:empty { padding: 0; }
 .boss-card { border: 1px solid #344237; border-radius: 7px; overflow: hidden; background: #171e19; }

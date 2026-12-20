@@ -425,8 +425,10 @@ function popup(points) {
       section.append(list);
     }
     if (point.drops) {
-      const link = element('a', 'Dungeon drops');
-      link.href = `#${new URLSearchParams({ zone: state.zone, view: 'drops' })}`;
+      const route = new URLSearchParams({ zone: state.zone, view: 'drops' });
+      if (point.drops === 'trash') route.set('loot', 'trash');
+      const link = element('a', point.drops === 'trash' ? 'Trash drops' : 'Dungeon drops');
+      link.href = `#${route}`;
       section.append(link);
     }
     const destination = state.data.floors.find(floor => floor.id === point.destinationFloor);
