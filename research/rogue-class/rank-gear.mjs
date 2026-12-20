@@ -38,9 +38,15 @@ for (const slot of data.slots) {
 const ranks = { I: 'VI', D: 'deadly:IV' };
 const pairs = ['II', 'ID', 'DI', 'DD'];
 const cache = new Map();
+const rend = data.dalRend;
 
 function scores(set, swapSlot, replacement) {
-  const ids = data.slots.flatMap(slot => slot === swapSlot ? replacement : slot[set]);
+  // Both Dal'Rend rows evaluate the same loadout. gearComparison owns the two-piece bonus.
+  const paired = swapSlot && replacement[0] === rend[swapSlot.name];
+  const ids = data.slots.flatMap(slot => {
+    if (paired && rend[slot.name]) return [rend[slot.name]];
+    return slot === swapSlot ? replacement : slot[set];
+  });
   const key = ids.join(',');
   if (cache.has(key)) return cache.get(key);
   assert.equal(ids.length, GEAR_SLOTS.length);
@@ -50,6 +56,11 @@ function scores(set, swapSlot, replacement) {
   }));
   if (gear.mainHand === gear.offHand && gear.mainHand.unique) return null;
   const sheet = gearComparison(settings, gear, gear, { target: 'generic' }).baseline;
+  if (paired) {
+    const unpaired = { ...gear, offHand: { ...gear.offHand, set: undefined } };
+    const withoutBonus = gearComparison(settings, unpaired, unpaired, { target: 'generic' }).baseline;
+    assert.equal(sheet.attackPower - withoutBonus.attackPower, 50, "Dal'Rend must grant exactly 50 AP");
+  }
   // Flamebreak gives 33 Agility for 30 seconds. Replace the original 22 Agility estimate.
   if ([gear.trinket1, gear.trinket2].some(item => item.id === '280071')) {
     const adjustment = 33 * Math.min(1, 30 / settings.duration) - extra['280071'].agility;
@@ -83,7 +94,8 @@ for (const slot of data.slots) {
       for (const values of [option.bisDps, option.referenceDps]) {
         if (values) assert.ok(pairs.every(pair => Number.isFinite(values[pair])));
       }
-      if (slot.name !== 'Off hand' || !['279259', '13368', '280012', '22384'].includes(option.items[0])) continue;
+      const checkOffHand = slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(option.items[0]);
+      if (!checkOffHand && option.items[0] !== rend[slot.name]) continue;
     }
     const bis = scores('target', slot, option.items);
     const reference = scores('reference', slot, option.items);
@@ -99,6 +111,10 @@ for (const slot of data.slots) {
   const equipped = slot.options.find(o => o.items.toSorted().join() === slot.reference.toSorted().join());
   assert.deepEqual(equipped.referenceDps, data.referenceDps);
 }
+const [sacredCharge, tribalGuardian] = Object.entries(rend).map(([name, id]) =>
+  data.slots.find(slot => slot.name === name).options.find(option => option.items[0] === id));
+assert.deepEqual(sacredCharge.bisDps, tribalGuardian.bisDps);
+assert.deepEqual(sacredCharge.referenceDps, tribalGuardian.referenceDps);
 
 // Keep item tooltips and individual score rows compact for review.
 function format(value, key = '', indent = '') {

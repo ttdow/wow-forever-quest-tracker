@@ -112,6 +112,11 @@ function optionRow(option, rank) {
   row.value = rank;
   const names = element('div', 'bis-items');
   names.append(...option.items.map(itemLine));
+  if (option.pairedWith) {
+    const pair = element('div', 'bis-item');
+    pair.append('With ', itemName(option.pairedWith), element('span', 'bis-up bis-source', 'Pair includes +50 AP'));
+    names.append(pair);
+  }
   row.append(element('span', 'bis-rank', rank), names,
     scoreCell(option.bis, false), scoreCell(option.gain, true));
   return row;
@@ -159,7 +164,7 @@ function render() {
     const ranked = slot.options.filter(option => option[metric].length)
       .sort((a, b) => b[metric][0].value - a[metric][0].value);
     const matches = ranked.map((option, index) => ({ option, rank: index + 1 }))
-      .filter(({ option }) => !query || option.items.some(id => {
+      .filter(({ option }) => !query || option.items.concat(option.pairedWith || []).some(id => {
         const { name, source } = data.items[id];
         return normalize([slot.name, id, name, source].join(' ')).includes(query);
       }));
@@ -178,7 +183,7 @@ async function show() {
   status.textContent = 'Loading gear rankings…';
   try {
     const [response, tooltips] = await Promise.all([
-      fetch('./data/rogue-bis.json?v=12'),
+      fetch('./data/rogue-bis.json?v=13'),
       import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
     ]);
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
@@ -189,6 +194,8 @@ async function show() {
     const reference = poisonResults(data.referenceDps)[0];
     for (const slot of data.slots) {
       slot.options = slot.options.map(({ items, bisDps, referenceDps }) => ({
+        pairedWith: items[0] === data.dalRend[slot.name]
+          ? Object.values(data.dalRend).find(id => id !== items[0]) : undefined,
         items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
       }));
     }
