@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { runEncounter } from "./encounter.js";
-import { gearComparison, GEAR_ITEMS } from "./gear.js";
+import { fitsGearSlot, gearComparison, GEAR_ITEMS, GEAR_SLOTS } from "./gear.js";
 import { attackTable, DEADLY_POISON_RANKS, estimateDamage, INSTANT_POISON_RANKS, simulate } from "./simulator.js";
 
 const item = (id) => GEAR_ITEMS.find((entry) => entry.id === id);
@@ -11,6 +11,28 @@ const settings = {
   level: 60, armour: 1000, duration: 60, position: "behind",
   strikeRank: "VIII", talents: {},
 };
+
+test("Premier Grand Marshal weapons use their Forever hand restrictions and offensive stats", () => {
+  const pvp = GEAR_ITEMS.filter(entry => entry.name.startsWith("Premier Grand Marshal"));
+  const eligible = id => pvp.filter(entry => fitsGearSlot(entry, GEAR_SLOTS.find(slot => slot.id === id)))
+    .map(entry => entry.id).sort();
+  const either = ["272693", "272839", "272843", "272847", "272859"];
+  assert.equal(pvp.length, 12);
+  assert.deepEqual(eligible("mainHand"), [...either, "272844", "272856", "272857"].sort());
+  assert.deepEqual(eligible("offHand"), [...either, "272845"].sort());
+  assert.deepEqual(eligible("ranged"), ["272841", "272842", "272846"]);
+
+  const swords = { mainHand: item("272693"), offHand: item("272859"), ranged: item("272841") };
+  const plain = { mainHand: { weapon: swords.mainHand.weapon }, offHand: { weapon: swords.offHand.weapon } };
+  const { baseline, candidate } = gearComparison(settings, plain, swords, {});
+  assert.equal(candidate.attackPower - baseline.attackPower, 62);
+  assert.equal(candidate.crit - baseline.crit, 1);
+  assert.equal(candidate.mainHand.speed, 2.9);
+  assert.equal(candidate.offHand.speed, 1.8);
+  const { attacks } = estimateDamage({ ...candidate, talents: { hackAndSlashRank: 5 } });
+  assert.equal(attacks[0].procChance, 0.05);
+  assert.equal(attacks[1].procChance, 0.05);
+});
 
 test("Dal'Rend adds 50 AP once and only with both swords equipped", () => {
   const ap = (mainHand, offHand) => {

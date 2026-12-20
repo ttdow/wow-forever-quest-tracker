@@ -2,7 +2,7 @@ import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, 
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=41";
+} from "./gear.js?v=42";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=4";
 

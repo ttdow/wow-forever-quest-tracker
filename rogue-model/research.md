@@ -245,3 +245,7 @@ Combat logs can validate damage and outcomes. Resource transitions, Poised consu
 6. Add Slice and Dice policies, then controlled gear/talent perturbations and marginal stat weights. Compare paired per-encounter DPS differences, their confidence intervals, damage breakdown, cap waste, casts and buff uptime.
 
 The earlier Efficient Strikes vs. Lightning Reflexes comparison remains a useful sanity check for a stationary Sinister Strike policy. For short fights the result can tie if the saved Energy cannot be spent before the encounter ends; "strictly better in every encounter" is too strong. Talent swaps must remain legal at the required tree tiers.
+
+## Alliance Rank 14 weapons
+
+The [Forever vendor listings](https://www.wowhead.com/forever/search?q=grand%20marshal) identify the item-level 68 Premier Grand Marshal’s weapons. The simulator includes nine Rogue-equippable melee options and three ranged weapons. The [Longsword](https://www.wowhead.com/forever/item=272693) and [Swiftblade](https://www.wowhead.com/forever/item=272859) can go in either hand. The [Right Hand Blade](https://www.wowhead.com/forever/item=272844) and [Left Hand Blade](https://www.wowhead.com/forever/item=272845) are hand-specific. The [Mageblade](https://www.wowhead.com/forever/item=272856) and [Warhammer](https://www.wowhead.com/forever/item=272857) are main-hand only. Spell power and healing are excluded from the Rogue damage model. Ranged weapons contribute their 20 AP to melee.
