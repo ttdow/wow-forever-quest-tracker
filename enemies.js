@@ -7,9 +7,15 @@ const search = $('#enemy-search');
 const group = $('#enemy-group');
 const expand = $('#enemy-expand');
 const groups = { boss: 'Bosses', trash: 'Trash mobs', add: 'Encounter adds' };
+const guides = {
+  'Scholomance': { file: 'scholomance', source: 'scholomance#enemies', classic: true },
+  'Hall of Thanes': { file: 'hall-of-thanes', source: 'hall-of-thanes#enemies' },
+  'Ruins of Lordaeron': { file: 'ruins-of-lordaeron', source: 'lordaeron-shadowfang#ruins-of-lordaeron-enemies' },
+};
 const number = new Intl.NumberFormat('en-US');
 const sections = [];
-let loading = false;
+let activeZone;
+let request;
 let visible = [];
 
 function element(tag, className, text) {
@@ -38,16 +44,18 @@ function enemyCard(enemy, spells) {
   const summary = element('summary');
   summary.append(
     element('span', 'boss-name', enemy.name),
-    element('span', 'enemy-type', `${enemy.rank} · ${enemy.type}`),
-    element('span', 'enemy-level', `Lv. ${enemy.level}`),
-    element('span', 'enemy-hp', `${range(enemy.health)} HP`)
+    element('span', 'enemy-type', `${enemy.rank} · ${enemy.type}`)
   );
+  if (enemy.level) summary.append(element('span', 'enemy-level', `Lv. ${enemy.level}`));
+  if (enemy.health) summary.append(element('span', 'enemy-hp', `${range(enemy.health)} HP`));
+  if (enemy.reaction) summary.append(element('span', 'enemy-hp', enemy.reaction));
   const body = element('div', 'enemy-body');
   const stats = element('div', 'enemy-stats');
   const fields = [
-    ['Mana', enemy.mana[1] ? range(enemy.mana) : '—'],
-    ['Armor', number.format(enemy.armor)],
-    ['Swing', `${enemy.swing.toFixed(1)}s`],
+    ['Mana', enemy.mana && (enemy.mana[1] ? range(enemy.mana) : '—')],
+    ['Armor', enemy.armor != null && number.format(enemy.armor)],
+    ['Swing', enemy.swing && `${enemy.swing.toFixed(1)}s`],
+    ['Typical kill', enemy.killSeconds && `${enemy.killSeconds}s (${enemy.kills} kills)`],
     ['Resistance', enemy.resistance],
     ['Immune', enemy.immune],
   ];
@@ -64,13 +72,13 @@ function enemyCard(enemy, spells) {
   for (const id of enemy.moves) {
     const spell = spells[id];
     const row = element('li');
-    row.append(link('spell', id, spell.name),
-      element('span', 'enemy-cast', `${spell.school} · ${spell.cast}`),
+    row.append(typeof id === 'number' ? link('spell', id, spell.name) : element('strong', '', spell.name),
+      element('span', 'enemy-cast', [spell.school, spell.cast].filter(Boolean).join(' · ')),
       element('span', '', spell.effect));
     moves.append(row);
   }
-  if (!enemy.moves.length) moves.append(element('li', 'enemy-melee', 'Melee attacks · No special casts recorded.'));
-  body.append(moves);
+  if (!enemy.moves.length && enemy.swing) moves.append(element('li', 'enemy-melee', 'Melee attacks · No special casts recorded.'));
+  if (moves.childElementCount) body.append(moves);
   card.append(summary, body);
   return card;
 }
@@ -86,7 +94,7 @@ function build({ enemies, spells }) {
     for (const enemy of enemies.filter(unit => unit.group === key)) {
       const card = enemyCard(enemy, spells);
       const text = [enemy.name, enemy.type, enemy.rank, enemy.level, enemy.id,
-        enemy.note, enemy.resistance, enemy.immune, ...enemy.moves.flatMap(id =>
+        enemy.note, enemy.reaction, enemy.resistance, enemy.immune, ...enemy.moves.flatMap(id =>
           [id, ...Object.values(spells[id])])].join(' ').toLowerCase();
       entries.push({ card, text });
       section.append(card);
@@ -136,21 +144,41 @@ function filter() {
   updateExpand();
 }
 
-async function show() {
-  if (sections.length || loading) return;
-  loading = true;
+async function show(zone) {
+  if (zone === activeZone && (sections.length || request)) return;
+  request?.abort();
+  request = new AbortController();
+  const { signal } = request;
+  activeZone = zone;
+  const guide = guides[zone];
+  sections.length = 0;
+  visible = [];
+  list.replaceChildren();
+  search.value = '';
+  group.value = 'all';
+  updateExpand();
+  $('#enemies-panel').setAttribute('aria-label', zone + ' enemies');
+  $('#enemy-reference').textContent = guide.classic
+    ? 'Combat stats and move lists use Classic references.'
+    : 'Forever encounters. Only documented stats are shown.';
+  $('#enemy-sources').href = 'https://github.com/ttdow/wow-forever-quest-tracker/tree/main/research/' + guide.source;
+  $('#enemies-empty').hidden = true;
   $('#enemies-error').hidden = true;
   $('#enemy-count').textContent = 'Loading enemies…';
   try {
-    const response = await fetch('./data/enemies/scholomance.json', { cache: 'no-store' });
+    const response = await fetch(`./data/enemies/${guide.file}.json`, { cache: 'no-store', signal });
     if (!response.ok) throw new Error('Enemies unavailable');
-    build(await response.json());
+    const data = await response.json();
+    if (signal.aborted) return;
+    if (data.zone !== zone) throw new Error('Wrong dungeon');
+    build(data);
     filter();
   } catch {
+    if (signal.aborted) return;
     $('#enemy-count').textContent = '';
     $('#enemies-error').hidden = false;
   } finally {
-    loading = false;
+    if (!signal.aborted) request = null;
   }
 }
 
@@ -162,6 +190,6 @@ expand.addEventListener('click', () => {
   updateExpand();
 });
 list.addEventListener('toggle', updateExpand, true);
-$('#enemies-retry').addEventListener('click', show);
-globalThis.EnemyGuide = Object.freeze({ show });
+$('#enemies-retry').addEventListener('click', () => show(activeZone));
+globalThis.EnemyGuide = Object.freeze({ show, hasZone: zone => Object.hasOwn(guides, zone) });
 })();

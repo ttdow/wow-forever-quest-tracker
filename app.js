@@ -245,7 +245,7 @@ function hasMap(zone) {
 }
 
 function supportsView(zone, view) {
-  if (view === 'enemies') return zone === 'Scholomance' && Boolean(globalThis.EnemyGuide);
+  if (view === 'enemies') return Boolean(globalThis.EnemyGuide?.hasZone(zone));
   if (view === 'whipper-roots') return zone === 'Felwood' && hasMap(zone);
   return view === 'quests' || (view === 'drops' && hasDrops(zone)) || (view === 'map' && hasMap(zone));
 }
@@ -452,7 +452,7 @@ function render() {
   if (!showMap) globalThis.ZoneMap?.hide();
   if (state.view !== 'drops') globalThis.DungeonDrops?.hide();
   if (state.view === 'enemies') {
-    globalThis.EnemyGuide.show();
+    globalThis.EnemyGuide.show(state.zone);
     return;
   }
   if (state.view === 'drops') {

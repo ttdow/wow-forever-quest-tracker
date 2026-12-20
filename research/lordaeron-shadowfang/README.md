@@ -14,6 +14,14 @@ The five [Crest of Lordaeron locations](https://www.warcrafttavern.com/forever/g
 
 The [Tirisfal Glades approach](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Ruins+of+Lordaeron&view=map&floor=approach) uses [client zone art](https://foreverdb.net/maps/1420) and [portal coordinates](https://foreverdb.net/data/dungeons/2999.json) at 63.3, 67.5. Take the stairs to the left after entering the courtyard above Undercity. [Map data and sources](../../data/maps/ruins-of-lordaeron.json)
 
+### Ruins of Lordaeron enemies
+
+The [enemy guide](../../data/enemies/ruins-of-lordaeron.json) lists six regular bosses, the rare Lordaeron Captain, 22 trash mobs and two types of adds. The Captain is friendly to Alliance players. [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/the-ruins-of-lordaeron/) and [Method](https://www.method.gg/wow-forever/dungeons/ruins-of-lordaeron) describe the patrols, waves and abilities. Ghoul Plague is a warning for undead packs. The guides do not identify its exact caster.
+
+Each NPC link uses a Forever record with [rank, type and location](https://nether.wowhead.com/forever/tooltip/npc/250620) in zone 16611. Spell IDs from the guides were checked against [Wowhead](https://nether.wowhead.com/forever/tooltip/spell/1301635) and [Warcraft DB](https://forever.warcraftdb.com/data/spell/1301635). Unlinked moves describe mechanics without a verified spell ID. The Flamestrike record describes the impact, so the guide omits a cast time.
+
+Typical kill times and sample counts come from [ForeverDB](https://foreverdb.net/data/dungeons/2999.json), build 1.60.1.71542, December 17, 2026. The samples mix groups of different levels. The registry has no kill sample for the Captain. Individual enemy levels, health, armor and swing speeds were unavailable.
+
 ## Shadowfang Keep
 
 **Shadowfang Keep (20–30)** shows the three Rogue heist steps with their existing IDs, so progress is shared with the Rogue class list. The other listed quests are Horde, Paladin, or Warlock quests. The Warrior and Shaman profiles have access to the Drops view. [ForeverDB dungeon registry](https://foreverdb.net/data/dungeons/33.json) · [Dungeon quest guide](https://www.warcrafttavern.com/forever/guides/shadowfang-keep/) · [Rogue heist walkthrough](https://polestar.guide/guides/class/rogue/the-horn-of-xelthos)

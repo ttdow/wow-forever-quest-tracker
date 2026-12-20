@@ -1,0 +1,391 @@
+{
+  "zone": "Ruins of Lordaeron",
+  "enemies": [
+    {
+      "id": 250483,
+      "name": "Witherfang",
+      "group": "boss",
+      "type": "Beast",
+      "rank": "Elite",
+      "killSeconds": 31.6,
+      "kills": 42,
+      "note": "Patrols King's Alley with two Broodlings. Clear the path and pull from range to try to separate them.",
+      "moves": [
+        3358
+      ]
+    },
+    {
+      "id": 250660,
+      "name": "The Baron",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 32.2,
+      "kills": 45,
+      "note": "Fight at Lordamere Overlook. Keep the tank near full health with their back to a wall. Stuns work.",
+      "moves": [
+        17307,
+        "frontal"
+      ]
+    },
+    {
+      "id": 256035,
+      "name": "Viktor the Vile",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 40.0,
+      "kills": 38,
+      "note": "Optional. Activate the fireplace in the burned house southwest of Lordamere Overlook. Five waves of undead precede Viktor. Start with full mana and save some for his heavy melee hits.",
+      "moves": [
+        3358
+      ]
+    },
+    {
+      "id": 250631,
+      "name": "The Abandoned",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 23.4,
+      "kills": 40,
+      "note": "The statue in Market Square starts three waves of undead. Watch both corridors and check for stragglers if the event stalls.",
+      "moves": [
+        1220855,
+        "armor",
+        1266011
+      ]
+    },
+    {
+      "id": 256097,
+      "name": "Bjork",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 33.5,
+      "kills": 41,
+      "note": "Patrols near Market Street. Pull him away from nearby ghoul packs.",
+      "moves": [
+        1301635
+      ]
+    },
+    {
+      "id": 250657,
+      "name": "Rath'mael",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 32.1,
+      "kills": 50,
+      "note": "Final boss in the graveyard. Clear nearby undead so the group has room to move.",
+      "moves": [
+        1279983
+      ]
+    },
+    {
+      "id": 255699,
+      "name": "Lordaeron Captain",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Rare Elite",
+      "reaction": "Alliance friendly",
+      "note": "Rare spawn on the west side. Hostile only to Horde players. Alliance characters cannot fight this NPC.",
+      "moves": []
+    },
+    {
+      "id": 250484,
+      "name": "Spider",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Elite",
+      "note": "Common in King's Alley. Pull back into cleared ground before the next spider patrol arrives.",
+      "moves": []
+    },
+    {
+      "id": 250488,
+      "name": "Tarantula",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Elite",
+      "note": "Travels through King's Alley in spider packs. Watch the path behind the tank for fast patrols.",
+      "moves": []
+    },
+    {
+      "id": 250619,
+      "name": "Broodwidow",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Elite",
+      "note": "Elite spider near the start of King's Alley. Leave space between your pull and the next pack.",
+      "moves": []
+    },
+    {
+      "id": 256040,
+      "name": "Deep Widow",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Elite",
+      "note": "Found along Witherfang's patrol. Watch for poison on the tank while clearing the alley.",
+      "moves": []
+    },
+    {
+      "id": 250735,
+      "name": "Venom Lurker",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Elite",
+      "note": "Part of the poison-using spider packs in King's Alley. Keep a poison cleanse ready.",
+      "moves": []
+    },
+    {
+      "id": 250620,
+      "name": "Shrieking Banshee",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Patrols King's Alley past Witherfang. Check the patrol before pulling the skeletons.",
+      "moves": []
+    },
+    {
+      "id": 250650,
+      "name": "Wailing Banshee",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Found near the south end of King's Alley. Check melee attackers for a curse after the pull.",
+      "moves": [
+        "curse"
+      ]
+    },
+    {
+      "id": 250654,
+      "name": "Ghostly Citizen",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Normal",
+      "note": "Three Ghostly Citizens mark the west turn toward The Baron. More appear near the statue in Market Square.",
+      "moves": []
+    },
+    {
+      "id": 250651,
+      "name": "Vengeful Citizen",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Normal",
+      "note": "A non-elite ghost recorded near the southern end of King's Alley alongside Spiteful Phantoms.",
+      "moves": []
+    },
+    {
+      "id": 250652,
+      "name": "Spiteful Phantom",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Normal",
+      "note": "Found near Vengeful Citizens in southern King's Alley, on the way to The Baron.",
+      "moves": []
+    },
+    {
+      "id": 250623,
+      "name": "Mangled Cadaver",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "An elite undead found along The Baron's patrol at Lordamere Overlook.",
+      "moves": []
+    },
+    {
+      "id": 250626,
+      "name": "Skeletal Soldier",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Guards The Baron in groups with Skeletal Mages. Pull one group at a time to limit incoming melee damage.",
+      "moves": []
+    },
+    {
+      "id": 250624,
+      "name": "Skeletal Mage",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Caster in the guard packs near The Baron. Break line of sight to bring it into the melee group.",
+      "moves": []
+    },
+    {
+      "id": 255109,
+      "name": "Flesh Golem",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Heavy hitter patrolling Lordamere Overlook. Fight with a wall behind the tank.",
+      "moves": [
+        "knockback"
+      ]
+    },
+    {
+      "id": 250689,
+      "name": "Living Monstrosity",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Heavy melee damage. Separate it from the next pack and focus it down.",
+      "moves": []
+    },
+    {
+      "id": 250649,
+      "name": "Mindless Undead",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Large clusters appear near Viktor's fireplace. Gather the group on the tank before using area attacks.",
+      "moves": []
+    },
+    {
+      "id": 250656,
+      "name": "Fallen Berserker",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Elite undead near the burned house. Watch for nearby Mindless Undead before pulling.",
+      "moves": []
+    },
+    {
+      "id": 255964,
+      "name": "Fallen Necromancer",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Found around the burned house and farther north. Watch for summoned Skeletons in these packs.",
+      "moves": []
+    },
+    {
+      "id": 250627,
+      "name": "Ghoul",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Often grouped in packs of three or four. Focus the Ragged Ghoul first and pull back from neighboring packs.",
+      "moves": []
+    },
+    {
+      "id": 250622,
+      "name": "Ragged Ghoul",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Priority target in mixed ghoul packs. Clear nearby groups before engaging Bjork or Rath'mael.",
+      "moves": []
+    },
+    {
+      "id": 250630,
+      "name": "Plague Ghoul",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Found near the burned house and Market Square. Watch for Ghoul Plague in undead packs. Its exact source is unconfirmed.",
+      "moves": [
+        16458
+      ]
+    },
+    {
+      "id": 250629,
+      "name": "Stone Watcher",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Gargoyles on the upper floors look like statues until approached. Save magic damage for their stone phase.",
+      "moves": [
+        7144
+      ]
+    },
+    {
+      "id": 250625,
+      "name": "Broodling",
+      "group": "add",
+      "type": "Beast",
+      "rank": "Normal",
+      "note": "Two accompany Witherfang. These non-elite spiders also travel in packs in King's Alley.",
+      "moves": []
+    },
+    {
+      "id": 250618,
+      "name": "Skeleton",
+      "group": "add",
+      "type": "Undead",
+      "rank": "Normal",
+      "note": "Non-elite summoned undead. Gather the Skeletons together so the group can clear them with area damage.",
+      "moves": []
+    }
+  ],
+  "spells": {
+    "3358": {
+      "name": "Leech Poison",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Poison drains 15 health every 5s for 40s and heals the attacker. Cleanse poison to stop the drain."
+    },
+    "17307": {
+      "name": "Knockout",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Heavy hit that knocks the tank back and stuns for 6s. Be ready for a temporary target swap."
+    },
+    "frontal": {
+      "name": "Frontal attack",
+      "school": "Melee",
+      "effect": "Stand behind The Baron in melee. Ranged players should spread out in case the tank is stunned."
+    },
+    "1220855": {
+      "name": "Frost Nova",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Damages and roots nearby players for up to 8s."
+    },
+    "armor": {
+      "name": "Frost Armor",
+      "school": "Frost",
+      "cast": "Passive",
+      "effect": "Chills melee attackers. The armor cannot be dispelled."
+    },
+    "1266011": {
+      "name": "Life Drain",
+      "school": "Shadow",
+      "cast": "2s",
+      "effect": "Drains health from the tank to heal the boss. Interrupt the cast or stun the boss."
+    },
+    "1301635": {
+      "name": "Anti-Magic Shield",
+      "school": "Shadow",
+      "cast": "2s",
+      "effect": "Blocks spells for 3s. Use physical attacks while the green shield is visible."
+    },
+    "1279983": {
+      "name": "Flamestrike",
+      "school": "Fire",
+      "cast": "Impact",
+      "effect": "Burns the area around Rath'mael. Move away from the impact area or stun him before the strike."
+    },
+    "curse": {
+      "name": "Hit chance curse",
+      "school": "Curse",
+      "effect": "Reduces the target's chance to hit. Remove the curse from affected attackers."
+    },
+    "knockback": {
+      "name": "Knockback",
+      "school": "Melee",
+      "effect": "Pushes the tank toward nearby packs. Face the golem away from uncleared enemies."
+    },
+    "16458": {
+      "name": "Ghoul Plague",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Disease slows movement by 20% and reduces physical and magical damage dealt by 25 for 30 min. Cure disease promptly."
+    },
+    "7144": {
+      "name": "Stone Slumber",
+      "school": "Physical",
+      "cast": "1s",
+      "effect": "Turns to stone for 15s. Cannot act, heals 30 health every 3s and ignores Physical damage. Use spells."
+    }
+  }
+}

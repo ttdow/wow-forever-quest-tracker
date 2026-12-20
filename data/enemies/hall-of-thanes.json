@@ -1,0 +1,219 @@
+{
+  "zone": "Hall of Thanes",
+  "enemies": [
+    {
+      "id": 261306,
+      "name": "Faldrim Anvilmar",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "killSeconds": 21.8,
+      "kills": 29,
+      "note": "Patrols the tomb in Anvilmar's Rest. Clear the ghosts along one side before pulling.",
+      "moves": [
+        26048,
+        1292602
+      ]
+    },
+    {
+      "id": 261316,
+      "name": "Magmatus",
+      "group": "boss",
+      "type": "Elemental",
+      "rank": "Elite",
+      "killSeconds": 36.7,
+      "kills": 27,
+      "note": "Clear the roaming Dark Iron Summoner first. Kill the Summoner beside Magmatus while the tank moves the boss away from ranged players.",
+      "moves": [
+        11970,
+        1293228
+      ]
+    },
+    {
+      "id": 261311,
+      "name": "Plunder",
+      "group": "boss",
+      "type": "Elemental",
+      "rank": "Elite",
+      "killSeconds": 33.1,
+      "kills": 26,
+      "note": "Patrols the hall beyond Magmatus. Tank in a cleared corner with your back against a wall.",
+      "moves": [
+        10101
+      ]
+    },
+    {
+      "id": 261319,
+      "name": "Durgen Dirgehammer",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "killSeconds": 43.4,
+      "kills": 25,
+      "note": "Two Lesser Stone Golems join this fight. Clear the Looters around the platform before pulling. Tremor Totem helps against Fear.",
+      "moves": [
+        26070,
+        12054
+      ]
+    },
+    {
+      "id": 263390,
+      "name": "Tormented Soul",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "An entrance ghost. Kill these for The Restless Dead before heading west toward the tomb.",
+      "moves": []
+    },
+    {
+      "id": 263389,
+      "name": "Enraged Apparition",
+      "group": "trash",
+      "type": "Undead",
+      "rank": "Elite",
+      "note": "Found with Tormented Souls on the way to Anvilmar's Rest. Also counts for The Restless Dead.",
+      "moves": []
+    },
+    {
+      "id": 263396,
+      "name": "Dark Iron Looter",
+      "group": "trash",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "note": "Fights alongside Bloodhound Runts and other Dark Irons. Clear the Looters around Durgen before engaging him.",
+      "moves": [
+        "blades"
+      ]
+    },
+    {
+      "id": 263397,
+      "name": "Dark Iron Engineer",
+      "group": "trash",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "note": "Move as soon as the Engineer starts throwing. The next bomb can follow quickly.",
+      "moves": [
+        "bomb"
+      ]
+    },
+    {
+      "id": 263470,
+      "name": "Bloodhound Runt",
+      "group": "trash",
+      "type": "Beast",
+      "rank": "Normal",
+      "note": "Non-elite hounds accompany Dark Iron Looters. Cure their disease with a Simple Poultice or Stoneform.",
+      "moves": [
+        3427
+      ]
+    },
+    {
+      "id": 263438,
+      "name": "Dark Iron Summoner",
+      "group": "trash",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "note": "Break line of sight to bring the caster to your tank. Stuns work. Save an interrupt for the summon.",
+      "moves": [
+        "fireball",
+        1291218
+      ]
+    },
+    {
+      "id": 263466,
+      "name": "Lesser Stone Golem",
+      "group": "trash",
+      "type": "Elemental",
+      "rank": "Elite",
+      "note": "Guards the bridge to the Reliquary of Kings. Two accompany Durgen Dirgehammer.",
+      "moves": [
+        "pursuit"
+      ]
+    },
+    {
+      "id": 263467,
+      "name": "Fiery Assistant",
+      "group": "add",
+      "type": "Elemental",
+      "rank": "Normal",
+      "note": "Fire elemental summoned by a Dark Iron Summoner for 30 seconds. Interrupt the 4-second summon to prevent it.",
+      "moves": []
+    }
+  ],
+  "spells": {
+    "26048": {
+      "name": "Mind Blast",
+      "school": "Shadow",
+      "cast": "1.5s",
+      "effect": "Interruptible Shadow hit from up to 20 yards away."
+    },
+    "1292602": {
+      "name": "Anvilmar's Curse",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Slows attacks and casting by 20% for 10 min. The cursed player is immune to poisons and bleeds until the curse ends or is removed."
+    },
+    "11970": {
+      "name": "Fire Nova",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Pulses Fire damage around Magmatus. Stay out of melee range if possible."
+    },
+    "1293228": {
+      "name": "Combust",
+      "school": "Fire",
+      "cast": "3s",
+      "effect": "Ignites a random player, then deals Fire damage every 2s for 12s."
+    },
+    "10101": {
+      "name": "Knock Away",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Hits and knocks the target back. Keep uncleared packs out of the knockback path."
+    },
+    "26070": {
+      "name": "Fear",
+      "school": "Shadow",
+      "cast": "1.5s",
+      "effect": "Forces players to flee for up to 8s. A feared player can pull nearby packs."
+    },
+    "12054": {
+      "name": "Rend",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Bleeds the tank every 3s for 15s."
+    },
+    "blades": {
+      "name": "Poisoned blades",
+      "school": "Melee",
+      "effect": "Rapid dagger strikes apply poison. Watch the tank when hounds are present too."
+    },
+    "bomb": {
+      "name": "Thrown dynamite",
+      "school": "Area damage",
+      "effect": "Targets the tank's position at the start of the cast. Move out of the blast area before the dynamite lands."
+    },
+    "3427": {
+      "name": "Infected Wound",
+      "school": "Nature",
+      "cast": "Next melee",
+      "effect": "Disease increases Physical damage taken for 5 min."
+    },
+    "fireball": {
+      "name": "Fireball",
+      "school": "Fire",
+      "effect": "Heavy ranged Fire damage. Interrupt or stun the caster."
+    },
+    "1291218": {
+      "name": "Summon Fiery Assistant",
+      "school": "Fire",
+      "cast": "4s",
+      "effect": "Summons a Fiery Assistant for 30s. Interrupt this cast first."
+    },
+    "pursuit": {
+      "name": "Fast pursuit",
+      "school": "Melee",
+      "effect": "Moves quickly and hits hard in rapid succession. Separate the golem from other packs before fighting."
+    }
+  }
+}
