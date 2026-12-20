@@ -1,0 +1,4309 @@
+{
+  "zone": "Wailing Caverns",
+  "updated": "2026-12-20",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/dungeon/43-wailing-caverns",
+    "coordinateSystem": "guide-image",
+    "attribution": "World of Warcraft © Blizzard Entertainment"
+  },
+  "floors": [
+    {
+      "id": "interior",
+      "name": "Dungeon interior",
+      "image": "./assets/maps/wailing-caverns.webp",
+      "width": 1912,
+      "height": 1249,
+      "source": "https://foreverdb.net/img/dungeonmaps/43/1.webp",
+      "coordinateSystem": "guide-image",
+      "note": "Classic positions on the Forever map. Lady Anacondra appears at one of four circles. Defeat all four Fang druids, then return to the Disciple at the entrance.",
+      "focus": [
+        4.5,
+        3,
+        95.5,
+        97
+      ],
+      "worldProjection": {
+        "originX": 211.5,
+        "originY": 562.38,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "entrance-cave",
+      "name": "Cavern of Mists",
+      "image": "./assets/maps/cavern-of-mists.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://www.warcrafttavern.com/wp-content/uploads/2026/10/wailing-caverns-cavern-of-mists-wow.webp",
+      "coordinateSystem": "guide-image",
+      "note": "Outside the instance. Enter at the southwest corner and follow the north tunnel to the pool. Dashed pins mark approximate locations.",
+      "focus": [
+        8,
+        5,
+        95,
+        97
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "The Barrens",
+      "image": "./assets/maps/the-barrens.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1413.webp",
+      "coordinateSystem": "zone-percent",
+      "note": "Start in Ratchet. The cave mouth is at Lushwater Oasis. Climb above it to reach Ebru and Nalpak.",
+      "focus": [
+        42,
+        29,
+        67,
+        50
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "disciple",
+      "name": "Dungeon entrance and Disciple of Naralex",
+      "category": "entrance",
+      "floor": "interior",
+      "x": 45.709,
+      "y": 55.4788,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcmet"
+      ],
+      "note": "Just inside the portal. After killing Lady Anacondra, Cobrahn, Pythas and Serpentis, speak to the Disciple and escort him to Naralex.",
+      "world": {
+        "map": 43,
+        "x": -134.965,
+        "y": 125.402,
+        "z": -78.0945
+      },
+      "npcId": "3678",
+      "spawnGuid": 4300082,
+      "destinationFloor": "entrance-cave",
+      "questIds": [
+        "6981"
+      ],
+      "aliases": [
+        "escort",
+        "exit",
+        "Mutanus"
+      ]
+    },
+    {
+      "id": "anacondra-4300301",
+      "name": "Lady Anacondra",
+      "category": "boss",
+      "floor": "interior",
+      "x": 30.0925,
+      "y": 42.7152,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwt"
+      ],
+      "note": "One of four possible ritual circles on the upper ledges above the stream. Only one circle has the boss.",
+      "world": {
+        "map": 43,
+        "x": -55.2565,
+        "y": 274.696,
+        "z": -92.7608
+      },
+      "npcId": "3671",
+      "spawnGuid": 4300301,
+      "drops": true,
+      "aliases": [
+        "Druid of the Fang",
+        "ritual circle"
+      ]
+    },
+    {
+      "id": "anacondra-4300302",
+      "name": "Lady Anacondra",
+      "category": "boss",
+      "floor": "interior",
+      "x": 27.741,
+      "y": 31.4099,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwt"
+      ],
+      "note": "One of four possible ritual circles on the upper ledges above the stream. Only one circle has the boss.",
+      "world": {
+        "map": 43,
+        "x": 15.3449,
+        "y": 297.176,
+        "z": -87.7016
+      },
+      "npcId": "3671",
+      "spawnGuid": 4300302,
+      "drops": true,
+      "aliases": [
+        "Druid of the Fang",
+        "ritual circle"
+      ]
+    },
+    {
+      "id": "anacondra-4300303",
+      "name": "Lady Anacondra",
+      "category": "boss",
+      "floor": "interior",
+      "x": 46.2664,
+      "y": 45.2024,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwt"
+      ],
+      "note": "One of four possible ritual circles on the upper ledges above the stream. Only one circle has the boss.",
+      "world": {
+        "map": 43,
+        "x": -70.7889,
+        "y": 120.073,
+        "z": -89.6736
+      },
+      "npcId": "3671",
+      "spawnGuid": 4300303,
+      "drops": true,
+      "aliases": [
+        "Druid of the Fang",
+        "ritual circle"
+      ]
+    },
+    {
+      "id": "anacondra-4300304",
+      "name": "Lady Anacondra",
+      "category": "boss",
+      "floor": "interior",
+      "x": 39.6475,
+      "y": 26.9432,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwt"
+      ],
+      "note": "One of four possible ritual circles on the upper ledges above the stream. Only one circle has the boss.",
+      "world": {
+        "map": 43,
+        "x": 43.24,
+        "y": 183.35,
+        "z": -88.6997
+      },
+      "npcId": "3671",
+      "spawnGuid": 4300304,
+      "drops": true,
+      "aliases": [
+        "Druid of the Fang",
+        "ritual circle"
+      ]
+    },
+    {
+      "id": "npc-3669",
+      "name": "Lord Cobrahn",
+      "category": "boss",
+      "floor": "interior",
+      "x": 15.4825,
+      "y": 58.0687,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "Follow the west passage up through the Pit of Fangs. After the fight, drop back down to the stream.",
+      "world": {
+        "map": 43,
+        "x": -151.139,
+        "y": 414.367,
+        "z": -72.6294
+      },
+      "npcId": "3669",
+      "drops": true,
+      "spawnGuid": 4300077,
+      "aliases": [
+        "Druid of the Fang"
+      ]
+    },
+    {
+      "id": "npc-3653",
+      "name": "Kresh",
+      "category": "boss",
+      "floor": "interior",
+      "x": 21.8329,
+      "y": 45.3972,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "Patrols the stream below the ledges. This pin marks one point on the route.",
+      "world": {
+        "map": 43,
+        "x": -72.0056,
+        "y": 353.657,
+        "z": -106.173
+      },
+      "npcId": "3653",
+      "drops": true,
+      "patrolWaypoint": 58,
+      "approximate": true,
+      "questIds": [
+        "1486"
+      ]
+    },
+    {
+      "id": "npc-3670",
+      "name": "Lord Pythas",
+      "category": "boss",
+      "floor": "interior",
+      "x": 84.0423,
+      "y": 27.9732,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "In the northeastern part of the Winding Chasm. Required for the Naralex escort.",
+      "world": {
+        "map": 43,
+        "x": 36.8074,
+        "y": -241.064,
+        "z": -79.4989
+      },
+      "npcId": "3670",
+      "drops": true,
+      "spawnGuid": 4300078,
+      "aliases": [
+        "Druid of the Fang"
+      ]
+    },
+    {
+      "id": "npc-3674",
+      "name": "Skum",
+      "category": "boss",
+      "floor": "interior",
+      "x": 91.3453,
+      "y": 79.2753,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "Look for the pool at the southeast end of the Winding Chasm.",
+      "world": {
+        "map": 43,
+        "x": -283.574,
+        "y": -310.881,
+        "z": -69.1837
+      },
+      "npcId": "3674",
+      "drops": true,
+      "spawnGuid": 4300081,
+      "questIds": [
+        "1486"
+      ]
+    },
+    {
+      "id": "npc-3673",
+      "name": "Lord Serpentis",
+      "category": "boss",
+      "floor": "interior",
+      "x": 61.4552,
+      "y": 52.8905,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "On the upper path before Verdan. Required for the Naralex escort.",
+      "world": {
+        "map": 43,
+        "x": -118.801,
+        "y": -25.1318,
+        "z": -28.5197
+      },
+      "npcId": "3673",
+      "drops": true,
+      "spawnGuid": 4300080,
+      "aliases": [
+        "Druid of the Fang"
+      ]
+    },
+    {
+      "id": "npc-5775",
+      "name": "Verdan the Everliving",
+      "category": "boss",
+      "floor": "interior",
+      "x": 55.4522,
+      "y": 46.9744,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "guide",
+        "wcwt"
+      ],
+      "note": "Drop into the water behind Verdan to return toward the entrance and the Disciple of Naralex.",
+      "world": {
+        "map": 43,
+        "x": -81.8554,
+        "y": 32.2565,
+        "z": -30.9939
+      },
+      "npcId": "5775",
+      "drops": true,
+      "spawnGuid": 4300284,
+      "questIds": [
+        "1486"
+      ]
+    },
+    {
+      "id": "mutanus",
+      "name": "Mutanus the Devourer",
+      "category": "boss",
+      "floor": "interior",
+      "x": 33.0548,
+      "y": 15.2536,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcmet",
+        "wcwtq"
+      ],
+      "note": "At Naralex in the northern chamber. Protect the Disciple through two waves, then loot the Glowing Shard from Mutanus.",
+      "world": {
+        "map": 43,
+        "x": 116.241,
+        "y": 246.376,
+        "z": -96.0767
+      },
+      "npcId": "3654",
+      "questIds": [
+        "6981"
+      ],
+      "aliases": [
+        "Naralex",
+        "escort",
+        "ritual"
+      ],
+      "drops": true
+    },
+    {
+      "id": "dragon",
+      "name": "Deviate Faerie Dragon",
+      "category": "rare",
+      "floor": "interior",
+      "x": 63.926,
+      "y": 33.228,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Possible rare spawn in the Winding Chasm. A regular creature can appear here instead.",
+      "world": {
+        "map": 43,
+        "x": 3.99083,
+        "y": -48.7524,
+        "z": -66.0296
+      },
+      "npcId": "5912",
+      "spawnGuid": 4300285
+    },
+    {
+      "id": "chest-4300094",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 20.0634,
+      "y": 41.8622,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Pit of Fangs. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": -49.92951,
+        "y": 370.57437,
+        "z": -59.68557
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300094,
+      "aliases": [
+        "Pit of Fangs"
+      ]
+    },
+    {
+      "id": "chest-4300095",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 3.2007,
+      "y": 29.1236,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Pit of Fangs. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": 29.6232,
+        "y": 531.781,
+        "z": -56.9991
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300095,
+      "aliases": [
+        "Pit of Fangs"
+      ]
+    },
+    {
+      "id": "chest-4300096",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 62.2364,
+      "y": 46.5912,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": -79.462,
+        "y": -32.59996,
+        "z": -59.10917
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300096,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "chest-4300097",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 76.2185,
+      "y": 26.3868,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": 46.7143,
+        "y": -166.269,
+        "z": -82.1537
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300097,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "chest-4300098",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 87.3245,
+      "y": 35.5433,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": -10.46792,
+        "y": -272.44205,
+        "z": -66.16056
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300098,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "chest-4300099",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 91.3715,
+      "y": 49.0908,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": -95.07184,
+        "y": -311.13168,
+        "z": -61.8035
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300099,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "chest-4300100",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 83.4149,
+      "y": 84.0295,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": -313.264,
+        "y": -235.066,
+        "z": -62.8271
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300100,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "chest-4300101",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "interior",
+      "x": 63.5276,
+      "y": 33.6806,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Winding Chasm. One possible chest site. Classic allows one chest in this wing at a time.",
+      "world": {
+        "map": 43,
+        "x": 1.16489,
+        "y": -44.9435,
+        "z": -65.5114
+      },
+      "objectId": "75293",
+      "spawnGuid": 4300101,
+      "aliases": [
+        "Winding Chasm"
+      ]
+    },
+    {
+      "id": "node-4300001",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 18.0744,
+      "y": 42.3553,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -53.00912,
+        "y": 389.58881,
+        "z": -61.69675
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300001,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300002",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 4.6856,
+      "y": 26.2581,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": 47.5179,
+        "y": 517.586,
+        "z": -58.1344
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300002,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300003",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 62.2962,
+      "y": 46.9456,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -81.67524,
+        "y": -33.1718,
+        "z": -58.80482
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300003,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300004",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 76.2492,
+      "y": 35.3247,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -9.10271,
+        "y": -166.56223,
+        "z": -76.57814
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300004,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300005",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 80.2574,
+      "y": 70.3564,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -227.876,
+        "y": -204.881,
+        "z": -58.5064
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300005,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300006",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 92.8009,
+      "y": 54.3744,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -128.068,
+        "y": -324.797,
+        "z": -62.8066
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300006,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300007",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 72.3274,
+      "y": 54.7971,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -130.708,
+        "y": -129.07,
+        "z": -66.8245
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300007,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300008",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 86.2089,
+      "y": 48.1035,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -88.9062,
+        "y": -261.777,
+        "z": -53.9114
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300008,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300009",
+      "name": "Earthroot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 10.4438,
+      "y": 53.3548,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -121.701,
+        "y": 462.537,
+        "z": -72.2603
+      },
+      "objectId": "1619",
+      "spawnGuid": 4300009,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300011",
+      "name": "Bruiseweed",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 70.9746,
+      "y": 42.9905,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -56.9757,
+        "y": -116.137,
+        "z": -69.4735
+      },
+      "objectId": "1622",
+      "spawnGuid": 4300011,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300012",
+      "name": "Bruiseweed",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 73.6533,
+      "y": 71.4032,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -234.413,
+        "y": -141.746,
+        "z": -62.541
+      },
+      "objectId": "1622",
+      "spawnGuid": 4300012,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300015",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 10.5408,
+      "y": 28.0193,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": 36.5195,
+        "y": 461.61,
+        "z": -85.8738
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300015,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300016",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 85.9235,
+      "y": 45.0118,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -69.59879,
+        "y": -259.04883,
+        "z": -67.10742
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300016,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300017",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 39.7914,
+      "y": 49.2614,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -96.1374,
+        "y": 181.974,
+        "z": -78.5475
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300017,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300018",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 67.4485,
+      "y": 34.1578,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -1.81569,
+        "y": -82.4278,
+        "z": -66.416
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300018,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300019",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 39.9385,
+      "y": 46.6629,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -79.9096,
+        "y": 180.568,
+        "z": -91.5239
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300019,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300020",
+      "name": "Kingsblood",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 37.754,
+      "y": 47.3623,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -84.2777,
+        "y": 201.452,
+        "z": -92.3064
+      },
+      "objectId": "1624",
+      "spawnGuid": 4300020,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300025",
+      "name": "Liferoot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 29.2669,
+      "y": 39.2251,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -33.4606,
+        "y": 282.588,
+        "z": -105.51
+      },
+      "objectId": "2041",
+      "spawnGuid": 4300025,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300026",
+      "name": "Liferoot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 46.2799,
+      "y": 41.0722,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -44.9962,
+        "y": 119.944,
+        "z": -105.828
+      },
+      "objectId": "2041",
+      "spawnGuid": 4300026,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300027",
+      "name": "Liferoot",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 54.2455,
+      "y": 60.6857,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Herbalism. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -167.482,
+        "y": 43.7933,
+        "z": -105.824
+      },
+      "objectId": "2041",
+      "spawnGuid": 4300027,
+      "aliases": [
+        "Herbalism"
+      ]
+    },
+    {
+      "id": "node-4300031",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 15.8212,
+      "y": 59.6562,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -161.05325,
+        "y": 411.1293,
+        "z": -72.52708
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300031,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300032",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 73.0543,
+      "y": 47.9014,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -87.64428,
+        "y": -136.01878,
+        "z": -65.04875
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300032,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300033",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 78.77,
+      "y": 62.6076,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -179.48447,
+        "y": -190.66107,
+        "z": -60.60784
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300033,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300034",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 20.5369,
+      "y": 35.934,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -12.9076,
+        "y": 366.047,
+        "z": -59.3451
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300034,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300035",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 68.4124,
+      "y": 35.0435,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -7.34642,
+        "y": -91.6428,
+        "z": -63.41
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300035,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300036",
+      "name": "Copper Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 78.5282,
+      "y": 29.0393,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": 30.1493,
+        "y": -188.35,
+        "z": -85.0525
+      },
+      "objectId": "1731",
+      "spawnGuid": 4300036,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300041",
+      "name": "Tin Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 54.2738,
+      "y": 39.0329,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -32.26056,
+        "y": 43.52269,
+        "z": -117.54293
+      },
+      "objectId": "1732",
+      "spawnGuid": 4300041,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300042",
+      "name": "Tin Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 71.5469,
+      "y": 53.4193,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -122.10334,
+        "y": -121.60848,
+        "z": -64.24989
+      },
+      "objectId": "1732",
+      "spawnGuid": 4300042,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300043",
+      "name": "Tin Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 91.7328,
+      "y": 48.1885,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -89.43733,
+        "y": -314.58554,
+        "z": -60.78969
+      },
+      "objectId": "1732",
+      "spawnGuid": 4300043,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300044",
+      "name": "Tin Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 60.8246,
+      "y": 43.5739,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -60.6188,
+        "y": -19.1028,
+        "z": -58.7328
+      },
+      "objectId": "1732",
+      "spawnGuid": 4300044,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "node-4300045",
+      "name": "Tin Vein",
+      "category": "gathering",
+      "floor": "interior",
+      "x": 97.1579,
+      "y": 63.327,
+      "verification": "classic-derived",
+      "sources": [
+        "sql"
+      ],
+      "note": "Mining. Possible node location.",
+      "world": {
+        "map": 43,
+        "x": -183.977,
+        "y": -366.45,
+        "z": -70.6907
+      },
+      "objectId": "1732",
+      "spawnGuid": 4300045,
+      "aliases": [
+        "Mining"
+      ]
+    },
+    {
+      "id": "target-4300041",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 27.0678,
+      "y": 33.18,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 4.29095,
+        "y": 303.612,
+        "z": -87.6656
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300041,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300042",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 48.0075,
+      "y": 46.5024,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -78.9073,
+        "y": 103.428,
+        "z": -91.1674
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300042,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300043",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 44.1822,
+      "y": 43.7308,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -61.5989,
+        "y": 139.998,
+        "z": -91.778
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300043,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300044",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 46.364,
+      "y": 42.4557,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -53.6357,
+        "y": 119.14,
+        "z": -89.5286
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300044,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300045",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 37.5097,
+      "y": 44.7322,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -67.8528,
+        "y": 203.787,
+        "z": -93.5733
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300045,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300046",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 41.7152,
+      "y": 39.1785,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -33.1695,
+        "y": 163.583,
+        "z": -95.7797
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300046,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300047",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 34.901,
+      "y": 50.7683,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -105.548,
+        "y": 228.726,
+        "z": -89.8854
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300047,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300048",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 36.3855,
+      "y": 44.6674,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -67.4478,
+        "y": 214.535,
+        "z": -93.4204
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300048,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300049",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 39.9054,
+      "y": 49.9822,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -100.639,
+        "y": 180.884,
+        "z": -78.4284
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300049,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300050",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 36.9003,
+      "y": 39.4747,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -35.0195,
+        "y": 209.613,
+        "z": -96.3626
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300050,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300051",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 32.1738,
+      "y": 41.5129,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -47.7481,
+        "y": 254.798,
+        "z": -92.8443
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300051,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300052",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 36.6021,
+      "y": 31.8833,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 12.3886,
+        "y": 212.464,
+        "z": -84.301
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300052,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300053",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 29.1177,
+      "y": 30.8337,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 18.9434,
+        "y": 284.015,
+        "z": -87.7345
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300053,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300054",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 40.7904,
+      "y": 28.5417,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 33.257,
+        "y": 172.424,
+        "z": -87.8203
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300054,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300055",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 39.6879,
+      "y": 27.1117,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 42.1877,
+        "y": 182.964,
+        "z": -88.6387
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300055,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300056",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 37.4895,
+      "y": 24.6629,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 57.4801,
+        "y": 203.98,
+        "z": -90.922
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300056,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300057",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 49.9332,
+      "y": 38.3318,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -27.8819,
+        "y": 85.0184,
+        "z": -91.3052
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300057,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300058",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 45.2655,
+      "y": 45.1582,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -70.5127,
+        "y": 129.642,
+        "z": -90.603
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300058,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300059",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 33.335,
+      "y": 51.0227,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -107.137,
+        "y": 243.697,
+        "z": -93.1197
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300059,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300062",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 42.0388,
+      "y": 31.822,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 12.7715,
+        "y": 160.489,
+        "z": -87.9237
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300062,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300063",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 33.6547,
+      "y": 27.1737,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 41.8001,
+        "y": 240.641,
+        "z": -88.0936
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300063,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300064",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 30.6445,
+      "y": 28.9836,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 30.4972,
+        "y": 269.419,
+        "z": -87.2177
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300064,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300065",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 26.6958,
+      "y": 34.5591,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -4.32182,
+        "y": 307.168,
+        "z": -88.1476
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300065,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300066",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 48.6595,
+      "y": 37.8706,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -25.0021,
+        "y": 97.1956,
+        "z": -90.5906
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300066,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300067",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 39.6138,
+      "y": 46.8073,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -80.8115,
+        "y": 183.672,
+        "z": -91.4286
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300067,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300068",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 30.7401,
+      "y": 38.4125,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -28.3861,
+        "y": 268.505,
+        "z": -104.156
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300068,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300069",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 36.7161,
+      "y": 39.415,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -34.6464,
+        "y": 211.374,
+        "z": -96.0663
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300069,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300070",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 37.112,
+      "y": 24.1515,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": 60.6739,
+        "y": 207.589,
+        "z": -91.6738
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300070,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300071",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 56.2628,
+      "y": 89.0389,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -344.548,
+        "y": 24.5073,
+        "z": -101.101
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300071,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300072",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 73.7354,
+      "y": 45.9791,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -75.6394,
+        "y": -142.53,
+        "z": -80.9427
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300072,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300073",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 86.0631,
+      "y": 51.5709,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -110.56,
+        "y": -260.383,
+        "z": -57.4221
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300073,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300074",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 74.3399,
+      "y": 70.5478,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -229.071,
+        "y": -148.309,
+        "z": -62.7342
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300074,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300075",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 69.043,
+      "y": 96.3425,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -390.159,
+        "y": -97.6714,
+        "z": -64.4247
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300075,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300231",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 58.5792,
+      "y": 57.2048,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -145.744,
+        "y": 2.36266,
+        "z": -28.5646
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300231,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300232",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 79.0976,
+      "y": 58.205,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -151.99,
+        "y": -193.793,
+        "z": -68.517
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300232,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300233",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 91.3433,
+      "y": 54.0584,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -126.095,
+        "y": -310.862,
+        "z": -63.1581
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300233,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300234",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 84.8374,
+      "y": 69.2602,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -221.03,
+        "y": -248.666,
+        "z": -64.5097
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300234,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300235",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 81.4941,
+      "y": 73.7318,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -248.955,
+        "y": -216.704,
+        "z": -63.1003
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300235,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300236",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 92.988,
+      "y": 68.4687,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -216.087,
+        "y": -326.585,
+        "z": -71.0015
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300236,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300237",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 77.6409,
+      "y": 77.3359,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -271.463,
+        "y": -179.867,
+        "z": -60.1505
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300237,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300238",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 74.2592,
+      "y": 83.095,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -307.428,
+        "y": -147.538,
+        "z": -61.3452
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300238,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300239",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 69.7339,
+      "y": 82.6588,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -304.704,
+        "y": -104.276,
+        "z": -63.8065
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300239,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300240",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 66.375,
+      "y": 87.3417,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -333.949,
+        "y": -72.1648,
+        "z": -65.4133
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300240,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300241",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 71.081,
+      "y": 91.5324,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -360.12,
+        "y": -117.154,
+        "z": -64.7331
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300241,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300242",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 18.9381,
+      "y": 38.211,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -27.1279,
+        "y": 381.332,
+        "z": -60.0595
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300242,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300243",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 15.828,
+      "y": 39.3147,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -34.0201,
+        "y": 411.064,
+        "z": -60.2015
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300243,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300244",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 11.4168,
+      "y": 50.1275,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -101.546,
+        "y": 453.235,
+        "z": -72.2217
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300244,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300245",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 9.8688,
+      "y": 47.8133,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -87.0938,
+        "y": 468.034,
+        "z": -68.8832
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300245,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300246",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 8.5981,
+      "y": 40.819,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -43.4145,
+        "y": 480.182,
+        "z": -55.1952
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300246,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300247",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 11.2234,
+      "y": 32.9132,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": 5.95694,
+        "y": 455.084,
+        "z": -77.9773
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300247,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300248",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 13.4173,
+      "y": 31.0916,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": 17.3328,
+        "y": 434.111,
+        "z": -80.8341
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300248,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300249",
+      "name": "Deviate Viper",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 6.0695,
+      "y": 35.0116,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -7.14768,
+        "y": 504.356,
+        "z": -56.0014
+      },
+      "npcId": "5755",
+      "spawnGuid": 4300249,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300250",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 54.3029,
+      "y": 64.8769,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -193.656,
+        "y": 43.2439,
+        "z": -47.9388
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300250,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300251",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 52.6874,
+      "y": 69.0719,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -219.854,
+        "y": 58.6887,
+        "z": -48.9416
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300251,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300252",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 60.5068,
+      "y": 51.6485,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -111.045,
+        "y": -16.0654,
+        "z": -28.4545
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300252,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300253",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 79.2428,
+      "y": 56.9681,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -144.266,
+        "y": -195.181,
+        "z": -67.9851
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300253,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300254",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 84.645,
+      "y": 53.6199,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -123.356,
+        "y": -246.826,
+        "z": -62.0081
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300254,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300256",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 83.6959,
+      "y": 64.779,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -193.045,
+        "y": -237.753,
+        "z": -70.109
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300256,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300257",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 89.9182,
+      "y": 51.1478,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -107.918,
+        "y": -297.238,
+        "z": -62.4053
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300257,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300258",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 75.42,
+      "y": 72.9009,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -243.766,
+        "y": -158.635,
+        "z": -63.1701
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300258,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300259",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 81.7405,
+      "y": 78.9564,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -281.583,
+        "y": -219.059,
+        "z": -64.0544
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300259,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300260",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 95.5569,
+      "y": 63.6327,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -185.886,
+        "y": -351.144,
+        "z": -71.0647
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300260,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300262",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 62.0881,
+      "y": 43.1203,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -57.7861,
+        "y": -31.1825,
+        "z": -60.8841
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300262,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300263",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 54.1539,
+      "y": 70.2135,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -226.983,
+        "y": 44.6691,
+        "z": -82.4401
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300263,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300264",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 53.4477,
+      "y": 68.8104,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -218.221,
+        "y": 51.4199,
+        "z": -82.3402
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300264,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300265",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 54.8531,
+      "y": 76.232,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -264.569,
+        "y": 37.9848,
+        "z": -87.4082
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300265,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300266",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 56.462,
+      "y": 89.221,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -345.685,
+        "y": 22.6036,
+        "z": -101.262
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300266,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300267",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 53.4957,
+      "y": 87.576,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -335.412,
+        "y": 50.9614,
+        "z": -97.7736
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300267,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300268",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 67.431,
+      "y": 61.5465,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -172.858,
+        "y": -82.2607,
+        "z": -67.712
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300268,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300269",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 68.1369,
+      "y": 60.4794,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -166.194,
+        "y": -89.0084,
+        "z": -67.3555
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300269,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300270",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 69.7315,
+      "y": 51.8817,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -112.501,
+        "y": -104.253,
+        "z": -75.2744
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300270,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300271",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 72.323,
+      "y": 53.1906,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -120.675,
+        "y": -129.028,
+        "z": -66.9905
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300271,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300272",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 75.6577,
+      "y": 50.3556,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -102.971,
+        "y": -160.908,
+        "z": -67.5989
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300272,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300273",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 73.9611,
+      "y": 45.0,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -69.5251,
+        "y": -144.688,
+        "z": -79.2877
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300273,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300274",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 71.701,
+      "y": 43.0467,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -57.3268,
+        "y": -123.082,
+        "z": -69.3712
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300274,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300275",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 74.8178,
+      "y": 43.7259,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -61.5681,
+        "y": -152.878,
+        "z": -78.7219
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300275,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300276",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 63.8701,
+      "y": 39.8629,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -37.4441,
+        "y": -48.2186,
+        "z": -65.3351
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300276,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300277",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 66.2549,
+      "y": 34.9942,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -7.03877,
+        "y": -71.0165,
+        "z": -67.0981
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300277,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300278",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 74.6338,
+      "y": 30.215,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": 22.8071,
+        "y": -151.119,
+        "z": -78.6516
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300278,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300279",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 78.1458,
+      "y": 41.7931,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -49.4982,
+        "y": -184.694,
+        "z": -74.7432
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300279,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300280",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 83.5171,
+      "y": 42.9852,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -56.9424,
+        "y": -236.043,
+        "z": -68.8445
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300280,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300281",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 87.1065,
+      "y": 38.8047,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": -30.8356,
+        "y": -270.358,
+        "z": -67.4264
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300281,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300282",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 83.0232,
+      "y": 32.1931,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": 10.454,
+        "y": -231.322,
+        "z": -77.2289
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300282,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300283",
+      "name": "Deviate Shambler",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 76.0791,
+      "y": 27.626,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak.",
+      "world": {
+        "map": 43,
+        "x": 38.9757,
+        "y": -164.936,
+        "z": -82.9351
+      },
+      "npcId": "5761",
+      "spawnGuid": 4300283,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300297",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 52.4337,
+      "y": 67.2808,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -208.6689,
+        "y": 61.11407,
+        "z": -49.51705
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300297,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300298",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 18.3369,
+      "y": 40.3002,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -40.17445,
+        "y": 387.0793,
+        "z": -59.65274
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300298,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300299",
+      "name": "Evolving Ectoplasm",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 52.0424,
+      "y": 40.3904,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Collect 6 Wailing Essence from Evolving Ectoplasms for Mebok Mizzyrix.",
+      "world": {
+        "map": 43,
+        "x": -40.73835,
+        "y": 64.85439,
+        "z": -87.41126
+      },
+      "npcId": "3640",
+      "spawnGuid": 4300299,
+      "questIds": [
+        "1491"
+      ],
+      "aliases": [
+        "Wailing Essence"
+      ]
+    },
+    {
+      "id": "target-4300300",
+      "name": "Deviate Dreadfang",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 72.7496,
+      "y": 84.003,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": -313.0988,
+        "y": -133.1061,
+        "z": -62.05272
+      },
+      "npcId": "5056",
+      "spawnGuid": 4300300,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300305",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 28.4942,
+      "y": 32.2489,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 10.1058,
+        "y": 289.975,
+        "z": -87.0198
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300305,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "target-4300306",
+      "name": "Deviate Ravager",
+      "category": "quest-target",
+      "floor": "interior",
+      "x": 35.4154,
+      "y": 31.9826,
+      "verification": "classic-derived",
+      "sources": [
+        "sql",
+        "wcwtq"
+      ],
+      "note": "Kill 7 for Ebru. Can also drop Deviate Hide for Nalpak. Another creature can spawn here.",
+      "world": {
+        "map": 43,
+        "x": 11.7688,
+        "y": 223.809,
+        "z": -84.1545
+      },
+      "npcId": "3636",
+      "spawnGuid": 4300306,
+      "questIds": [
+        "1487",
+        "1486"
+      ],
+      "aliases": [
+        "Deviate Hide"
+      ]
+    },
+    {
+      "id": "cave-mouth",
+      "name": "Exit to Lushwater Oasis",
+      "category": "entrance",
+      "floor": "entrance-cave",
+      "x": 22.6,
+      "y": 88.8,
+      "verification": "community-reference",
+      "sources": [
+        "wcwt",
+        "wcwtq"
+      ],
+      "note": "Ebru and Nalpak are in a separate alcove above the cave mouth. Climb the hill outside to reach them.",
+      "destinationFloor": "approach",
+      "questIds": [
+        "1486",
+        "1487"
+      ],
+      "aliases": [
+        "Ebru",
+        "Nalpak"
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "Wailing Caverns portal",
+      "category": "entrance",
+      "floor": "entrance-cave",
+      "x": 54.9,
+      "y": 67,
+      "verification": "community-reference",
+      "sources": [
+        "wccave.webp",
+        "wcwt"
+      ],
+      "note": "The instance portal is on the south side of the pool chamber. The Disciple of Naralex is just inside.",
+      "destinationFloor": "interior"
+    },
+    {
+      "id": "magglish-west",
+      "name": "Mad Magglish",
+      "category": "npc",
+      "floor": "entrance-cave",
+      "x": 17.2,
+      "y": 45,
+      "verification": "community-reference",
+      "sources": [
+        "wcwtq",
+        "npc3655",
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Search the side tunnels for this stealthed goblin. Loot the 99-Year-Old Port before entering the instance.",
+      "npcId": "3655",
+      "approximate": true,
+      "questIds": [
+        "959"
+      ],
+      "aliases": [
+        "99-Year-Old Port",
+        "stealth"
+      ]
+    },
+    {
+      "id": "magglish-fork",
+      "name": "Mad Magglish",
+      "category": "npc",
+      "floor": "entrance-cave",
+      "x": 26.2,
+      "y": 66,
+      "verification": "community-reference",
+      "sources": [
+        "wcwtq",
+        "npc3655",
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Search the side tunnels for this stealthed goblin. Loot the 99-Year-Old Port before entering the instance.",
+      "npcId": "3655",
+      "approximate": true,
+      "questIds": [
+        "959"
+      ],
+      "aliases": [
+        "99-Year-Old Port",
+        "stealth"
+      ]
+    },
+    {
+      "id": "magglish-south",
+      "name": "Mad Magglish",
+      "category": "npc",
+      "floor": "entrance-cave",
+      "x": 30.3,
+      "y": 75.8,
+      "verification": "community-reference",
+      "sources": [
+        "wcwtq",
+        "npc3655",
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Search the side tunnels for this stealthed goblin. Loot the 99-Year-Old Port before entering the instance.",
+      "npcId": "3655",
+      "approximate": true,
+      "questIds": [
+        "959"
+      ],
+      "aliases": [
+        "99-Year-Old Port",
+        "stealth"
+      ]
+    },
+    {
+      "id": "magglish-east",
+      "name": "Mad Magglish",
+      "category": "npc",
+      "floor": "entrance-cave",
+      "x": 37.2,
+      "y": 60.4,
+      "verification": "community-reference",
+      "sources": [
+        "wcwtq",
+        "npc3655",
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Search the side tunnels for this stealthed goblin. Loot the 99-Year-Old Port before entering the instance.",
+      "npcId": "3655",
+      "approximate": true,
+      "questIds": [
+        "959"
+      ],
+      "aliases": [
+        "99-Year-Old Port",
+        "stealth"
+      ]
+    },
+    {
+      "id": "magglish-middle",
+      "name": "Mad Magglish",
+      "category": "npc",
+      "floor": "entrance-cave",
+      "x": 30.1,
+      "y": 54.6,
+      "verification": "community-reference",
+      "sources": [
+        "wcwtq",
+        "npc3655",
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Search the side tunnels for this stealthed goblin. Loot the 99-Year-Old Port before entering the instance.",
+      "npcId": "3655",
+      "approximate": true,
+      "questIds": [
+        "959"
+      ],
+      "aliases": [
+        "99-Year-Old Port",
+        "stealth"
+      ]
+    },
+    {
+      "id": "trigore",
+      "name": "Trigore the Lasher",
+      "category": "rare",
+      "floor": "entrance-cave",
+      "x": 64.6,
+      "y": 36,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Look in the pool outside the instance portal.",
+      "npcId": "3652",
+      "approximate": true
+    },
+    {
+      "id": "boahn",
+      "name": "Boahn",
+      "category": "rare",
+      "floor": "entrance-cave",
+      "x": 78.8,
+      "y": 50.7,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "wccave.webp"
+      ],
+      "note": "Check the east side of the pool chamber before entering the instance.",
+      "npcId": "3672",
+      "approximate": true
+    },
+    {
+      "id": "oasis",
+      "name": "Lushwater Oasis cave entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 46,
+      "y": 36.3,
+      "verification": "community-reference",
+      "sources": [
+        "wcwt",
+        "wcwtq",
+        "classic"
+      ],
+      "note": "Enter the lower cave for Mad Magglish and the dungeon. For the upper alcove, climb by the meeting stone, cross the roof and drop to the ledge. Ebru and Nalpak are at 46.0, 35.7.",
+      "destinationFloor": "entrance-cave",
+      "questIds": [
+        "1487",
+        "1486",
+        "959"
+      ],
+      "secondaryLayer": "quest-giver",
+      "aliases": [
+        "Ebru",
+        "5768",
+        "Nalpak",
+        "5767",
+        "Mad Magglish",
+        "Cavern of Mists"
+      ]
+    },
+    {
+      "id": "sagewind",
+      "name": "Falla Sagewind",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 48.2,
+      "y": 32.8,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc8418",
+        "wcwtq"
+      ],
+      "note": "After speaking to Sputtervalve, take the Glowing Shard to the hut above Wailing Caverns. Continue to Mathrengyl Bearwalker in Darnassus.",
+      "npcId": "8418",
+      "questIds": [
+        "6981",
+        "3370"
+      ]
+    },
+    {
+      "id": "ratchet",
+      "name": "Ratchet docks",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 63,
+      "y": 37.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc3446",
+        "npc3665",
+        "npc3442",
+        "wcwtq"
+      ],
+      "note": "Mebok Mizzyrix (62.4, 37.6) offers Raptor Horns before Smart Drinks. See Crane Operator Bigglefuzz (63.0, 37.6) for Trouble at the Docks. Take the Glowing Shard to Sputtervalve (63.0, 37.2).",
+      "aliases": [
+        "Mebok Mizzyrix",
+        "3446",
+        "Crane Operator Bigglefuzz",
+        "3665",
+        "Sputtervalve",
+        "3442"
+      ],
+      "questIds": [
+        "865",
+        "1491",
+        "959",
+        "6981"
+      ]
+    },
+    {
+      "id": "raptors",
+      "name": "Sunscale Scytheclaw",
+      "category": "npc",
+      "floor": "approach",
+      "x": 52.4,
+      "y": 46.6,
+      "verification": "forever-confirmed",
+      "sources": [
+        "npc3256",
+        "wcwtq"
+      ],
+      "note": "One hunting area south of the Crossroads. Collect 5 Intact Raptor Horns and return to Mebok in Ratchet.",
+      "npcId": "3256",
+      "questIds": [
+        "865"
+      ]
+    }
+  ],
+  "sources": {
+    "guide": {
+      "name": "ForeverDB dungeon",
+      "url": "https://foreverdb.net/dungeon/43-wailing-caverns"
+    },
+    "wcdb": {
+      "name": "Forever client map data",
+      "url": "https://foreverdb.net/data/dungeons/43.json"
+    },
+    "wcwt": {
+      "name": "Warcraft Tavern walkthrough",
+      "url": "https://www.warcrafttavern.com/forever/guides/wailing-caverns/"
+    },
+    "wcwtq": {
+      "name": "Warcraft Tavern quests",
+      "url": "https://www.warcrafttavern.com/forever/guides/wailing-caverns-quests/"
+    },
+    "wcmet": {
+      "name": "Method guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/wailing-caverns"
+    },
+    "sql": {
+      "name": "Classic spawn records",
+      "url": "https://github.com/cmangos/classic-db/blob/master/Updates/Instances/043_wailing_caverns.sql"
+    },
+    "classic": {
+      "name": "CMaNGOS Classic DB",
+      "url": "https://github.com/cmangos/classic-db/releases/tag/latest"
+    },
+    "barrens": {
+      "name": "The Barrens",
+      "url": "https://foreverdb.net/maps/1413"
+    },
+    "wccave.webp": {
+      "name": "Cavern of Mists map",
+      "url": "https://www.warcrafttavern.com/wp-content/uploads/2026/10/wailing-caverns-cavern-of-mists-wow.webp"
+    },
+    "npc3655": {
+      "name": "Mad Magglish on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/3655"
+    },
+    "npc8418": {
+      "name": "Falla Sagewind on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/8418"
+    },
+    "npc3256": {
+      "name": "Sunscale Scytheclaw on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/3256"
+    },
+    "npc3446": {
+      "name": "Mebok Mizzyrix on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/3446"
+    },
+    "npc3442": {
+      "name": "Sputtervalve on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/3442"
+    },
+    "npc3665": {
+      "name": "Crane Operator Bigglefuzz on Wowhead Forever",
+      "url": "https://nether.wowhead.com/forever/tooltip/npc/3665"
+    }
+  }
+}

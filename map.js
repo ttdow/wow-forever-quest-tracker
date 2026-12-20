@@ -14,6 +14,7 @@ const categories = {
   'quest-object': { label: 'Quest objects', symbol: '?', color: '#e3e7df' },
   'quest-jewel': { label: 'Quest jewels', symbol: '◈', color: '#91d9dc' },
   'quest-material': { label: 'Quest materials', symbol: '+', color: '#b7d9ed' },
+  'quest-target': { label: 'Quest targets', symbol: '◎', color: '#b7d9ed' },
   'whipper-root': { label: 'Whipper Roots', symbol: '✦', color: '#ffad65' },
   'quest-plant': { label: 'Other corrupted plants', symbol: '✿', color: '#a8d998' },
   'quest-chest': { label: 'Quest chests', symbol: '▣', color: '#f4d484' },
@@ -75,6 +76,18 @@ const zones = {
     attribution: 'Map artwork: Santiago Reyes · Atlas de Azeroth', terms: 'https://www.wowhead.com/terms-of-service',
     sections: {
       approach: { guide: 'https://foreverdb.net/maps/1420', attribution: 'Tirisfal Glades © Blizzard Entertainment', terms: 'https://foreverdb.net/terms' },
+    },
+  },
+  'Wailing Caverns': {
+    file: 'wailing-caverns', report: 'wailing-caverns-map', compactPins: true,
+    guide: 'https://foreverdb.net/dungeon/43-wailing-caverns',
+    defaultHiddenLayers: ['dungeon-chest', 'quest-target', 'gathering'],
+    sections: {
+      'entrance-cave': {
+        guide: 'https://www.warcrafttavern.com/forever/guides/wailing-caverns/', provider: 'Warcraft Tavern',
+        attribution: 'Map © Blizzard Entertainment · via Warcraft Tavern',
+      },
+      approach: { guide: 'https://foreverdb.net/maps/1413' },
     },
   },
   Gnomeregan: { file: 'gnomeregan', guide: 'https://foreverdb.net/dungeon/90-gnomeregan', report: 'gnomeregan-map' },

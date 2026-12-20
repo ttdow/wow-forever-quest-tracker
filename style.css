@@ -238,6 +238,12 @@ tr.completed { background: #1b261e; }
   /* Keep the full 24px hit area around closely spaced dungeon pins. */
   .compact-pin .map-pin { width: 18px; height: 18px; margin: 3px; font-size: 12px; }
 }
+@media (max-width: 380px) {
+  .compact-pin .map-pin { width: 16px; height: 16px; margin: 4px; font-size: 11px; }
+}
+@media (max-width: 335px) {
+  .compact-pin .map-pin { width: 14px; height: 14px; margin: 5px; font-size: 10px; }
+}
 .map-pin-count { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border: 1px solid #dce6dd; border-radius: 9px; color: #101512; background: #dce6dd; font-size: 10px; font-weight: 700; }
 .map-marker:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 5px; }
 #zone-map .leaflet-control-zoom { border: 1px solid #55735b; }
