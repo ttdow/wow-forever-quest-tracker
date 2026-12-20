@@ -81,6 +81,15 @@ tr.completed { background: #1b261e; }
 .panel-footer a { color: #a3b3a5; text-underline-offset: 3px; }
 .bis-intro { padding: 18px 20px 0; }
 .bis-intro h2 { margin: 0; font-size: 18px; }
+.bis-builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; margin: 14px 0 10px; }
+.bis-builds:empty { display: none; }
+.bis-builds button { display: grid; gap: 5px; padding: 12px; border: 1px solid #405446; border-radius: 6px; background: #151e18; text-align: left; color: #e1ebe2; cursor: pointer; }
+.bis-builds button[aria-pressed="true"] { border-color: #96cda4; background: #253c2f; }
+.bis-builds button:hover { border-color: #99e5ae; }
+.bis-builds span { color: #adddb9; font-size: 12px; font-variant-numeric: tabular-nums; }
+.bis-pick { margin-right: 12px; display: inline-block; }
+.bis-pick .bis-name { color: #efcd8f; }
+#bis-rotation a { color: #adddb9; }
 .bis-key { display: flex; flex-wrap: wrap; gap: 3px 16px; }
 .bis-key b { color: #adddb9; }
 .bis-intro p, .bis-notes p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: #bdcbbf; }

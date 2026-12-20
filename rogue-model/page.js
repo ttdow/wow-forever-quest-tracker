@@ -1,10 +1,10 @@
 import {
   attackTable, DEADLY_POISON_RANKS, DEFAULT_POISON_BASE_CRIT, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=48";
-import { withStatChanges } from "./gear.js?v=40";
-import { mountGearPanel } from "./gear-panel.js?v=57";
-import { mountTalentPanel } from "./talent-panel.js?v=26";
+} from "./simulator.js?v=49";
+import { withStatChanges } from "./gear.js?v=41";
+import { mountGearPanel } from "./gear-panel.js?v=58";
+import { mountTalentPanel } from "./talent-panel.js?v=27";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=4";
 import { statTooltip } from "./stat-tooltip.js?v=2";
 
@@ -434,6 +434,17 @@ function runSimulation({ focusInvalid = false } = {}) {
 
 function syncTalentSettings() {
   const { talents } = talentPanel.getSettings();
+  const sub = Boolean(talents.deathMark && talents.hemorrhage && fields.level.valueAsNumber === 60);
+  const rotation = document.getElementById("sim-rotation");
+  rotation.hidden = !talents.hemorrhage && !talents.venom;
+  rotation.textContent = sub
+    ? "Deep Subtlety · Hemorrhage, Ghostly Strike and Garrote. Spend 4+ points on Death Mark or Rupture, then Eviscerate excess points. Bleed damage is estimated."
+    : talents.hemorrhage ? "Hemorrhage replaces Sinister Strike."
+    : "Venom · Shank boosts poison applications and damage for 6 seconds.";
+  fields.strikeRank.closest("label").hidden = Boolean(talents.hemorrhage);
+  for (const field of [fields.sliceAndDiceRank, fields.sliceAndDicePoints, fields.evisceratePoints]) {
+    field.closest("label").hidden = sub;
+  }
   document.getElementById("sim-energy-cap").value = maximumEnergy(talents);
   for (const key of ["bladeFlurry", "adrenalineRush"]) {
     fields.namedItem(key).disabled = talents[key] === 0;
@@ -732,6 +743,7 @@ async function loadPreset() {
   fields.level.addEventListener("input", () => {
     syncRanks();
     if (fields.level.validity.valid) talentPanel.setLevel(fields.level.valueAsNumber);
+    syncTalentSettings();
   });
   fields.eviscerateRank.addEventListener("change", syncRanks);
   fields.sliceAndDiceRank.addEventListener("change", syncRanks);

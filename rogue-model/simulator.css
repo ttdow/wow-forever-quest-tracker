@@ -204,6 +204,8 @@
 .sim-gear-editor::backdrop { background: #0d120fcc; }
 .sim-gear-editor fieldset { margin-top: 16px; }
 .sim-talents { padding: 20px; overflow: visible; }
+#talent-presets button[aria-pressed="true"] { border-color: #99e5ae; background: #35583f; }
+#talent-presets button:disabled { opacity: .55; cursor: default; }
 .sim-talents-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
 #talent-points { color: #adddb9; font-size: 13px; font-variant-numeric: tabular-nums; }
 #talent-points[data-over-budget] { color: #f0c280; }

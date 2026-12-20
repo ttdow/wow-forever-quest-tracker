@@ -1,3 +1,4 @@
+import { chooseSubtlety, afterSubtlety } from "./subtlety.js?v=1";
 // At 10 Energy per second, each tick restores one Energy before Adrenaline Rush.
 export const TICKS_PER_SECOND = 10;
 const GCD = TICKS_PER_SECOND;
@@ -34,6 +35,7 @@ function canEviscerate(state, encounter, finisherCost) {
 }
 
 function chooseAction(state, encounter) {
+  if (state.sub) return chooseSubtlety(state, encounter);
   const { rotation, selected, energyCap, end, finisherPoints } = encounter;
   const { time, energy, points, sliceUntil, shankReady, next } = state;
   const remaining = sliceUntil - time;
@@ -101,6 +103,10 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     flurryUntil: 0, rushUntil: 0, lightUntil: 0, sliceUntil: 0,
     next: { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0 },
   };
+  if (rotation.sub) {
+    state.points = rotation.sub.talents.premeditation * 2;
+    state.sub = { freeUntil: 0, markReady: 0, ghostReady: 0, garroteUntil: 0, ruptureUntil: 0 };
+  }
   const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const uptime = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const lightWindows = [];
@@ -152,12 +158,14 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     }
     if (action) state.gcdUntil = time + GCD;
     if (action?.type) {
+      const before = state.points;
       const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points, time);
       let outcome = landed ? action.landed : action.avoided;
       if (landed && action.comboPointReturn && random() < action.returnChance) outcome = action.comboPointReturn;
       state.energy -= outcome.cost;
       state.points = outcome.points ?? state.points;
-      if (landed && action.type !== "slice" && windfury?.(time < state.lightUntil, time)) energize(0);
+      if (state.sub) afterSubtlety(state, action, landed, before, rotation.sub.talents, random);
+      if (landed && !["slice", "mark", "rupture", "garrote"].includes(action.type) && windfury?.(time < state.lightUntil, time)) energize(0);
       if (action.type === "shank") state.shankReady = time + action.cooldown;
       if (action.type === "slice") {
         casts.slice++;

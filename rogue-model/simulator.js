@@ -1,4 +1,5 @@
-import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=8";
+import { subtletyActions, resolveSubtlety } from "./subtlety.js?v=1";
+import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=9";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 export const SINISTER_STRIKE_RANKS = [
@@ -138,8 +139,8 @@ const CRUSADER_DURATION = 15 * TICKS_PER_SECOND;
 const CRUSADER_STRENGTH = 100;
 // A fixed seed gives repeatable comparisons across the Simulator, Gear and enchant comparisons.
 const DEFAULT_SEED = 29;
-const TRIALS = 1000;
-const ROTATION_SAMPLES = 4096;
+const DEFAULT_TRIALS = 1000;
+const DEFAULT_ROTATION_SAMPLES = 4096;
 const encounterTimingCache = new Map();
 
 function getTalentRanks(settings) {
@@ -191,9 +192,9 @@ function specialAction(type, energyCost, points, landedPoints, avoid, returnChan
   return { type, energyCost, avoided, landed, comboPointReturn, returnChance, avoid };
 }
 
-function rotationActions(specialTable, { efficientStrikes, flawlessExecution, ruthlessness }, eviscerate) {
+function rotationActions(specialTable, { efficientStrikes, flawlessExecution, ruthlessness, hemorrhage }, eviscerate) {
   const avoid = avoidChance(specialTable);
-  const strikeCost = 45 - EFFICIENT_STRIKES_DISCOUNT[efficientStrikes];
+  const strikeCost = (hemorrhage ? 35 : 45) - EFFICIENT_STRIKES_DISCOUNT[efficientStrikes];
   const finisherCost = 35 - 15 * flawlessExecution;
   const builders = Array.from({ length: COMBO_POINT_CAP + 1 }, (_, points) =>
     specialAction("strike", strikeCost, points, Math.min(points + 1, COMBO_POINT_CAP), avoid));
@@ -302,6 +303,25 @@ function timedDamageBonus({ apCoefficient = 0, argentAp, zealDamage = 0, finishe
   return apDamage * (finisherRanges ? points : 1) + (buffs & ZEAL ? zealDamage : 0);
 }
 
+function venomActive(starts, time) {
+  if (!starts) return false;
+  // Delayed extra attacks and poison ticks may be resolved out of order.
+  for (let i = starts.length - 1; i >= 0; i--) {
+    if (starts[i] <= time) return time < starts[i] + 6 * TICKS_PER_SECOND;
+  }
+  return false;
+}
+
+function storeDamage(marks, time, damage) {
+  if (!marks) return;
+  for (let i = marks.length - 1; i >= 0; i--) {
+    if (marks[i].time <= time) {
+      if (time < marks[i].time + 60) marks[i].stored += damage;
+      break;
+    }
+  }
+}
+
 function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0, time = 0) {
   const outcome = rollOutcome(attack.outcomeTables[buffs], random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
@@ -311,12 +331,30 @@ function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs =
     : outcome.multiplier;
   const damage = rolledDamage * damageScale;
   damageBySource[attack.index] += damage;
+  if (procs?.marks) storeDamage(procs.marks, time, damage * attack.damageMultiplier);
   const landed = outcome.multiplier > 0;
   if (landed && attack.coating) {
     const instantPoison = procs.poisonByRank.get(attack.coating);
+    const boosted = venomActive(procs.venomStarts, time);
     if (instantPoison) {
-      recordAttack(instantPoison, procs.poisonRandom, damageBySource, undefined, undefined, buffs);
-    } else if (procs.deadlyRandom() < procs.deadlyChance) {
+      const table = instantPoison.outcomeTables[buffs];
+      const chance = 1 - table[0].probability;
+      const critical = (table[2]?.probability ?? 0) / chance;
+      const [low, high] = instantPoison.baseRange;
+      const bonus = timedDamageBonus(instantPoison, buffs, 0);
+      const roll = procs.poisonRandom();
+      const amount = low + procs.poisonRandom() * (high - low) + bonus;
+      const proc = chance + (boosted ? 0.20 : 0);
+      const value = roll < 1 - proc ? 0 : amount * (boosted ? 1.30 : 1) * (roll >= 1 - proc * critical ? 1.5 : 1);
+      damageBySource[instantPoison.index] += value;
+      storeDamage(procs.marks, time, value);
+      if (boosted) {
+        // Add only the incremental expectation. The base row already counts these hits.
+        instantPoison.boostedHits++;
+        instantPoison.boostedCrit += critical;
+        instantPoison.bonusDamage += ((low + high) / 2 + bonus) * (1 + 0.5 * critical) * (1.30 * proc - chance);
+      }
+    } else if (procs.deadlyRandom() < procs.deadlyChance + (boosted ? 0.20 : 0)) {
       procs.deadlyHits.push({ time, damagePerStack: procs.deadlyByRank.get(attack.coating) });
     }
   }
@@ -453,6 +491,11 @@ function prepareDamage(settings) {
   if (!Number.isFinite(defiasChance) || defiasChance < 0 || defiasChance > 1) {
     throw new RangeError("Set the Defias Juggernaut proc chance to 0–100%.");
   }
+  for (const count of [settings.trials, settings.rotationSamples]) {
+    if (count !== undefined && (!Number.isSafeInteger(count) || count < 2)) {
+      throw new RangeError("Use at least two samples.");
+    }
+  }
   const talents = getTalentRanks(settings);
   const energyCap = maximumEnergy(talents);
   const cooldowns = {
@@ -472,6 +515,7 @@ function prepareDamage(settings) {
   if (eviscerate && (!Number.isInteger(evisceratePoints) || evisceratePoints < 1 || evisceratePoints > COMBO_POINT_CAP)) {
     throw new RangeError("Set Eviscerate to spend 1 to 5 combo points.");
   }
+  const deepSub = level === 60 && talents.deathMark > 0 && talents.hemorrhage > 0;
   const slice = SLICE_AND_DICE_RANKS.find(({ rank }) => rank === sliceAndDiceRank);
   if (sliceAndDiceRank && (!slice || slice.level > level)) {
     throw new RangeError("Select a Slice and Dice rank available at your level.");
@@ -526,7 +570,7 @@ function prepareDamage(settings) {
   const effects = hackAndSlashEffects(settings, talents.hackAndSlashRank);
   const mainTableOptions = { critBonus: effects.mainCrit, weaponSkill: mainSkill };
   const offTableOptions = { critBonus: effects.offCrit, weaponSkill: offSkill };
-  const effectiveArmour = armour * (1 - effects.armourIgnored / 100);
+  const effectiveArmour = armour * (1 - effects.armourIgnored / 100) * (1 - 0.03 * talents.serratedBlades);
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
   const combatStats = { hit: settings.hit, crit: settings.crit, expertise: settings.expertise, position: settings.position, level, targetDefense };
@@ -595,9 +639,11 @@ function prepareDamage(settings) {
   const finisherPoints = eviscerate ? evisceratePoints : 0;
   const rotation = {
     shank: shank ? shankAction(shank, talents.flashOfSteel, shankTable) : undefined,
-    slice: slice ? sliceAndDiceActions(slice, sliceAndDicePoints, talents) : undefined,
+    sub: deepSub ? subtletyActions(talents, avoidChance(specialTable), settings.targetBleedImmune) : undefined,
+    slice: slice && !deepSub ? sliceAndDiceActions(slice, sliceAndDicePoints, talents) : undefined,
   };
   const encounter = {
+    rotationSamples: settings.rotationSamples ?? DEFAULT_ROTATION_SAMPLES,
     rotation, energyCap, durationTicks, end: fightEnd, speeds: [mainHand.speed, offHand.speed],
     selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
     ...rotationActions(specialTable, talents, eviscerate),
@@ -665,7 +711,17 @@ function prepareDamage(settings) {
     triggersFrostbolt: Boolean(frostbolt),
     ...trinketChances(mainHand),
   };
-  const sources = [mainSwing, offSwing, sinisterStrike];
+  function weaponStrike(multiplier, name, variants, type) {
+    return { ...sinisterStrike, type, name, variants,
+      range: rawRange(mainHand, apDps * normalizedSpeed, 0, multiplier),
+      apCoefficient: normalizedSpeed / 14 * multiplier, zealDamage: zealDamage * multiplier };
+  }
+  const dagger = mainHand.type === "dagger";
+  const sources = [mainSwing, offSwing, talents.hemorrhage
+    ? weaponStrike(dagger ? 2.1 : 1.45, "Hemorrhage", sinisterStrike.variants, "hemorrhage") : sinisterStrike];
+  if (deepSub && talents.ghostlyStrike && !settings.targetBleedImmune) {
+    sources.push(weaponStrike(dagger ? 1.8 : 1.25, "Ghostly Strike", attackCounts(casts.ghost), "ghost"));
+  }
   if (eviscerate) {
     const damagePerPoint = eviscerate.damagePerPoint + attackPower * EVISCERATE_AP_PER_POINT;
     const finisherMultiplier = aggressionMultiplier * COUP_DE_GRACE_MULTIPLIER[talents.coupDeGrace];
@@ -856,6 +912,13 @@ function prepareDamage(settings) {
       procChance: 0, damageMultiplier: 1,
     });
   }
+  if (deepSub) {
+    for (const [type, name] of [["garrote", "Garrote VI"], ["rupture", "Rupture VI"], ["mark", "Death Mark IV"]]) {
+      if (settings.targetBleedImmune && type !== "mark") continue;
+      addSource({ type, name, range: [0, 0], variants: [], countKind: type === "mark" ? "hit" : "tick",
+        damageMultiplier: 1, outcomes: [{ name: type === "mark" ? "Detonation" : "Tick", probability: 1, multiplier: 1 }] });
+    }
+  }
   const attacks = sources.map((source, index) => summarizeAttack(source, index, duration, damageAfterArmour));
 
   return {
@@ -879,7 +942,7 @@ function prepareDamage(settings) {
     ...(armorEnergizePpm > 0 && { armorEnergize: timing.armorEnergize }),
     ...(defiasChance > 0 && { defiasUptime }),
     ...(crusaderUptime && { crusaderUptime, crusaderAp }),
-    ...(slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
+    ...(rotation.slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
     cooldownResults: Object.entries(DAMAGE_COOLDOWNS)
       .filter(([key]) => cooldowns[key])
       .map(([key, { name }]) => ({ name, casts: timing.casts[key], uptime: timing.uptime[key] })),
@@ -982,7 +1045,7 @@ function deadlyOutcomes(crit) {
   ];
 }
 
-function resolveDeadlyPoison(hits, encounter, apCoefficient, critChance, critRandom, lightStarts, apWindows = []) {
+function resolveDeadlyPoison(hits, encounter, apCoefficient, critChance, critRandom, lightStarts, apWindows = [], procs) {
   const { durationTicks: duration, blackhandCrit = 0 } = encounter;
   hits.sort((first, second) => first.time - second.time);
   const interval = DEADLY_POISON_INTERVAL * TICKS_PER_SECOND;
@@ -1011,11 +1074,13 @@ function resolveDeadlyPoison(hits, encounter, apCoefficient, critChance, critRan
       const marked = nextTick % TRINKET_COOLDOWN < BLACKHAND_DURATION;
       const buffs = (light ? ELUNES_LIGHT : 0) | (marked ? BLACKHAND_MARK : 0);
       const crit = Math.min(1, critChance + temporaryCritBonus(buffs, blackhandCrit));
-      const base = stacks * (damagePerStack + bonusAp * apCoefficient);
+      const base = stacks * (damagePerStack + bonusAp * apCoefficient) * (venomActive(procs.venomStarts, nextTick) ? 1.30 : 1);
       // Average the crit roll for comparisons, sample once per whole tick for fight variance.
       expectedCritTicks += crit;
       damage += base * (1 + 0.5 * crit);
-      rolledDamage += base * (critRandom() < crit ? 1.5 : 1);
+      const rolled = base * (critRandom() < crit ? 1.5 : 1);
+      rolledDamage += rolled;
+      storeDamage(procs.marks, nextTick, rolled);
       nextTick += interval;
     }
   }
@@ -1104,12 +1169,14 @@ function trackTimedGearBuffs(encounter, random, crusaderRandom, trackPoisonTicks
 }
 
 function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance, gearEffects) {
+  const ROTATION_SAMPLES = encounter.rotationSamples;
   const { ironfoeChance, periodicChances } = gearEffects;
   // AP and crit swaps can reuse schedules with the same avoidance and energy rules.
   const key = JSON.stringify([encounter, handOfJustice, swingAvoidance, defiasChance, gearEffects]);
   if (encounterTimingCache.has(key)) return encounterTimingCache.get(key);
   const newCounts = () => Array(encounter.buffStates).fill(0);
   const counts = { main: newCounts(), off: newCounts(), strike: newCounts(), shank: newCounts() };
+  if (encounter.rotation.sub) counts.ghost = newCounts();
   if (encounter.windfury) counts.windfury = newCounts();
   if (handOfJustice) counts.handOfJustice = newCounts();
   if (ironfoeChance) counts.ironfoe = newCounts();
@@ -1157,6 +1224,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
     const cast = (action, light, points, time) => {
       const buffs = buffState ? buffState.at(time, light) : Number(light);
       const shank = action.type === "shank";
+      if (action.type === "mark" || action.type === "rupture" || action.type === "garrote") return random() >= action.avoid;
       const name = action.type === "finisher" ? `finisher${points}` : action.type;
       counts[name][buffs]++;
       const avoidance = buffs & FELSTRIKER && !shank
@@ -1246,6 +1314,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
 }
 
 function sampleDamage(settings, estimate, seed) {
+  const TRIALS = settings.trials ?? DEFAULT_TRIALS;
   const { attacks, encounter, effectiveArmour, armourReduction, expectedDps, sliceAndDice, timedBuffs,
     cooldownResults, handOfJustice, armorEnergize, defiasUptime, targetDefense, effectiveWeaponSkills,
     crusaderUptime, crusaderAp, ironfoeChance, periodicChances, numbingPain, deadlyByRank, deadlyChance } = estimate;
@@ -1271,10 +1340,14 @@ function sampleDamage(settings, estimate, seed) {
       .map((attack) => [attack.type, attack])),
     weaponRandom: seededRandom(seed ^ 0x4e4cf79b),
   };
+  for (const row of procs.poisonByRank.values()) {
+    Object.assign(row, { boostedHits: 0, boostedCrit: 0, bonusDamage: 0 });
+  }
   const [mainAttack, offAttack, strikeAttack] = attacks;
   const abilityAttacks = {
     strike: strikeAttack,
     finisher: attacks.find((attack) => attack.type === "finisher"),
+    ghost: attacks.find(attack => attack.type === "ghost"),
     shank: attacks.find((attack) => attack.type === "shank"),
   };
   const extraSwing = attacks.find((attack) => attack.type === "extraSwing");
@@ -1292,7 +1365,7 @@ function sampleDamage(settings, estimate, seed) {
   const crusaderRandom = crusaderUptime && seededRandom(seed ^ 0xd1b54a35);
   const adaptiveBurst = attacks.find((attack) => attack.type === "adaptiveBurst");
   const adaptiveRandom = adaptiveBurst && seededRandom(seed ^ 0x63ffd997);
-  const swingRandom = (encounter.windfury || handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs || deadlyAttack)
+  const swingRandom = (encounter.rotation.sub || settings.talents?.venom || encounter.windfury || handOfJustice || armorEnergize || ironfoeSwing || periodicAttacks.length || numbingPain || timedBuffs || deadlyAttack)
     && seededRandom(seed ^ 0xc2b2ae35);
   const armorProcRandom = armorEnergize && seededRandom(seed ^ 0x4cf5ad43);
   const windAttack = attacks.find(({ type }) => type === "windfury");
@@ -1311,9 +1384,34 @@ function sampleDamage(settings, estimate, seed) {
     if (landed && hits) hits.push({ time, buffs });
     return landed;
   });
+  const sub = encounter.rotation.sub;
+  const venom = settings.talents?.venom && encounter.rotation.shank;
+  const special = new Map(attacks.filter(a => ["garrote", "rupture", "mark"].includes(a.type)).map(a => [a.type, a]));
+  const events = [];
+  const bleedRandom = sub && seededRandom(seed ^ 0xc0b04041);
+  function deal(type, value, normal = value, crit = 0) {
+    const row = special.get(type);
+    damageBySource[row.index] += value;
+    row.min = row.attempts ? Math.min(row.min, normal) : normal;
+    row.max = Math.max(row.max, normal);
+    row.critTicks = (row.critTicks ?? 0) + crit;
+    row.tickDamage = (row.tickDamage ?? 0) + normal * (1 + crit);
+    row.attempts++;
+  }
   const cast = (action, light, points, time) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
+    if (venom && action.type === "shank") procs.venomStarts.push(time);
+    if (sub && special.has(action.type)) {
+      if (random() < action.avoid) return false;
+      const event = { type: action.type, time, points, stored: 0,
+        ap: settings.attackPower + bonusAttackPower(buffs, encounter.argentAp ?? 0),
+        crit: settings.crit + 100 * temporaryCritBonus(buffs, encounter.blackhandCrit ?? 0) };
+      events.push(event);
+      if (action.type === "mark") procs.marks.push(event);
+      return true;
+    }
     const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time);
+    if (sub && landed && action.type === "strike") events.push({ time, type: "strike" });
     const shank = action.type === "shank";
     if (hits && landed) hits.push({ time, buffs });
     if (landed) buffState?.onHit(time, shank ? 1 : 0, shank);
@@ -1334,6 +1432,8 @@ function sampleDamage(settings, estimate, seed) {
   });
   for (let trial = 0; trial < TRIALS; trial++) {
     damageBySource.fill(0);
+    if (sub) { events.length = 0; procs.marks = []; }
+    if (venom) procs.venomStarts = [];
     if (deadlyAttack) procs.deadlyHits.length = 0;
     if (hits) hits.length = 0;
     if (meleeEvents) meleeEvents.length = 0;
@@ -1375,7 +1475,7 @@ function sampleDamage(settings, estimate, seed) {
     }
     if (deadlyAttack) {
       const result = resolveDeadlyPoison(procs.deadlyHits, encounter, deadlyAttack.apCoefficient,
-        estimate.poisonCritChance, deadlyCritRandom, timeline.lightStarts, buffState?.apWindows);
+        estimate.poisonCritChance, deadlyCritRandom, timeline.lightStarts, buffState?.apWindows, procs);
       for (const key of Object.keys(deadlyTotals)) deadlyTotals[key] += result[key];
       damageBySource[deadlyAttack.index] = result.rolledDamage;
     }
@@ -1384,6 +1484,7 @@ function sampleDamage(settings, estimate, seed) {
         recordAttack(adaptiveBurst, adaptiveRandom, damageBySource);
       }
     }
+    if (sub) resolveSubtlety(events, encounter.durationTicks, sub.talents, deal, bleedRandom);
     let totalDps = 0;
     for (const [index, damage] of damageBySource.entries()) {
       const dps = damage * attacks[index].damageMultiplier / settings.duration;
@@ -1391,6 +1492,30 @@ function sampleDamage(settings, estimate, seed) {
       totalDps += dps;
     }
     trialDps.push(totalDps);
+  }
+  let extraDps = 0;
+  for (const row of procs.poisonByRank.values()) {
+    if (!row.boostedHits || !row.attempts) continue;
+    const fraction = Math.min(1, row.boostedHits / (TRIALS * row.attempts));
+    const bonus = row.bonusDamage / (TRIALS * settings.duration);
+    const crit = row.boostedCrit / row.boostedHits;
+    row.outcomes = row.outcomes.map((o, i) => ({ ...o,
+      probability: o.probability + 0.20 * fraction * [-1, 1 - crit, crit][i] }));
+    row.expectedDps += bonus;
+    row.max *= 1.30;
+    row.meanDamagePerLandedHit = row.expectedDps * settings.duration / (row.attempts * (1 - row.outcomes[0].probability));
+    extraDps += bonus;
+  }
+  for (const row of special.values()) {
+    if (row.type !== "mark" && row.attempts) {
+      const crit = row.critTicks / row.attempts;
+      row.outcomes = [{ name: "Tick", probability: 1 - crit, multiplier: 1 },
+        { name: "Critical tick", probability: crit, multiplier: 2 }];
+    }
+    row.expectedDps = (row.tickDamage ?? 0) / (TRIALS * settings.duration);
+    row.attempts /= TRIALS;
+    row.meanDamagePerLandedHit = row.attempts ? row.expectedDps * settings.duration / row.attempts : 0;
+    extraDps += row.expectedDps;
   }
   const totalStats = summarizeDps(trialDps);
   trialDps.sort((a, b) => a - b);
@@ -1412,7 +1537,7 @@ function sampleDamage(settings, estimate, seed) {
     effectiveWeaponSkills,
     effectiveArmour,
     armourReduction,
-    expectedDps: expectedDps + (deadlyAttack?.expectedDps ?? 0),
+    expectedDps: expectedDps + extraDps + (deadlyAttack?.expectedDps ?? 0),
     ...(sliceAndDice && { sliceAndDice }),
     ...(cooldownResults?.length && { cooldownResults }),
     ...(armorEnergize && { armorEnergize }),
@@ -1430,7 +1555,7 @@ function sampleDamage(settings, estimate, seed) {
 
 export function estimateDamage(settings) {
   const estimate = prepareDamage(settings);
-  if (estimate.deadlyByRank) estimate.expectedDps = sampleDamage(settings, estimate, DEFAULT_SEED).expectedDps;
+  if (estimate.deadlyByRank || estimate.rotation.sub || settings.talents?.venom) estimate.expectedDps = sampleDamage(settings, estimate, DEFAULT_SEED).expectedDps;
   return estimate;
 }
 

@@ -121,7 +121,7 @@ function completionCounts(quests) {
 }
 
 function renderZoneNavigation() {
-  const selection = state.section === 'bis' ? 'Combat Rogue · Pre-raid' :
+  const selection = state.section === 'bis' ? 'Rogue · Pre-raid' :
     state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);

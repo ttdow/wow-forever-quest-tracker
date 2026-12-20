@@ -1,3 +1,4 @@
+import { BUILDS } from "./builds.js?v=1";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 const STORAGE_KEY = "forever-rogue-talents-v1";
@@ -6,12 +7,23 @@ const effects = {
   malice: "Adds melee, Instant Poison and Deadly Poison crit per rank.",
   ruthlessness: "Gives landed finishers a chance to return a combo point.",
   improvedSliceAndDice: "Extends Slice and Dice by 15% per rank.",
-  lethality: "Increases the Sinister Strike crit damage bonus.",
+  lethality: "Increases the builder crit damage bonus.",
   vigor: "Adds 5 maximum Energy per rank.",
+  venom: "Shank adds 20 percentage points of poison application chance and 30% poison damage for 6 seconds.",
+  serratedBlades: "Ignores 3% armour and adds 10% Rupture damage per rank.",
+  hemorrhage: "Replaces Sinister Strike. Deals 145% weapon damage or 210% with a main-hand dagger. Boosts bleeds by 40% for 15 seconds.",
+  deathMark: "At level 60 with Hemorrhage, runs Deep Subtlety. Marks for 6 seconds, storing 12% per point and twice as much from bleeds, up to the Rank IV cap.",
+  bootKnife: "In Deep Subtlety, each rank gives Shank a 20% chance to grant 2 points and discount the next finisher by 10 Energy.",
+  ghostlyStrike: "In Deep Subtlety, enables Garrote refreshes every 20 seconds or later.",
+  opportunity: "Adds 2% Garrote damage per rank in Deep Subtlety.",
+  dirtyDeeds: "Reduces Garrote cost by 10 Energy per rank in Deep Subtlety.",
+  initiative: "At full rank, Garrote adds another point in Deep Subtlety.",
+  premeditation: "Start with 2 points in Deep Subtlety.",
+  bloodSplatter: "Extends Garrote by 6 seconds and Rupture by 4 seconds in Deep Subtlety.",
   vilePoisons: "Increases Instant and Deadly Poison damage by 4% per rank.",
   improvedPoisons: "Increases the Instant and Deadly Poison proc chances by 2 percentage points per rank.",
   coupDeGrace: "Increases Eviscerate damage by 7%, 13%, or 20%.",
-  efficientStrikes: "Lowers the Sinister Strike Energy cost by 3 or 5.",
+  efficientStrikes: "Lowers the Sinister Strike and Hemorrhage Energy cost by 3 or 5.",
   precision: "Adds 1 percentage point of melee hit per rank.",
   flawlessExecution: "Lowers the Eviscerate Energy cost by 15.",
   weaponExpertise: "Reduces dodge and parry chances by 1 percentage point per rank.",
@@ -71,7 +83,31 @@ export function mountTalentPanel(preset, onChange) {
     for (const [key, { button }] of cards) button.toggleAttribute("data-selected", key === selected);
   }
 
+  const presets = document.getElementById("talent-presets");
+  for (const [key, build] of Object.entries(BUILDS)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = build.name;
+    button.dataset.build = key;
+    button.title = build.description;
+    button.addEventListener("click", () => {
+      ranks = Object.fromEntries(talents.map(({ key }) => [key, build.talents[key] ?? 0]));
+      selected = build.talents.deathMark ? "deathMark" : build.talents.venom ? "venom" : "hackAndSlashRank";
+      save();
+    });
+    presets.append(button);
+  }
+
   function renderRanks() {
+    let label = level < 60 ? "Presets unlock at level 60." : "Custom talents";
+    for (const button of presets.children) {
+      const build = BUILDS[button.dataset.build];
+      const match = talents.every(({ key }) => ranks[key] === (build.talents[key] ?? 0));
+      button.disabled = level !== 60;
+      button.setAttribute("aria-pressed", String(match));
+      if (match && level === 60) label = build.description;
+    }
+    document.getElementById("talent-build-description").textContent = label;
     const pointsPerTree = new Map();
     for (const { key, name, maxRank, tree } of talents) {
       const { button, badge } = cards.get(key);

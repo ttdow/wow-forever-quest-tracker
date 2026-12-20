@@ -182,30 +182,83 @@ async function show() {
   status.hidden = false;
   status.textContent = 'Loading gear rankings…';
   try {
-    const [response, tooltips] = await Promise.all([
-      fetch('./data/rogue-bis.json?v=13'),
+    const [{ BUILDS }, tooltips] = await Promise.all([
+      import('./rogue-model/builds.js?v=1'),
       import('./rogue-model/stat-tooltip.js?v=3').catch(() => null),
     ]);
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
-    if (!response.ok) throw new Error('Gear rankings unavailable');
-    data = await response.json();
-    const { level, defense, armour, seconds } = data.boss;
-    const target = poisonResults(data.targetDps)[0];
-    const reference = poisonResults(data.referenceDps)[0];
-    for (const slot of data.slots) {
-      slot.options = slot.options.map(({ items, bisDps, referenceDps }) => ({
-        pairedWith: items[0] === data.dalRend[slot.name]
-          ? Object.values(data.dalRend).find(id => id !== items[0]) : undefined,
-        items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
-      }));
+    const profiles = await Promise.all(Object.keys(BUILDS).map(async key => {
+      const suffix = key === 'combat' ? '' : '-' + key;
+      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=14');
+      if (!response.ok) throw new Error('Gear rankings unavailable');
+      return [key, await response.json()];
+    }));
+    const base = profiles.find(([key]) => key === 'combat')[1];
+    const { level, defense, armour, seconds } = base.boss;
+    $('#bis-encounter').textContent = 'Level ' + level + ' raid boss · ' + defense + ' Defense · ' +
+      armour.toLocaleString('en-US') + ' armour · ' + seconds + ' seconds';
+    slotFilter.replaceChildren(new Option('All slots', ''), ...base.slots.map(s => new Option(s.name, s.name)));
+    const controls = $('#bis-builds');
+    controls.replaceChildren();
+    const builds = new Map();
+    for (const [key, snapshot] of profiles) {
+      const profile = { ...base, ...snapshot };
+      const reference = poisonResults(profile.referenceDps)[0];
+      for (const slot of profile.slots) {
+        slot.options = slot.options.map(({ items, bisDps, referenceDps }) => ({
+          pairedWith: items[0] === base.dalRend[slot.name]
+            ? Object.values(base.dalRend).find(id => id !== items[0]) : undefined,
+          items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
+        }));
+      }
+      const button = element('button', '');
+      button.type = 'button';
+      button.append(element('strong', '', BUILDS[key].name),
+        element('span', '', reference.value.toFixed(1) + ' DPS with reference gear'));
+      button.addEventListener('click', () => select(key));
+      builds.set(key, { profile, button });
+      controls.append(button);
     }
-    $('#bis-encounter').textContent = `Level ${level} raid boss · ${defense} Defense · ${armour.toLocaleString('en-US')} armour · ${seconds} seconds`;
-    $('#bis-target-dps').textContent = target.value.toFixed(1) + ' DPS · ' + pairLabel(target.pair);
-    $('#bis-reference-dps').textContent = reference.value.toFixed(1) + ' DPS · ' + pairLabel(reference.pair);
+    function select(key) {
+      closeTooltip();
+      data = builds.get(key).profile;
+      for (const [id, entry] of builds) entry.button.setAttribute('aria-pressed', String(id === key));
+      const build = BUILDS[key];
+      const rotation = $('#bis-rotation');
+      rotation.textContent = build.description;
+      if (build.source) {
+        const link = element('a', '', 'Well of Sorrow talents');
+        link.href = build.source;
+        rotation.append(' ', link);
+      }
+      const label = scores => {
+        const best = poisonResults(scores)[0];
+        return best.value.toFixed(1) + ' DPS · ' + pairLabel(best.pair);
+      };
+      $('#bis-weapons').textContent = data.slots.filter(s => data.dalRend[s.name])
+        .map(s => data.items[s.target[0]].name).join(' + ');
+      $('#bis-target-dps').textContent = label(data.targetDps);
+      $('#bis-reference-dps').textContent = label(data.referenceDps);
+      const collect = $('#bis-collect');
+      const combat = new Set(base.slots.flatMap(s => s.target));
+      const different = data.slots.flatMap(s => s.target).filter(id => !combat.has(id));
+      collect.hidden = key === 'combat';
+      collect.replaceChildren(element('b', '', different.length ? 'New picks vs Combat · ' : 'Same equipment as Combat BiS.'));
+      for (const id of different) {
+        const pick = element('span', 'bis-pick');
+        pick.append(itemName(id));
+        collect.append(pick);
+      }
+      try { localStorage.setItem('rogue-bis-build', key); } catch {}
+      render();
+    }
+    let saved;
+    try { saved = localStorage.getItem('rogue-bis-build'); } catch {}
+    select(builds.has(saved) ? saved : 'combat');
     $('#bis-comparison').hidden = false;
-    slotFilter.replaceChildren(new Option('All slots', ''), ...data.slots.map(slot => new Option(slot.name, slot.name)));
-    render();
   } catch {
+    $('#bis-builds').replaceChildren();
+    $('#bis-comparison').hidden = true;
     data = null;
     status.hidden = true;
     $('#bis-error').hidden = false;
@@ -215,7 +268,7 @@ async function show() {
 }
 
 function closeTooltip() {
-  if (attachTooltip) grid.querySelector('.bis-tooltip:popover-open')?.hidePopover();
+  if (attachTooltip) document.querySelector('.bis-tooltip:popover-open')?.hidePopover();
 }
 window.addEventListener('scroll', closeTooltip, { passive: true });
 window.addEventListener('resize', closeTooltip);

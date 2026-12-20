@@ -1,9 +1,15 @@
-// Run with Node 24. Use --check for a quick snapshot and weapon regression check.
+// Node 24. Run with --build=combat, --build=venom or --build=subtlety.
+// --check validates a saved snapshot. --baseline compares the two weapon pairs only.
+import { BUILDS } from '../../rogue-model/builds.js';
+import { Worker, workerData, parentPort } from 'node:worker_threads';
+import { availableParallelism } from 'node:os';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { GEAR_ITEMS, GEAR_SLOTS, gearComparison } from '../../rogue-model/gear.js';
 import { estimateDamage } from '../../rogue-model/simulator.js';
 
+const build = process.argv.find(arg => arg.startsWith('--build='))?.slice(8) ?? 'combat';
+assert.ok(Object.hasOwn(BUILDS, build));
 const path = new URL('../../data/rogue-bis.json', import.meta.url);
 const data = JSON.parse(readFileSync(path, 'utf8'));
 const extra = JSON.parse(readFileSync(new URL('bis-items.json', import.meta.url), 'utf8'));
@@ -22,10 +28,7 @@ const settings = {
   sliceAndDiceRank: 'II', sliceAndDicePoints: 1, cooldownTiming: 'align',
   cooldowns: { adrenalineRush: true, bladeFlurry: true, elunesLight: true },
   enchants: character.enchants,
-  talents: {
-    ...character.talents, weaponExpertise: 2, malice: 5, lethality: 2, vigor: 2, coldBlood: 1,
-    composure: 2, improvedSprint: 2, endurance: 2, deflection: 1,
-  },
+  talents: BUILDS[build].talents,
 };
 // The Gain column follows the simulator's default equipment, independent of saved browser swaps.
 let nextSlot = 0;
@@ -82,40 +85,86 @@ function scores(set, swapSlot, replacement) {
 }
 
 const best = scores => scores ? Math.max(...Object.values(scores)) : -Infinity;
+const file = new URL('../../data/rogue-bis-' + build + '.json', import.meta.url);
 const check = process.argv.includes('--check');
-for (const set of ['target', 'reference']) {
-  const calculated = scores(set);
-  if (check) assert.deepEqual(data[set + 'Dps'], calculated);
-  data[set + 'Dps'] = calculated;
-}
-for (const slot of data.slots) {
-  for (const option of slot.options) {
-    if (check) {
-      for (const values of [option.bisDps, option.referenceDps]) {
-        if (values) assert.ok(pairs.every(pair => Number.isFinite(values[pair])));
-      }
-      const checkOffHand = slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(option.items[0]);
-      if (!checkOffHand && option.items[0] !== rend[slot.name]) continue;
+if (workerData) {
+  data.slots.forEach((slot, i) => { slot.target = workerData.target[i]; });
+} else if (build !== 'combat' && (check || existsSync(file))) {
+  const snapshot = JSON.parse(readFileSync(file, 'utf8'));
+  // Use the previous winning sets as search seeds, keeping today's candidate pool.
+  if (check) {
+    const pool = slot => slot.options.map(o => o.items.join()).sort();
+    assert.equal(snapshot.slots.length, data.slots.length);
+    snapshot.slots.forEach((slot, i) => {
+      assert.equal(slot.name, data.slots[i].name);
+      assert.deepEqual(slot.reference, data.slots[i].reference);
+      assert.deepEqual(pool(slot), pool(data.slots[i]));
+    });
+    Object.assign(data, snapshot);
+  } else {
+    for (const slot of data.slots) {
+      const previous = snapshot.slots.find(s => s.name === slot.name);
+      if (slot.options.some(o => o.items.join() === previous?.target.join())) slot.target = previous.target;
     }
-    const bis = scores('target', slot, option.items);
-    const reference = scores('reference', slot, option.items);
-    if (check) {
-      assert.deepEqual(option.bisDps, bis);
-      assert.deepEqual(option.referenceDps, reference);
-    }
-    option.bisDps = bis;
-    option.referenceDps = reference;
   }
-  slot.options.sort((a, b) => best(b.bisDps) - best(a.bisDps));
-  assert.deepEqual(slot.options[0].bisDps, data.targetDps, 'Revisit BiS equipment for ' + slot.name);
-  const equipped = slot.options.find(o => o.items.toSorted().join() === slot.reference.toSorted().join());
-  assert.deepEqual(equipped.referenceDps, data.referenceDps);
 }
-const [sacredCharge, tribalGuardian] = Object.entries(rend).map(([name, id]) =>
-  data.slots.find(slot => slot.name === name).options.find(option => option.items[0] === id));
-assert.deepEqual(sacredCharge.bisDps, tribalGuardian.bisDps);
-assert.deepEqual(sacredCharge.referenceDps, tribalGuardian.referenceDps);
+if (process.argv.includes('--baseline')) {
+  console.time(build);
+  for (const set of ['reference', 'target']) {
+    console.log(build, set, scores(set), 'Rend', scores(set, data.slots.find(s => s.name === 'Main hand'), ['12940']));
+  }
+  console.timeEnd(build);
+  process.exit(0);
+}
+if (parentPort) {
+  const { jobs, set } = workerData;
+  parentPort.postMessage(jobs.map(([i, j]) => {
+    const slot = data.slots[i];
+    return [i, j, scores(set, slot, slot.options[j].items)];
+  }));
+} else {
+  await generate();
+}
 
+async function rank(set, slots) {
+  const jobs = slots.flatMap(slot => slot.options.map((_, j) => [data.slots.indexOf(slot), j]));
+  const count = Math.min(14, availableParallelism(), jobs.length);
+  const target = data.slots.map(s => s.target);
+  const field = set === 'target' ? 'bisDps' : 'referenceDps';
+  await Promise.all(Array.from({ length: count }, (_, k) => new Promise((resolve, reject) => {
+    const worker = new Worker(new URL(import.meta.url), {
+      argv: process.argv.slice(2), workerData: { set, target, jobs: jobs.filter((_, i) => i % count === k) },
+    });
+    worker.once('error', reject);
+    worker.once('message', rows => {
+      for (const [i, j, result] of rows) data.slots[i].options[j][field] = result;
+      resolve();
+    });
+  })));
+}
+async function optimize() {
+  let slots = data.slots;
+  for (let pass = 0; pass < 10; pass++) {
+    await rank('target', slots);
+    const changes = [];
+    for (const slot of slots) {
+      const top = slot.options.toSorted((a,b) => best(b.bisDps) - best(a.bisDps))[0];
+      const old = slot.options.find(o => o.items.toSorted().join() === slot.target.toSorted().join());
+      if (best(top.bisDps) > best(old.bisDps)) changes.push([slot, top, best(top.bisDps) - best(old.bisDps)]);
+    }
+    console.log(build, pass, changes.map(([s,o,g]) => [s.name,o.items,g.toFixed(2)]));
+    if (!changes.length) break;
+    assert.ok(pass < 9, 'BiS search did not converge');
+    // Re-evaluate the other slots after each change. This keeps set bonuses intact.
+    const [slot, option] = changes.sort((a,b) => b[2] - a[2])[0];
+    if (option.items[0] === rend[slot.name]) {
+      for (const s of data.slots) if (rend[s.name]) s.target = [rend[s.name]];
+    } else slot.target = option.items;
+    slots = rend[slot.name] ? data.slots : data.slots.filter(s => s !== slot);
+  }
+  console.log(build, 'scoring reference swaps');
+  await rank('reference', data.slots);
+}
 // Keep item tooltips and individual score rows compact for review.
 function format(value, key = '', indent = '') {
   if (key === 'slots' || key === 'options') {
@@ -129,7 +178,40 @@ function format(value, key = '', indent = '') {
     indent + '  ' + JSON.stringify(name) + ': ' + format(entry, name, indent + '  '));
   return '{\n' + entries.join(',\n') + '\n' + indent + '}';
 }
-const json = format(data);
-assert.deepEqual(JSON.parse(json), data);
-if (!check) writeFileSync(path, json + '\n');
-console.log(check ? 'Poison rankings verified.' : 'Poison rankings updated.');
+
+async function generate() {
+  if (!check) await optimize();
+  for (const set of ['target', 'reference']) {
+    const calculated = scores(set);
+    if (check) assert.deepEqual(data[set + 'Dps'], calculated);
+    data[set + 'Dps'] = calculated;
+  }
+  for (const slot of data.slots) {
+    for (const option of slot.options) {
+      if (!check) continue;
+      for (const values of [option.bisDps, option.referenceDps]) {
+        if (values) assert.ok(pairs.every(pair => Number.isFinite(values[pair])));
+      }
+      const checkOffHand = slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(option.items[0]);
+      if (!checkOffHand && option.items[0] !== rend[slot.name]) continue;
+      const bis = scores('target', slot, option.items);
+      const reference = scores('reference', slot, option.items);
+      assert.deepEqual(option.bisDps, bis);
+      assert.deepEqual(option.referenceDps, reference);
+    }
+    slot.options.sort((a, b) => best(b.bisDps) - best(a.bisDps));
+    assert.deepEqual(slot.options[0].bisDps, data.targetDps, 'Revisit BiS equipment for ' + slot.name);
+    const equipped = slot.options.find(o => o.items.toSorted().join() === slot.reference.toSorted().join());
+    assert.deepEqual(equipped.referenceDps, data.referenceDps);
+  }
+  const [sacredCharge, tribalGuardian] = Object.entries(rend).map(([name, id]) =>
+    data.slots.find(slot => slot.name === name).options.find(option => option.items[0] === id));
+  assert.deepEqual(sacredCharge.bisDps, tribalGuardian.bisDps);
+  assert.deepEqual(sacredCharge.referenceDps, tribalGuardian.referenceDps);
+
+  const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots };
+  const json = format(snapshot);
+  assert.deepEqual(JSON.parse(json), snapshot);
+  if (!check) writeFileSync(build === 'combat' ? path : file, json + '\n');
+  console.log(check ? 'Poison rankings verified.' : 'Poison rankings updated.');
+}

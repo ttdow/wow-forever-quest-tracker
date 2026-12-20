@@ -8,7 +8,7 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=74">
+  <link rel="stylesheet" href="./style.css?v=75">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=91" defer></script>
   <script src="./enemies.js?v=1" defer></script>
@@ -16,8 +16,8 @@
   <script src="./map.js?v=92" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./rogue-bis.js?v=13" defer></script>
-  <script src="./app.js?v=108" defer></script>
+  <script src="./rogue-bis.js?v=14" defer></script>
+  <script src="./app.js?v=109" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -90,10 +90,13 @@
     </section>
     <section id="bis-panel" class="quest-panel" aria-labelledby="bis-heading" hidden>
       <div class="bis-intro">
-        <h2 id="bis-heading">Combat Rogue · Pre-raid BiS</h2>
+        <h2 id="bis-heading">Rogue · Pre-raid BiS</h2>
         <p id="bis-encounter"></p>
+        <div id="bis-builds" class="bis-builds" role="group" aria-label="Rogue build and reference DPS"></div>
         <div id="bis-comparison" hidden>
-          <p><b>BiS DPS</b> tests each swap in the Ironfoe and Felstriker set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from the six-piece Darkmantle set with Persuader and Ironwood Blade (<span id="bis-reference-dps"></span>).</p>
+          <p id="bis-rotation"></p>
+          <p><b>BiS DPS</b> tests each swap in the <span id="bis-weapons"></span> set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from the six-piece Darkmantle set with Persuader and Ironwood Blade (<span id="bis-reference-dps"></span>).</p>
+          <p id="bis-collect"></p>
           <p class="bis-key"><b>Best poisons · Main hand / Off hand</b> <span>IP = Instant VI</span> <span>DP = Deadly IV</span> <span>Select a poison pair to compare all four combinations.</span></p>
         </div>
       </div>
@@ -109,16 +112,16 @@
       <div id="bis-slots"></div>
       <details class="bis-notes">
         <summary>Set bonuses, weapon pairs and situational swaps</summary>
-        <p><b>Armour.</b> Use Darkmantle cap, shoulders, bracers and footpads (Alternate set), Dawn Armor, Assassin’s Waistguard and both Devilsaur pieces. Switching the chest and belt to Darkmantle costs less than 1 DPS.</p>
-        <p><b>Weapons.</b> Ironfoe and Felstriker lead. Persuader with Felstriker trails by 2.7 DPS. With heavy armour debuffs the order can change. At 336 remaining armour, Teebu’s Blazing Longsword beats Ironfoe by 7.6 DPS with the same off hand.</p>
+        <p>Each build starts from its own optimized set. Each row changes only the indicated slot or pair. Swapping several pieces at once can change set bonuses and rankings. Close results can reverse with raid armour debuffs.</p>
         <p><b>Poisons.</b> Each swap tests Instant VI and Deadly IV on each hand, including using the same poison twice. Each column uses its own best pair. Gain includes any benefit from changing poisons and compares against the optimized reference set. Frequent target swaps can cost Deadly Poison stacks.</p>
-        <p><b>Trinkets.</b> Darkmoon Card: Maelstrom and Heart of Wyrmthalak lead by 9.1 DPS over Heart and Behemoth Bones. Maelstrom uses the <a href="https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go" target="_blank" rel="noopener">WoWSims Classic</a> estimate of 1 PPM per weapon and an assumed 15% spell crit chance. Both values are adjustable in Gear. The rankings use these defaults.</p>
+        <p><b>Trinkets.</b> Darkmoon Card: Maelstrom uses the <a href="https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go" target="_blank" rel="noopener">WoWSims Classic</a> estimate of 1 PPM per weapon and an assumed 15% spell crit chance. Both values are adjustable in Gear. The rankings use these defaults.</p>
       </details>
       <details class="bis-notes">
         <summary>Simulation settings and sources</summary>
-        <p>December 19, 2026 snapshot · 180 non-raid items · 317 rows · 4,096 rotation samples and 1,000 trials for each setup using Deadly Poison. Rings and trinkets are ranked in pairs. Both Dal’Rend rows equip Sacred Charge and Tribal Guardian together and include one +50 AP set bonus. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p>December 19, 2026 snapshot · 180 non-raid items · 317 rows · 4,096 rotation samples and 1,000 damage trials for Death Mark, Venom or Deadly Poison. Rings and trinkets are ranked in pairs. Both Dal’Rend rows equip Sacred Charge and Tribal Guardian together and include one +50 AP set bonus. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
         <p>Level 60 Alliance Rogue attacking one raid boss from behind. Armour is a Classic estimate before raid debuffs. No external buffs, cleave or creature-type bonuses.</p>
-        <p>Dual Crusader, 110 Energy, 1-point Slice and Dice, 2-point Eviscerate threshold and cooldowns ready.</p>
+        <p>Dual Crusader and cooldowns ready. Combat and Venom use 110 Energy, 1-point Slice and Dice and a 2-point Eviscerate threshold. Cold Blood is excluded. Venom applies to Deadly at tick time.</p>
+        <p>Subtlety uses 100 Energy, <a href="https://www.archon.gg/wow-forever/builds/subtlety/rogue/10-player/talents/normal/well-of-sorrow/alliance">Well of Sorrow talents</a> and an estimated <a href="https://www.wowhead.com/forever/guide/classes/rogue/subtlety/rotation-cooldowns-pve-dps">bleed rotation</a>. Assumes normalized special attacks, a bleedable boss and no Expose Armor. Bleed scaling and which damage sources feed Death Mark still need log validation.</p>
         <p>Both poisons use an estimated 12% crit chance including Malice, plus active buffs. Deadly uses an estimated 1.25% of AP per stack per tick. The model assumes a poisonable boss with continuous melee uptime. Spell misses and resistance are excluded.</p>
         <p>Felstriker assumes 1 proc per minute and Darkmantle assumes 0.85 per eligible weapon. Ironfoe assumes 6% on eligible hits. Flamebreak uses average Agility. Small differences can reverse with fight length, armour and proc rates.</p>
         <p><a href="https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/" target="_blank" rel="noopener">Dungeon Set 2</a> · <a href="https://foreverwow.gg/rogue/combat/pre-raid/" target="_blank" rel="noopener">Pre-raid candidates</a> · <a href="./rogue-model/#gear">Simulator gear</a></p>

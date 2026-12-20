@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
-  <link rel="stylesheet" href="./simulator.css?v=19">
-  <script type="module" src="./page.js?v=78"></script>
+  <link rel="stylesheet" href="./simulator.css?v=20">
+  <script type="module" src="./page.js?v=79"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -32,6 +32,7 @@
         <p id="sim-equipped" class="sim-muted sim-compare-baseline"></p>
         <p id="sim-equipped-stats" class="sim-muted sim-compare-baseline"></p>
         <a class="sim-gear-link" href="#gear">Edit gear and enchants</a>
+        <p id="sim-rotation" class="sim-muted sim-compare-help" hidden></p>
         <p id="sim-run-error" class="sim-compare-error" role="status" hidden></p>
         <div class="sim-fields">
           <label>Rogue level<input name="level" type="number" min="1" max="60" step="1" required></label>
@@ -344,7 +345,9 @@
         <h2>Rogue talents</h2>
         <output id="talent-points"></output>
       </div>
-      <p class="sim-muted sim-compare-help">Click to add a rank. Right-click or use the minus button to remove one. Ranks can be tested independently. Talents marked “Build tracking” only count toward the point totals.</p>
+      <div id="talent-presets" class="sim-actions" role="group" aria-label="Load level 60 talents"></div>
+      <p id="talent-build-description" class="sim-muted sim-compare-help"></p>
+      <p class="sim-muted sim-compare-help">Load a build to replace and save all talent ranks. Gear, poisons and fight settings stay as selected. Click to add a rank. Right-click or use the minus button to remove one. Ranks can be tested independently. Talents marked “Build tracking” only count toward the point totals.</p>
       <section class="sim-talent-detail" aria-labelledby="talent-name">
         <div>
           <h3 id="talent-name"></h3>
@@ -487,7 +490,9 @@
     <details id="sim-assumptions" class="sim-assumptions quest-panel">
       <summary>Model assumptions</summary>
       <p>Base weapon skills default to 5 × Rogue level. Melee stats start from level-based Night Elf Rogue attributes and include equipped gear, enchantments, set bonuses, and selected talents. Conditional AP applies to the selected target and area.</p>
-      <p>Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
+      <p><strong>Deep Subtlety (level 60).</strong> Select Hemorrhage and Death Mark to use this rotation. Start with two points from Premeditation, use Ghostly Strike to enable Garrote, then maintain Hemorrhage and spend four or five points on Death Mark before Rupture. Shank can grant Boot Knife. This rotation skips Slice and Dice and uses Eviscerate for excess points when enabled.</p>
+      <p>Bleed ticks ignore armour and roll for double damage using crit at application. The model estimates Garrote VI at 109 + 3% AP per tick and Rupture VI at 41 + 6 per point + 1% AP per point per tick. Death Mark IV stores 12% per point for six seconds, doubling bleed contributions and capping the payout from attack power and crit. Bleed coefficients and trigger eligibility are provisional. Vanish, Preparation resets and Expose Armor are excluded.</p>
+      <p><strong>Combat and Venom.</strong> Each fight starts at the selected Energy cap with zero combo points. Energy regenerates at 10 per second. Sinister Strike costs 45 Energy before Efficient Strikes and awards one point on a hit. Sinister Strike and Eviscerate refund 80% of their Energy on a miss, dodge, or parry, rounded down to a whole Energy. First swings occur after one weapon interval.</p>
       <p>With Eviscerate enabled, Sinister Strike builds to the selected combo points and Eviscerate spends them. Flawless Execution reduces its cost from 35 to 20 Energy. Eviscerate shares the one-second global cooldown and keeps the combo points when avoided. Ruthlessness gives a 20% chance per rank to return one point on a successful finisher.</p>
       <p>Aggression increases Sinister Strike and Eviscerate damage, and Coup de Grace multiplies Eviscerate damage. Lethality increases Sinister Strike’s bonus damage on a critical hit. Eviscerate’s 3% AP per combo point and its main-hand attack table and proc rules are estimates.</p>
       <p>Slice and Dice costs 25 Energy, shares the global cooldown, and rolls Ruthlessness. Rank I speeds up both weapons by 20%, and Rank II by 30%. Base duration is 9–21 seconds at 1–5 combo points, plus 15% per rank of Improved Slice and Dice. The rotation opens with Sinister Strike and refreshes in the last second. The selected minimum allows longer refreshes when more points are available. With Eviscerate enabled, it can finish below the selected point target in the last three seconds of haste if there is enough time and Energy to rebuild and refresh without a Ruthlessness proc.</p>
@@ -506,7 +511,7 @@
       <p>Keris of Zul’Serak applies Numbing Pain on eligible hits by the dagger. The damage estimate assumes ticks before Nature resistance and resets the 10-second effect and its tick timer on reapplication. Only ticks within the fight count.</p>
       <p>Instant Poison has a 20% chance per eligible landed hit to deal immediate Nature damage, adding 1% of attack power to each proc. Deadly Poison has a 30% chance to apply or refresh a 12-second debuff. It deals Nature damage every 3 seconds, adding an estimated 1.25% of attack power per stack per tick. Both hands share the five-stack limit. Rank V requires the Handbook of Deadly Poison V.</p>
       <p>Instant procs and Deadly ticks can crit for 1.5× damage. The adjustable 7% starting estimate gives 12% with 5/5 Malice. It represents the other sources of poison crit in the log sample and stays fixed across gear swaps. Elune’s Light and Blackhand’s Breadth apply when damage occurs.</p>
-      <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
+      <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Venom raises both chances by 20 percentage points and multiplies poison damage by 1.30 for six seconds starting with the Shank cast. Deadly Poison checks the bonus at tick time. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
       <p>Armor Energize restores up to 20 Energy per proc. Each landed autoattack rolls independently using its weapon’s base speed. Optional Windfury Totem strikes can also trigger Armor Energize and Hand of Justice.</p>
       <p>Thrash Blade and Flurry Axe can grant extra main-hand swings. The model excludes Poised, other finishers and target death. Windfury Totem is the only optional group buff. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>
