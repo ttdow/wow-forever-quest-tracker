@@ -1,0 +1,1106 @@
+{
+  "zone": "Wailing Caverns",
+  "enemies": [
+    {
+      "id": 3671,
+      "name": "Lady Anacondra",
+      "group": "boss",
+      "level": "20",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        2165,
+        2165
+      ],
+      "mana": [
+        490,
+        490
+      ],
+      "armor": 712,
+      "swing": 2.0,
+      "killSeconds": 30.6,
+      "kills": 35,
+      "note": "One of four ritual circles above the stream. Interrupt heals and Sleep. She can flee at low health.",
+      "moves": [
+        700,
+        5187,
+        8148,
+        9532
+      ]
+    },
+    {
+      "id": 3669,
+      "name": "Lord Cobrahn",
+      "group": "boss",
+      "level": "20",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        2165,
+        2165
+      ],
+      "mana": [
+        490,
+        490
+      ],
+      "armor": 712,
+      "swing": 2.0,
+      "killSeconds": 19.4,
+      "kills": 31,
+      "note": "Clear the Deviate Pythons. Save a defensive cooldown for the last 30% when Cobrahn transforms.",
+      "moves": [
+        8040,
+        5188,
+        9532,
+        7965,
+        744
+      ]
+    },
+    {
+      "id": 3653,
+      "name": "Kresh",
+      "group": "boss",
+      "level": "20",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1452,
+        1452
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4260,
+      "swing": 2.0,
+      "killSeconds": 18.7,
+      "kills": 35,
+      "skinning": [
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Patrols the stream. High armor reduces physical damage.",
+      "moves": [
+        "Bite"
+      ]
+    },
+    {
+      "id": 3670,
+      "name": "Lord Pythas",
+      "group": "boss",
+      "level": "21",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        2320,
+        2320
+      ],
+      "mana": [
+        510,
+        510
+      ],
+      "armor": 740,
+      "swing": 2.0,
+      "killSeconds": 34.1,
+      "kills": 31,
+      "note": "Separate the nearby Shambler and Druid of the Fang if possible. Spread out around the tank.",
+      "moves": [
+        8147,
+        700,
+        5187,
+        9532
+      ]
+    },
+    {
+      "id": 3674,
+      "name": "Skum",
+      "group": "boss",
+      "level": "21",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        3908,
+        3908
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 2.0,
+      "killSeconds": 33.9,
+      "kills": 29,
+      "immune": "Nature",
+      "skinning": [
+        "Medium Hide",
+        "Medium Leather"
+      ],
+      "note": "Spread out near the southeast pool to limit lightning jumps. Keep the escape path clear.",
+      "moves": [
+        6254
+      ]
+    },
+    {
+      "id": 3673,
+      "name": "Lord Serpentis",
+      "group": "boss",
+      "level": "21",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        2784,
+        2784
+      ],
+      "mana": [
+        1530,
+        1530
+      ],
+      "armor": 740,
+      "swing": 2.0,
+      "killSeconds": 25.4,
+      "kills": 44,
+      "note": "On the ledge before Verdan. Interrupt healing and sleep effects. One of four druids needed for the escort.",
+      "moves": [
+        700,
+        6778,
+        9532
+      ]
+    },
+    {
+      "id": 5775,
+      "name": "Verdan the Everliving",
+      "group": "boss",
+      "level": "21",
+      "type": "Elemental",
+      "rank": "Elite",
+      "health": [
+        4168,
+        4168
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 3.5,
+      "killSeconds": 29.1,
+      "kills": 36,
+      "note": "Slow, heavy swings. Keep the tank topped up. Drop into the water behind Verdan to return to the entrance.",
+      "moves": [
+        8142
+      ]
+    },
+    {
+      "id": 3654,
+      "name": "Mutanus the Devourer",
+      "group": "boss",
+      "level": "22",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        4496,
+        4496
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 922,
+      "swing": 2.0,
+      "killSeconds": 42.0,
+      "kills": 28,
+      "immune": "Shadow",
+      "note": "Escort the Disciple of Naralex after killing all four Fang druids. Save mana for Mutanus after the waves of adds. Loot the Glowing Shard.",
+      "moves": [
+        7967,
+        8150,
+        7399
+      ]
+    },
+    {
+      "id": 5912,
+      "name": "Deviate Faerie Dragon",
+      "group": "rare",
+      "level": "20",
+      "type": "Dragonkin",
+      "rank": "Rare Elite",
+      "health": [
+        1452,
+        1452
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Optional spawn in the Winding Chasm. Control the nearby Druids of the Fang. Can drop Firebelcher or Feyscale Cloak.",
+      "moves": []
+    },
+    {
+      "id": 3652,
+      "name": "Trigore the Lasher",
+      "group": "rare",
+      "level": "19",
+      "type": "Unclassified",
+      "rank": "Rare Elite",
+      "health": [
+        1347,
+        1347
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "note": "Cavern of Mists, outside the instance. Check the pool. Can drop Runescale Girdle or Serpent’s Kiss.",
+      "moves": [
+        3417
+      ]
+    },
+    {
+      "id": 3672,
+      "name": "Boahn",
+      "group": "rare",
+      "level": "20",
+      "type": "Humanoid",
+      "rank": "Rare Elite",
+      "health": [
+        1299,
+        1299
+      ],
+      "mana": [
+        490,
+        490
+      ],
+      "armor": 712,
+      "swing": 2.0,
+      "note": "Cavern of Mists, outside the instance. Check the east bank. Can drop Brambleweed Leggings or Boahn’s Fang.",
+      "moves": [
+        5187,
+        8041,
+        9532
+      ]
+    },
+    {
+      "id": 3840,
+      "name": "Druid of the Fang",
+      "group": "trash",
+      "level": "19–20",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        1212,
+        1299
+      ],
+      "mana": [
+        912,
+        980
+      ],
+      "armor": 712,
+      "swing": 2.0,
+      "resistance": "40 Nature",
+      "note": "Interrupt Slumber and heals. Can flee at low health. Watch for Gloves of the Fang.",
+      "moves": [
+        8040,
+        5187,
+        9532,
+        8041
+      ]
+    },
+    {
+      "id": 3636,
+      "name": "Deviate Ravager",
+      "group": "trash",
+      "level": "18–19",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1251,
+        1347
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "A Deviate Eradication target. Watch the tank for sudden bursts of damage.",
+      "moves": [
+        3417
+      ]
+    },
+    {
+      "id": 3637,
+      "name": "Deviate Guardian",
+      "group": "trash",
+      "level": "18–19",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1251,
+        1347
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Pull away from the next pack before damaging the Guardian.",
+      "moves": [
+        "Call for help"
+      ]
+    },
+    {
+      "id": 3640,
+      "name": "Evolving Ectoplasm",
+      "group": "trash",
+      "level": "17–18",
+      "type": "Unclassified",
+      "rank": "Elite",
+      "health": [
+        1158,
+        1251
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "immune": "Frost",
+      "note": "Can drop Wailing Essence for Smart Drinks. Use a different school if Frost spells fail.",
+      "moves": [
+        7940
+      ]
+    },
+    {
+      "id": 5053,
+      "name": "Deviate Crocolisk",
+      "group": "trash",
+      "level": "18–19",
+      "type": "Beast",
+      "rank": "Normal",
+      "health": [
+        417,
+        449
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "skinning": [
+        "Pristine Leather",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Non-elite in the stream. Avoid dragging several along when moving between wings.",
+      "moves": [
+        3604
+      ]
+    },
+    {
+      "id": 5048,
+      "name": "Deviate Adder",
+      "group": "trash",
+      "level": "18–19",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1251,
+        1347
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Watch the tank for poison after melee hits.",
+      "moves": [
+        744
+      ]
+    },
+    {
+      "id": 8886,
+      "name": "Deviate Python",
+      "group": "trash",
+      "level": "18–19",
+      "type": "Beast",
+      "rank": "Normal",
+      "health": [
+        167,
+        180
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Non-elite snakes near Lord Cobrahn. Clear them before focusing on the boss.",
+      "moves": []
+    },
+    {
+      "id": 5755,
+      "name": "Deviate Viper",
+      "group": "trash",
+      "level": "19–20",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1210,
+        1210
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "A Deviate Eradication target in the Pit of Fangs.",
+      "moves": [
+        7947
+      ]
+    },
+    {
+      "id": 5055,
+      "name": "Deviate Lasher",
+      "group": "trash",
+      "level": "19–20",
+      "type": "Unclassified",
+      "rank": "Normal",
+      "health": [
+        134,
+        145
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "note": "Keep the group behind these plants when fighting several at once.",
+      "moves": [
+        7342
+      ]
+    },
+    {
+      "id": 5761,
+      "name": "Deviate Shambler",
+      "group": "trash",
+      "level": "19–20",
+      "type": "Elemental",
+      "rank": "Elite",
+      "health": [
+        1212,
+        1299
+      ],
+      "mana": [
+        456,
+        490
+      ],
+      "armor": 712,
+      "swing": 2.0,
+      "resistance": "100 Fire, Nature, Frost, Shadow and Arcane",
+      "note": "Interrupt the heal near half health. Counts for Deviate Eradication.",
+      "moves": [
+        7948
+      ]
+    },
+    {
+      "id": 5756,
+      "name": "Deviate Venomwing",
+      "group": "trash",
+      "level": "20–21",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1452,
+        1563
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Use a corner to bring this ranged attacker into melee.",
+      "moves": [
+        7951
+      ]
+    },
+    {
+      "id": 5056,
+      "name": "Deviate Dreadfang",
+      "group": "trash",
+      "level": "20–21",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1452,
+        1563
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Clear the area behind the group before pulling. Counts for Deviate Eradication.",
+      "moves": [
+        7399,
+        "Bite",
+        "Lightning Breath"
+      ]
+    },
+    {
+      "id": 5762,
+      "name": "Deviate Moccasin",
+      "group": "add",
+      "level": "20–21",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1452,
+        1563
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 2.0,
+      "note": "Elite snakes during the Naralex escort. Pick them up before they reach the healer.",
+      "moves": []
+    },
+    {
+      "id": 5763,
+      "name": "Nightmare Ectoplasm",
+      "group": "add",
+      "level": "20–21",
+      "type": "Unclassified",
+      "rank": "Normal",
+      "health": [
+        493,
+        531
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 888,
+      "swing": 2.0,
+      "note": "Group these non-elites together during the ritual before Mutanus. Can drop Wailing Essence.",
+      "moves": []
+    },
+    {
+      "id": 3655,
+      "name": "Mad Magglish",
+      "group": "outside",
+      "level": "18",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        1251,
+        1251
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "note": "Stealthed in the side tunnels. Loot the 99-Year-Old Port for Trouble at the Docks.",
+      "moves": [
+        7939,
+        7964
+      ]
+    },
+    {
+      "id": 3630,
+      "name": "Deviate Coiler",
+      "group": "outside",
+      "level": "15–16",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        984,
+        1068
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 713,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Wind serpent in the outer cave. Can drop Deviate Hide and Light Feather.",
+      "moves": []
+    },
+    {
+      "id": 3631,
+      "name": "Deviate Stinglash",
+      "group": "outside",
+      "level": "16–17",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1068,
+        1158
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Wind serpent in the outer cave. Keep another attacker ready during the stun.",
+      "moves": [
+        6607
+      ]
+    },
+    {
+      "id": 3632,
+      "name": "Deviate Creeper",
+      "group": "outside",
+      "level": "15–16",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        984,
+        1068
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 713,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Raptor in the entrance tunnels. Cure the disease before the next pull.",
+      "moves": [
+        3427
+      ]
+    },
+    {
+      "id": 3633,
+      "name": "Deviate Slayer",
+      "group": "outside",
+      "level": "16–17",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1068,
+        1158
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Raptor in the entrance tunnels. Its bite heals it at the victim’s expense.",
+      "moves": [
+        7938
+      ]
+    },
+    {
+      "id": 3634,
+      "name": "Deviate Stalker",
+      "group": "outside",
+      "level": "15–17",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        984,
+        1068
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 713,
+      "swing": 2.0,
+      "skinning": [
+        "Pristine Leather",
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Stealthed raptor in the entrance tunnels. Watch for adds while moving between packs.",
+      "moves": [
+        7939
+      ]
+    },
+    {
+      "id": 3641,
+      "name": "Deviate Lurker",
+      "group": "outside",
+      "level": "16–17",
+      "type": "Beast",
+      "rank": "Elite",
+      "health": [
+        1068,
+        1158
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "resistance": "100 Frost",
+      "skinning": [
+        "Perfect Deviate Scale",
+        "Deviate Scale",
+        "Medium Hide",
+        "Medium Leather",
+        "Light Leather",
+        "Light Hide"
+      ],
+      "note": "Look in the pool chamber before the portal. Can drop a Small Barnacled Clam.",
+      "moves": []
+    },
+    {
+      "id": 3638,
+      "name": "Devouring Ectoplasm",
+      "group": "outside",
+      "level": "16–17",
+      "type": "Unclassified",
+      "rank": "Elite",
+      "health": [
+        1068,
+        1158
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "note": "Can drop Wailing Essence before you enter the instance. Stop Clone near half health.",
+      "moves": [
+        7952
+      ]
+    },
+    {
+      "id": 5780,
+      "name": "Cloned Ectoplasm",
+      "group": "outside",
+      "level": "16–17",
+      "type": "Unclassified",
+      "rank": "Elite",
+      "health": [
+        1068,
+        1158
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "note": "Summoned by Devouring Ectoplasm in the Cavern of Mists.",
+      "moves": []
+    }
+  ],
+  "spells": {
+    "700": {
+      "name": "Sleep",
+      "cast": "1.5s",
+      "school": "Shadow",
+      "effect": "Puts a player to sleep for up to 20s. Damage wakes them."
+    },
+    "8040": {
+      "name": "Druid's Slumber",
+      "cast": "2.5s",
+      "school": "Shadow",
+      "effect": "Sleeps a player for up to 15s. Interrupt to protect the healer."
+    },
+    "5187": {
+      "name": "Healing Touch",
+      "cast": "2.5s",
+      "school": "Nature",
+      "effect": "Restores 188–233 health to an ally."
+    },
+    "5188": {
+      "name": "Healing Touch",
+      "cast": "3s",
+      "school": "Nature",
+      "effect": "Restores 339–412 health to an ally."
+    },
+    "6778": {
+      "name": "Healing Touch",
+      "cast": "3.5s",
+      "school": "Nature",
+      "effect": "Restores 661–793 health to an ally."
+    },
+    "9532": {
+      "name": "Lightning Bolt",
+      "cast": "3s",
+      "school": "Nature",
+      "effect": "Deals Nature damage to one target within 40 yards."
+    },
+    "8148": {
+      "name": "Thorns Aura",
+      "cast": "Instant",
+      "school": "Nature",
+      "effect": "Melee hits against affected targets return 20 Nature damage."
+    },
+    "7965": {
+      "name": "Cobrahn Serpent Form",
+      "cast": "Instant",
+      "school": "Physical",
+      "effect": "Adds 50 attack damage and increases time between swings by 43%."
+    },
+    "744": {
+      "name": "Poison",
+      "cast": "On hit",
+      "school": "Nature",
+      "effect": "Melee hits can apply a poison that deals Nature damage every 3s for 30s."
+    },
+    "Bite": {
+      "name": "Bite",
+      "cast": "Melee",
+      "school": "Physical",
+      "effect": "A strong single-target bite in melee range."
+    },
+    "Lightning Breath": {
+      "name": "Lightning Breath",
+      "cast": "Ranged",
+      "school": "Nature",
+      "effect": "Fires a bolt of lightning at one target."
+    },
+    "8147": {
+      "name": "Thunderclap",
+      "cast": "Instant",
+      "school": "Nature",
+      "effect": "Deals Nature damage nearby, slows movement by 40% and increases time between attacks by 43% for 10s."
+    },
+    "6254": {
+      "name": "Chained Bolt",
+      "cast": "1.8s",
+      "school": "Nature",
+      "effect": "Lightning jumps between up to three nearby players."
+    },
+    "8142": {
+      "name": "Grasping Vines",
+      "cast": "1s",
+      "school": "Physical",
+      "effect": "Roots nearby players for 10s."
+    },
+    "7967": {
+      "name": "Naralex's Nightmare",
+      "cast": "2s",
+      "school": "Shadow",
+      "effect": "Sleeps a player for up to 15s. Hostile actions break the effect."
+    },
+    "8150": {
+      "name": "Thundercrack",
+      "cast": "Instant",
+      "school": "Nature",
+      "effect": "Deals Nature damage and stuns nearby players for 2.5s."
+    },
+    "7399": {
+      "name": "Terrify",
+      "cast": "Instant",
+      "school": "Shadow",
+      "effect": "Makes one player flee for 4s. A feared player can pull another pack."
+    },
+    "3417": {
+      "name": "Thrash",
+      "cast": "Passive",
+      "school": "Physical",
+      "effect": "Melee swings can trigger two extra attacks."
+    },
+    "8041": {
+      "name": "Serpent Form",
+      "cast": "Instant",
+      "school": "Nature",
+      "effect": "Transforms for 10s. Hits harder but cannot cast spells."
+    },
+    "Call for help": {
+      "name": "Call for help",
+      "cast": "Low health",
+      "school": "Alert",
+      "effect": "Alerts nearby enemies at about 30% health."
+    },
+    "7940": {
+      "name": "Immunity: Frost",
+      "cast": "Passive",
+      "school": "Frost",
+      "effect": "Blocks Frost damage in the base form."
+    },
+    "3604": {
+      "name": "Tendon Rip",
+      "cast": "Next melee",
+      "school": "Physical",
+      "effect": "Slows movement for 8s."
+    },
+    "7947": {
+      "name": "Localized Toxin",
+      "cast": "Instant",
+      "school": "Nature",
+      "effect": "Applies a poison that ticks every 5s for 1 min."
+    },
+    "7342": {
+      "name": "Wide Slash",
+      "cast": "Next melee",
+      "school": "Physical",
+      "effect": "Strikes multiple enemies in a frontal cone."
+    },
+    "7948": {
+      "name": "Wild Regeneration",
+      "cast": "3s",
+      "school": "Nature",
+      "effect": "Heals for 38–62 every 2s for 20s. Interrupt the cast."
+    },
+    "7951": {
+      "name": "Toxic Spit",
+      "cast": "2.5s",
+      "school": "Nature",
+      "effect": "Deals Nature damage to a target within 30 yards."
+    },
+    "7939": {
+      "name": "Sneak",
+      "cast": "Instant",
+      "school": "Physical",
+      "effect": "Hides in stealth before combat."
+    },
+    "7964": {
+      "name": "Smoke Bomb",
+      "cast": "Instant",
+      "school": "Physical",
+      "effect": "Stuns nearby players for 4s."
+    },
+    "6607": {
+      "name": "Lash",
+      "cast": "Instant",
+      "school": "Physical",
+      "effect": "Stuns for 2s and can disarm the target."
+    },
+    "3427": {
+      "name": "Infected Wound",
+      "cast": "Next melee",
+      "school": "Nature",
+      "effect": "Disease increases Physical damage taken for 5 min."
+    },
+    "7938": {
+      "name": "Fatal Bite",
+      "cast": "Next melee",
+      "school": "Physical",
+      "effect": "Drains 50 health and heals the attacker for up to twice that amount."
+    },
+    "7952": {
+      "name": "Clone",
+      "cast": "2.5s",
+      "school": "Shadow",
+      "effect": "Summons a Cloned Ectoplasm."
+    }
+  }
+}

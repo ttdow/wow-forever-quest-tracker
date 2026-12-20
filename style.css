@@ -204,6 +204,7 @@ tr.completed { background: #1b261e; }
 .drop-type, .drop-level { color: #bdcbbf; }
 .drop-stats ul { padding: 0; margin: 0; list-style: none; }
 .drop-stats li + li { margin-top: 2px; }
+.drop-stats summary { cursor: pointer; color: #a9bddb; }
 .drop-evidence { font-size: 11px; }.drop-evidence.seen { color: #8fc69b; }.drop-evidence.classic { color: #d9bc7f; }
 .drop-evidence.wowhead { color: #a9bddb; }
 .drop-evidence a { color: inherit; text-underline-offset: 3px; }

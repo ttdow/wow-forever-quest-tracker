@@ -6,8 +6,9 @@ const list = $('#enemies');
 const search = $('#enemy-search');
 const group = $('#enemy-group');
 const expand = $('#enemy-expand');
-const groups = { boss: 'Bosses', trash: 'Trash mobs', add: 'Encounter adds' };
+const groups = { boss: 'Bosses', rare: 'Rares', trash: 'Trash mobs', add: 'Encounter adds', outside: 'Cavern of Mists' };
 const guides = {
+  'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true },
   'Scholomance': { file: 'scholomance', source: 'scholomance#enemies', classic: true },
   'Hall of Thanes': { file: 'hall-of-thanes', source: 'hall-of-thanes#enemies' },
   'Ruins of Lordaeron': { file: 'ruins-of-lordaeron', source: 'lordaeron-shadowfang#ruins-of-lordaeron-enemies' },
@@ -68,6 +69,11 @@ function enemyCard(enemy, spells) {
   stats.append(link('npc', enemy.id, `NPC #${enemy.id}`));
   body.append(stats);
   if (enemy.note) body.append(element('p', 'enemy-note', enemy.note));
+  if (enemy.skinning?.length) {
+    const skinning = element('p', 'enemy-note');
+    skinning.append(element('strong', '', 'Skinning · '), enemy.skinning.join(', '));
+    body.append(skinning);
+  }
   const moves = element('ul', 'enemy-moves');
   for (const id of enemy.moves) {
     const spell = spells[id];
@@ -94,15 +100,19 @@ function build({ enemies, spells }) {
     for (const enemy of enemies.filter(unit => unit.group === key)) {
       const card = enemyCard(enemy, spells);
       const text = [enemy.name, enemy.type, enemy.rank, enemy.level, enemy.id,
-        enemy.note, enemy.reaction, enemy.resistance, enemy.immune, ...enemy.moves.flatMap(id =>
+        title, enemy.note, enemy.reaction, enemy.resistance, enemy.immune,
+        ...(enemy.skinning?.length ? ['skinning', ...enemy.skinning] : []), ...enemy.moves.flatMap(id =>
           [id, ...Object.values(spells[id])])].join(' ').toLowerCase();
       entries.push({ card, text });
       section.append(card);
     }
-    fragment.append(section);
-    if (entries.length) built.push({ section, heading, key, title, entries });
+    if (entries.length) {
+      fragment.append(section);
+      built.push({ section, heading, key, title, entries });
+    }
   }
   if (!built.length) throw new Error('Empty enemy list');
+  group.replaceChildren(new Option('All enemies', 'all'), ...built.map(({ title, key }) => new Option(title, key)));
   list.replaceChildren(fragment);
   sections.push(...built);
 }

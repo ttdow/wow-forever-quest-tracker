@@ -24,3 +24,22 @@ The [outer cave map](https://www.warcrafttavern.com/wp-content/uploads/2026/10/w
 The [Barrens map](https://foreverdb.net/maps/1413) marks the cave mouth and upper alcove together, Falla Sagewind's hut, a Sunscale Scytheclaw hunting area and Ratchet. The Ratchet popup gives separate coordinates for Mebok Mizzyrix, Crane Operator Bigglefuzz and Sputtervalve. The [Forever quest guide](https://www.warcrafttavern.com/forever/guides/wailing-caverns-quests/) explains the pickups and turn-ins. The map links all seven tracked quest steps. Individual Wowhead Forever references are in the marker sources.
 
 Classic data is derived from CMaNGOS under [GPL-3.0](../desolace-map/LICENSE-GPL-3.0.txt). Blizzard map artwork is credited separately.
+
+## Enemies
+
+The [enemy list](../../data/enemies/wailing-caverns.json) includes eight bosses, three rares, twelve interior trash mobs, two ritual adds and nine other enemies in the Cavern of Mists. Boahn and Trigore appear under Rares. Cloned Ectoplasm appears under Cavern of Mists with its summoner. Critters, invisible event helpers and unused color variants are omitted.
+
+NPC names, ranks and levels match [Wowhead Forever](https://nether.wowhead.com/forever/tooltip/npc/3840). Health agrees with [QuestieDB](https://github.com/Questie/QuestieDB/blob/3ceed63714c6ed31eed86e6c0ce2f3aaf597dad0/data/Forever/foreverNpcDB.lua). Combat stats and move assignments use the [Classic templates, AI actions and auras](https://github.com/cmangos/classic-db/releases/tag/latest). Live tuning may differ. The [ForeverDB encounter record](https://foreverdb.net/data/dungeons/43.json) supplies boss kill times and sample sizes. The times cover groups of different levels.
+
+Named spell links point to the Forever spell records. [Method](https://www.method.gg/wow-forever/dungeons/wailing-caverns) also describes Bite on Kresh and Bite and Lightning Breath on Dreadfangs. The guide links hunter pet ranks, so the cards describe those attacks without assigning a rank. Where guides disagree about a sleep or heal rank, the cards use the Classic AI and ForeverDB references. The skinning line on each card matches the Skinning group in Drops.
+
+## Drops
+
+The [loot list](../../data/drops.json) keeps the 21 existing boss items and adds the following groups. Search by creature, item, profession or ID. The Rogue filter shows equipment only.
+
+- [Gloves of the Fang](https://nether.wowhead.com/forever/tooltip/item/10413) come from Druids of the Fang. The [Forever tooltip](https://nether.wowhead.com/forever/tooltip/item/5243) for each of the seven new creature-specific items and 21 existing boss items supplies its named source and rate. The Deviate Faerie Dragon is inside. Boahn and Trigore are in the outer cavern.
+- The 25 rare bind-on-equip items come from Classic world loot pools 60200 and 60201. These are shared drops with no guaranteed source or individual Forever rate. [ForeverDB](https://foreverdb.net/data/dungeons/43.json) records Ironpatch Blade from Nightmare Ectoplasm and Stormbringer Belt from Deviate Dreadfang. Generic green equipment is excluded.
+- The 28 crafting entries include materials, clam contents and two observed Waylaid Crates. The 61 recipes use direct Classic drops and shared pool 50502. Creature lists include the entrance cave. Where available, a separate line identifies a Forever observation from a creature on the roster. The three quest items correspond to Deviate Hides, Smart Drinks and Trouble at the Docks.
+- Skinning uses separate Classic tables for each creature, including Kresh and Skum. [Deviate Scale](https://foreverdb.net/item/6470) and [Perfect Deviate Scale](https://foreverdb.net/item/6471) can also be looted directly. Deviate Hide is a quest pickup. [Pristine Leather](https://foreverdb.net/item/249427) is a [Forever skinning material](https://www.warcrafttavern.com/forever/guides/skinning/) recorded on Deviate Crocolisk and Deviate Stalker. The item records name the creatures without distinguishing the collection action, so the skinning assignment uses the profession guide.
+
+Reviewed December 20, 2026. Classic reference data uses the same GPL-3.0 snapshot as the map. No drop rates are inferred from pooled loot or encounter counts.

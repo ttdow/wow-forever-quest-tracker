@@ -47,6 +47,11 @@ function hasWowheadRate(item) {
     typeof rate.source === 'string' && rate.source.trim() !== '';
 }
 
+function creatureNames(item) {
+  const names = state.data[state.zone].creatures;
+  return (item.mobIds || []).map(id => names?.[id]).filter(Boolean);
+}
+
 function rememberCards() {
   for (const card of $('#drops').querySelectorAll('.boss-card')) {
     if (card.open) state.openCards.add(card.dataset.key);
@@ -61,15 +66,10 @@ function render() {
   const search = $('#drop-search').value.trim().toLocaleLowerCase();
   const source = $('#drop-source').value;
   const rogue = $('#drop-class').value === 'rogue';
-  const showRates = instance.items.some(hasWowheadRate);
-  const lootColumns = [
-    ['item', 'Item'], ['type', 'Slot / type'], ['level', 'Req. level'], ['stats', 'Base stats / effects']
-  ];
-  if (showRates) lootColumns.push(['rate', 'Wowhead rate']);
-  lootColumns.push(['evidence', 'Drop evidence']);
   const visible = instance.items.filter(item =>
     (source === 'all' || item.source === source) && (!rogue || item.rogueUsable) &&
-    (!search || [item.id, item.name, item.slot, item.type, item.requiredLevel, item.source, ...item.stats].join(' ').toLocaleLowerCase().includes(search)));
+    (!search || [item.id, item.name, item.slot, item.type, item.requiredLevel, item.source,
+      ...item.stats, ...creatureNames(item), ...(item.mobIds || [])].join(' ').toLocaleLowerCase().includes(search)));
   const groups = new Map();
   for (const item of visible) {
     if (!groups.has(item.source)) groups.set(item.source, []);
@@ -77,6 +77,13 @@ function render() {
   }
   const fragment = document.createDocumentFragment();
   for (const [boss, items] of groups) {
+    const supplies = items.every(item => item.supply);
+    const showRates = items.some(hasWowheadRate);
+    const lootColumns = supplies
+      ? [['item', 'Item'], ['type', 'Type'], ['stats', 'Sources']]
+      : [['item', 'Item'], ['type', 'Slot / type'], ['level', 'Req. level'], ['stats', 'Base stats / effects']];
+    if (showRates) lootColumns.push(['rate', 'Wowhead rate']);
+    lootColumns.push(['evidence', 'Drop evidence']);
     const card = document.createElement('details');
     card.className = 'boss-card';
     card.dataset.source = boss;
@@ -107,7 +114,7 @@ function render() {
     }
     head.append(titles);
     const body = document.createElement('tbody');
-    for (const item of items) body.append(itemRow(item, showRates));
+    for (const item of items) body.append(itemRow(item, showRates, supplies));
     table.append(columns, head, body);
     wrapper.append(table);
     card.append(summary, wrapper);
@@ -149,7 +156,7 @@ function wowheadRateCell(item) {
     return element;
 }
 
-function itemRow(item, showRates) {
+function itemRow(item, showRates, supplies) {
     const row = document.createElement('tr');
     row.className = 'drop-row';
     row.dataset.itemId = item.id;
@@ -164,7 +171,7 @@ function itemRow(item, showRates) {
     link.textContent = item.name;
     link.title = `Item #${item.id} · Item level ${item.itemLevel}`;
     name.append(link);
-    const stats = cell('', 'drop-stats', 'Base stats / effects');
+    const stats = cell('', 'drop-stats', supplies ? 'Sources' : 'Base stats / effects');
     stats.replaceChildren();
     if (item.stats.length) {
       const list = document.createElement('ul');
@@ -174,7 +181,21 @@ function itemRow(item, showRates) {
         list.append(line);
       }
       stats.append(list);
-    } else stats.textContent = '—';
+    }
+    const creatures = creatureNames(item);
+    if (creatures.length > 3) {
+      const sources = document.createElement('details');
+      sources.open = Boolean($('#drop-search').value.trim());
+      const summary = document.createElement('summary');
+      summary.textContent = `${creatures.length} creatures`;
+      sources.append(summary, creatures.join(', '));
+      stats.append(sources);
+    } else if (creatures.length) {
+      const line = document.createElement('div');
+      line.textContent = creatures.join(', ');
+      stats.append(line);
+    }
+    if (!stats.hasChildNodes()) stats.textContent = '—';
     const evidenceLabels = { seen: 'Seen in Forever', classic: 'Classic ref.', wowhead: 'Wowhead ref.' };
     const evidenceKind = typeof item.dropEvidence === 'string' && Object.hasOwn(evidenceLabels, item.dropEvidence)
       ? item.dropEvidence : 'reference';
@@ -183,9 +204,9 @@ function itemRow(item, showRates) {
     evidence.title = item.dropEvidence === 'seen'
       ? 'This drop source was recorded by players in WoW: Forever.'
       : item.dropEvidence === 'wowhead'
-        ? `Boss source listed in Wowhead's WoW Forever item database. ${statsReference}`
+        ? `Source listed in Wowhead's WoW Forever item database. ${statsReference}`
         : item.dropEvidence === 'classic'
-          ? `Drop source from Classic; not yet recorded in WoW: Forever. ${statsReference}`
+          ? 'Sources use Classic loot tables. Availability may differ in Forever.'
           : 'Drop source reference; see the item sources in the research data.';
     if (item.dropEvidence === 'wowhead') {
       const reference = document.createElement('a');
@@ -195,7 +216,9 @@ function itemRow(item, showRates) {
       reference.textContent = evidenceLabels.wowhead;
       evidence.replaceChildren(reference);
     }
-    row.append(name, cell(`${item.slot} · ${item.type}`, 'drop-type', 'Slot / type'), cell(item.requiredLevel || '—', 'drop-level', 'Required level'), stats);
+    row.append(name, cell(supplies ? item.type : `${item.slot} · ${item.type}`, 'drop-type', supplies ? 'Type' : 'Slot / type'));
+    if (!supplies) row.append(cell(item.requiredLevel || '—', 'drop-level', 'Required level'));
+    row.append(stats);
     if (showRates) row.append(wowheadRateCell(item));
     row.append(evidence);
     return row;
