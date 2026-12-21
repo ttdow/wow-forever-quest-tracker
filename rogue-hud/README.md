@@ -29,7 +29,9 @@ Five segments and a count below the crescents track combo points on the current 
 | Slice and Dice | Remaining buff time. Amber at 3s and red at 1s. Shows a reminder if you need a combo point or 25 Energy. |
 | Blade Flurry and Elune’s Light | Active buff time above the cooldown while active. Amber on the last 3s of the buff or 5s of the cooldown. Green when ready. |
 
-Timers use the client’s reported cooldown and aura times. A global cooldown is ignored. Ready describes the cooldown, not range, positioning or all cast requirements. Restricted or unavailable values may prevent some displays. A missing buff can also mean the client did not report it.
+The HUD rechecks player buffs every quarter second as well as on buff changes. It shows tenths of a second for timers under 31 seconds. **Ready** means the ability's cooldown is over. Range, positioning and other cast requirements can still prevent use.
+
+The client’s cooldown takes priority. If it is delayed or missing after a successful cast, a **~** marks an estimate. Blade Flurry uses 120 seconds and Elune’s Light uses 180 seconds. Shank II uses 8–10 seconds based on the Flash of Steel rank implied by `/rhud gain`. A failed cast or global cooldown alone starts no timer. Buff durations, including Slice and Dice, come from the client. A dash means the corresponding timer is unavailable or the buff is absent.
 
 ## Controls
 
@@ -37,6 +39,7 @@ Timers use the client’s reported cooldown and aura times. A global cooldown is
 - `/rhud arcs` selects the default crescent layout. `/rhud panel` restores the compact Energy and target health bars. Each layout remembers its position and scale separately.
 - `/rhud gap 14` sets how far each side moves outward in UI units, from 0 to 64.
 - `/rhud test` toggles an animated preview that cycles through Mana, Energy and Rage.
+- `/rhud timers` prints a snapshot of live cooldowns and buff timers in chat, even during the simulated preview.
 - `/rhud unlock` and `/rhud lock` enable and disable dragging.
 - `/rhud scale 1.2` sets the size between 0.6 and 2.
 - `/rhud opacity 80` sets the current layout's overall opacity to 80%.

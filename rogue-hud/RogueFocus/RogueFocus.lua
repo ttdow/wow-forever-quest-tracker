@@ -290,7 +290,7 @@ local function initParts(parts)
 end
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
-events:SetScript("OnEvent", function(_, event, unit)
+events:SetScript("OnEvent", function(_, event, unit, castGUID, spellID)
     if event == "PLAYER_LOGIN" then
         if type(RogueFocusDB) ~= "table" then RogueFocusDB = {} end
         db = RogueFocusDB
@@ -302,6 +302,7 @@ events:SetScript("OnEvent", function(_, event, unit)
         anchor()
         for key, tile in pairs(tiles) do tile.icon:SetTexture(HUD.texture(HUD.spells[key]) or 134400) end
         events:RegisterUnitEvent("UNIT_AURA", "player")
+        events:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
         events:RegisterEvent("PLAYER_ENTERING_WORLD")
         events:RegisterEvent("PLAYER_TARGET_CHANGED")
         events:RegisterEvent("PLAYER_REGEN_DISABLED")
@@ -319,6 +320,10 @@ events:SetScript("OnEvent", function(_, event, unit)
         else
             say("Restart WoW to load the new options window.")
         end
+    end
+    if event == "UNIT_SPELLCAST_SUCCEEDED" then
+        if unit ~= "player" then return end
+        HUD.cast(spellID, GetTime(), db.gain)
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "UNIT_AURA" then
         HUD.refreshAuras()
@@ -344,7 +349,19 @@ SlashCmdList.ROGUEFOCUS = function(input)
         if options then options.toggle() else say("Restart WoW to load the new options window.") end
         return
     end
-    if cmd == "test" then preview = not preview
+    if cmd == "timers" then
+        local now = GetTime()
+        HUD.refreshAuras(now)
+        local state = HUD.read(now)
+        say(preview and "Live timers (HUD is in preview)" or "Live timers")
+        for _, key in ipairs({"shank", "slice", "flurry", "light"}) do
+            local active = key == "shank" and "venom" or key
+            local effect = key == "shank" and "Venom " or "Buff "
+            local cd = key == "slice" and "" or ("  CD " .. (state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))
+            say(names[key] .. cd .. "  " .. effect .. HUD.timer(state[active .. "Left"]))
+        end
+        return
+    elseif cmd == "test" then preview = not preview
     elseif cmd == "arcs" or cmd == "panel" then
         if unlocked then unlock("hud") end
         db.arcs = cmd == "arcs"
@@ -374,7 +391,7 @@ SlashCmdList.ROGUEFOCUS = function(input)
         db.pulse = not db.pulse
         say(db.pulse and "Pulsing alerts on." or "Steady alerts.")
     else
-        say("/rhud options, arcs, panel, gap 14, test, unlock, lock, scale 1.2, opacity 80, reset, always, pulse, gain 35")
+        say("/rhud options, arcs, panel, gap 14, test, timers, unlock, lock, scale 1.2, opacity 80, reset, always, pulse, gain 35")
         return
     end
     apply()

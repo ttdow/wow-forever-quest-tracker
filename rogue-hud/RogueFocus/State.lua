@@ -13,49 +13,94 @@ function HUD.texture(id)
     if GetSpellTexture then return GetSpellTexture(id) end
 end
 
-local function cooldown(id, now)
+local function reportedCooldown(id, now)
     local start, duration, enabled
     if C_Spell and C_Spell.GetSpellCooldown then
         local info = readable(C_Spell.GetSpellCooldown(id))
-        if not info then return nil end
-        start, duration = readable(info.startTime), readable(info.duration)
-        enabled = readable(info.isEnabled)
-    elseif GetSpellCooldown then
+        if info then
+            start, duration = readable(info.startTime), readable(info.duration)
+            enabled = readable(info.isEnabled)
+        end
+    end
+    if (not start or not duration) and GetSpellCooldown then
         start, duration, enabled = GetSpellCooldown(id)
         start, duration, enabled = readable(start), readable(duration), readable(enabled)
     end
     if not start or not duration or enabled == false or enabled == 0 then return nil end
     -- The global cooldown alone does not mean the ability has been spent.
-    if duration <= 1.6 then return 0 end
+    if duration <= 1.6 then return 0, duration > 0 end
     return math.max(0, start + duration - now)
 end
 
-local function buffEnd(id)
-    if C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID then
-        local aura = readable(C_UnitAuras.GetPlayerAuraBySpellID(id))
-        if aura then return readable(aura.expirationTime) end
-        return nil
+-- Cast success can precede the client's cooldown update. Never start a timer
+-- from an attempted cast, damage event, or the shared global cooldown.
+local running = {}
+local durations = { [spells.flurry] = 120, [spells.light] = 180 }
+function HUD.cast(id, now, gain)
+    id = readable(id)
+    local duration = durations[id]
+    if id == spells.shank then
+        -- Shank II gains 3 more Energy and loses 0.4s per Flash of Steel rank.
+        local ranks = math.max(0, math.min(5, math.floor((gain - 20) / 3)))
+        duration = 10 - 0.4 * ranks
     end
-    for i = 1, 40 do
-        if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
-            local aura = readable(C_UnitAuras.GetAuraDataByIndex("player", i, "HELPFUL"))
-            if not aura then break end
-            if readable(aura.spellId) == id then return readable(aura.expirationTime) end
-        elseif UnitBuff then
-            local name, _, _, _, _, expires, _, _, _, spell = UnitBuff("player", i)
-            if not readable(name) then break end
-            if readable(spell) == id then return readable(expires) end
-        else break end
-    end
+    if duration then running[id] = { expires = now + duration, cast = now } end
 end
 
-function HUD.refreshAuras()
-    HUD.ends = {
-        slice = buffEnd(spells.slice) or buffEnd(5171),
-        venom = buffEnd(spells.venom),
-        flurry = buffEnd(spells.flurry),
-        light = buffEnd(spells.light),
-    }
+local function cooldown(id, now)
+    local remaining, gcd = reportedCooldown(id, now)
+    local last = running[id]
+    if remaining and remaining > 0 then
+        running[id] = { expires = now + remaining }
+        return remaining
+    end
+    if last and now < last.expires then
+        if not remaining or gcd or (last.cast and now - last.cast < 0.5) then
+            return last.expires - now, last.cast ~= nil
+        end
+    end
+    running[id] = nil
+    return remaining
+end
+
+local tracked = { [spells.slice] = "slice", [5171] = "slice", [spells.venom] = "venom",
+    [spells.flurry] = "flurry", [spells.light] = "light" }
+local nextScan = 0
+HUD.ends = {}
+function HUD.refreshAuras(now)
+    now = now or GetTime()
+    local ends = {}
+    local function remember(id, expires)
+        local key = tracked[readable(id)]
+        expires = readable(expires)
+        if key and expires and expires > now and expires > (ends[key] or 0) then
+            ends[key] = expires
+        end
+    end
+    local direct = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
+    local indexed = C_UnitAuras and C_UnitAuras.GetAuraDataByIndex
+    if direct then
+        for id in pairs(tracked) do
+            local aura = readable(direct(id))
+            if aura then remember(id, aura.expirationTime) end
+        end
+    end
+    -- Some clients expose a buff in the player list before lookup by spell ID works.
+    if indexed or UnitBuff then
+        for i = 1, 80 do
+            if indexed then
+                local aura = readable(indexed("player", i, "HELPFUL"))
+                if not aura then break end
+                remember(aura.spellId, aura.expirationTime)
+            else
+                local name, _, _, _, _, expires, _, _, _, spell = UnitBuff("player", i)
+                if not readable(name) then break end
+                remember(spell, expires)
+            end
+        end
+    end
+    HUD.ends = ends
+    nextScan = now + 0.25
 end
 
 local function targetPoints()
@@ -64,6 +109,7 @@ local function targetPoints()
 end
 
 function HUD.read(now)
+    if now >= nextScan then HUD.refreshAuras(now) end
     local target = readable(UnitExists("target"))
     local alive = target and not readable(UnitIsDeadOrGhost("target"))
     local enemy = alive and readable(UnitCanAttack("player", "target"))
@@ -71,9 +117,10 @@ function HUD.read(now)
         playerHP = readable(UnitHealth("player")), playerMaxHP = readable(UnitHealthMax("player")),
         energy = readable(UnitPower("player", 3)), cap = readable(UnitPowerMax("player", 3)),
         enemy = enemy, combat = readable(UnitAffectingCombat("player")),
-        shank = cooldown(spells.shank, now), flurry = cooldown(spells.flurry, now),
-        light = cooldown(spells.light, now),
     }
+    state.shank, state.shankEstimated = cooldown(spells.shank, now)
+    state.flurry, state.flurryEstimated = cooldown(spells.flurry, now)
+    state.light, state.lightEstimated = cooldown(spells.light, now)
     if target then
         state.hp, state.maxHP = readable(UnitHealth("target")), readable(UnitHealthMax("target"))
         local powerType = alive and readable(UnitPowerType("target"))
@@ -110,7 +157,10 @@ end
 function HUD.timer(seconds)
     if not seconds then return "—" end
     if seconds <= 0 then return "Ready" end
-    if seconds < 10 then return string.format("%.1fs", math.ceil(seconds * 10) / 10) end
+    if seconds < 31 then
+        local tenths = math.max(1, math.ceil(seconds * 10 - 0.000001))
+        return string.format("%.1fs", tenths / 10)
+    end
     local n = math.ceil(seconds)
     if n < 60 then return n .. "s" end
     return string.format("%d:%02d", math.floor(n / 60), n % 60)
@@ -130,19 +180,20 @@ function HUD.cue(key, state, gain)
         return HUD.timer(active), hint, active <= 1 and "urgent" or "soon"
     end
     local note = ""
+    local timer = (state[key .. "Estimated"] and "~" or "") .. HUD.timer(cd)
     if key == "shank" then
         if state.venomLeft then note = "Venom " .. HUD.timer(state.venomLeft) end
         if cd and cd <= 2 and state.energy and state.cap then
             if state.energy > state.cap - gain then
-                return HUD.timer(cd), "Spend first", "soon"
+                return timer, "Spend first", "soon"
             elseif state.energy < 5 then
-                return HUD.timer(cd), "Need 5", "idle"
+                return timer, "Need 5", "idle"
             end
         end
     elseif active then
-        return HUD.timer(active), "CD " .. HUD.timer(cd), active <= 3 and "soon" or "active"
+        return HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
     end
-    if not cd then return "—", "Unavailable", "idle" end
+    if not cd then return "—", note ~= "" and note or "Unavailable", "idle" end
     if cd == 0 then return "Ready", note, "ready" end
-    return HUD.timer(cd), note ~= "" and note or "Cooldown", cd <= (key == "shank" and 2 or 5) and "soon" or "idle"
+    return timer, note ~= "" and note or "Cooldown", cd <= (key == "shank" and 2 or 5) and "soon" or "idle"
 end

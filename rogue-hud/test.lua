@@ -58,7 +58,7 @@ check("shank","ready","Ready")
 cd[1329549]={startTime=secret,duration=secret}
 check("shank","idle","—")
 aura[6774]={expirationTime=now+13.05}
-check("slice","active","14s")
+check("slice","active","13.1s")
 now=119
 assert(check("slice","soon")=="Refresh")
 combo=0
@@ -76,8 +76,8 @@ cd[13877]={startTime=now,duration=120}
 cd[1259799]={startTime=now,duration=180}
 aura[13877]={expirationTime=now+15}
 aura[1259799]={expirationTime=now+15}
-assert(check("flurry","active","15s")=="CD 2:00")
-assert(check("light","active","15s")=="CD 3:00")
+assert(check("flurry","active","15.0s")=="CD 2:00")
+assert(check("light","active","15.0s")=="CD 3:00")
 now=now+12
 check("flurry","soon","3.0s")
 now=now+3
@@ -93,6 +93,46 @@ enemy,combat=false,false
 assert(not HUD.read(now).points and not HUD.read(now).hp)
 check("slice","idle","—")
 print("Cooldown, GCD, Energy, buff and target tests passed.")
+
+-- A late buff, a refresh missed by UNIT_AURA, and removal without another event.
+now=500
+aura,cd={},{}
+HUD.refreshAuras()
+local indexed
+C_UnitAuras.GetAuraDataByIndex=function(unit,i,filter)
+    assert(unit=="player" and filter=="HELPFUL")
+    if i==1 then return indexed end
+end
+indexed={spellId=6774,expirationTime=now+13.05}
+assert(HUD.timer(HUD.read(now+0.25).sliceLeft)=="12.8s")
+indexed.expirationTime=now+17.9
+assert(HUD.timer(HUD.read(now+0.5).sliceLeft)=="17.4s")
+indexed={spellId=secret,expirationTime=secret}
+assert(not HUD.read(now+0.75).sliceLeft)
+C_UnitAuras.GetAuraDataByIndex=nil
+function GetSpellCooldown(id) if id==1329549 then return now,8,1 end end
+assert(HUD.read(now+1).shank==7)
+GetSpellCooldown=nil
+assert(HUD.read(now+2).shank==6)
+assert(not HUD.read(now+8).shank)
+now=520
+cd[1329549]={startTime=0,duration=0}
+HUD.cast(1329549,now,35)
+assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+cd[1329549]={startTime=now,duration=8.4}
+assert(HUD.cue("shank",HUD.read(now+0.3),35)=="8.1s")
+cd[1329549]={startTime=now+2,duration=1}
+assert(HUD.cue("shank",HUD.read(now+2),35)=="6.4s")
+cd[1329549]={startTime=0,duration=0}
+assert(HUD.read(now+3).shank==0)
+HUD.cast(13877,now,35)
+HUD.cast(1259799,now,35)
+HUD.cast(secret,now,35)
+assert(HUD.cue("flurry",HUD.read(now+15),35)=="~1:45")
+assert(HUD.cue("light",HUD.read(now+15),35)=="~2:45")
+now=800
+assert(not HUD.read(now).light and not HUD.read(now).flurry)
+print("Late aura updates, cast timing and cooldown recovery passed.")
 
 local root, events, editor, canvas
 local controls={}
@@ -167,7 +207,7 @@ function CreateFrame(kind,name,parent)
 end
 RogueFocusDB={x=12,y=-180,scale=0.9}
 load("RogueFocus")
-local function event(k)events.scripts.OnEvent(events,k)end
+local function event(k,...)events.scripts.OnEvent(events,k,...)end
 event("PLAYER_LOGIN")
 assert(not root.visible)
 assert(RogueFocusDB.arcs and root.scale==1 and #arcs==8)
@@ -175,6 +215,12 @@ assert(HUD.sample(0).powerType==0 and HUD.sample(4).powerType==3 and HUD.sample(
 local cmd=SlashCmdList.ROGUEFOCUS
 cmd("test")
 assert(root.visible and not root.mouse)
+local output, originalPrint = {}, print
+print=function(line)output[#output+1]=line end
+cmd("timers")
+print=originalPrint
+assert(#output==5 and output[1]:find("preview") and output[2]:find("CD Ready"))
+assert(output[3]:find("Slice and Dice  Buff —",1,true))
 cmd("unlock")
 assert(root.mouse)
 root.cx,root.cy=500,343
@@ -190,6 +236,14 @@ event("PLAYER_REGEN_DISABLED")
 assert(not root.mouse and root.visible)
 assert(labels["2 CP"] and labels["Energy  91 / 110"] and labels["Target  700  ·  70%"])
 assert(labels["You  4500  ·  90%"] and labels["Mana  1250 / 2500"])
+event("UNIT_SPELLCAST_SUCCEEDED","party1","cast",1329549)
+assert(not labels["~8.0s"])
+event("UNIT_SPELLCAST_SUCCEEDED","player","cast",1329549)
+assert(labels["~8.0s"])
+now=now+0.4
+cd[1329549]={startTime=now-0.4,duration=8}
+events.scripts.OnUpdate(events,0.1)
+assert(labels["7.6s"])
 assert(arcs[2].uv[1]==0 and arcs[2].uv[2]==1)
 assert(arcs[8].uv[1]==1 and arcs[8].uv[2]==0 and arcs[8].uv[3]==0.5 and arcs[8].uv[4]==1)
 assert(math.abs(arcs[8].height - 160*0.86)<0.001)
