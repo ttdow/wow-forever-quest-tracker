@@ -5,11 +5,14 @@ const grid = $('#bis-slots');
 const status = $('#bis-status');
 const search = $('#bis-search');
 const slotFilter = $('#bis-slot');
+const raidFilter = $('#bis-raid');
 const sort = $('#bis-sort');
 const limit = 5;
 const pairTitle = 'Weapon pairs';
 const armourTitle = 'Armour sets';
 let data;
+let raidMode;
+const listName = () => raidMode ? 'BiS' : 'Pre-BiS';
 let loading = false;
 let attachTooltip;
 let tooltipId = 0;
@@ -84,7 +87,7 @@ function scoreCell(results, gain) {
   const cell = element('span', 'bis-value');
   if (!results.length) {
     cell.textContent = '—';
-    cell.title = 'Already equipped in the other hand of the ' + (gain ? 'reference' : 'BiS') + ' set';
+    cell.title = 'Already equipped in the other hand of the ' + (gain ? 'reference' : listName()) + ' set';
     return cell;
   }
   const { pair, value } = results[0];
@@ -92,7 +95,7 @@ function scoreCell(results, gain) {
   cell.append(formatScore(value, gain));
   const label = pair[0] + 'P/' + pair[1] + 'P';
   const trigger = element(attachTooltip ? 'button' : 'span', 'bis-poisons', label);
-  const heading = gain ? 'Gain vs. optimized reference (DPS)' : 'BiS set DPS';
+  const heading = gain ? 'Gain vs. optimized reference (DPS)' : listName() + ' set DPS';
   const lines = results.map(r => pairLabel(r.pair) + ' · ' + formatScore(r.value, gain));
   cell.append(trigger);
   if (attachTooltip) {
@@ -124,8 +127,12 @@ function optionRow(option, rank) {
     });
     details.append(...pieces);
     const swaps = option.items.filter(id => !option.reference.includes(id));
-    names.append(details, element('span', 'bis-source', swaps.length
-      ? swaps.map(id => data.items[id].name).join(' + ') : 'Reference outfit'));
+    // The summary already shows the tier count. Highlight the pieces that
+    // distinguish otherwise similar Grimstitch outfits.
+    const tier = option.label.includes('Grimstitch');
+    const preview = tier ? option.items.filter(id => !data.items[id].name.startsWith('Grimstitch ')) : swaps;
+    names.append(details, element('span', 'bis-source', preview.length
+      ? preview.map(id => data.items[id].name).join(' + ') : 'Reference outfit'));
   } else {
     names.append(...option.items.map(itemLine));
   }
@@ -141,10 +148,11 @@ function optionRow(option, rank) {
 function slotCard(slot, matches) {
   const card = element('section', 'bis-card');
   const header = element('div', 'bis-row bis-header');
-  header.append(element('h3', '', slot.name), element('span', '', 'BiS DPS'), element('span', '', 'Gain'));
+  header.append(element('h3', '', slot.name), element('span', '', listName() + ' DPS'), element('span', '', 'Gain'));
   const reference = element('div', 'bis-reference', 'Reference · ');
   if (slot.name === armourTitle) {
-    reference.textContent = 'Changes from reference gear · Expand for all eight pieces';
+    reference.textContent = raidMode ? 'Expand an outfit to see all eight pieces and their sources'
+      : 'Changes from reference gear · Expand for all eight pieces';
   } else {
     slot.reference.forEach((id, index) => {
       if (index) reference.append(' + ');
@@ -157,7 +165,7 @@ function slotCard(slot, matches) {
   } else if (data.dalRend[slot.name]) {
     const other = data.slots.find(s => s !== slot && data.dalRend[s.name]);
     const held = element('div', '', 'Other hand · ');
-    held.append(itemName(other.target[0], true), ' (BiS) / ', itemName(other.reference[0], true), ' (Gain)');
+    held.append(itemName(other.target[0], true), ' (' + listName() + ') / ', itemName(other.reference[0], true), ' (Gain)');
     reference.append(held);
   }
   const list = element(pairs ? 'ul' : 'ol', 'bis-list');
@@ -187,6 +195,7 @@ function render() {
   if (!data) return;
   const query = normalize(search.value.trim());
   const metric = sort.value;
+  const sourceFilter = raidMode && normalize(raidFilter.value);
   const cards = [];
   for (const slot of data.slots) {
     const showPairs = slot.name === pairTitle && data.dalRend[slotFilter.value];
@@ -194,6 +203,8 @@ function render() {
     const ranked = slot.options.filter(option => option[metric].length)
       .sort((a, b) => b[metric][0].value - a[metric][0].value);
     const matches = ranked.map((option, index) => ({ option, rank: index + 1 }))
+      .filter(({ option }) => !sourceFilter || option.items.some(id =>
+        normalize(data.items[id].source).startsWith(sourceFilter)))
       .filter(({ option }) => !query || option.items.some(id => {
         const { name, source } = data.items[id];
         return normalize([slot.name, option.label, id, name, source].join(' ')).includes(query);
@@ -205,8 +216,25 @@ function render() {
   status.textContent = 'No gear matches your filters.';
 }
 
-async function show() {
-  if (data || loading) return;
+let generation = 0;
+async function show(raid = false) {
+  if (raid === raidMode && (data || loading)) return;
+  const request = ++generation;
+  raidMode = raid;
+  raidFilter.hidden = !raid;
+  closeTooltip();
+  data = null;
+  grid.replaceChildren();
+  $('#bis-builds').replaceChildren();
+  $('#bis-comparison').hidden = true;
+  $('#bis-heading').textContent = 'Rogue · ' + listName();
+  $('#bis-metric').textContent = listName() + ' DPS';
+  $('#bis-pool').textContent = raid
+    ? 'Pre-raid gear plus The Barrow Deeps, Hyjal Summit and Onyxia’s Lair'
+    : 'Pre-raid gear only';
+  $('#bis-raid-notes').hidden = !raid;
+  $('#bis-counts').textContent = '';
+  $('#bis-encounter').textContent = '';
   loading = true;
   $('#bis-error').hidden = true;
   status.hidden = false;
@@ -219,17 +247,22 @@ async function show() {
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     const profiles = await Promise.all(Object.keys(BUILDS).map(async key => {
       const suffix = key === 'combat' ? '' : '-' + key;
-      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=16');
+      const response = await fetch('./data/rogue-' + (raid ? 'raid-' : '') + 'bis' + suffix + '.json?v=17');
       if (!response.ok) throw new Error('Gear rankings unavailable');
       return [key, await response.json()];
     }));
+    if (request !== generation) return;
     const base = profiles.find(([key]) => key === 'combat')[1];
     const { level, defense, armour, seconds } = base.boss;
+    $('#bis-counts').textContent = Object.keys(base.items).length + ' items · ' +
+      base.slots.reduce((n, s) => n + s.options.length, 0) + ' slot options.';
+    const previousSlot = slotFilter.value;
     $('#bis-encounter').textContent = 'Level ' + level + ' raid boss · ' + defense + ' Defense · ' +
       armour.toLocaleString('en-US') + ' armour · ' + seconds + ' seconds';
     slotFilter.replaceChildren(new Option('All slots', ''), new Option(armourTitle, armourTitle),
       ...base.slots.map(s => new Option(s.name, s.name)),
       new Option(pairTitle, pairTitle));
+    slotFilter.value = previousSlot;
     const controls = $('#bis-builds');
     controls.replaceChildren();
     const builds = new Map();
@@ -283,7 +316,7 @@ async function show() {
       const combat = new Set(base.slots.flatMap(s => s.target));
       const different = data.slots.flatMap(s => s.target).filter(id => !combat.has(id));
       collect.hidden = key === 'combat';
-      collect.replaceChildren(element('b', '', different.length ? 'New picks vs Combat · ' : 'Same equipment as Combat BiS.'));
+      collect.replaceChildren(element('b', '', different.length ? 'New picks vs Combat · ' : 'Same equipment as Combat ' + listName() + '.'));
       for (const id of different) {
         const pick = element('span', 'bis-pick');
         pick.append(itemName(id));
@@ -297,13 +330,14 @@ async function show() {
     select(builds.has(saved) ? saved : 'combat');
     $('#bis-comparison').hidden = false;
   } catch {
+    if (request !== generation) return;
     $('#bis-builds').replaceChildren();
     $('#bis-comparison').hidden = true;
     data = null;
     status.hidden = true;
     $('#bis-error').hidden = false;
   } finally {
-    loading = false;
+    if (request === generation) loading = false;
   }
 }
 
@@ -315,7 +349,8 @@ window.addEventListener('resize', closeTooltip);
 window.addEventListener('hashchange', closeTooltip);
 search.addEventListener('input', render);
 slotFilter.addEventListener('change', render);
+raidFilter.addEventListener('change', render);
 sort.addEventListener('change', render);
-$('#bis-retry').addEventListener('click', show);
+$('#bis-retry').addEventListener('click', () => show(raidMode));
 globalThis.RogueBiS = { show };
 })();

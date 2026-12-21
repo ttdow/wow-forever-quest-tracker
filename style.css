@@ -93,6 +93,8 @@ tr.completed { background: #1b261e; }
 .bis-key { display: flex; flex-wrap: wrap; gap: 3px 16px; }
 .bis-key b { color: #adddb9; }
 .bis-intro p, .bis-notes p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: #bdcbbf; }
+#bis-panel .filters { flex-wrap: wrap; }
+#bis-panel .filters select { flex: 1 1 135px; }
 #bis-search { max-width: 400px; padding-left: 12px; flex: 1 1 220px; min-width: 0; }
 #bis-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 365px), 1fr)); gap: 12px; align-items: start; padding: 16px; background: #101512; }
 #bis-slots:empty { display: none; }
@@ -151,7 +153,9 @@ tr.completed { background: #1b261e; }
   .bis-row { gap: 5px; padding: 9px 8px; grid-template-columns: 16px minmax(0, 1fr) 46px 36px; }
   .bis-intro, .bis-notes { padding: 14px; }
   .bis-intro { padding-bottom: 0; }
-  #bis-search { max-width: none; }
+  #bis-panel .filters { flex-wrap: wrap; }
+#bis-panel .filters select { flex: 1 1 135px; }
+#bis-search { max-width: none; }
 }
 #drop-groups { display: flex; gap: 4px; }
 #drop-groups button { flex: 1; padding: 8px 12px; white-space: nowrap; cursor: pointer; background: #101512; border: 1px solid #344237; border-radius: 5px; color: #a3b3a5; font-size: 12px; }

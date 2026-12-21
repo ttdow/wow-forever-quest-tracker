@@ -1,6 +1,7 @@
 // Node 24. Run with --build=combat, --build=venom or --build=subtlety.
-// --check validates a saved snapshot. --baseline compares the two weapon pairs only.
+// --raid adds the three raid loot tables. --check validates a saved snapshot. --baseline compares the two weapon pairs only.
 import { armourNames, armourCandidates, armourBenchmarks, armourLabel } from './armour-sets.mjs';
+import { expandRaidPool, raidItems } from './raid-pool.mjs';
 import { BUILDS } from '../../rogue-model/builds.js';
 import { Worker, workerData, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
@@ -11,8 +12,11 @@ import { estimateDamage } from '../../rogue-model/simulator.js';
 
 const build = process.argv.find(arg => arg.startsWith('--build='))?.slice(8) ?? 'combat';
 assert.ok(Object.hasOwn(BUILDS, build));
-const path = new URL('../../data/rogue-bis.json', import.meta.url);
-const data = JSON.parse(readFileSync(path, 'utf8'));
+const raid = process.argv.includes('--raid');
+const snapshotPath = (raid, build) => new URL('../../data/rogue-' + (raid ? 'raid-' : '') +
+  'bis' + (build === 'combat' ? '' : '-' + build) + '.json', import.meta.url);
+const path = snapshotPath(raid, build);
+const data = JSON.parse(readFileSync(snapshotPath(false, 'combat'), 'utf8'));
 assert.deepEqual(data.boss, { level: 63, defense: 315, armour: 3731, seconds: 180 });
 const extra = JSON.parse(readFileSync(new URL('bis-items.json', import.meta.url), 'utf8'));
 const character = JSON.parse(readFileSync(new URL('../../rogue-model/character.json', import.meta.url), 'utf8'));
@@ -22,6 +26,8 @@ const items = new Map(GEAR_ITEMS.map(item => [item.id, item]));
 for (const [id, stats] of Object.entries(extra)) {
   if (!items.has(id)) items.set(id, { id, ...stats, unique: true, name: data.items[id].name });
 }
+
+if (raid) expandRaidPool(data, items);
 
 const settings = {
   level: 60, targetDefense: data.boss.defense, armour: data.boss.armour,
@@ -104,12 +110,25 @@ function scoreLoadout(ids, disableBonus = false) {
 }
 
 const best = scores => scores ? Math.max(...Object.values(scores)) : -Infinity;
-const file = new URL('../../data/rogue-bis-' + build + '.json', import.meta.url);
+// The raid pool extends the corresponding pre-raid build. Reuse scores only
+// for identical reference loadouts, never for the optimized target.
+if (!workerData && raid) {
+  const pre = JSON.parse(readFileSync(snapshotPath(false, build), 'utf8'));
+  pre.slots.forEach((slot, i) => {
+    assert.deepEqual(slot.reference, data.slots[i].reference);
+    data.slots[i].target = slot.target;
+    for (const option of slot.options) {
+      const ids = pre.slots.flatMap(s => s === slot ? option.items : s.reference);
+      cache.set(loadoutKey(ids), option.referenceDps);
+    }
+  });
+}
 const check = process.argv.includes('--check');
-if (!workerData && build !== 'combat' && (check || existsSync(file))) {
-  const snapshot = JSON.parse(readFileSync(file, 'utf8'));
+if (!workerData && (raid || build !== 'combat') && (check || existsSync(path))) {
+  const snapshot = JSON.parse(readFileSync(path, 'utf8'));
   // Use the previous winning sets as search seeds, keeping today's candidate pool.
   if (check) {
+    if (raid && build === 'combat') assert.deepEqual(snapshot.boss, data.boss);
     const pool = slot => slot.options.map(o => o.items.join()).sort();
     assert.equal(snapshot.slots.length, data.slots.length);
     snapshot.slots.forEach((slot, i) => {
@@ -201,14 +220,53 @@ async function rankArmour(candidates) {
   return bestRows([...chosen], 'bisDps');
 }
 
+// Start close to a raid optimum before the full coordinate search. Screen
+// jewellery, weapons and other non-tier slots together, then retest leaders.
+async function seedRaid(candidates) {
+  const slots = data.slots.filter(s => !armourNames.includes(s.name));
+  const swaps = slots.flatMap(slot => slot.options.map(option => ({
+    slot, option, ids: data.slots.flatMap(s => s === slot ? option.items : s.target),
+  })));
+  const screen = await evaluate(swaps.map(s => s.ids), true);
+  swaps.forEach((s, i) => { s.score = screen[i]; });
+  const leaders = slots.flatMap(slot => bestRows(swaps.filter(s => s.slot === slot), 'score').slice(0, 6));
+  const full = await evaluate(leaders.map(s => s.ids));
+  leaders.forEach((s, i) => { s.score = full[i]; });
+  for (const slot of slots) {
+    const other = hands().find(s => s !== slot);
+    const eligible = leaders.filter(s => s.slot === slot && s.score && !(handNames.includes(slot.name) &&
+      other.target[0] === s.option.items[0] && items.get(other.target[0]).unique));
+    if (eligible.length) slot.target = bestRows(eligible, 'score')[0].option.items;
+  }
+  console.log(build, 'raid seed', data.slots.flatMap(s => s.target).join());
+  const armour = await rankArmour(candidates);
+  armourNames.forEach((name, i) => { data.slots.find(s => s.name === name).target = [armour[0].items[i]]; });
+  return armour;
+}
+
 async function optimize() {
-  const candidates = armourCandidates(data.slots, items);
+  const candidates = armourCandidates(data.slots, items, raid);
   console.log(build, 'screening', candidates.length, 'complete armour configurations per loadout');
   let slots = data.slots;
-  let armour;
+  let armour = raid ? await seedRaid(candidates) : undefined;
   for (let pass = 0; pass < 10; pass++) {
     if (!armour) armour = await rankArmour(candidates);
     console.log(build, 'best armour', armour[0].items.join(), best(armour[0].bisDps));
+    // Refine a new raid seed cheaply before scoring the entire pool.
+    const refine = raid && pass < 4;
+    const shortlists = new Map();
+    if (refine) {
+      const ids = slots.flatMap(slot => slot.options.map(o => data.slots.flatMap(s => s === slot ? o.items : s.target)));
+      const screen = await evaluate(ids, true);
+      let i = 0;
+      for (const slot of slots) {
+        const pool = slot.options.map(o => ({ option: o, score: screen[i++] }));
+        const leaders = bestRows(pool, 'score').slice(0, 4).map(e => e.option);
+        const current = slot.options.find(o => o.items.join() === slot.target.join());
+        shortlists.set(slot, slot.options);
+        slot.options = [...new Set([...leaders, current])];
+      }
+    }
     await rank('target', slots);
     const changes = [];
     const armourGain = best(armour[0].bisDps) - best(scores('target'));
@@ -221,6 +279,12 @@ async function optimize() {
       if (best(top.bisDps) > best(old.bisDps)) changes.push([slot, top, best(top.bisDps) - best(old.bisDps)]);
     }
     console.log(build, pass, changes.map(([s,o,g]) => [s.name,o.items,g.toFixed(2)]));
+    for (const [slot, options] of shortlists) slot.options = options;
+    if (!changes.length && refine) {
+      pass = 3;
+      slots = data.slots;
+      continue;
+    }
     if (!changes.length) break;
     assert.ok(pass < 9, 'BiS search did not converge');
     // Re-evaluate the other slots after each change. This keeps set bonuses intact.
@@ -231,7 +295,9 @@ async function optimize() {
       for (const s of data.slots) if (rend[s.name]) s.target = [rend[s.name]];
     } else slot.target = option.items;
     if (slot.name !== 'Armour sets') armour = null;
-    slots = data.slots.filter(s => s !== slot);
+    // A shortlist leaves some options unscored. The first full sweep must
+    // include even the slot changed on the last refinement pass.
+    slots = refine && pass === 3 ? data.slots : data.slots.filter(s => s !== slot);
   }
   data.armourSets = armour;
   console.log(build, 'scoring reference swaps');
@@ -253,7 +319,7 @@ function format(value, key = '', indent = '') {
 
 function verifySwap(slot, option) {
   const id = option.items[0];
-  return id === rend[slot.name] || (slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(id));
+  return (raid && ['280877', '278218', '17075'].includes(id)) || id === rend[slot.name] || (slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(id));
 }
 
 async function generate() {
@@ -271,6 +337,12 @@ async function generate() {
     });
   }
   if (check) {
+    cache.clear();
+    if (raid) {
+      const pool = JSON.parse(readFileSync(snapshotPath(false, 'combat'), 'utf8'));
+      expandRaidPool(pool, new Map());
+      for (const item of raidItems) assert.deepEqual(data.items[item.id], pool.items[item.id]);
+    }
     // Recompute all published outfits and a sample of single-slot comparisons in parallel.
     const checks = [];
     for (const set of ['target', 'reference']) {
@@ -332,6 +404,6 @@ async function generate() {
   const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots, weaponPairs, armourSets: data.armourSets };
   const json = format(snapshot);
   assert.deepEqual(JSON.parse(json), snapshot);
-  if (!check) writeFileSync(build === 'combat' ? path : file, json + '\n');
+  if (!check) writeFileSync(path, json + '\n');
   console.log(check ? 'Poison rankings verified.' : 'Poison rankings updated.');
 }

@@ -1,9 +1,9 @@
 import {
   attackTable, DEADLY_POISON_RANKS, DEFAULT_POISON_BASE_CRIT, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=49";
-import { withStatChanges } from "./gear.js?v=42";
-import { mountGearPanel } from "./gear-panel.js?v=59";
+} from "./simulator.js?v=50";
+import { withStatChanges } from "./gear.js?v=43";
+import { mountGearPanel } from "./gear-panel.js?v=60";
 import { mountTalentPanel } from "./talent-panel.js?v=27";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=4";
 import { statTooltip } from "./stat-tooltip.js?v=2";
@@ -671,7 +671,7 @@ function setDefaultOption(field, value) {
 }
 
 async function loadPreset() {
-  const response = await fetch(new URL("./character.json?v=16", import.meta.url), { cache: "no-cache" });
+  const response = await fetch(new URL("./character.json?v=17", import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load Rogue preset (HTTP ${response.status})`);
   const character = await response.json();
   const encounter = character.encounter ?? {};

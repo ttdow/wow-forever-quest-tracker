@@ -1,5 +1,5 @@
 // Level 60 Deep Subtlety. Times are in tenths of a second, like runEncounter.
-export function subtletyActions(talents, avoid, immune) {
+export function subtletyActions(talents, avoid, immune, finisherDiscount = 0) {
   const action = (type, cost, builder = false) => ({
     type, energyCost: cost, avoid,
     landed: { cost, points: builder ? undefined : 0 },
@@ -11,7 +11,7 @@ export function subtletyActions(talents, avoid, immune) {
     ghost: action("ghost", 40, true),
     garrote: action("garrote", 50 - 10 * talents.dirtyDeeds, true),
     rupture: action("rupture", 25),
-    mark: action("mark", 25),
+    mark: action("mark", 25 - finisherDiscount),
   };
 }
 

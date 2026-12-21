@@ -1,4 +1,4 @@
-import { subtletyActions, resolveSubtlety } from "./subtlety.js?v=1";
+import { subtletyActions, resolveSubtlety } from "./subtlety.js?v=2";
 import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=9";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
@@ -59,6 +59,21 @@ export const HAMMER_FROSTBOLT = { minDamage: 40, maxDamage: 60, procPercent: 17,
 export const MAELSTROM = { minDamage: 200, maxDamage: 300, ppm: 1, critPercent: 15 };
 export const FLAME_LASH = { minDamage: 112, maxDamage: 168, ppm: 2, critPercent: 15 };
 export const NUMBING_PAIN = { damage: 10, interval: 1, duration: 10, attackSlow: 0.11, ppm: 1 };
+export const RAID_WEAPON_PROCS = {
+  // Raid ranking estimates until Forever proc rates can be measured.
+  viskag: { name: "Vis’kag", rate: 1, school: "Physical", damageRange: [197, 275], executeBonus: 0.75,
+    description: "197–275 Physical damage, +75% below 25% health" },
+  deathbringer: { name: "Deathbringer", rate: 1, school: "Shadow", damageRange: [105, 175],
+    description: "105–175 Shadow damage" },
+  riftbite: { name: "Riftbite", rate: 1, school: "Arcane", damageRange: [58, 82],
+    description: "58–82 Arcane damage against a non-casting target" },
+  splitter: { name: "Amalgamation Splitter", rate: 1, school: "Shadow", damage: 14, interval: 1, duration: 5,
+    description: "70 Shadow damage over 5s from behind" },
+  eskhandarBleed: { name: "Eskhandar’s Left Claw", rate: 1, school: "Bleed", damage: 21, interval: 1, duration: 5,
+    description: "105 bleed damage over 5s" },
+};
+
+// The Gear form has editable rate fields for these weapons only.
 export const WEAPON_PROCS = {
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
   deepWoodsWrath: { name: "Axe of the Deep Woods · Wrath", rate: 1, school: "Nature", damageRange: [105, 147],
@@ -91,10 +106,11 @@ export const WEAPON_PROCS = {
   zeal: { name: "Zeal", rate: 1, duration: 15, weaponDamage: 10, description: "15s · +10 weapon damage" },
 };
 
-const DAMAGE_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => (effect.damage || effect.damageRange) && !effect.interval);
+const ALL_WEAPON_PROCS = { ...RAID_WEAPON_PROCS, ...WEAPON_PROCS };
+const DAMAGE_PROCS = Object.entries(ALL_WEAPON_PROCS).filter(([, effect]) => (effect.damage || effect.damageRange) && !effect.interval);
 const PERIODIC_PROCS = { numbingPain: { ...NUMBING_PAIN, school: "Nature", name: "Keris · Numbing Pain" },
-  ...Object.fromEntries(Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.interval)) };
-const EXTRA_SWING_PROCS = Object.entries(WEAPON_PROCS).filter(([, effect]) => effect.extraSwing);
+  ...Object.fromEntries(Object.entries(ALL_WEAPON_PROCS).filter(([, effect]) => effect.interval)) };
+const EXTRA_SWING_PROCS = Object.entries(ALL_WEAPON_PROCS).filter(([, effect]) => effect.extraSwing);
 const INSTANT_WEAPON_PROCS = new Set([...DAMAGE_PROCS, ...EXTRA_SWING_PROCS].map(([type]) => type));
 
 const talentDefinitions = TALENT_TREES.flatMap(({ talents }) => talents);
@@ -192,10 +208,10 @@ function specialAction(type, energyCost, points, landedPoints, avoid, returnChan
   return { type, energyCost, avoided, landed, comboPointReturn, returnChance, avoid };
 }
 
-function rotationActions(specialTable, { efficientStrikes, flawlessExecution, ruthlessness, hemorrhage }, eviscerate) {
+function rotationActions(specialTable, { efficientStrikes, flawlessExecution, ruthlessness, hemorrhage }, eviscerate, finisherDiscount = 0) {
   const avoid = avoidChance(specialTable);
   const strikeCost = (hemorrhage ? 35 : 45) - EFFICIENT_STRIKES_DISCOUNT[efficientStrikes];
-  const finisherCost = 35 - 15 * flawlessExecution;
+  const finisherCost = 35 - 15 * flawlessExecution - finisherDiscount;
   const builders = Array.from({ length: COMBO_POINT_CAP + 1 }, (_, points) =>
     specialAction("strike", strikeCost, points, Math.min(points + 1, COMBO_POINT_CAP), avoid));
   const finishers = eviscerate && builders.map((_, points) =>
@@ -574,8 +590,20 @@ function prepareDamage(settings) {
   const armourReduction = Math.min(0.75, effectiveArmour / (effectiveArmour + 400 + 85 * level));
   const damageAfterArmour = 1 - armourReduction;
   const combatStats = { hit: settings.hit, crit: settings.crit, expertise: settings.expertise, position: settings.position, level, targetDefense };
-  const mainSwingTable = attackTable(combatStats, true, mainTableOptions);
-  const offSwingTable = attackTable(combatStats, true, offTableOptions);
+  function swingTable(weapon, options, extraHit = 0) {
+    const table = attackTable({ ...combatStats, hit: combatStats.hit + extraHit }, true, options);
+    if (weapon.retryMiss) {
+      // Rumination rerolls a white miss. Approximate ICD availability using base swing speed.
+      const miss = table.find(row => row.name === "Miss");
+      const chance = miss.probability * 0.5;
+      const retry = chance / (1 + chance * 6 / weapon.speed);
+      for (const row of table) row.probability *= 1 + retry;
+      miss.probability -= retry;
+    }
+    return table;
+  }
+  const mainSwingTable = swingTable(mainHand, mainTableOptions);
+  const offSwingTable = swingTable(offHand, offTableOptions, settings.offHandHit);
   const swingAvoidance = [avoidChance(mainSwingTable), avoidChance(offSwingTable)];
   // December 8–11 logs support one PPM per enchanted weapon, using unhasted speed.
   const crusaderChances = [mainHand, offHand].map((weapon) =>
@@ -599,7 +627,7 @@ function prepareDamage(settings) {
   const weapons = [mainHand, offHand];
   const itemChances = weapons.map(({ itemProc, speed }) => {
     if (!itemProc) return 0;
-    const effect = WEAPON_PROCS[itemProc];
+    const effect = ALL_WEAPON_PROCS[itemProc];
     if (!effect) throw new RangeError("Select a supported weapon proc.");
     const rate = settings.weaponProcRates?.[itemProc] ?? effect.rate;
     if (!Number.isFinite(rate) || rate < 0 || (effect.percent && rate > 100)) {
@@ -612,7 +640,7 @@ function prepareDamage(settings) {
   for (const weapon of weapons) {
     const type = weapon.itemProc;
     if (!PERIODIC_PROCS[type]) continue;
-    periodicChances[type] = type === "gargoyleRend" && settings.targetBleedImmune ? [0, 0] : chancesFor(type);
+    periodicChances[type] = PERIODIC_PROCS[type].school === "Bleed" && settings.targetBleedImmune ? [0, 0] : chancesFor(type);
   }
   const argentChances = chancesFor("argentAvenger");
   const { attackPower: argentBuff, undeadMultiplier } = WEAPON_PROCS.argentAvenger;
@@ -639,14 +667,14 @@ function prepareDamage(settings) {
   const finisherPoints = eviscerate ? evisceratePoints : 0;
   const rotation = {
     shank: shank ? shankAction(shank, talents.flashOfSteel, shankTable) : undefined,
-    sub: deepSub ? subtletyActions(talents, avoidChance(specialTable), settings.targetBleedImmune) : undefined,
+    sub: deepSub ? subtletyActions(talents, avoidChance(specialTable), settings.targetBleedImmune, settings.finisherDiscount) : undefined,
     slice: slice && !deepSub ? sliceAndDiceActions(slice, sliceAndDicePoints, talents) : undefined,
   };
   const encounter = {
     rotationSamples: settings.rotationSamples ?? DEFAULT_ROTATION_SAMPLES,
     rotation, energyCap, durationTicks, end: fightEnd, speeds: [mainHand.speed, offHand.speed],
     selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
-    ...rotationActions(specialTable, talents, eviscerate),
+    ...rotationActions(specialTable, talents, eviscerate, settings.finisherDiscount),
     meleeHaste, armorEnergizePpm, buffStates,
     ...(settings.windfuryTotem && { windfury: { avoid: avoidChance(specialTable) } }),
     ...(timedBuffs && { orderedSwings: true, blackhandCrit, felstrikerChances, argentChances, argentAp, zealChances }),
@@ -846,7 +874,8 @@ function prepareDamage(settings) {
     const { name, school, damage, damageRange = [damage, damage], undeadMultiplier = 1 } = effect;
     const crit = settings[`${type}CritPercent`] ?? 0;
     if (!Number.isFinite(crit) || crit < 0 || crit > 100) throw new RangeError(`Enter a crit chance from 0 to 100% for ${name}.`);
-    const multiplier = settings.targetIsUndead ? undeadMultiplier : 1;
+    // Assume a linear boss health decline for execute effects.
+    const multiplier = (settings.targetIsUndead ? undeadMultiplier : 1) * (1 + (effect.executeBonus ?? 0) * 0.25);
     const label = type === "firebolt" || type === "sunrazorFirebolt" ? "Firebolt" : school;
     addSource({ type, name, countKind: "proc", range: damageRange.map((amount) => amount * multiplier),
       damageMultiplier: school === "Physical" ? damageAfterArmour : 1,

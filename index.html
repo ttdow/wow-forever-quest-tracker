@@ -8,7 +8,7 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=80">
+  <link rel="stylesheet" href="./style.css?v=81">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=93" defer></script>
   <script src="./enemies.js?v=3" defer></script>
@@ -16,8 +16,8 @@
   <script src="./map.js?v=95" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./rogue-bis.js?v=16" defer></script>
-  <script src="./app.js?v=110" defer></script>
+  <script src="./rogue-bis.js?v=17" defer></script>
+  <script src="./app.js?v=111" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -45,7 +45,8 @@
         <button type="button" data-zone-group="seasonal" aria-expanded="false" aria-controls="seasonal-list" disabled>Seasonal</button>
         <button type="button" data-zone-group="classes" aria-expanded="false" aria-controls="classes-list" disabled>Class</button>
         <button type="button" id="tier-tab" data-zone="Rogue Tier 0.5" aria-pressed="false" disabled>Rogue Tier 0.5</button>
-        <button type="button" id="bis-tab" aria-controls="bis-panel" aria-pressed="false">Rogue BiS</button>
+        <button type="button" id="bis-tab" aria-controls="bis-panel" aria-pressed="false">Pre-BiS</button>
+        <button type="button" id="raid-bis-tab" aria-controls="bis-panel" aria-pressed="false">BiS</button>
         <button type="button" data-zone-group="professions" aria-expanded="false" aria-controls="professions-list">Professions</button>
         <a class="tool-link" href="./rogue-model/">Rogue simulator</a>
         <span id="selected-zone">Teldrassil (1–10)</span>
@@ -90,19 +91,26 @@
     </section>
     <section id="bis-panel" class="quest-panel" aria-labelledby="bis-heading" hidden>
       <div class="bis-intro">
-        <h2 id="bis-heading">Rogue · Pre-raid BiS</h2>
+        <h2 id="bis-heading">Rogue · Pre-BiS</h2>
+        <p id="bis-pool"></p>
         <p id="bis-encounter"></p>
         <div id="bis-builds" class="bis-builds" role="group" aria-label="Rogue build and reference DPS"></div>
         <div id="bis-comparison" hidden>
           <p id="bis-rotation"></p>
-          <p><b>BiS DPS</b> tests each swap in the <span id="bis-weapons"></span> set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from six Darkmantle and two Devilsaur pieces with Persuader, Ironwood Blade, Hand of Justice and Heart of Wyrmthalak (<span id="bis-reference-dps"></span>).</p>
+          <p><b id="bis-metric">Pre-BiS DPS</b> tests each swap in the <span id="bis-weapons"></span> set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from four Darkmantle pieces, two Devilsaur pieces, Dawn Armor, Assassin’s Waistguard, Persuader, Ironwood Blade, Hand of Justice and Heart of Wyrmthalak (<span id="bis-reference-dps"></span>).</p>
           <p id="bis-collect"></p>
           <p class="bis-key"><b>Best poisons · Main hand / Off hand</b> <span>IP = Instant VI</span> <span>DP = Deadly IV</span> <span>Select a poison pair to compare all four combinations.</span></p>
         </div>
       </div>
       <div class="toolbar">
-        <input id="bis-search" type="search" aria-label="Search Rogue gear or sources" placeholder="Search items, bosses, dungeons, IDs…">
+        <input id="bis-search" type="search" aria-label="Search Rogue gear or sources" placeholder="Search items, bosses, sources, IDs…">
         <div class="filters">
+          <select id="bis-raid" aria-label="Filter by raid" hidden>
+            <option value="">All sources</option>
+            <option>The Barrow Deeps</option>
+            <option>Hyjal Summit</option>
+            <option>Onyxia’s Lair</option>
+          </select>
           <select id="bis-slot" aria-label="Equipment slot"><option value="">All slots</option></select>
           <select id="bis-sort" aria-label="Rank gear by"><option value="bis">Best in slot</option><option value="gain">Biggest upgrades</option></select>
         </div>
@@ -118,7 +126,12 @@
       </details>
       <details class="bis-notes">
         <summary>Simulation settings and sources</summary>
-        <p>December 20, 2026 snapshot · 180 non-raid items · 317 slot options and 3 weapon pairs. The armour search groups pieces by set bonuses, screens complete outfits and retests the finalists. Published scores use 4,096 rotation samples and 1,000 damage trials for Death Mark, Venom or Deadly Poison. Rings and trinkets are ranked in pairs. Main-hand and off-hand rankings keep the opposite weapon fixed. The Weapon pairs card compares both hands together and counts the Dal’Rend +50 AP bonus once. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p><span id="bis-counts"></span> The armour search groups pieces by set bonuses, screens complete outfits and retests the finalists. Published scores use 4,096 rotation samples and 1,000 damage trials for Death Mark, Venom or Deadly Poison. Rings and trinkets are ranked in pairs. Main-hand and off-hand rankings keep the opposite weapon fixed. The Weapon pairs card compares both hands together and counts the Dal’Rend +50 AP bonus once. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <div id="bis-raid-notes" hidden>
+          <p>Raid candidates come from <a href="https://foreverchanges.pro/raids/barrow-deeps">The Barrow Deeps</a>, <a href="https://foreverchanges.pro/raids/hyjal-summit">Hyjal Summit</a> and <a href="https://foreverchanges.pro/raids/onyxias-lair">Onyxia’s Lair</a>. Item stats use WoW Forever tooltips. The search shortlists armour combinations by stats and set bonuses before simulation.</p>
+          <p>Grimstitch grants 1% hit at two pieces, 24 AP at four and a 5 Energy discount on Eviscerate and Death Mark at five. The extra 36 AP against Humanoids is excluded.</p>
+          <p>Raid weapon damage procs assume 1 PPM. Vis’kag assumes a quarter of the fight below 25% health. Rumination estimates retries on missed autoattacks with a 6s cooldown. Eskhandar’s Right Claw uses 1% average haste. The summoned spirit and area-specific bonuses are excluded.</p>
+        </div>
         <p>Level 60 Alliance Rogue attacking one raid boss from behind. Armour is a Classic estimate before raid debuffs. No external buffs, cleave or creature-type bonuses.</p>
         <p>Dual Crusader and cooldowns ready. Combat and Venom use 110 Energy, 1-point Slice and Dice and a 2-point Eviscerate threshold. Cold Blood is excluded. Venom applies to Deadly at tick time.</p>
         <p>Subtlety uses 100 Energy, <a href="https://www.archon.gg/wow-forever/builds/subtlety/rogue/10-player/talents/normal/well-of-sorrow/alliance">Well of Sorrow talents</a> and an estimated <a href="https://www.wowhead.com/forever/guide/classes/rogue/subtlety/rotation-cooldowns-pve-dps">bleed rotation</a>. Assumes normalized special attacks, a bleedable boss and no Expose Armor. Bleed scaling and which damage sources feed Death Mark still need log validation.</p>

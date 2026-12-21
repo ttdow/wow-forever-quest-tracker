@@ -327,17 +327,22 @@ test("Hack and Slash extra swings can proc main-hand Crusader", () => {
   assert.ok(Math.abs(result.timedBuffs.mainCrusaderApplications - (attempts + extra) * chance) < 0.04);
 });
 
-test("the reference preset combines six Darkmantle and two Devilsaur pieces with occupied enchants", () => {
+test("the reference preset combines Dawn Armor and Assassin’s Waistguard with four Darkmantle and two Devilsaur", () => {
   const preset = JSON.parse(readFileSync(new URL("character.json", import.meta.url)));
   const gear = Object.fromEntries(Object.entries(preset.gear).map(([slot, id]) => [slot, item(id)]));
   assert.equal(Object.values(gear).filter(Boolean).length, 17);
   const scenario = { ...settings, enchants: preset.enchants, talents: preset.talents };
   const { baseline, sheetStats, candidate } = gearComparison(scenario, gear, { ...gear, ranged: null }, {});
-  assert.deepEqual(sheetStats, { attackPower: 739, hit: 11.8, crit: 17.454, expertise: 1 });
-  const full = { ...gear, hands: item("226828"), legs: item("226827") };
+  assert.deepEqual(sheetStats, { attackPower: 699, hit: 13.3, crit: 18.799, expertise: 1 });
+  assert.equal(gear.chest.id, "252483");
+  assert.equal(gear.waist.id, "272395");
+  const previous = { ...gear, chest: item("226825"), waist: item("226832") };
+  const { baseline: six } = gearComparison(scenario, previous, previous, {});
+  assert.equal(six.attackPower, baseline.attackPower + 40);
+  const full = { ...previous, hands: item("226828"), legs: item("226827") };
   const { candidate: eight } = gearComparison(scenario, gear, full, {});
-  assert.equal(eight.attackPower, baseline.attackPower - 17);
-  assert.equal(eight.hit, baseline.hit - 1.5);
+  assert.equal(eight.attackPower, six.attackPower - 17);
+  assert.equal(eight.hit, six.hit - 1.5);
   assert.equal(eight.armorEnergizePpm, baseline.armorEnergizePpm);
   assert.equal(baseline.attackPower - candidate.attackPower, 22);
   assert.deepEqual(baseline.mainHand, candidate.mainHand);
@@ -346,7 +351,7 @@ test("the reference preset combines six Darkmantle and two Devilsaur pieces with
   const shadowcraft = Object.fromEntries(GEAR_ITEMS.filter(x => x.set === "shadowcraft").slice(0, 5).map(x => [x.slot, x]));
   const five = { ...weapons, ...shadowcraft };
   assert.equal(gearComparison(scenario, five, five, {}).baseline.armorEnergizePpm, 0.85);
-  const four = { ...gear, wrists: null, chest: null };
+  const four = gear;
   const three = { ...four, head: item("22005") };
   const swap = gearComparison(scenario, four, three, { armorEnergizePpm: 0.92 });
   assert.equal(swap.baseline.armorEnergizePpm, 0.92);

@@ -12,6 +12,8 @@ const tierLists = classLists.map(tierList);
 const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
 const tierTab = $('#tier-tab');
 const bisTab = $('#bis-tab');
+const raidBisTab = $('#raid-bis-tab');
+const isBiSRoute = () => ['#rogue-bis', '#rogue-raid-bis'].includes(location.hash);
 let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
@@ -121,7 +123,7 @@ function completionCounts(quests) {
 }
 
 function renderZoneNavigation() {
-  const selection = state.section === 'bis' ? 'Rogue · Pre-raid' :
+  const selection = state.section === 'bis' ? (state.raidBiS ? 'Rogue · BiS' : 'Rogue · Pre-BiS') :
     state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);
@@ -130,7 +132,8 @@ function renderZoneNavigation() {
   tierTab.dataset.zone = activeTier;
   tierTab.disabled = !state.loaded;
   tierTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === activeTier));
-  bisTab.setAttribute('aria-pressed', String(state.section === 'bis'));
+  bisTab.setAttribute('aria-pressed', String(state.section === 'bis' && !state.raidBiS));
+  raidBisTab.setAttribute('aria-pressed', String(state.section === 'bis' && state.raidBiS));
   const professionToggle = $('[data-zone-group="professions"]');
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
@@ -195,10 +198,12 @@ function selectZone(zone, updateHistory = true) {
   }
 }
 
-function selectBiS() {
+function selectBiS(raid = location.hash === '#rogue-raid-bis') {
+  state.raidBiS = raid;
   state.section = 'bis';
   navigation.open = null;
-  if (location.hash !== '#rogue-bis') history.pushState({ section: 'bis' }, '', '#rogue-bis');
+  const hash = raid ? '#rogue-raid-bis' : '#rogue-bis';
+  if (location.hash !== hash) history.pushState({ section: 'bis' }, '', hash);
   render();
 }
 
@@ -289,7 +294,7 @@ function revealQuest(id, zone, updateHistory = true) {
 }
 
 function revealHashRoute() {
-  if (location.hash === '#rogue-bis') {
+  if (isBiSRoute()) {
     selectBiS();
     return true;
   }
@@ -428,7 +433,7 @@ function render() {
     $('.progress-block').hidden = true;
     globalThis.DungeonDrops?.hide();
     globalThis.ZoneMap?.hide();
-    if (state.section === 'bis') RogueBiS.show();
+    if (state.section === 'bis') RogueBiS.show(state.raidBiS);
     else globalThis.ProfessionGuide.show(state.profession);
     return;
   }
@@ -626,7 +631,8 @@ characterSelect.addEventListener('change', () => {
   if (state.loaded || state.section !== 'quests') render();
 });
 
-bisTab.addEventListener('click', selectBiS);
+bisTab.addEventListener('click', () => selectBiS(false));
+raidBisTab.addEventListener('click', () => selectBiS(true));
 $('#zone-navigation').addEventListener('click', event => {
   const toggle = event.target.closest('[data-zone-group]');
   if (toggle && (state.loaded || toggle.dataset.zoneGroup === 'professions')) {
@@ -659,7 +665,7 @@ $('#sort').addEventListener('change', render);
 
 renderZoneNavigation();
 // Reference panels load independently of the quest list and its saves.
-if (location.hash === '#rogue-bis') selectBiS();
+if (isBiSRoute()) selectBiS();
 else selectProfession(new URLSearchParams(location.hash.slice(1)).get('profession'), false, new URLSearchParams(location.hash.slice(1)).get('item'));
 
 try {
@@ -707,7 +713,7 @@ window.addEventListener('storage', event => {
 });
 
 window.addEventListener('hashchange', () => {
-  if (state.loaded || location.hash === '#rogue-bis' || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
+  if (state.loaded || isBiSRoute() || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
 });
 window.addEventListener('popstate', () => {
   if (revealHashRoute() || !state.loaded) return;

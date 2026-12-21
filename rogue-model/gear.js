@@ -1,7 +1,7 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=11";
 import { slotEnchant } from "./enchants.js?v=4";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=49";
+import { meleeTalentBonuses } from "./simulator.js?v=50";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 0.85;
 
@@ -200,6 +200,12 @@ export const GEAR_ITEMS = [
 ];
 
 const SET_BONUSES = {
+  grimstitch: [
+    { pieces: 2, hit: 1 },
+    { pieces: 4, attackPower: 24, humanoidAp: 36 },
+    { pieces: 5, finisherDiscount: 5 },
+  ],
+  eskhandar: [{ pieces: 2, humanoidAp: 30 }, { pieces: 3, crit: 1 }],
   shadowcraft: [
     { pieces: 3, attackPower: 30 },
     { pieces: 5, armorEnergize: true },
@@ -252,6 +258,8 @@ function loadoutStats(loadout, enchants = {}) {
   let meleeHaste = 0;
   const weaponEnchants = {};
   let swordSkill = 0;
+  let finisherDiscount = 0;
+  let offHandHit = 0;
   let armorEnergize = false;
   let defiasJuggernaut = false;
   const seen = new Set();
@@ -266,7 +274,8 @@ function loadoutStats(loadout, enchants = {}) {
       items[key] += item[key] ?? 0;
       enchantStats[key] += enchant?.[key] ?? 0;
     }
-    meleeHaste += enchant?.meleeHaste ?? 0;
+    meleeHaste += (enchant?.meleeHaste ?? 0) + (item.meleeHaste ?? 0);
+    offHandHit += item.offHandHit ?? 0;
     if (enchant && item.weapon) weaponEnchants[slot] = enchant;
     for (const key of conditionalApKeys) conditionalAp[key] += item[key] ?? 0;
     weaponDamage += item.weaponDamage ?? 0;
@@ -278,11 +287,13 @@ function loadoutStats(loadout, enchants = {}) {
       if (count < bonus.pieces) continue;
       for (const key of statKeys) setStats[key] += bonus[key] ?? 0;
       swordSkill += bonus.swordSkill ?? 0;
+      for (const key of conditionalApKeys) conditionalAp[key] += bonus[key] ?? 0;
+      finisherDiscount += bonus.finisherDiscount ?? 0;
       armorEnergize ||= Boolean(bonus.armorEnergize);
       defiasJuggernaut ||= Boolean(bonus.defiasJuggernaut);
     }
   }
-  return { items, enchantStats, setStats, conditionalAp, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
+  return { items, enchantStats, setStats, conditionalAp, finisherDiscount, offHandHit, weaponDamage, weaponEnchants, meleeHaste, swordSkill, armorEnergize, defiasJuggernaut, unmodeled, setCounts };
 }
 
 function statContributions(base, talents, { items, enchantStats, setStats }) {
@@ -326,6 +337,8 @@ export function gearSetSummary(loadout) {
     dalRend: "Dal’Rend’s Arms",
     darkmantleQuest: "Darkmantle (quest)",
     darkmantleAlternate: "Darkmantle (alternate)",
+    grimstitch: "Grimstitch Armor",
+    eskhandar: "Spirit of Eskhandar",
     defias: "Defias Enforcer’s Garb",
   };
   const { setCounts } = loadoutStats(loadout);
@@ -338,6 +351,8 @@ function applyLoadout(settings, loadout, bonuses, { targetIsDwarf, targetIsOrc, 
   const { weaponDamage, weaponEnchants, meleeHaste, swordSkill } = bonuses;
   const result = { ...settings, targetIsDwarf, targetIsOrc, targetIsOgre, targetIsUndead, targetIsAquatic };
   result.meleeHaste = meleeHaste;
+  result.finisherDiscount = bonuses.finisherDiscount;
+  result.offHandHit = bonuses.offHandHit;
   for (const hand of ["mainHand", "offHand"]) {
     const weapon = loadout[hand]?.weapon;
     if (!weapon) throw new RangeError("Choose a main-hand and an off-hand weapon in Gear.");
