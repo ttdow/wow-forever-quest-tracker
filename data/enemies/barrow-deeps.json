@@ -1,0 +1,626 @@
+{
+  "zone": "The Barrow Deeps",
+  "enemies": [
+    {
+      "id": 259867,
+      "name": "Chillhowl",
+      "group": "boss",
+      "type": "Beast",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        536600,
+        536600
+      ],
+      "estimatedHealth": true,
+      "armor": 1481,
+      "note": "Tank along the perimeter. Swap near 10 stacks of Bitter Cold and leave a clear path to run from the next squall.",
+      "moves": [
+        1302623,
+        1302609,
+        1305105,
+        1302770,
+        1302882,
+        1311628,
+        1304936,
+        1305338
+      ]
+    },
+    {
+      "id": 259866,
+      "name": "Well of Sorrow",
+      "group": "boss",
+      "type": "Elemental",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        842098,
+        842098
+      ],
+      "armor": 772,
+      "note": "Keep a tank in melee range and spread 8 yards apart. Enrage at about 5 minutes.",
+      "moves": [
+        1311134,
+        1293400,
+        1293383,
+        1293569,
+        1293599,
+        1293604
+      ]
+    },
+    {
+      "id": 259907,
+      "name": "Amethrax",
+      "group": "boss",
+      "type": "Giant",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        685900,
+        685900
+      ],
+      "estimatedHealth": true,
+      "armor": 976,
+      "note": "Face Amethrax away from the raid with the tank's back to a wall. Move along the wall as large crystals appear.",
+      "moves": [
+        1305867,
+        1322304,
+        1303673,
+        1304518,
+        1305127,
+        1306262
+      ]
+    },
+    {
+      "id": 259902,
+      "name": "Khalith the Dreadspinner",
+      "group": "boss",
+      "type": "Beast",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        308600,
+        308600
+      ],
+      "estimatedHealth": true,
+      "armor": 1481,
+      "partner": {
+        "id": 271308,
+        "name": "Broodweaver Arrax",
+        "health": [
+          463000,
+          463000
+        ],
+        "estimatedHealth": true,
+        "armor": 976
+      },
+      "note": "Tank Arrax in the center. Kite Khalith close enough for the raid to hit both.",
+      "moves": [
+        1308207,
+        1308194,
+        1310530,
+        1292327,
+        1292328
+      ]
+    },
+    {
+      "id": 259904,
+      "name": "Elder Tangleclaw",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        514400,
+        514400
+      ],
+      "estimatedHealth": true,
+      "armor": 1481,
+      "note": "Spread 5 yards apart. Focus Fire Totems first, then Wind. Save cooldowns for the final set.",
+      "moves": [
+        1302131,
+        1298801,
+        1298920,
+        1298921,
+        1299004,
+        1301177,
+        "Call of the Earth",
+        1302496
+      ]
+    },
+    {
+      "id": 259911,
+      "name": "Del'lynar Songwood",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "note": "Ignore the four immune images. Rotate two groups of four players to intercept Arcane Orbs.",
+      "moves": [
+        1297881,
+        1298674,
+        1295641,
+        1297898,
+        1295659,
+        1297966,
+        1297971
+      ]
+    },
+    {
+      "id": 259905,
+      "name": "Ravus",
+      "group": "boss",
+      "type": "Demon",
+      "rank": "Elite",
+      "partner": {
+        "id": 259906,
+        "name": "Darlissa"
+      },
+      "note": "Assign one tank to each boss and keep them more than 30 yards apart. Free charmed players immediately.",
+      "moves": [
+        1292465,
+        1293180,
+        1292406,
+        1292412,
+        1292375,
+        1308991,
+        1309016
+      ]
+    },
+    {
+      "id": 278397,
+      "name": "Sonya Darkhallow",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "note": "Swap tanks after Shadow Strike. After the fight, resurrect Sonya to open the passage to Umbrinoth.",
+      "moves": [
+        1292387,
+        1292467,
+        1292396,
+        1292989,
+        1305053,
+        1305343,
+        1310753,
+        1305350,
+        1292753,
+        "Avatar of Vengeance",
+        1292604
+      ]
+    },
+    {
+      "id": 259913,
+      "name": "Umbrinoth",
+      "group": "boss",
+      "type": "Demon",
+      "rank": "Elite",
+      "health": [
+        2250000,
+        2250000
+      ],
+      "estimatedHealth": true,
+      "note": "Optional final boss. Rotate two groups in front for Infernal Slash. Berserk at about 8 min 30s.",
+      "moves": [
+        1295903,
+        1295719,
+        1296016,
+        1295704,
+        1295767,
+        1295984,
+        1296425,
+        1295981,
+        1295983,
+        1308537
+      ]
+    }
+  ],
+  "spells": {
+    "1302623": {
+      "name": "Rime Slam",
+      "school": "Frost",
+      "cast": "1s",
+      "effect": "Hits the tank with Frost damage roughly every 10s and adds a stack of Bitter Cold."
+    },
+    "1302609": {
+      "name": "Bitter Cold",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Each stack increases Rime Slam damage taken by 2% for the rest of the fight."
+    },
+    "1305105": {
+      "name": "Stalagmite Upheaval",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "A spike travels underground and erupts beneath a player. Spread at least 5 yards apart."
+    },
+    "1302770": {
+      "name": "Snowlder Toss",
+      "school": "Frost",
+      "cast": "1.5s",
+      "effect": "Throws a snowball at the target's position. Move more than 5 yards from the impact point."
+    },
+    "1302882": {
+      "name": "Frigid Squall",
+      "school": "Physical",
+      "cast": "10s pull",
+      "effect": "Pulls players toward Chillhowl for 10s. Run directly away from him."
+    },
+    "1311628": {
+      "name": "Blizzard",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Deals Frost damage to the raid throughout Frigid Squall."
+    },
+    "1304936": {
+      "name": "Furious Smash",
+      "school": "Frost",
+      "cast": "1s",
+      "effect": "Ends the pull with a blast within 20 yards of Chillhowl and leaves snow patches."
+    },
+    "1305338": {
+      "name": "Snowdrift",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Deals Frost damage while you stand in the snow."
+    },
+    "1311134": {
+      "name": "Power Overwhelming",
+      "school": "Nature",
+      "cast": "3s",
+      "effect": "Abilities cost no resources and haste increases, but stacks deal increasing damage to you and nearby allies."
+    },
+    "1293400": {
+      "name": "Summon Tears",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Summons three Corrupted Tears. Pick them up before they reach healers and kill them to create fel pools."
+    },
+    "1293383": {
+      "name": "Fel Drenched",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Step into a pool to clear Power Overwhelming and block new stacks for 30s."
+    },
+    "1293569": {
+      "name": "Merciless Flood",
+      "school": "Frost",
+      "cast": "2s",
+      "effect": "Hits the entire raid with Frost damage. Top everyone up before the cast finishes."
+    },
+    "1293599": {
+      "name": "Hydraulic Press",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "An instant burst of Frost damage on the tank."
+    },
+    "1293604": {
+      "name": "Violent Swell",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Repeatedly hits the raid after enrage or whenever nobody is in melee range."
+    },
+    "1305867": {
+      "name": "Geode Pulse",
+      "school": "Arcane",
+      "cast": "1.9s",
+      "effect": "Hits the entire raid with Arcane damage and leaves a 5s damage effect."
+    },
+    "1322304": {
+      "name": "Crystal Breaker",
+      "school": "Physical",
+      "cast": "1s",
+      "effect": "A frontal strike knocks players back and resets threat. The other tank should taunt immediately."
+    },
+    "1303673": {
+      "name": "Jagged Wounds",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Increases damage taken from Crystal Breaker by 50% for 15s."
+    },
+    "1304518": {
+      "name": "Amethyst Attunement",
+      "school": "Physical",
+      "cast": "3s",
+      "effect": "Pulls small crystals toward the boss. Step out of their paths."
+    },
+    "1305127": {
+      "name": "Amethyst Expulsion",
+      "school": "Physical",
+      "cast": "3s",
+      "effect": "Launches crystals back across the room. Avoid their landing spots."
+    },
+    "1306262": {
+      "name": "Unstable Amethyst",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Large crystals pulse Arcane damage around them. Move the boss away."
+    },
+    "1308207": {
+      "name": "Fixate",
+      "school": "Physical",
+      "cast": "1s",
+      "effect": "Khalith chases one player for 20s before switching targets. Slow her and keep moving."
+    },
+    "1308194": {
+      "name": "Coiled Gallows",
+      "school": "Physical",
+      "cast": "4s",
+      "effect": "Khalith traps a player in a web. Destroy it to let them move and act again."
+    },
+    "1310530": {
+      "name": "Binding Webs",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Webs around the outer ring slow movement by 30%. Keep the kiting path clear."
+    },
+    "1292327": {
+      "name": "Dreadful Pierce",
+      "school": "Physical",
+      "cast": "2s",
+      "effect": "Arrax strikes the tank for heavy Physical damage. Use a defensive before the cast finishes."
+    },
+    "1292328": {
+      "name": "Ruinous Blight",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Arrax deals Nature damage to the raid and applies a 15s poison. Cleanse it."
+    },
+    "1302131": {
+      "name": "Chain Lightning",
+      "school": "Nature",
+      "cast": "3s",
+      "effect": "Lightning jumps between up to five nearby players."
+    },
+    "1298801": {
+      "name": "Summon Totem",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Summons two random elemental totems roughly every 46s. Use single-target attacks on them."
+    },
+    "1298920": {
+      "name": "Flame Nova",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "The Fire Totem repeatedly hits the entire raid."
+    },
+    "1298921": {
+      "name": "Kindling Flame",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Each stack increases damage taken from Flame Nova by 20%."
+    },
+    "1299004": {
+      "name": "Furious Assault",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "While the Wind Totem is active, each melee hit increases Tangleclaw's attack speed by 10%."
+    },
+    "1301177": {
+      "name": "Crushing Waters",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "The Water Totem traps a player in a damaging bubble. Break the bubble even if the totem is dead."
+    },
+    "Call of the Earth": {
+      "name": "Call of the Earth",
+      "school": "",
+      "cast": "",
+      "effect": "The Earth Totem summons four Raging Rumblers, then more until destroyed. Pick them up and kill the totem."
+    },
+    "1302496": {
+      "name": "Totemic Resurgence",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "At 30% health, Tangleclaw summons every missing totem and fully heals the active ones."
+    },
+    "1297881": {
+      "name": "Arcane Orb",
+      "school": "Arcane",
+      "cast": "3.5s",
+      "effect": "Each player in the orb's path removes one of four charges. Any charges left on impact damage the raid."
+    },
+    "1298674": {
+      "name": "Arcane Vulnerability",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Intercepting an orb increases damage from the next one by 500% for 30s. Sit out the next soak."
+    },
+    "1295641": {
+      "name": "Arcane Cascade",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Images pulse Arcane damage. Stay at least 8 yards from them."
+    },
+    "1297898": {
+      "name": "Inexorable Advance",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "The images line up and Del'lynar teleports. Move more than 10 yards from him and each image to avoid the blasts."
+    },
+    "1295659": {
+      "name": "Runic Tempest",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "The marked player pulses damage for 12s. Move more than 5 yards from allies."
+    },
+    "1297966": {
+      "name": "Time Stop",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Stuns the raid for 12s near 10% health. Heal everyone before the stun."
+    },
+    "1297971": {
+      "name": "Open Portal",
+      "school": "Arcane",
+      "cast": "5s",
+      "effect": "Del'lynar escapes during Time Stop, ending the encounter."
+    },
+    "1292465": {
+      "name": "Ravish",
+      "school": "Physical",
+      "cast": "2s",
+      "effect": "Heavy Physical hit on the current target. Keep both bosses on their tanks."
+    },
+    "1293180": {
+      "name": "Passion Nova",
+      "school": "Shadow",
+      "cast": "2s",
+      "effect": "Deals Shadow damage to everyone within 30 yards. Avoid standing in range of both bosses."
+    },
+    "1292406": {
+      "name": "Out With a Bang",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "After 6s the marked player explodes in a 15-yard radius. Run to the edge of the room."
+    },
+    "1292412": {
+      "name": "Wicked Discharge",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "The explosion leaves a damaging pool. Keep the middle clear."
+    },
+    "1292375": {
+      "name": "Primal Attraction",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Charms the farthest player and draws them toward the other boss. Control them and bring them to 50% health to break the charm."
+    },
+    "1308991": {
+      "name": "Heartbreak",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Instantly kills a charmed player who gets within 15 yards of their destination."
+    },
+    "1309016": {
+      "name": "Love Crazed",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "If the bosses get too close or a charmed player reaches one, the affected boss gains 50% attack speed and 300 Physical damage."
+    },
+    "1292387": {
+      "name": "Shadow Strike",
+      "school": "Shadow",
+      "cast": "0.5s",
+      "effect": "The dagger slows the tank by 25%, reduces armor by 95% and deals Shadow damage every 2s for 14s."
+    },
+    "1292467": {
+      "name": "Blink",
+      "school": "Nature",
+      "cast": "Instant",
+      "effect": "Teleports Sonya to a player just before Fan of Knives."
+    },
+    "1292396": {
+      "name": "Fan of Knives",
+      "school": "Physical",
+      "cast": "0.5s",
+      "effect": "Hits nearby players and causes a 15s bleed. Spread before the blink."
+    },
+    "1292989": {
+      "name": "Enveloping Shadows",
+      "school": "Shadow",
+      "cast": "3s",
+      "effect": "Deepening Shadows damages the raid while Sonya disappears and prepares to ambush players."
+    },
+    "1305053": {
+      "name": "Shadow Barrage",
+      "school": "Shadow",
+      "cast": "3s",
+      "effect": "Three ambushes knock players back and leave Shadow Pools. Stay near a wall and move out of each impact."
+    },
+    "1305343": {
+      "name": "Shadow Pool",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "A lingering pool deals Shadow damage to anyone standing in it."
+    },
+    "1310753": {
+      "name": "Mark of the Raven",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "A Guardian Effigy's beam follows one player for 15s. Move it away from allies and break line of sight."
+    },
+    "1305350": {
+      "name": "Trap of Night",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Roots the target and nearby players for 6s. Stay spread."
+    },
+    "1292753": {
+      "name": "Forceful Kick",
+      "school": "Physical",
+      "cast": "0.5s",
+      "effect": "Knocks the target back. Keep clear of pools behind you."
+    },
+    "Avatar of Vengeance": {
+      "name": "Avatar of Vengeance",
+      "school": "",
+      "cast": "",
+      "effect": "Near 20% health, an avatar protects Sonya and summons spirits. Have the second tank pick it up and kill it first."
+    },
+    "1292604": {
+      "name": "Shadow Sphere",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Spirits of Vengeance fire Shadow projectiles until the avatar dies."
+    },
+    "1295903": {
+      "name": "Infernal Slash",
+      "school": "Fire",
+      "cast": "1.5s",
+      "effect": "Splits Fire damage among players in front. Each hit increases Slash damage taken by 50% for 20s."
+    },
+    "1295719": {
+      "name": "Rain of Chaos",
+      "school": "Fire",
+      "cast": "0.5s",
+      "effect": "Fire rains on a targeted area for 6s. Move out immediately."
+    },
+    "1296016": {
+      "name": "Marks of the Legion",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Applies Doom to one player and Chaos to another for 10s. Both should leave the group."
+    },
+    "1295704": {
+      "name": "Mark of Doom",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Kills the target on expiry. Dispel once the target is more than 3 yards from allies to avoid the Shadow burst."
+    },
+    "1295767": {
+      "name": "Mark of Chaos",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Drops flames every second and summons an Infernal when it ends. Keep moving and stay 10 yards from the Infernal."
+    },
+    "1295984": {
+      "name": "Nether Tear",
+      "school": "Shadow",
+      "cast": "3s",
+      "effect": "Portals release Fel Imps at 80%, an Enraged Felguard at 60%, Felhunters at 40% and all three at 20%."
+    },
+    "1296425": {
+      "name": "Phase Explosion",
+      "school": "Fire",
+      "cast": "1.5s",
+      "effect": "Each Fel Imp blink causes an explosion within 10 yards."
+    },
+    "1295981": {
+      "name": "Might of the Legion",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "At 20% health, Umbrinoth gains 15% attack speed for the rest of the fight."
+    },
+    "1295983": {
+      "name": "Cave In",
+      "school": "Physical",
+      "cast": "4s",
+      "effect": "After the last portals, falling rocks stun the raid for 2s. Stabilize the tanks before the cast ends."
+    },
+    "1308537": {
+      "name": "Fiery Remains",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "On death, fire erupts within 15 yards of the body. Move away."
+    }
+  }
+}

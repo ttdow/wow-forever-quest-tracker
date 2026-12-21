@@ -8,6 +8,10 @@ const group = $('#enemy-group');
 const expand = $('#enemy-expand');
 const groups = { boss: 'Bosses', rare: 'Rares', trash: 'Trash mobs', add: 'Encounter adds', outside: 'Cavern of Mists' };
 const guides = {
+  'The Barrow Deeps': {
+    file: 'barrow-deeps', source: 'barrow-deeps#enemies',
+    reference: 'Bosses only. ≈ indicates estimated HP.',
+  },
   'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true },
   'Scholomance': { file: 'scholomance', source: 'scholomance#enemies', classic: true },
   'Hall of Thanes': { file: 'hall-of-thanes', source: 'hall-of-thanes#enemies' },
@@ -39,20 +43,15 @@ function range([low, high]) {
   return low === high ? number.format(low) : `${number.format(low)}–${number.format(high)}`;
 }
 
-function enemyCard(enemy, spells) {
-  const card = element('details', 'boss-card enemy-card');
-  card.dataset.npc = enemy.id;
-  const summary = element('summary');
-  summary.append(
-    element('span', 'boss-name', enemy.name),
-    element('span', 'enemy-type', `${enemy.rank} · ${enemy.type}`)
-  );
-  if (enemy.level) summary.append(element('span', 'enemy-level', `Lv. ${enemy.level}`));
-  if (enemy.health) summary.append(element('span', 'enemy-hp', `${range(enemy.health)} HP`));
-  if (enemy.reaction) summary.append(element('span', 'enemy-hp', enemy.reaction));
-  const body = element('div', 'enemy-body');
+function health(enemy) {
+  return (enemy.estimatedHealth ? '≈' : '') + range(enemy.health);
+}
+
+function enemyStats(enemy, paired) {
   const stats = element('div', 'enemy-stats');
+  if (paired) stats.append(link('npc', enemy.id, `${enemy.name} · #${enemy.id}`));
   const fields = [
+    ['HP', paired && enemy.health && health(enemy)],
     ['Mana', enemy.mana && (enemy.mana[1] ? range(enemy.mana) : '—')],
     ['Armor', enemy.armor != null && number.format(enemy.armor)],
     ['Swing', enemy.swing && `${enemy.swing.toFixed(1)}s`],
@@ -66,8 +65,25 @@ function enemyCard(enemy, spells) {
     stat.append(element('strong', '', value));
     stats.append(stat);
   }
-  stats.append(link('npc', enemy.id, `NPC #${enemy.id}`));
-  body.append(stats);
+  if (!paired) stats.append(link('npc', enemy.id, `NPC #${enemy.id}`));
+  return stats;
+}
+
+function enemyCard(enemy, spells) {
+  const card = element('details', 'boss-card enemy-card');
+  card.dataset.npc = enemy.id;
+  const summary = element('summary');
+  const name = enemy.partner ? `${enemy.name} & ${enemy.partner.name}` : enemy.name;
+  summary.append(
+    element('span', 'boss-name', name),
+    element('span', 'enemy-type', `${enemy.rank} · ${enemy.type}`)
+  );
+  if (enemy.level) summary.append(element('span', 'enemy-level', `Lv. ${enemy.level}`));
+  if (enemy.health && !enemy.partner) summary.append(element('span', 'enemy-hp', `${health(enemy)} HP`));
+  if (enemy.reaction) summary.append(element('span', 'enemy-hp', enemy.reaction));
+  const body = element('div', 'enemy-body');
+  body.append(enemyStats(enemy, Boolean(enemy.partner)));
+  if (enemy.partner) body.append(enemyStats(enemy.partner, true));
   if (enemy.note) body.append(element('p', 'enemy-note', enemy.note));
   if (enemy.skinning?.length) {
     const skinning = element('p', 'enemy-note');
@@ -100,6 +116,7 @@ function build({ enemies, spells }) {
     for (const enemy of enemies.filter(unit => unit.group === key)) {
       const card = enemyCard(enemy, spells);
       const text = [enemy.name, enemy.type, enemy.rank, enemy.level, enemy.id,
+        enemy.partner?.name, enemy.partner?.id,
         title, enemy.note, enemy.reaction, enemy.resistance, enemy.immune,
         ...(enemy.skinning?.length ? ['skinning', ...enemy.skinning] : []), ...enemy.moves.flatMap(id =>
           [id, ...Object.values(spells[id])])].join(' ').toLowerCase();
@@ -113,6 +130,7 @@ function build({ enemies, spells }) {
   }
   if (!built.length) throw new Error('Empty enemy list');
   group.replaceChildren(new Option('All enemies', 'all'), ...built.map(({ title, key }) => new Option(title, key)));
+  group.hidden = built.length === 1;
   list.replaceChildren(fragment);
   sections.push(...built);
 }
@@ -149,7 +167,8 @@ function filter() {
     section.hidden = !count;
     heading.textContent = `${title} · ${count}`;
   }
-  $('#enemy-count').textContent = `${visible.length} of ${total} enemies`;
+  const unit = sections.length === 1 && sections[0].key === 'boss' ? 'encounters' : 'enemies';
+  $('#enemy-count').textContent = `${visible.length} of ${total} ${unit}`;
   $('#enemies-empty').hidden = visible.length > 0;
   updateExpand();
 }
@@ -168,9 +187,9 @@ async function show(zone) {
   group.value = 'all';
   updateExpand();
   $('#enemies-panel').setAttribute('aria-label', zone + ' enemies');
-  $('#enemy-reference').textContent = guide.classic
+  $('#enemy-reference').textContent = guide.reference ?? (guide.classic
     ? 'Combat stats and move lists use Classic references.'
-    : 'Forever encounters. Only documented stats are shown.';
+    : 'Forever encounters. Only documented stats are shown.');
   $('#enemy-sources').href = 'https://github.com/ttdow/wow-forever-quest-tracker/tree/main/research/' + guide.source;
   $('#enemies-empty').hidden = true;
   $('#enemies-error').hidden = true;
@@ -180,7 +199,7 @@ async function show(zone) {
     if (!response.ok) throw new Error('Enemies unavailable');
     const data = await response.json();
     if (signal.aborted) return;
-    if (data.zone !== zone) throw new Error('Wrong dungeon');
+    if (data.zone !== zone) throw new Error('Wrong zone');
     build(data);
     filter();
   } catch {
