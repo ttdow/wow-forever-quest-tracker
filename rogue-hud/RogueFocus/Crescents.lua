@@ -36,7 +36,32 @@ local function arc(parent, side, scale)
     back:SetPoint("CENTER", parent, "TOP", side * (80 * scale - 80), -161)
     text:SetPoint("TOP", parent, "TOP", side * 28, scale == 1 and -2 or -297)
 
-    function ring:draw(value, cap, color, isHealth)
+    -- Native status bars accept health and power even when Lua cannot compute
+    -- a fill percentage for the custom texture.
+    local native
+    function ring:draw(value, cap, color, isHealth, protected)
+        if protected then
+            if not native then
+                native = CreateFrame("StatusBar", nil, parent)
+                native:SetAllPoints(back)
+                native:SetOrientation("VERTICAL")
+                native:SetStatusBarTexture(texture)
+                native:GetStatusBarTexture():SetTexCoord(left, right, 0, 1)
+            end
+            back:Show()
+            fill:Hide()
+            text:Hide()
+            local rangeOK = pcall(native.SetMinMaxValues, native, 0, protected[2])
+            local valueOK = rangeOK and pcall(native.SetValue, native, protected[1])
+            if valueOK then
+                native:SetStatusBarColor(color[2], color[3], color[4])
+                native:Show()
+            else
+                native:Hide()
+            end
+            return
+        end
+        if native then native:Hide() end
         if not value or not cap or cap <= 0 then
             back:Hide()
             fill:Hide()
@@ -85,11 +110,12 @@ function HUD.createCrescents(parent)
     mark:SetColorTexture(1, 1, 0.90, 1)
     local lastAngle
     function frame:render(s, db)
-        playerHP:draw(s.playerHP, s.playerMaxHP, health, true)
-        targetHP:draw(s.hp, s.maxHP, health, true)
-        power:draw(s.power, s.maxPower, resources[s.powerType] or other)
+        local p = s.protected or {}
+        playerHP:draw(s.playerHP, s.playerMaxHP, health, true, p.playerHP)
+        targetHP:draw(s.hp, s.maxHP, health, true, p.hp)
+        power:draw(s.power, s.maxPower, resources[s.powerType] or other, false, p.power)
         local limit = s.cap and s.cap - db.gain
-        energy:draw(s.energy, s.cap, s.energy and limit and s.energy > limit and high or resources[3])
+        energy:draw(s.energy, s.cap, s.energy and limit and s.energy > limit and high or resources[3], false, p.energy)
         if s.energy and limit and limit > 0 and db.gain > 0 then
             local angle = (2 * limit / s.cap - 1) * halfAngle
             if angle ~= lastAngle then

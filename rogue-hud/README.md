@@ -19,7 +19,7 @@ The editor stays visible even at 0% HUD opacity. The HUD becomes click-through w
 
 ## Reading the HUD
 
-The left crescents show your health and Energy. The right crescents show target health and the target's current resource, such as Mana, Energy or Rage. The inner arc disappears if the target has no resource pool. Health turns red at 25% or less. The white mark on your Energy arc shows how much room to leave for Shank before passive regeneration. Energy turns orange above that mark.
+The left crescents show your health and Energy. The right crescents show target health and the target's current resource, such as Mana, Energy or Rage. The inner arc disappears if the target has no resource pool. Health turns red at 25% or less. The white mark on your Energy arc shows how much room to leave for Shank before passive regeneration. Energy turns orange above that mark. When the client protects health or power values, the crescents use native bars and omit numeric labels and thresholds for those values.
 
 Five segments and a count below the crescents track combo points on the current target. Both layouts show the same four ability timers.
 
@@ -29,13 +29,13 @@ Five segments and a count below the crescents track combo points on the current 
 | Slice and Dice | Remaining buff time. Amber at 3s and red at 1s. Shows a reminder if you need a combo point or 25 Energy. |
 | Blade Flurry and Elune’s Light | Active buff time above the cooldown while active. Amber on the last 3s of the buff or 5s of the cooldown. Green when ready. |
 
-The HUD rechecks player buffs every quarter second as well as on buff changes. It shows tenths of a second for timers under 31 seconds. **Ready** means the ability's cooldown is over. Range, positioning and other cast requirements can still prevent use.
+The HUD rechecks tracked player buffs every quarter second as well as on buff changes. On clients with protected aura data, it uses targeted lookups and aura updates. It shows tenths of a second for timers under 31 seconds. **Ready** means the ability's cooldown is over. Range, positioning and other cast requirements can still prevent use.
 
 The HUD keeps timers running while hidden between pulls. A **~** marks an estimate and a dash means a timer is unavailable or a buff is absent. Live durations take priority. If the client provides a duration that only its built-in timer can display, Shank and Slice and Dice use that display without custom color alerts. A failed cast or global cooldown alone starts no timer.
 
 - **Slice and Dice** uses the buff expiry when available. If the client loses the buff reading, the HUD remembers its last confirmed expiry. For a successful cast with no readable buff, it estimates the duration from the points held before spending, assuming 3/3 Improved Slice and Dice. If points are unavailable it assumes one point. Death and a reported removal of the tracked buff clear the estimate. An early dispel without a removal event may leave an estimate until expiry.
 - **Shank II** checks its spell and action bar cooldowns. It uses 8–10 seconds based on the Flash of Steel rank implied by `/rhud gain` when the client returns an empty or premature zero reading. The six-second Venom buff can also identify the start of Shank’s cooldown if the cast event is missing.
-- **Blade Flurry** uses 120 seconds and **Elune’s Light** uses 180 seconds when cooldown readings are missing after a successful cast.
+- **Blade Flurry** uses 120 seconds and **Elune’s Light** uses 180 seconds when cooldown readings are missing after a successful cast. Both use a 15-second buff estimate until a live duration or removal becomes available.
 
 ## Controls
 

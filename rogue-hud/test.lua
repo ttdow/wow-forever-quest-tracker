@@ -10,16 +10,17 @@ load("Options")
 local now, power, cap, hp, combo = 100, 75, 110, 600, 4
 local powerType, value, maxPower = 0, 1250, 2500
 local enemy, combat = true, true
+local secret = {}
 local aura, cd = {}, {}
 function UnitClass() return "Rogue", "ROGUE" end
 function GetTime() return now end
 function UnitPowerType(unit) assert(unit == "target") return powerType end
 function UnitPower(unit, kind)
-    if unit == "target" then assert(kind == powerType) return value end
+    if unit == "target" then assert(kind == powerType or (kind == nil and powerType == secret)) return value end
     if kind == 3 then return power else return combo end
 end
 function UnitPowerMax(unit, kind)
-    if unit == "target" then assert(kind == powerType) return maxPower end
+    if unit == "target" then assert(kind == powerType or (kind == nil and powerType == secret)) return maxPower end
     return cap
 end
 function UnitExists() return enemy end
@@ -30,7 +31,6 @@ function UnitHealthMax(unit) return unit == "player" and 5000 or 1000 end
 function UnitAffectingCombat() return combat end
 function InCombatLockdown() return combat end
 function GetComboPoints(p,t) assert(p=="player" and t=="target") return combo end
-local secret = {}
 function issecretvalue(v) return v==secret end
 C_UnitAuras = { GetPlayerAuraBySpellID = function(id) return aura[id] end }
 C_Spell = { GetSpellCooldown = function(id) return cd[id] end, GetSpellTexture = function(id) return id end }
@@ -104,9 +104,12 @@ C_UnitAuras.GetAuraDataByIndex=function(unit,i,filter)
     if i==1 then return indexed end
 end
 indexed={spellId=6774,expirationTime=now+13.05}
+local protectedValue = issecretvalue
+issecretvalue = nil -- exercise a legacy client with numeric timestamps
 assert(HUD.timer(HUD.read(now+0.25).sliceLeft)=="12.8s")
 indexed.expirationTime=now+17.9
 assert(HUD.timer(HUD.read(now+0.5).sliceLeft)=="17.4s")
+issecretvalue = protectedValue
 indexed={spellId=secret,expirationTime=secret}
 local hiddenSlice = HUD.read(now+0.75)
 assert(hiddenSlice.sliceEstimated and HUD.timer(hiddenSlice.sliceLeft)=="17.2s")
@@ -207,6 +210,11 @@ function CreateFrame(kind,name,parent)
         w.SetDrawEdge=function()end
         w.SetHideCountdownNumbers=function()end
         w.SetCooldownFromDurationObject=function(self, duration) self.durationObject=duration end
+    elseif kind=="StatusBar" then
+        w.SetStatusBarTexture=function(self) self.statusTexture=widget() end
+        w.GetStatusBarTexture=function(self)return self.statusTexture end
+        w.SetStatusBarColor=function()end
+        w.SetValue=function(self,value)self.nativeValue=value end
     end
     if name=="RogueFocusPanel" then root=w
     elseif name=="RogueFocusEditor" then editor=w
@@ -270,7 +278,12 @@ event("PLAYER_TARGET_CHANGED")
 assert(not arcs[7].visible and not arcs[8].visible)
 powerType,hp=secret,secret
 event("PLAYER_TARGET_CHANGED")
-assert(not arcs[5].visible and not arcs[6].visible and not arcs[7].visible)
+assert(arcs[5].visible and not arcs[6].visible and not arcs[7].visible)
+local nativeHealth
+for _, control in ipairs(controls) do
+    if control.kind=="StatusBar" and control.visible then nativeHealth=control end
+end
+assert(nativeHealth and nativeHealth.nativeValue==secret)
 hp=700
 cmd("panel")
 assert(root.scale==0.9 and root.point[4]==12 and root.point[5]==-180 and labels["HP  700   70%"])
@@ -372,11 +385,13 @@ print("Settings, drag editing, opacity, reset and combat locking passed.")
 cmd("pulse")
 assert(not RogueFocusDB.pulse)
 C_UnitAuras,C_Spell,GetComboPoints=nil,nil,nil
+issecretvalue=nil
 function GetSpellCooldown()return now,8,1 end
 function UnitBuff(_,i) if i==1 then return "Slice and Dice",nil,nil,nil,nil,now+5,nil,nil,nil,6774 end end
 check("slice","active","5.0s")
 check("shank","idle","8.0s")
 print("Panel, drag, preview, restricted values and legacy API tests passed.")
+issecretvalue=protectedValue
 
 -- Simulate restarting with the same per-character save on older clients.
 cmd("opacity 64")
@@ -552,3 +567,52 @@ eventName="SPELL_AURA_REMOVED"
 event("COMBAT_LOG_EVENT_UNFILTERED")
 assert(not HUD.read(now).sliceLeft)
 print("Action bar, aura updates, native timers and combat log fallbacks passed.")
+
+-- Forever rejects the bulk aura lookup during combat. The HUD must never
+-- attempt it on this client, and a refused targeted query must stay local.
+now=1300
+combat,enemy,combo=true,true,1
+local bulkQueries=0
+C_UnitAuras.GetAuraDataByIndex=function()
+    bulkQueries=bulkQueries+1
+    error("GetAuraDataByIndex(): Auras cannot be accessed when secret")
+end
+C_UnitAuras.GetPlayerAuraBySpellID=function() error("Targeted aura unavailable") end
+C_UnitAuras.GetAuraDataByAuraInstanceID=function() error("Aura instance unavailable") end
+C_Spell.GetSpellCooldown=function(id)
+    if id==1329549 then error("Spell cooldown unavailable") end
+    return {startTime=now-10,duration=120}
+end
+event("PLAYER_REGEN_DISABLED")
+event("UNIT_SPELLCAST_SENT","player","target","post-denial",6774)
+event("UNIT_SPELLCAST_SUCCEEDED","player","post-denial",6774)
+event("UNIT_SPELLCAST_SUCCEEDED","player","shank-post-denial",1329549)
+event("UNIT_AURA","player",{updatedAuraInstanceIDs={123}})
+now=1301
+labels={}
+events.scripts.OnUpdate(events,1)
+assert(bulkQueries==0 and labels["~7.0s"] and labels["~12.1s"] and labels["1:50"])
+event("UNIT_AURA","player",{addedAuras={{spellId=6774,expirationTime=now+16,auraInstanceID=124}}})
+assert(HUD.read(now).sliceLeft==16 and HUD.read(now).shank==7)
+assert(bulkQueries==0)
+print("Protected aura denial leaves the timer update running in combat.")
+
+-- Both long cooldowns continue through zero readings, and removed buffs
+-- stop independently of their cooldowns.
+now=1400
+C_Spell.GetSpellCooldown=function()return {startTime=0,duration=0}end
+event("UNIT_SPELLCAST_SUCCEEDED","player","flurry",13877)
+event("UNIT_SPELLCAST_SUCCEEDED","player","light",1259799)
+now=1402
+local flurryText, flurryCD = HUD.cue("flurry",HUD.read(now),35)
+local lightText, lightCD = HUD.cue("light",HUD.read(now),35)
+assert(flurryText=="~13.0s" and flurryCD=="CD ~1:58")
+assert(lightText=="~13.0s" and lightCD=="CD ~2:58")
+event("UNIT_AURA","player",{addedAuras={{spellId=13877,expirationTime=1415,auraInstanceID=300}}})
+assert(HUD.cue("flurry",HUD.read(now),35)=="13.0s")
+event("UNIT_AURA","player",{removedAuraInstanceIDs={300}})
+assert(HUD.cue("flurry",HUD.read(now),35)=="~1:58")
+assert(HUD.cue("light",HUD.read(now),35)=="~13.0s")
+now=1415
+assert(HUD.cue("light",HUD.read(now),35)=="~2:45")
+print("Long buffs and cooldowns recover independently from missing reads.")

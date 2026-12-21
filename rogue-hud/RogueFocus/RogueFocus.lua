@@ -357,7 +357,7 @@ events:SetScript("OnEvent", function(_, event, unit, arg2, arg3, arg4)
     elseif event == "COMBAT_LOG_EVENT_UNFILTERED" then
         if not HUD.combatLog(GetTime(), db.gain) then return end
     elseif event == "PLAYER_DEAD" then
-        HUD.clearSlice()
+        HUD.playerDied()
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "ACTIONBAR_SLOT_CHANGED" then
         HUD.refreshActions()
@@ -396,7 +396,7 @@ SlashCmdList.ROGUEFOCUS = function(input)
         for _, key in ipairs({"shank", "slice", "flurry", "light"}) do
             local active = key == "shank" and "venom" or key
             local effect = key == "shank" and "Venom " or "Buff "
-            if key == "slice" and state.sliceEstimated then effect = effect .. "~" end
+            if (key == "slice" and state.sliceEstimated) or state[key .. "BuffEstimated"] then effect = effect .. "~" end
             local native = state[key .. "Native"] and "client display"
             local cd = key == "slice" and "" or ("  CD " .. (native or ((state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))))
             say(names[key] .. cd .. "  " .. effect .. (key == "slice" and native or HUD.timer(state[active .. "Left"])))

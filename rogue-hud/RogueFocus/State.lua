@@ -11,6 +11,13 @@ local function readable(v)
     return v
 end
 
+-- Optional game APIs can raise when their data is protected. Treat denial
+-- as an unavailable reading so the rest of the HUD can still update.
+local function optionalRead(get, ...)
+    local ok, first, second, third = pcall(get, ...)
+    if ok then return first, second, third end
+end
+
 local function targetPoints()
     local points = GetComboPoints and readable(GetComboPoints("player", "target"))
     if points ~= nil then return points end
@@ -20,6 +27,8 @@ end
 -- Points can already be spent (or refunded by Ruthlessness) on cast success.
 local sent, lastPoints, pointsAt, slice, sliceInstance
 local eventAuras = {}
+local longBuffs = {}
+local buffKeys = { [spells.flurry] = "flurry", [spells.light] = "light" }
 function HUD.sent(id, guid, now)
     id = readable(id)
     if not isSlice(id) then return end
@@ -33,6 +42,20 @@ function HUD.clearSlice()
     for instance, entry in pairs(eventAuras) do
         if entry.key == "slice" then eventAuras[instance] = nil end
     end
+end
+
+local function clearBuff(key)
+    longBuffs[key] = nil
+    HUD.ends[key] = nil
+    for instance, entry in pairs(eventAuras) do
+        if entry.key == key then eventAuras[instance] = nil end
+    end
+end
+
+function HUD.playerDied()
+    HUD.clearSlice()
+    clearBuff("flurry")
+    clearBuff("light")
 end
 
 local function startSlice(guid, now)
@@ -63,7 +86,7 @@ function HUD.refreshActions()
     shankSlots = {}
     if not GetActionInfo then return end
     for slot = 1, 180 do
-        local kind, id = GetActionInfo(slot)
+        local kind, id = optionalRead(GetActionInfo, slot)
         id = readable(id)
         if readable(kind) == "spell" and isShank(id) then
             shankSlots[#shankSlots + 1] = { slot = slot, id = id }
@@ -82,14 +105,14 @@ end
 local function spellCooldown(id, now)
     local start, duration, enabled
     if C_Spell and C_Spell.GetSpellCooldown then
-        local info = readable(C_Spell.GetSpellCooldown(id))
+        local info = readable(optionalRead(C_Spell.GetSpellCooldown, id))
         if info then
             start, duration = readable(info.startTime), readable(info.duration)
             enabled = readable(info.isEnabled)
         end
     end
     if (not start or not duration) and GetSpellCooldown then
-        start, duration, enabled = GetSpellCooldown(id)
+        start, duration, enabled = optionalRead(GetSpellCooldown, id)
     end
     return decodeCooldown(start, duration, enabled, now)
 end
@@ -102,11 +125,13 @@ local function reportedCooldown(id, now)
     for _, action in ipairs(shankSlots) do
         local start, duration, enabled
         if C_ActionBar and C_ActionBar.GetActionCooldown then
-            start, duration, enabled = C_ActionBar.GetActionCooldown(action.slot)
+            start, duration, enabled = optionalRead(C_ActionBar.GetActionCooldown, action.slot)
             local info = readable(start)
             if type(info) == "table" then start, duration, enabled = info.startTime, info.duration, info.isEnabled end
         end
-        if readable(start) == nil and GetActionCooldown then start, duration, enabled = GetActionCooldown(action.slot) end
+        if readable(start) == nil and GetActionCooldown then
+            start, duration, enabled = optionalRead(GetActionCooldown, action.slot)
+        end
         local left, global = decodeCooldown(start, duration, enabled, now)
         if left and left > 0 then return left end
         if left == 0 and (remaining == nil or global) then remaining, gcd = left, global end
@@ -138,6 +163,10 @@ function HUD.cast(id, now, gain, guid)
     local duration = durations[id]
     if id == spells.shank then duration = shankDuration(gain) end
     if duration then running[id] = { expires = now + duration, cast = now } end
+    local key = buffKeys[id]
+    if key and not (HUD.ends[key] and HUD.ends[key] > now) then
+        longBuffs[key] = { expires = now + 15 }
+    end
 end
 
 local function cooldown(id, now)
@@ -148,13 +177,8 @@ local function cooldown(id, now)
         return remaining
     end
     if last and now < last.expires then
-        -- Between pulls Shank may return zero even after a confirmed cooldown.
-        if id == spells.shank and remaining == 0 and not gcd then
-            return last.expires - now, true
-        end
-        if not remaining or gcd or (last.cast and now - last.cast < 0.5) then
-            return last.expires - now, last.cast ~= nil
-        end
+        -- An empty or zero reading can appear even after a confirmed cooldown.
+        return last.expires - now, remaining == 0 and not gcd or last.cast ~= nil
     end
     if id == spells.shank and not remaining and last and last.cast then
         return 0, true
@@ -180,6 +204,9 @@ function HUD.refreshAuras(now, changes)
                 removedIDs[instance] = true
                 eventAuras[instance] = nil
                 if slice and slice.instance == instance then slice = nil end
+                for key, buff in pairs(longBuffs) do
+                    if buff.instance == instance then longBuffs[key] = nil end
+                end
             end
         end
     end
@@ -194,9 +221,12 @@ function HUD.refreshAuras(now, changes)
         if key and expires and expires > now and expires > (ends[key] or 0) then
             ends[key] = expires
             if key == "slice" then sliceInstance = instance end
+            if key == "flurry" or key == "light" then
+                longBuffs[key] = { expires = expires, instance = instance }
+            end
         elseif key == "slice" and not expires and native and instance and C_UnitAuras and C_UnitAuras.GetAuraDuration then
             -- The native cooldown widget can display a duration which Lua cannot read.
-            objects.slice = readable(C_UnitAuras.GetAuraDuration("player", instance))
+            objects.slice = readable(optionalRead(C_UnitAuras.GetAuraDuration, "player", instance))
         end
     end
     local function rememberAura(aura, key)
@@ -222,7 +252,7 @@ function HUD.refreshAuras(now, changes)
             instance = readable(instance)
             if instance then
                 local old = eventAuras[instance]
-                saveAura(C_UnitAuras.GetAuraDataByAuraInstanceID("player", instance), old and old.key)
+                saveAura(optionalRead(C_UnitAuras.GetAuraDataByAuraInstanceID, "player", instance), old and old.key)
             end
         end
     end
@@ -230,14 +260,15 @@ function HUD.refreshAuras(now, changes)
     local indexed = C_UnitAuras and C_UnitAuras.GetAuraDataByIndex
     if direct then
         for id in pairs(tracked) do
-            rememberAura(direct(id), tracked[id])
+            rememberAura(optionalRead(direct, id), tracked[id])
         end
     end
-    -- Some clients expose a buff in the player list before lookup by spell ID works.
-    if indexed or UnitBuff then
+    -- Clients with protected auras use targeted lookups and UNIT_AURA
+    -- updates. Do not enumerate their aura list, even when out of combat.
+    if not issecretvalue and (indexed or UnitBuff) then
         for i = 1, 80 do
             if indexed then
-                local aura = readable(indexed("player", i, "HELPFUL"))
+                local aura = optionalRead(indexed, "player", i, "HELPFUL")
                 if not aura then break end
                 rememberAura(aura)
             else
@@ -267,12 +298,13 @@ function HUD.combatLog(now, gain)
     event, source, dest, id = readable(event), readable(source), readable(dest), readable(id)
     local player = readable(UnitGUID("player"))
     if not player or source ~= player then return end
-    if event == "SPELL_CAST_SUCCESS" and (isShank(id) or isSlice(id)) then
+    if event == "SPELL_CAST_SUCCESS" and (isShank(id) or isSlice(id) or buffKeys[id]) then
         HUD.cast(id, now, gain)
         return true
-    elseif event == "SPELL_AURA_REMOVED" and dest == player and isSlice(id) then
-        HUD.clearSlice()
-        return true
+    elseif event == "SPELL_AURA_REMOVED" and dest == player then
+        if isSlice(id) then HUD.clearSlice() return true end
+        local key = buffKeys[id]
+        if key then clearBuff(key) return true end
     end
 end
 
@@ -282,9 +314,17 @@ function HUD.read(now, gain)
     local target = readable(UnitExists("target"))
     local alive = target and not readable(UnitIsDeadOrGhost("target"))
     local enemy = alive and readable(UnitCanAttack("player", "target"))
+    local protected = {}
+    local function resource(key, value, limit)
+        if issecretvalue and (issecretvalue(value) or issecretvalue(limit)) then
+            protected[key] = { value, limit }
+        end
+        return readable(value), readable(limit)
+    end
+    local playerHP, playerMaxHP = resource("playerHP", UnitHealth("player"), UnitHealthMax("player"))
+    local energy, cap = resource("energy", UnitPower("player", 3), UnitPowerMax("player", 3))
     local state = {
-        playerHP = readable(UnitHealth("player")), playerMaxHP = readable(UnitHealthMax("player")),
-        energy = readable(UnitPower("player", 3)), cap = readable(UnitPowerMax("player", 3)),
+        playerHP = playerHP, playerMaxHP = playerMaxHP, energy = energy, cap = cap, protected = protected,
         enemy = enemy, combat = readable(UnitAffectingCombat("player")),
     }
     -- Venom is a separate six-second buff. Its application also anchors
@@ -300,17 +340,19 @@ function HUD.read(now, gain)
     state.shank, state.shankEstimated = cooldown(spells.shank, now)
     if not state.shank and C_Spell and C_Spell.GetSpellCooldownDuration then
         local id = lastShankID or (shankSlots[1] and shankSlots[1].id) or spells.shank
-        state.shankNative = readable(C_Spell.GetSpellCooldownDuration(id, true))
+        state.shankNative = readable(optionalRead(C_Spell.GetSpellCooldownDuration, id, true))
     end
     state.flurry, state.flurryEstimated = cooldown(spells.flurry, now)
     state.light, state.lightEstimated = cooldown(spells.light, now)
     if target then
-        state.hp, state.maxHP = readable(UnitHealth("target")), readable(UnitHealthMax("target"))
-        local powerType = alive and readable(UnitPowerType("target"))
-        if powerType then
-            state.powerType = powerType
-            state.power = readable(UnitPower("target", powerType))
-            state.maxPower = readable(UnitPowerMax("target", powerType))
+        state.hp, state.maxHP = resource("hp", UnitHealth("target"), UnitHealthMax("target"))
+        if alive then
+            state.powerType = readable(UnitPowerType("target"))
+            if state.powerType then
+                state.power, state.maxPower = resource("power", UnitPower("target", state.powerType), UnitPowerMax("target", state.powerType))
+            elseif state.powerType == nil then
+                state.power, state.maxPower = resource("power", UnitPower("target"), UnitPowerMax("target"))
+            end
         end
         if enemy then
             state.points = targetPoints()
@@ -319,6 +361,14 @@ function HUD.read(now, gain)
     end
     for key, expires in pairs(HUD.ends) do
         if expires > now then state[key .. "Left"] = expires - now end
+    end
+    for key, buff in pairs(longBuffs) do
+        if now >= buff.expires then
+            longBuffs[key] = nil
+        elseif not state[key .. "Left"] then
+            state[key .. "Left"] = buff.expires - now
+            state[key .. "BuffEstimated"] = true
+        end
     end
     if slice and now >= slice.expires then slice = nil end
     if not state.sliceLeft or (slice and HUD.ends.slice == slice.previous) then
@@ -383,7 +433,7 @@ function HUD.cue(key, state, gain)
             end
         end
     elseif active then
-        return HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
+        return (state[key .. "BuffEstimated"] and "~" or "") .. HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
     end
     if not cd then return "—", note ~= "" and note or "Unavailable", "idle" end
     if cd == 0 then return timer, note, "ready" end
