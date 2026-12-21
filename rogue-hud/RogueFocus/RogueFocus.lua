@@ -14,16 +14,17 @@ local palette = {
 local root = CreateFrame("Frame", "RogueFocusPanel", UIParent)
 root:SetSize(W, H)
 root:SetFrameStrata("MEDIUM")
-root:SetMovable(true)
-root:SetClampedToScreen(true)
 root:Hide()
-local db, preview, unlocked
+local db, preview, unlocked, options
 local crescents = HUD.createCrescents(root)
-local panel = CreateFrame("Frame", nil, root)
-panel:SetSize(W, H)
-panel:SetPoint("BOTTOM", root, "BOTTOM")
-local bars = CreateFrame("Frame", nil, panel)
-bars:SetAllPoints(panel)
+local function row(height)
+    local frame = CreateFrame("Frame", nil, root)
+    frame:SetSize(W, height)
+    return frame
+end
+local bars, combo, panel = row(39), row(18), row(87)
+local groups = { hud = root, player = crescents.player, target = crescents.target,
+    bars = bars, combo = combo, timers = panel }
 local function box(x, y, w, h, r, g, b, a, layer, owner)
     local tex = (owner or panel):CreateTexture(nil, layer or "ARTWORK")
     tex:SetPoint("TOPLEFT", owner or panel, "TOPLEFT", x, -y)
@@ -40,34 +41,37 @@ local function label(x, y, w, size, owner)
     f:SetJustifyH("CENTER")
     return f
 end
-box(0, 0, W, 39, 0.025, 0.032, 0.043, 0.89, "BACKGROUND", bars)
-box(0, 39, W, H - 39, 0.025, 0.032, 0.043, 0.89, "BACKGROUND")
+local backgrounds = {}
+for _, frame in ipairs({bars, combo, panel}) do
+    backgrounds[#backgrounds+1] = box(0, 0, W, frame:GetHeight(), 0.025, 0.032, 0.043, 0.89, "BACKGROUND", frame)
+end
 local mode = label(0, -22, W, 14, root)
 local function bar(x)
-    box(x, 7, 222, 30, 0.10, 0.12, 0.15, 1, "BORDER", bars)
+    backgrounds[#backgrounds+1] = box(x, 7, 222, 30, 0.10, 0.12, 0.15, 1, "BORDER", bars)
     return { fill = box(x, 7, 222, 30, 1, 1, 1, 1, "ARTWORK", bars), text = label(x, 9, 222, 20, bars) }
 end
 local energy, health = bar(7), bar(235)
 local threshold = box(7, 7, 2, 30, 1, 0.96, 0.78, 0.9, "OVERLAY", bars)
 local points = {}
 for i = 1, 5 do
-    points[i] = box(7 + (i - 1) * 91, 42, 86, 11, 0.2, 0.2, 0.2)
+    points[i] = box(7 + (i - 1) * 91, 3, 86, 11, 0.2, 0.2, 0.2, 1, "ARTWORK", combo)
 end
-local pointCount = label(0, 39, W, 12)
+local pointCount = label(0, 0, W, 12, combo)
 local tiles = {}
 local names = { shank = "Shank", slice = "Slice and Dice", flurry = "Blade Flurry", light = "Elune’s Light" }
 for i, key in ipairs({"shank", "slice", "flurry", "light"}) do
     local x = 7 + (i - 1) * 113
     local tile = {
-        back = box(x, 59, 111, 78, 0.1, 0.1, 0.1, 1, "BORDER"),
-        stripe = box(x, 59, 111, 3, 1, 1, 1),
+        back = box(x, 2, 111, 78, 0.1, 0.1, 0.1, 1, "BORDER"),
+        stripe = box(x, 2, 111, 3, 1, 1, 1),
         icon = panel:CreateTexture(nil, "ARTWORK"),
-        title = label(x, 64, 111, 13),
-        timer = label(x + 31, 84, 79, 21),
-        note = label(x, 114, 111, 13),
+        title = label(x, 7, 111, 13),
+        timer = label(x + 31, 27, 79, 21),
+        note = label(x, 57, 111, 13),
     }
     tile.icon:SetSize(26, 26)
-    tile.icon:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 6, -84)
+    tile.icon:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 6, -27)
+    backgrounds[#backgrounds+1] = tile.back
     tile.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     tile.title:SetText(names[key])
     tiles[key] = tile
@@ -127,20 +131,83 @@ local function render(s, now)
     end
 end
 
+-- Keep the original position and scale keys so existing characters retain both layouts.
+local arcKeys = {x = "arcX", y = "arcY", scale = "arcScale"}
+local function field(part, key)
+    if part == "hud" then
+        if arcKeys[key] then return db, db.arcs and arcKeys[key] or key end
+        if key == "gap" then return db, key end
+    end
+    return (db.arcs and db.arcParts or db.panelParts)[part], key
+end
+local function get(part, key)
+    local data, name = field(part, key)
+    return data[name]
+end
+local function set(part, key, value)
+    local data, name = field(part, key)
+    data[name] = value
+end
+local function resetPart(part)
+    set(part, "opacity", 100)
+    set(part, "x", 0)
+    set(part, "y", part == "hud" and (db.arcs and -57 or -155) or 0)
+    if part == "hud" then
+        set(part, "scale", 1)
+        set(part, "background", 100)
+        if db.arcs then db.gap = 14 end
+    end
+end
+-- Offsets are measured from each part's original centre in scaled HUD units.
+local function origin(part)
+    if part == "player" then return -80 - db.gap, 57 end
+    if part == "target" then return 80 + db.gap, 57 end
+    if part == "bars" then return 0, (H - 39) / 2 end
+    local bottom = -(db.arcs and ARC_H or H) / 2
+    if part == "combo" then return 0, bottom + 87 + 9 end
+    if part == "timers" then return 0, bottom + 87 / 2 end
+    return 0, 0
+end
+local function bounds(part, key)
+    local frame = groups[part]
+    local ratio = UIParent:GetEffectiveScale() / root:GetEffectiveScale()
+    local x, y = origin(part)
+    if part ~= "hud" then
+        x, y = x + get("hud", "x"), y + get("hud", "y")
+    end
+    local room, offset
+    if key == "x" then
+        room, offset = (UIParent:GetWidth() * ratio - frame:GetWidth()) / 2, x
+    else
+        room, offset = (UIParent:GetHeight() * ratio - frame:GetHeight()) / 2, y
+    end
+    room = math.max(1, room)
+    return math.ceil(-room - offset), math.floor(room - offset)
+end
+local function place(part)
+    local frame = groups[part]
+    local x, y = origin(part)
+    frame:ClearAllPoints()
+    frame:SetPoint("CENTER", root, "CENTER", x + get(part, "x"), y + get(part, "y"))
+    frame:SetAlpha(get(part, "opacity") / 100)
+end
 local function anchor()
     root:ClearAllPoints()
+    root:SetAlpha(get("hud", "opacity") / 100)
+    root:SetSize(W, db.arcs and ARC_H or H)
+    root:SetScale(get("hud", "scale"))
+    root:SetPoint("CENTER", UIParent, "CENTER", get("hud", "x"), get("hud", "y"))
+    place("timers")
+    place("combo")
+    for _, back in ipairs(backgrounds) do back:SetAlpha(get("hud", "background") / 100) end
     if db.arcs then
-        root:SetSize(W, ARC_H)
-        root:SetScale(db.arcScale)
-        root:SetPoint("CENTER", UIParent, "CENTER", db.arcX, db.arcY)
         bars:Hide()
-        crescents:place(db.gap)
+        place("player")
+        place("target")
         crescents:Show()
     else
-        root:SetSize(W, H)
-        root:SetScale(db.scale)
-        root:SetPoint("CENTER", UIParent, "CENTER", db.x, db.y)
         crescents:Hide()
+        place("bars")
         bars:Show()
     end
 end
@@ -153,24 +220,74 @@ local function update()
         render(s, now)
     else root:Hide() end
 end
-root:RegisterForDrag("LeftButton")
-root:SetScript("OnDragStart", function(self)
-    if unlocked then self:StartMoving() end
-end)
-local function stop(self)
-    self:StopMovingOrSizing()
-    local x, y = self:GetCenter()
-    local px, py = UIParent:GetCenter()
-    if x and px then
-        local ratio = UIParent:GetEffectiveScale() / self:GetEffectiveScale()
-        x, y = x - px * ratio, y - py * ratio
-        if db.arcs then db.arcX, db.arcY = x, y else db.x, db.y = x, y end
-        anchor()
-    end
+local function apply()
+    anchor()
+    update()
+    if options then options.refresh() end
 end
-root:SetScript("OnDragStop", stop)
-root:EnableMouse(false)
+local dragging
+local function stop()
+    if not dragging then return end
+    dragging = false
+    local frame = groups[unlocked]
+    frame:StopMovingOrSizing()
+    local x, y = frame:GetCenter()
+    if x and y then
+        local parent = frame == root and UIParent or root
+        local px, py = parent:GetCenter()
+        local ratio = parent:GetEffectiveScale() / frame:GetEffectiveScale()
+        local ox, oy = origin(unlocked)
+        set(unlocked, "x", x - px * ratio - ox)
+        set(unlocked, "y", y - py * ratio - oy)
+    end
+    if frame.SetUserPlaced then frame:SetUserPlaced(false) end
+    apply()
+end
+local function unlock(part)
+    stop()
+    unlocked = part
+    for key, frame in pairs(groups) do frame:EnableMouse(key == part) end
+end
+for _, frame in pairs(groups) do
+    frame:SetMovable(true)
+    frame:SetClampedToScreen(true)
+    frame:RegisterForDrag("LeftButton")
+    frame:SetScript("OnDragStart", function(self)
+        if groups[unlocked] ~= self or InCombatLockdown() then return end
+        dragging = true
+        self:StartMoving()
+    end)
+    frame:SetScript("OnDragStop", stop)
+    frame:EnableMouse(false)
+end
 local function say(text) print("|cff74eab0Rogue Focus|r  " .. text) end
+local function change(part, key, value)
+    if key == "reset" then
+        resetPart(part)
+    else
+        set(part, key, value)
+    end
+    apply()
+end
+local function edit(part)
+    unlock(part)
+    preview = part ~= nil
+    update()
+end
+local function initParts(parts)
+    if type(parts) ~= "table" then parts = {} end
+    for key in pairs(groups) do
+        if type(parts[key]) ~= "table" then parts[key] = {} end
+        local part = parts[key]
+        part.opacity = math.max(0, math.min(100, tonumber(part.opacity) or 100))
+        if key == "hud" then
+            part.background = math.max(0, math.min(100, tonumber(part.background) or 100))
+        else
+            part.x, part.y = tonumber(part.x) or 0, tonumber(part.y) or 0
+        end
+    end
+    return parts
+end
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function(_, event, unit)
@@ -181,6 +298,7 @@ events:SetScript("OnEvent", function(_, event, unit)
             arcs = true, arcX = 0, arcY = -57, arcScale = 1, gap = 14, pulse = true, always = false, gain = 35}) do
             if type(db[key]) ~= type(value) then db[key] = value end
         end
+        db.arcParts, db.panelParts = initParts(db.arcParts), initParts(db.panelParts)
         anchor()
         for key, tile in pairs(tiles) do tile.icon:SetTexture(HUD.texture(HUD.spells[key]) or 134400) end
         events:RegisterUnitEvent("UNIT_AURA", "player")
@@ -195,18 +313,20 @@ events:SetScript("OnEvent", function(_, event, unit)
             elapsed = 0
             update()
         end)
-        say("/rhud test to preview  ·  /rhud arcs or /rhud panel  ·  /rhud for help")
+        if HUD.createOptions then
+            options = HUD.createOptions(db, get, change, edit, bounds, SlashCmdList.ROGUEFOCUS)
+            say("/rhud to edit the layout  ·  /rhud help for commands")
+        else
+            say("Restart WoW to load the new options window.")
+        end
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "UNIT_AURA" then
         HUD.refreshAuras()
     end
     if event == "PLAYER_REGEN_DISABLED" or (event == "PLAYER_TARGET_CHANGED" and UnitCanAttack("player", "target")) then
+        if options then options.close() end
+        if unlocked then unlock(nil) end
         preview = false
-        if unlocked then
-            stop(root)
-            unlocked = false
-            root:EnableMouse(false)
-        end
     end
     update()
 end)
@@ -215,23 +335,32 @@ SLASH_ROGUEFOCUS1 = "/rhud"
 SlashCmdList.ROGUEFOCUS = function(input)
     if not db then return end
     local cmd, arg = input:lower():match("^%s*(%S*)%s*(.-)%s*$")
-    if (cmd == "test" or cmd == "unlock") and InCombatLockdown() then
-        say("Preview and movement are available out of combat.")
+    local open = cmd == "" or cmd == "options"
+    if (open or cmd == "test" or cmd == "unlock") and InCombatLockdown() then
+        say("The editor, preview and movement are available out of combat.")
+        return
+    end
+    if open then
+        if options then options.toggle() else say("Restart WoW to load the new options window.") end
         return
     end
     if cmd == "test" then preview = not preview
     elseif cmd == "arcs" or cmd == "panel" then
-        if unlocked then stop(root) end
+        if unlocked then unlock("hud") end
         db.arcs = cmd == "arcs"
+        if options then options.selectHUD() end
     elseif cmd == "gap" and tonumber(arg) then
         db.gap = math.max(0, math.min(64, tonumber(arg)))
-    elseif cmd == "unlock" then unlocked = true
+    elseif cmd == "opacity" and tonumber(arg) then
+        set("hud", "opacity", math.max(0, math.min(100, tonumber(arg))))
+    elseif cmd == "unlock" then
+        if options then options.selectHUD() end
+        unlock("hud")
     elseif cmd == "lock" or cmd == "reset" then
-        if unlocked then stop(root) end
-        unlocked, preview = false, false
+        if cmd == "lock" and options then options.close() end
+        if not options or not options.isOpen() then unlock(nil) preview = false end
         if cmd == "reset" then
-            if db.arcs then db.arcX, db.arcY, db.arcScale, db.gap = 0, -57, 1, 14
-            else db.x, db.y, db.scale = 0, -155, 1 end
+            for part in pairs(groups) do resetPart(part) end
         end
     elseif cmd == "scale" and tonumber(arg) then
         db[db.arcs and "arcScale" or "scale"] = math.max(0.6, math.min(2, tonumber(arg)))
@@ -245,10 +374,8 @@ SlashCmdList.ROGUEFOCUS = function(input)
         db.pulse = not db.pulse
         say(db.pulse and "Pulsing alerts on." or "Steady alerts.")
     else
-        say("/rhud arcs, panel, gap 14, test, unlock, lock, scale 1.2, reset, always, pulse, gain 35")
+        say("/rhud options, arcs, panel, gap 14, test, unlock, lock, scale 1.2, opacity 80, reset, always, pulse, gain 35")
         return
     end
-    root:EnableMouse(unlocked or false)
-    anchor()
-    update()
+    apply()
 end

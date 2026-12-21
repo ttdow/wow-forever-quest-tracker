@@ -5,6 +5,7 @@ local function load(name)
 end
 load("State")
 load("Crescents")
+load("Options")
 
 local now, power, cap, hp, combo = 100, 75, 110, 600, 4
 local powerType, value, maxPower = 0, 1250, 2500
@@ -93,14 +94,28 @@ assert(not HUD.read(now).points and not HUD.read(now).hp)
 check("slice","idle","—")
 print("Cooldown, GCD, Energy, buff and target tests passed.")
 
-local root, events
+local root, events, editor, canvas
+local controls={}
 local labels, arcs = {}, {}
 local function widget()
     local w={visible=true,scripts={},scale=1}
     for _,k in ipairs({"SetAllPoints","ClearAllPoints","SetFont","SetTextColor","SetJustifyH",
         "SetMovable","SetFrameStrata","SetClampedToScreen","SetRotation","SetWidth",
         "SetColorTexture","RegisterForDrag","RegisterUnitEvent","RegisterEvent",
+        "SetOrientation","SetValueStep","SetObeyStepOnDrag","SetThumbTexture",
         "StartMoving","StopMovingOrSizing"}) do w[k]=function()end end
+    function w:SetAlpha(a)self.alpha=a end
+    function w:GetHeight()return self.height end
+    function w:GetWidth()return self.width end
+    function w:Enable()self.enabled=true end
+    function w:Disable()self.enabled=false end
+    function w:SetHeight(v)self.height=v end
+    function w:SetMinMaxValues(lo,hi)self.lo,self.hi=lo,hi end
+    function w:SetValue(v)
+        self.value=math.max(self.lo,math.min(self.hi,v))
+        if self.scripts.OnValueChanged then self.scripts.OnValueChanged(self,self.value) end
+    end
+    function w:GetValue()return self.value end
     function w:SetPoint(...)self.point={...}end
     function w:SetSize(width,height)self.width,self.height=width,height end
     function w:SetTexCoord(...)self.uv={...}end
@@ -111,20 +126,43 @@ local function widget()
     function w:SetScript(k,v)self.scripts[k]=v end
     function w:CreateTexture()return widget()end
     function w:CreateFontString()return widget()end
-    function w:Hide()self.visible=false end
-    function w:Show()self.visible=true end
+    function w:Hide()
+        if not self.visible then return end
+        self.visible=false
+        if self.scripts.OnHide then self.scripts.OnHide(self) end
+    end
+    function w:Show()
+        if self.visible then return end
+        self.visible=true
+        if self.scripts.OnShow then self.scripts.OnShow(self) end
+    end
+    function w:IsShown()return self.visible end
     function w:EnableMouse(value)self.mouse=value end
-    function w:SetText(text) labels[text]=true end
+    function w:SetText(text) self.text=text labels[text]=true end
     function w:SetScale(scale)self.scale=scale end
-    function w:GetEffectiveScale()return self.scale end
-    function w:GetCenter()if self==root then return 600,300 else return 500,400 end end
+    function w:GetEffectiveScale()return self.scale * (self.parent and self.parent:GetEffectiveScale() or 1) end
+    function w:GetCenter()return self.cx or 500,self.cy or 400 end
     return w
 end
 UIParent=widget()
+UIParent:SetSize(1000,800)
 SlashCmdList={}
+UISpecialFrames={}
+Settings={
+    RegisterCanvasLayoutCategory=function(page,name)
+        assert(name=="Rogue Focus")
+        canvas=page
+        return page
+    end,
+    RegisterAddOnCategory=function(page)assert(page==canvas)end,
+}
 function CreateFrame(kind,name,parent)
     local w=widget()
-    if name then root=w elseif not parent then events=w end
+    w.kind,w.parent=kind,parent
+    controls[#controls+1]=w
+    if name=="RogueFocusPanel" then root=w
+    elseif name=="RogueFocusEditor" then editor=w
+    elseif not parent then events=w end
     return w
 end
 RogueFocusDB={x=12,y=-180,scale=0.9}
@@ -139,6 +177,9 @@ cmd("test")
 assert(root.visible and not root.mouse)
 cmd("unlock")
 assert(root.mouse)
+root.cx,root.cy=500,343
+root.scripts.OnDragStart(root)
+root.cx,root.cy=600,300
 root.scripts.OnDragStop(root)
 assert(RogueFocusDB.arcX==100 and RogueFocusDB.arcY==-100)
 cmd("scale 1.25")
@@ -153,7 +194,8 @@ assert(arcs[2].uv[1]==0 and arcs[2].uv[2]==1)
 assert(arcs[8].uv[1]==1 and arcs[8].uv[2]==0 and arcs[8].uv[3]==0.5 and arcs[8].uv[4]==1)
 assert(math.abs(arcs[8].height - 160*0.86)<0.001)
 cmd("gap 26")
-assert(arcs[1].point[4]==-106 and arcs[5].point[4]==106)
+local player,target=arcs[1].point[2],arcs[5].point[2]
+assert(player.point[4]==-106 and target.point[4]==106)
 powerType,value,maxPower=1,0,100
 event("PLAYER_TARGET_CHANGED")
 assert(labels["Rage  0 / 100"] and arcs[7].visible and not arcs[8].visible)
@@ -189,6 +231,82 @@ cmd("reset")
 assert(root.scale==1 and RogueFocusDB.arcY==-57 and RogueFocusDB.gap==14)
 assert(not arcs[5].visible and not arcs[7].visible)
 print("Crescent geometry, layout settings and resource changes passed.")
+local function click(parent,text)
+    for _,button in ipairs(controls) do
+        if button.parent==parent and button.text==text and button.visible and button.enabled~=false then
+            button.scripts.OnClick(button)
+            return
+        end
+    end
+    error("No button "..text)
+end
+local function slider(parent,index)
+    for _,control in ipairs(controls) do
+        if control.kind=="Slider" and control.parent.parent==parent then
+            index=index-1
+            if index==0 then return control end
+        end
+    end
+    error("Missing slider")
+end
+assert(canvas and editor and not editor.visible)
+canvas:Show()
+slider(canvas,3):SetValue(74)
+assert(root.alpha==0.74 and not root.mouse)
+click(canvas,"Target")
+slider(canvas,1):SetValue(35)
+slider(canvas,2):SetValue(-11)
+slider(canvas,3):SetValue(55)
+slider(canvas,5):SetValue(25)
+assert(target.alpha==0.55 and target.point[4]==129 and target.point[5]==46)
+assert(player.alpha==1 and RogueFocusDB.arcParts.hud.background==25)
+canvas:Hide()
+cmd("options")
+assert(editor.visible and root.mouse and slider(editor,3).value==74)
+click(editor,"Player")
+assert(player.mouse and not target.mouse and not root.mouse)
+player.scripts.OnDragStart(player)
+root.cx,root.cy=500,343
+player.cx,player.cy=382,410
+player.scripts.OnDragStop(player)
+assert(slider(editor,1).value==-24 and slider(editor,2).value==10)
+click(slider(editor,1).parent,"+")
+assert(player.point[4]==-117)
+click(editor,"Reset selected")
+assert(player.point[4]==-94 and player.point[5]==57 and target.point[4]==129)
+click(editor,"Timers")
+slider(editor,2):SetValue(-35)
+click(editor,"CP")
+slider(editor,3):SetValue(0)
+assert(RogueFocusDB.arcParts.timers.y==-35 and RogueFocusDB.arcParts.combo.opacity==0)
+click(editor,"Compact")
+assert(root.alpha==1 and root.mouse and not slider(editor,6).parent.visible)
+click(editor,"Resource bars")
+slider(editor,2):SetValue(18)
+slider(editor,4):SetValue(125)
+assert(RogueFocusDB.panelParts.bars.y==18 and root.scale==1.25)
+click(editor,"Crescents")
+assert(root.alpha==0.74 and root.scale==1 and target.alpha==0.55)
+click(editor,"Done")
+assert(not editor.visible and not root.mouse)
+cmd("")
+click(editor,"Target")
+combat=true
+event("PLAYER_REGEN_DISABLED")
+assert(not editor.visible and not target.mouse and not root.mouse)
+cmd("options")
+assert(not editor.visible)
+combat=false
+cmd("opacity 120")
+assert(root.alpha==1)
+cmd("opacity 0")
+cmd("")
+assert(root.alpha==0 and editor.visible)
+click(editor,"Reset layout")
+assert(root.alpha==1 and target.alpha==1 and target.point[4]==94 and RogueFocusDB.panelParts.bars.y==18)
+cmd("lock")
+assert(not editor.visible and not root.mouse)
+print("Settings, drag editing, opacity, reset and combat locking passed.")
 cmd("pulse")
 assert(not RogueFocusDB.pulse)
 C_UnitAuras,C_Spell,GetComboPoints=nil,nil,nil
@@ -197,3 +315,35 @@ function UnitBuff(_,i) if i==1 then return "Slice and Dice",nil,nil,nil,nil,now+
 check("slice","active","5.0s")
 check("shank","idle","8.0s")
 print("Panel, drag, preview, restricted values and legacy API tests passed.")
+
+-- Simulate restarting with the same per-character save on older clients.
+cmd("opacity 64")
+cmd("options")
+click(editor,"Timers")
+slider(editor,1):SetValue(46)
+slider(editor,3):SetValue(82)
+cmd("lock")
+Settings,canvas=nil,nil
+function InterfaceOptions_AddCategory(page) canvas=page end
+load("RogueFocus")
+event("PLAYER_LOGIN")
+assert(canvas and canvas.name=="Rogue Focus" and root.alpha==0.64)
+canvas:Show()
+click(canvas,"Timers")
+assert(slider(canvas,1).value==46 and slider(canvas,3).value==82)
+click(canvas,"Compact")
+assert(root.scale==1.25 and root.alpha==1 and slider(canvas,1).hi==168)
+click(canvas,"Resource bars")
+assert(slider(canvas,2).value==18)
+canvas:Hide()
+InterfaceOptions_AddCategory,canvas=nil,nil
+load("RogueFocus")
+event("PLAYER_LOGIN")
+SlashCmdList.ROGUEFOCUS("options")
+assert(not canvas and editor.visible)
+click(editor,"Crescents")
+assert(root.alpha==0.64)
+enemy,hp=true,100
+event("PLAYER_TARGET_CHANGED")
+assert(not editor.visible and not root.mouse)
+print("Saved layout, legacy settings and standalone editor tests passed.")

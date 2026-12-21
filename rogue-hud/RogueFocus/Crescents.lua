@@ -33,12 +33,8 @@ local function arc(parent, side, scale)
     text:SetFont(STANDARD_TEXT_FONT, 16, "OUTLINE")
     text:SetSize(200, 22)
 
-    function ring:place(gap)
-        back:ClearAllPoints()
-        back:SetPoint("CENTER", parent, "TOP", side * (80 * scale + gap), -161)
-        text:ClearAllPoints()
-        text:SetPoint("TOP", parent, "TOP", side * (108 + gap), scale == 1 and -2 or -297)
-    end
+    back:SetPoint("CENTER", parent, "TOP", side * (80 * scale - 80), -161)
+    text:SetPoint("TOP", parent, "TOP", side * 28, scale == 1 and -2 or -297)
 
     function ring:draw(value, cap, color, isHealth)
         if not value or not cap or cap <= 0 then
@@ -76,18 +72,18 @@ end
 function HUD.createCrescents(parent)
     local frame = CreateFrame("Frame", nil, parent)
     frame:SetAllPoints(parent)
-    local playerHP, energy = arc(frame, -1, 1), arc(frame, -1, inner)
-    local targetHP, power = arc(frame, 1, 1), arc(frame, 1, inner)
-    local mark = frame:CreateTexture(nil, "OVERLAY")
+    local function side()
+        local group = CreateFrame("Frame", nil, frame)
+        group:SetSize(160, 322)
+        return group
+    end
+    frame.player, frame.target = side(), side()
+    local playerHP, energy = arc(frame.player, -1, 1), arc(frame.player, -1, inner)
+    local targetHP, power = arc(frame.target, 1, 1), arc(frame.target, 1, inner)
+    local mark = frame.player:CreateTexture(nil, "OVERLAY")
     mark:SetSize(20, 2)
     mark:SetColorTexture(1, 1, 0.90, 1)
-    local lastAngle, lastGap
-    function frame:place(gap)
-        playerHP:place(gap)
-        energy:place(gap)
-        targetHP:place(gap)
-        power:place(gap)
-    end
+    local lastAngle
     function frame:render(s, db)
         playerHP:draw(s.playerHP, s.playerMaxHP, health, true)
         targetHP:draw(s.hp, s.maxHP, health, true)
@@ -96,12 +92,12 @@ function HUD.createCrescents(parent)
         energy:draw(s.energy, s.cap, s.energy and limit and s.energy > limit and high or resources[3])
         if s.energy and limit and limit > 0 and db.gain > 0 then
             local angle = (2 * limit / s.cap - 1) * halfAngle
-            if angle ~= lastAngle or db.gap ~= lastGap then
+            if angle ~= lastAngle then
                 mark:ClearAllPoints()
-                mark:SetPoint("CENTER", frame, "TOP", -db.gap - inner * 150 * math.cos(angle),
+                mark:SetPoint("CENTER", self.player, "TOP", 80 - inner * 150 * math.cos(angle),
                     -161 + inner * 150 * math.sin(angle))
                 mark:SetRotation(-angle)
-                lastAngle, lastGap = angle, db.gap
+                lastAngle = angle
             end
             mark:Show()
         else mark:Hide() end
