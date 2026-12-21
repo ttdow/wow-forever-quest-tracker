@@ -108,7 +108,8 @@ assert(HUD.timer(HUD.read(now+0.25).sliceLeft)=="12.8s")
 indexed.expirationTime=now+17.9
 assert(HUD.timer(HUD.read(now+0.5).sliceLeft)=="17.4s")
 indexed={spellId=secret,expirationTime=secret}
-assert(not HUD.read(now+0.75).sliceLeft)
+local hiddenSlice = HUD.read(now+0.75)
+assert(hiddenSlice.sliceEstimated and HUD.timer(hiddenSlice.sliceLeft)=="17.2s")
 C_UnitAuras.GetAuraDataByIndex=nil
 function GetSpellCooldown(id) if id==1329549 then return now,8,1 end end
 assert(HUD.read(now+1).shank==7)
@@ -201,6 +202,12 @@ function CreateFrame(kind,name,parent)
     local w=widget()
     w.kind,w.parent=kind,parent
     controls[#controls+1]=w
+    if kind=="Cooldown" then
+        w.SetDrawSwipe=function()end
+        w.SetDrawEdge=function()end
+        w.SetHideCountdownNumbers=function()end
+        w.SetCooldownFromDurationObject=function(self, duration) self.durationObject=duration end
+    end
     if name=="RogueFocusPanel" then root=w
     elseif name=="RogueFocusEditor" then editor=w
     elseif not parent then events=w end
@@ -480,3 +487,68 @@ end
 now=now+27
 assert(not HUD.read(now).sliceLeft)
 print("Hidden HUD, successive pulls, combo point spend, removal and Venom recovery passed.")
+
+-- The action button can report a real Shank cooldown when the spell lookup only reports the GCD.
+now=1200
+function GetActionInfo(slot) if slot==9 then return "spell",1329283 end end
+function GetActionCooldown(slot) assert(slot==9) return now-2,8,1 end
+C_Spell.GetSpellCooldown=function(id) assert(id) return {startTime=now,duration=1} end
+event("ACTIONBAR_SLOT_CHANGED",9)
+assert(HUD.read(now).shank==6)
+GetActionInfo,GetActionCooldown=nil,nil
+event("ACTIONBAR_SLOT_CHANGED",9)
+
+-- Aura event payloads can be available while both lookup methods return nil.
+HUD.clearSlice()
+now=1210
+local auraID=237
+event("UNIT_AURA","player",{addedAuras={{spellId=6774,expirationTime=now+13.05,auraInstanceID=auraID}}})
+assert(HUD.timer(HUD.read(now).sliceLeft)=="13.1s")
+now=1211
+C_UnitAuras.GetAuraDataByAuraInstanceID=function(unit,id)
+    assert(unit=="player" and id==auraID)
+    return {spellId=secret,expirationTime=now+17.4,auraInstanceID=id}
+end
+event("UNIT_AURA","player",{updatedAuraInstanceIDs={auraID}})
+assert(HUD.timer(HUD.read(now).sliceLeft)=="17.4s")
+event("UNIT_AURA","player",{removedAuraInstanceIDs={auraID}})
+assert(not HUD.read(now).sliceLeft)
+
+-- Restricted timestamps can go straight to the native timer without Lua inspecting them.
+local sliceObject, shankObject = {}, {}
+C_Spell.GetSpellCooldown=function()return {startTime=secret,duration=secret}end
+C_Spell.GetSpellCooldownDuration=function(_,ignoreGCD) assert(ignoreGCD) return shankObject end
+C_UnitAuras.GetAuraDuration=function(unit,id) assert(unit=="player" and id==auraID) return sliceObject end
+now=1220
+event("UNIT_AURA","player",{addedAuras={{spellId=6774,expirationTime=secret,auraInstanceID=auraID}}})
+local shown={}
+for _, control in ipairs(controls) do
+    if control.kind=="Cooldown" and control.visible then shown[control.durationObject]=true end
+end
+assert(shown[shankObject] and shown[sliceObject])
+event("UNIT_AURA","player",{removedAuraInstanceIDs={auraID}})
+assert(not HUD.read(now).sliceNative)
+
+-- When available, the combat log can recover masked spellcast events and filter other rogues.
+C_Spell.GetSpellCooldownDuration=nil
+local source, eventName, spell = "other", "SPELL_CAST_SUCCESS", 1329549
+function UnitGUID()return "player"end
+function CombatLogGetCurrentEventInfo()return now,eventName,false,source,nil,nil,nil,"player",nil,nil,nil,spell end
+now=1230
+event("COMBAT_LOG_EVENT_UNFILTERED")
+assert(not HUD.read(now).shank)
+source="player"
+event("COMBAT_LOG_EVENT_UNFILTERED")
+assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+spell,combo=6774,2
+event("UNIT_SPELLCAST_SENT","player","target","tracked",6774)
+event("UNIT_SPELLCAST_SUCCEEDED","player",secret,secret)
+event("COMBAT_LOG_EVENT_UNFILTERED")
+assert(HUD.timer(HUD.read(now).sliceLeft)=="17.4s")
+now=1230.1
+event("UNIT_SPELLCAST_SUCCEEDED","player","tracked",6774)
+assert(HUD.timer(HUD.read(now).sliceLeft)=="17.3s")
+eventName="SPELL_AURA_REMOVED"
+event("COMBAT_LOG_EVENT_UNFILTERED")
+assert(not HUD.read(now).sliceLeft)
+print("Action bar, aura updates, native timers and combat log fallbacks passed.")

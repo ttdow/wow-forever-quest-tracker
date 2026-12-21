@@ -74,6 +74,17 @@ for i, key in ipairs({"shank", "slice", "flurry", "light"}) do
     backgrounds[#backgrounds+1] = tile.back
     tile.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     tile.title:SetText(names[key])
+    if key == "shank" or key == "slice" then
+        local native = CreateFrame("Cooldown", nil, panel)
+        if native.SetCooldownFromDurationObject then
+            native:SetAllPoints(tile.timer)
+            native:SetDrawSwipe(false)
+            native:SetDrawEdge(false)
+            native:SetHideCountdownNumbers(false)
+            native:Hide()
+            tile.native = native
+        end
+    end
     tiles[key] = tile
 end
 
@@ -114,6 +125,9 @@ local function render(s, now)
     pointCount:SetText(s.points and (s.points .. " CP") or "—")
     for key, tile in pairs(tiles) do
         local text, note, kind = HUD.cue(key, s, db.gain)
+        local native = tile.native and s[key .. "Native"]
+        -- An unreadable native duration cannot drive Lua's threshold alerts.
+        if native then text, note, kind = "", key == "slice" and "Buff timer" or "Cooldown", "idle" end
         local r, g, b = unpack(palette[kind])
         local glow = 0.12
         if kind == "ready" then glow = 0.19 end
@@ -126,6 +140,12 @@ local function render(s, now)
         tile.back:SetColorTexture(0.03 + r * glow, 0.04 + g * glow, 0.05 + b * glow)
         tile.stripe:SetColorTexture(r, g, b)
         tile.timer:SetTextColor(r, g, b)
+        if native then
+            tile.native:SetCooldownFromDurationObject(native)
+            tile.native:Show()
+        else
+            if tile.native then tile.native:Hide() end
+        end
         tile.timer:SetText(text)
         tile.note:SetText(note)
     end
@@ -304,6 +324,10 @@ events:SetScript("OnEvent", function(_, event, unit, arg2, arg3, arg4)
         events:RegisterUnitEvent("UNIT_AURA", "player")
         events:RegisterUnitEvent("UNIT_SPELLCAST_SENT", "player")
         events:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
+        events:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
+        if CombatLogGetCurrentEventInfo and UnitGUID then
+            pcall(events.RegisterEvent, events, "COMBAT_LOG_EVENT_UNFILTERED")
+        end
         events:RegisterEvent("PLAYER_DEAD")
         events:RegisterEvent("PLAYER_ENTERING_WORLD")
         events:RegisterEvent("PLAYER_TARGET_CHANGED")
@@ -330,8 +354,13 @@ events:SetScript("OnEvent", function(_, event, unit, arg2, arg3, arg4)
     elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
         if unit ~= "player" then return end
         HUD.cast(arg3, GetTime(), db.gain, arg2)
+    elseif event == "COMBAT_LOG_EVENT_UNFILTERED" then
+        if not HUD.combatLog(GetTime(), db.gain) then return end
     elseif event == "PLAYER_DEAD" then
         HUD.clearSlice()
+    end
+    if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "ACTIONBAR_SLOT_CHANGED" then
+        HUD.refreshActions()
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "UNIT_AURA" then
         HUD.refreshAuras(GetTime(), event == "UNIT_AURA" and arg2 or nil)
@@ -361,13 +390,16 @@ SlashCmdList.ROGUEFOCUS = function(input)
         local now = GetTime()
         HUD.refreshAuras(now)
         local state = HUD.read(now, db.gain)
-        say(preview and "Live timers (HUD is in preview)" or "Live timers")
+        local version = C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("RogueFocus", "Version")
+        local heading = preview and "Live timers (HUD is in preview)" or "Live timers"
+        say(heading .. (version and (" · v" .. version) or ""))
         for _, key in ipairs({"shank", "slice", "flurry", "light"}) do
             local active = key == "shank" and "venom" or key
             local effect = key == "shank" and "Venom " or "Buff "
             if key == "slice" and state.sliceEstimated then effect = effect .. "~" end
-            local cd = key == "slice" and "" or ("  CD " .. (state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))
-            say(names[key] .. cd .. "  " .. effect .. HUD.timer(state[active .. "Left"]))
+            local native = state[key .. "Native"] and "client display"
+            local cd = key == "slice" and "" or ("  CD " .. (native or ((state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))))
+            say(names[key] .. cd .. "  " .. effect .. (key == "slice" and native or HUD.timer(state[active .. "Left"])))
         end
         return
     elseif cmd == "test" then preview = not preview
