@@ -8,6 +8,7 @@ const slotFilter = $('#bis-slot');
 const sort = $('#bis-sort');
 const limit = 5;
 const pairTitle = 'Weapon pairs';
+const armourTitle = 'Armour sets';
 let data;
 let loading = false;
 let attachTooltip;
@@ -112,7 +113,22 @@ function optionRow(option, rank) {
   const row = element('li', 'bis-row');
   if (rank) row.value = rank;
   const names = element('div', 'bis-items');
-  names.append(...option.items.map(itemLine));
+  if (option.label) {
+    const details = element('details', 'bis-armour');
+    details.append(element('summary', '', option.label));
+    const pieces = option.items.map(id => {
+      const line = itemLine(id);
+      const slot = data.slots.find(s => s.reference.length === 1 && s.options.some(o => o.items[0] === id));
+      if (slot) line.prepend(element('span', 'bis-source', slot.name));
+      return line;
+    });
+    details.append(...pieces);
+    const swaps = option.items.filter(id => !option.reference.includes(id));
+    names.append(details, element('span', 'bis-source', swaps.length
+      ? swaps.map(id => data.items[id].name).join(' + ') : 'Reference outfit'));
+  } else {
+    names.append(...option.items.map(itemLine));
+  }
   if (option.bonus !== undefined) {
     names.append(element('span', 'bis-up bis-source',
       'Set bonus included · +50 AP once (+' + option.bonus.toFixed(1) + ' DPS in reference gear)'));
@@ -127,10 +143,14 @@ function slotCard(slot, matches) {
   const header = element('div', 'bis-row bis-header');
   header.append(element('h3', '', slot.name), element('span', '', 'BiS DPS'), element('span', '', 'Gain'));
   const reference = element('div', 'bis-reference', 'Reference · ');
-  slot.reference.forEach((id, index) => {
-    if (index) reference.append(' + ');
-    reference.append(itemName(id, true));
-  });
+  if (slot.name === armourTitle) {
+    reference.textContent = 'Changes from reference gear · Expand for all eight pieces';
+  } else {
+    slot.reference.forEach((id, index) => {
+      if (index) reference.append(' + ');
+      reference.append(itemName(id, true));
+    });
+  }
   const pairs = slot.name === pairTitle;
   if (pairs) {
     reference.append(element('div', '', 'Selected combinations · Main hand first'));
@@ -176,7 +196,7 @@ function render() {
     const matches = ranked.map((option, index) => ({ option, rank: index + 1 }))
       .filter(({ option }) => !query || option.items.some(id => {
         const { name, source } = data.items[id];
-        return normalize([slot.name, id, name, source].join(' ')).includes(query);
+        return normalize([slot.name, option.label, id, name, source].join(' ')).includes(query);
       }));
     if (matches.length) cards.push(slotCard(slot, matches));
   }
@@ -199,7 +219,7 @@ async function show() {
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     const profiles = await Promise.all(Object.keys(BUILDS).map(async key => {
       const suffix = key === 'combat' ? '' : '-' + key;
-      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=15');
+      const response = await fetch('./data/rogue-bis' + suffix + '.json?v=16');
       if (!response.ok) throw new Error('Gear rankings unavailable');
       return [key, await response.json()];
     }));
@@ -207,20 +227,26 @@ async function show() {
     const { level, defense, armour, seconds } = base.boss;
     $('#bis-encounter').textContent = 'Level ' + level + ' raid boss · ' + defense + ' Defense · ' +
       armour.toLocaleString('en-US') + ' armour · ' + seconds + ' seconds';
-    slotFilter.replaceChildren(new Option('All slots', ''), ...base.slots.map(s => new Option(s.name, s.name)),
+    slotFilter.replaceChildren(new Option('All slots', ''), new Option(armourTitle, armourTitle),
+      ...base.slots.map(s => new Option(s.name, s.name)),
       new Option(pairTitle, pairTitle));
     const controls = $('#bis-builds');
     controls.replaceChildren();
     const builds = new Map();
     for (const [key, snapshot] of profiles) {
       const profile = { ...base, ...snapshot, slots: [...snapshot.slots] };
+      const referenceIds = profile.slots.flatMap(s => s.reference);
       const weapons = profile.slots.filter(s => base.dalRend[s.name]);
       profile.slots.splice(profile.slots.indexOf(weapons[0]), 0, {
         name: pairTitle, target: [], reference: weapons.flatMap(s => s.reference), options: snapshot.weaponPairs,
       });
+      profile.slots.unshift({
+        name: armourTitle, target: [], reference: referenceIds, options: snapshot.armourSets,
+      });
       const reference = poisonResults(profile.referenceDps)[0];
       for (const slot of profile.slots) {
-        slot.options = slot.options.map(({ items, bisDps, referenceDps, withoutBonusDps }) => ({
+        slot.options = slot.options.map(({ items, label, bisDps, referenceDps, withoutBonusDps }) => ({
+          label, reference: slot.reference,
           bonus: withoutBonusDps && poisonResults(referenceDps)[0].value - poisonResults(withoutBonusDps)[0].value,
           items, bis: poisonResults(bisDps), gain: poisonResults(referenceDps, reference.value),
         }));

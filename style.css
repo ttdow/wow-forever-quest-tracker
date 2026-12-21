@@ -97,6 +97,10 @@ tr.completed { background: #1b261e; }
 #bis-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 365px), 1fr)); gap: 12px; align-items: start; padding: 16px; background: #101512; }
 #bis-slots:empty { display: none; }
 .bis-card { background: #171e19; border: 1px solid #344237; border-radius: 7px; overflow: hidden; min-width: 0; }
+.bis-armour summary { color: #b1e2bf; font-weight: 600; cursor: pointer; }
+.bis-armour summary:hover { text-decoration: underline; }
+.bis-armour[open] .bis-item { margin: 8px 0; }
+.bis-armour[open] + .bis-source { display: none; }
 .bis-list { margin: 0; padding: 0; list-style: none; }
 .bis-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 50px 42px; gap: 8px; align-items: baseline; padding: 10px 12px; border-top: 1px solid #2a362d; font-variant-numeric: tabular-nums; font-size: 13px; }
 .bis-header { border: 0; background: #1e2821; padding-bottom: 4px; font-size: 11px; color: #a3b3a5; }

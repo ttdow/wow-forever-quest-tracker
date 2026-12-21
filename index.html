@@ -8,7 +8,7 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=79">
+  <link rel="stylesheet" href="./style.css?v=80">
   <script src="./progress.js?v=63" defer></script>
   <script src="./drops.js?v=93" defer></script>
   <script src="./enemies.js?v=3" defer></script>
@@ -16,7 +16,7 @@
   <script src="./map.js?v=95" defer></script>
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
-  <script src="./rogue-bis.js?v=15" defer></script>
+  <script src="./rogue-bis.js?v=16" defer></script>
   <script src="./app.js?v=110" defer></script>
 </head>
 <body>
@@ -95,7 +95,7 @@
         <div id="bis-builds" class="bis-builds" role="group" aria-label="Rogue build and reference DPS"></div>
         <div id="bis-comparison" hidden>
           <p id="bis-rotation"></p>
-          <p><b>BiS DPS</b> tests each swap in the <span id="bis-weapons"></span> set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from the six-piece Darkmantle set with Persuader and Ironwood Blade (<span id="bis-reference-dps"></span>).</p>
+          <p><b>BiS DPS</b> tests each swap in the <span id="bis-weapons"></span> set (<span id="bis-target-dps"></span>). <b>Gain</b> measures the DPS change from six Darkmantle and two Devilsaur pieces with Persuader, Ironwood Blade, Hand of Justice and Heart of Wyrmthalak (<span id="bis-reference-dps"></span>).</p>
           <p id="bis-collect"></p>
           <p class="bis-key"><b>Best poisons · Main hand / Off hand</b> <span>IP = Instant VI</span> <span>DP = Deadly IV</span> <span>Select a poison pair to compare all four combinations.</span></p>
         </div>
@@ -112,13 +112,13 @@
       <div id="bis-slots"></div>
       <details class="bis-notes">
         <summary>Set bonuses, weapon pairs and situational swaps</summary>
-        <p>Each build starts from its own optimized set. Each row changes only the indicated slot or pair. Swapping several pieces at once can change set bonuses and rankings. Close results can reverse with raid armour debuffs.</p>
+        <p>Each build starts from its own optimized set. The Armour sets card compares eight slots together. Expand an outfit to see the full list. Individual slot rows change just one piece, which can break a set bonus. Close results can reverse with raid armour debuffs.</p>
         <p><b>Poisons.</b> Each swap tests Instant VI and Deadly IV on each hand, including using the same poison twice. Each column uses its own best pair. Gain includes any benefit from changing poisons and compares against the optimized reference set. Frequent target swaps can cost Deadly Poison stacks.</p>
         <p><b>Trinkets.</b> Darkmoon Card: Maelstrom uses the <a href="https://github.com/wowsims/classic/blob/master/sim/common/item_effects.go" target="_blank" rel="noopener">WoWSims Classic</a> estimate of 1 PPM per weapon and an assumed 15% spell crit chance. Both values are adjustable in Gear. The rankings use these defaults.</p>
       </details>
       <details class="bis-notes">
         <summary>Simulation settings and sources</summary>
-        <p>December 19, 2026 snapshot · 180 non-raid items · 317 slot options and 3 weapon pairs · 4,096 rotation samples and 1,000 damage trials for Death Mark, Venom or Deadly Poison. Rings and trinkets are ranked in pairs. Main-hand and off-hand rankings keep the opposite weapon fixed. The Weapon pairs card compares both hands together and counts the Dal’Rend +50 AP bonus once. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
+        <p>December 20, 2026 snapshot · 180 non-raid items · 317 slot options and 3 weapon pairs. The armour search groups pieces by set bonuses, screens complete outfits and retests the finalists. Published scores use 4,096 rotation samples and 1,000 damage trials for Death Mark, Venom or Deadly Poison. Rings and trinkets are ranked in pairs. Main-hand and off-hand rankings keep the opposite weapon fixed. The Weapon pairs card compares both hands together and counts the Dal’Rend +50 AP bonus once. Rankings use fixed sets and stay independent of your saved simulator choices.</p>
         <p>Level 60 Alliance Rogue attacking one raid boss from behind. Armour is a Classic estimate before raid debuffs. No external buffs, cleave or creature-type bonuses.</p>
         <p>Dual Crusader and cooldowns ready. Combat and Venom use 110 Energy, 1-point Slice and Dice and a 2-point Eviscerate threshold. Cold Blood is excluded. Venom applies to Deadly at tick time.</p>
         <p>Subtlety uses 100 Energy, <a href="https://www.archon.gg/wow-forever/builds/subtlety/rogue/10-player/talents/normal/well-of-sorrow/alliance">Well of Sorrow talents</a> and an estimated <a href="https://www.wowhead.com/forever/guide/classes/rogue/subtlety/rotation-cooldowns-pve-dps">bleed rotation</a>. Assumes normalized special attacks, a bleedable boss and no Expose Armor. Bleed scaling and which damage sources feed Death Mark still need log validation.</p>

@@ -327,13 +327,18 @@ test("Hack and Slash extra swings can proc main-hand Crusader", () => {
   assert.ok(Math.abs(result.timedBuffs.mainCrusaderApplications - (attempts + extra) * chance) < 0.04);
 });
 
-test("the UBRS equipment preset derives stats from six matching Darkmantle pieces and occupied enchants", () => {
+test("the reference preset combines six Darkmantle and two Devilsaur pieces with occupied enchants", () => {
   const preset = JSON.parse(readFileSync(new URL("character.json", import.meta.url)));
   const gear = Object.fromEntries(Object.entries(preset.gear).map(([slot, id]) => [slot, item(id)]));
   assert.equal(Object.values(gear).filter(Boolean).length, 17);
   const scenario = { ...settings, enchants: preset.enchants, talents: preset.talents };
   const { baseline, sheetStats, candidate } = gearComparison(scenario, gear, { ...gear, ranged: null }, {});
-  assert.deepEqual(sheetStats, { attackPower: 733, hit: 9.8, crit: 16.4545, expertise: 2 });
+  assert.deepEqual(sheetStats, { attackPower: 739, hit: 11.8, crit: 17.454, expertise: 1 });
+  const full = { ...gear, hands: item("226828"), legs: item("226827") };
+  const { candidate: eight } = gearComparison(scenario, gear, full, {});
+  assert.equal(eight.attackPower, baseline.attackPower - 17);
+  assert.equal(eight.hit, baseline.hit - 1.5);
+  assert.equal(eight.armorEnergizePpm, baseline.armorEnergizePpm);
   assert.equal(baseline.attackPower - candidate.attackPower, 22);
   assert.deepEqual(baseline.mainHand, candidate.mainHand);
   assert.equal(baseline.armorEnergizePpm, 0.85);
@@ -341,8 +346,8 @@ test("the UBRS equipment preset derives stats from six matching Darkmantle piece
   const shadowcraft = Object.fromEntries(GEAR_ITEMS.filter(x => x.set === "shadowcraft").slice(0, 5).map(x => [x.slot, x]));
   const five = { ...weapons, ...shadowcraft };
   assert.equal(gearComparison(scenario, five, five, {}).baseline.armorEnergizePpm, 0.85);
-  const four = { ...gear, wrists: null, legs: null };
-  const three = { ...four, hands: item("22006") };
+  const four = { ...gear, wrists: null, chest: null };
+  const three = { ...four, head: item("22005") };
   const swap = gearComparison(scenario, four, three, { armorEnergizePpm: 0.92 });
   assert.equal(swap.baseline.armorEnergizePpm, 0.92);
   assert.equal(swap.candidate.armorEnergizePpm, 0);

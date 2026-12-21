@@ -1,5 +1,6 @@
 // Node 24. Run with --build=combat, --build=venom or --build=subtlety.
 // --check validates a saved snapshot. --baseline compares the two weapon pairs only.
+import { armourNames, armourCandidates, armourBenchmarks, armourLabel } from './armour-sets.mjs';
 import { BUILDS } from '../../rogue-model/builds.js';
 import { Worker, workerData, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
@@ -12,6 +13,7 @@ const build = process.argv.find(arg => arg.startsWith('--build='))?.slice(8) ?? 
 assert.ok(Object.hasOwn(BUILDS, build));
 const path = new URL('../../data/rogue-bis.json', import.meta.url);
 const data = JSON.parse(readFileSync(path, 'utf8'));
+assert.deepEqual(data.boss, { level: 63, defense: 315, armour: 3731, seconds: 180 });
 const extra = JSON.parse(readFileSync(new URL('bis-items.json', import.meta.url), 'utf8'));
 const character = JSON.parse(readFileSync(new URL('../../rogue-model/character.json', import.meta.url), 'utf8'));
 const items = new Map(GEAR_ITEMS.map(item => [item.id, item]));
@@ -29,6 +31,7 @@ const settings = {
   cooldowns: { adrenalineRush: true, bladeFlurry: true, elunesLight: true },
   enchants: character.enchants,
   talents: BUILDS[build].talents,
+  ...(workerData?.screen && { rotationSamples: 192, trials: 64 }),
 };
 // The Gain column follows the simulator's default equipment, independent of saved browser swaps.
 let nextSlot = 0;
@@ -58,8 +61,12 @@ function pairScores(set, weapons, disableBonus = false) {
   }), disableBonus);
 }
 
+function loadoutKey(ids, disableBonus = false) {
+  return JSON.stringify([ids, disableBonus]);
+}
+
 function scoreLoadout(ids, disableBonus = false) {
-  const key = JSON.stringify([ids, disableBonus]);
+  const key = loadoutKey(ids, disableBonus);
   if (cache.has(key)) return cache.get(key);
   assert.equal(ids.length, GEAR_SLOTS.length);
   const gear = Object.fromEntries(GEAR_SLOTS.map(({ id }, i) => {
@@ -99,9 +106,7 @@ function scoreLoadout(ids, disableBonus = false) {
 const best = scores => scores ? Math.max(...Object.values(scores)) : -Infinity;
 const file = new URL('../../data/rogue-bis-' + build + '.json', import.meta.url);
 const check = process.argv.includes('--check');
-if (workerData) {
-  data.slots.forEach((slot, i) => { slot.target = workerData.target[i]; });
-} else if (build !== 'combat' && (check || existsSync(file))) {
+if (!workerData && build !== 'combat' && (check || existsSync(file))) {
   const snapshot = JSON.parse(readFileSync(file, 'utf8'));
   // Use the previous winning sets as search seeds, keeping today's candidate pool.
   if (check) {
@@ -128,37 +133,86 @@ if (process.argv.includes('--baseline')) {
   console.timeEnd(build);
   process.exit(0);
 }
+const bestRows = (rows, field) => rows.toSorted((a,b) => best(b[field]) - best(a[field]));
 if (parentPort) {
-  const { jobs, set } = workerData;
-  parentPort.postMessage(jobs.map(([i, j]) => {
-    const slot = data.slots[i];
-    return [i, j, scores(set, slot, slot.options[j].items)];
-  }));
+  parentPort.postMessage(workerData.jobs.map(ids => scoreLoadout(ids)));
 } else {
   await generate();
 }
 
-async function rank(set, slots) {
-  const jobs = slots.flatMap(slot => slot.options.map((_, j) => [data.slots.indexOf(slot), j]));
+async function evaluate(loadouts, screen = false) {
+  const pending = new Map();
+  for (const ids of loadouts) {
+    const key = loadoutKey(ids);
+    if (screen || !cache.has(key)) pending.set(key, ids);
+  }
+  const jobs = [...pending.entries()];
+  const results = screen ? new Map() : cache;
   const count = Math.min(14, availableParallelism(), jobs.length);
-  const target = data.slots.map(s => s.target);
-  const field = set === 'target' ? 'bisDps' : 'referenceDps';
   await Promise.all(Array.from({ length: count }, (_, k) => new Promise((resolve, reject) => {
+    const batch = jobs.filter((_, i) => i % count === k);
     const worker = new Worker(new URL(import.meta.url), {
-      argv: process.argv.slice(2), workerData: { set, target, jobs: jobs.filter((_, i) => i % count === k) },
+      argv: process.argv.slice(2), workerData: { screen, jobs: batch.map(([, ids]) => ids) },
     });
     worker.once('error', reject);
     worker.once('message', rows => {
-      for (const [i, j, result] of rows) data.slots[i].options[j][field] = result;
+      rows.forEach((result, i) => results.set(batch[i][0], result));
       resolve();
     });
   })));
+  return loadouts.map(ids => results.get(loadoutKey(ids)));
 }
+
+async function rank(set, slots) {
+  const swaps = slots.flatMap(slot => slot.options.map(option => ({ slot, option })));
+  const rows = await evaluate(swaps.map(({ slot, option }) =>
+    data.slots.flatMap(s => s === slot ? option.items : s[set])));
+  const field = set === 'target' ? 'bisDps' : 'referenceDps';
+  swaps.forEach(({ option }, i) => { option[field] = rows[i]; });
+}
+
+function armourIds(set) {
+  return armourNames.map(name => data.slots.find(s => s.name === name)[set][0]);
+}
+
+function withArmour(set, ids) {
+  return data.slots.flatMap(slot => {
+    const index = armourNames.indexOf(slot.name);
+    return index < 0 ? slot[set] : [ids[index]];
+  });
+}
+
+async function rankArmour(candidates) {
+  const benchmarks = armourBenchmarks(data.slots, items);
+  const finalists = [...benchmarks, armourIds('target')];
+  for (const set of ['target', 'reference']) {
+    const screening = await evaluate(candidates.map(c => withArmour(set, c.ids)), true);
+    const ranked = candidates.map(({ ids }, i) => ({ ids, score: screening[i] }));
+    for (const { ids } of bestRows(ranked, 'score').slice(0, 24)) finalists.push(ids);
+  }
+  const unique = [...new Map(finalists.map(ids => [ids.join(), ids])).values()];
+  const bis = await evaluate(unique.map(ids => withArmour('target', ids)));
+  const gain = await evaluate(unique.map(ids => withArmour('reference', ids)));
+  const rows = unique.map((ids, i) => ({
+    items: ids, label: armourLabel(ids, items), bisDps: bis[i], referenceDps: gain[i],
+  }));
+  const chosen = new Set([...bestRows(rows, 'bisDps').slice(0, 5),
+    ...bestRows(rows, 'referenceDps').slice(0, 5), ...rows.slice(0, benchmarks.length)]);
+  return bestRows([...chosen], 'bisDps');
+}
+
 async function optimize() {
+  const candidates = armourCandidates(data.slots, items);
+  console.log(build, 'screening', candidates.length, 'complete armour configurations per loadout');
   let slots = data.slots;
+  let armour;
   for (let pass = 0; pass < 10; pass++) {
+    if (!armour) armour = await rankArmour(candidates);
+    console.log(build, 'best armour', armour[0].items.join(), best(armour[0].bisDps));
     await rank('target', slots);
     const changes = [];
+    const armourGain = best(armour[0].bisDps) - best(scores('target'));
+    if (armourGain > 0) changes.push([{ name: 'Armour sets' }, armour[0], armourGain]);
     const gain = best(pairScores('target', rendIds)) - best(scores('target'));
     if (gain > 0) changes.push([{ name: 'Weapon pairs' }, { items: rendIds }, gain]);
     for (const slot of slots) {
@@ -171,17 +225,21 @@ async function optimize() {
     assert.ok(pass < 9, 'BiS search did not converge');
     // Re-evaluate the other slots after each change. This keeps set bonuses intact.
     const [slot, option] = changes.sort((a,b) => b[2] - a[2])[0];
-    if (slot.name === 'Weapon pairs') {
+    if (slot.name === 'Armour sets') {
+      armourNames.forEach((name, i) => { data.slots.find(s => s.name === name).target = [option.items[i]]; });
+    } else if (slot.name === 'Weapon pairs') {
       for (const s of data.slots) if (rend[s.name]) s.target = [rend[s.name]];
     } else slot.target = option.items;
+    if (slot.name !== 'Armour sets') armour = null;
     slots = data.slots.filter(s => s !== slot);
   }
+  data.armourSets = armour;
   console.log(build, 'scoring reference swaps');
   await rank('reference', data.slots);
 }
 // Keep item tooltips and individual score rows compact for review.
 function format(value, key = '', indent = '') {
-  if (key === 'slots' || key === 'options' || key === 'weaponPairs') {
+  if (key === 'slots' || key === 'options' || key === 'weaponPairs' || key === 'armourSets') {
     const rows = value.map(row => indent + '  ' + format(row, key === 'slots' ? 'slot' : 'option', indent + '  '));
     return '[\n' + rows.join(',\n') + '\n' + indent + ']';
   }
@@ -193,8 +251,45 @@ function format(value, key = '', indent = '') {
   return '{\n' + entries.join(',\n') + '\n' + indent + '}';
 }
 
+function verifySwap(slot, option) {
+  const id = option.items[0];
+  return id === rend[slot.name] || (slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(id));
+}
+
 async function generate() {
   if (!check) await optimize();
+  const outfits = data.armourSets;
+  const selected = new Set(outfits.map(row => row.items.join()));
+  assert.equal(selected.size, outfits.length);
+  for (const ids of armourBenchmarks(data.slots, items)) assert.ok(selected.has(ids.join()));
+  for (const row of outfits) {
+    assert.equal(row.items.length, armourNames.length);
+    assert.equal(row.label, armourLabel(row.items, items));
+    row.items.forEach((id, i) => {
+      const slot = data.slots.find(s => s.name === armourNames[i]);
+      assert.ok(slot.options.some(option => option.items[0] === id), 'Invalid armour item ' + id);
+    });
+  }
+  if (check) {
+    // Recompute all published outfits and a sample of single-slot comparisons in parallel.
+    const checks = [];
+    for (const set of ['target', 'reference']) {
+      for (const row of outfits) checks.push(withArmour(set, row.items));
+      for (const slot of data.slots) {
+        for (const option of slot.options.filter(o => verifySwap(slot, o))) {
+          checks.push(data.slots.flatMap(s => s === slot ? option.items : s[set]));
+        }
+      }
+      for (const pair of data.weaponPairs) {
+        checks.push(data.slots.flatMap(s => rend[s.name] ? [pair.items[handNames.indexOf(s.name)]] : s[set]));
+      }
+    }
+    await evaluate(checks);
+    for (const row of outfits) {
+      assert.deepEqual(row.bisDps, scoreLoadout(withArmour('target', row.items)));
+      assert.deepEqual(row.referenceDps, scoreLoadout(withArmour('reference', row.items)));
+    }
+  }
   // These are three named comparisons, not a ranking of all possible pairs.
   const benchmarks = [hands().map(s => s.reference[0]), hands().map(s => s.target[0]), rendIds];
   const weaponPairs = benchmarks.filter((ids, i) => benchmarks.findIndex(p => p.join() === ids.join()) === i)
@@ -217,8 +312,7 @@ async function generate() {
       for (const values of [option.bisDps, option.referenceDps]) {
         if (values) assert.ok(pairs.every(pair => Number.isFinite(values[pair])));
       }
-      const checkOffHand = slot.name === 'Off hand' && ['279259', '13368', '280012', '22384'].includes(option.items[0]);
-      if (!checkOffHand && option.items[0] !== rend[slot.name]) continue;
+      if (!verifySwap(slot, option)) continue;
       const bis = scores('target', slot, option.items);
       const reference = scores('reference', slot, option.items);
       assert.deepEqual(option.bisDps, bis);
@@ -229,11 +323,13 @@ async function generate() {
     const equipped = slot.options.find(o => o.items.toSorted().join() === slot.reference.toSorted().join());
     assert.deepEqual(equipped.referenceDps, data.referenceDps);
   }
+  assert.deepEqual(outfits[0].bisDps, data.targetDps);
+  assert.deepEqual(outfits.find(row => row.items.join() === armourIds('reference').join()).referenceDps, data.referenceDps);
   assert.ok(weaponPairs.every(p => best(p.bisDps) <= best(data.targetDps)), 'Revisit weapon pair');
   assert.deepEqual(weaponPairs[0].referenceDps, data.referenceDps);
   assert.ok(weaponPairs.some(p => p.withoutBonusDps && best(p.referenceDps) > best(p.withoutBonusDps)));
 
-  const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots, weaponPairs };
+  const snapshot = build === 'combat' ? data : { targetDps: data.targetDps, referenceDps: data.referenceDps, slots: data.slots, weaponPairs, armourSets: data.armourSets };
   const json = format(snapshot);
   assert.deepEqual(JSON.parse(json), snapshot);
   if (!check) writeFileSync(build === 'combat' ? path : file, json + '\n');
