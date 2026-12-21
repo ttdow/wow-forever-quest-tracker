@@ -31,7 +31,11 @@ Five segments and a count below the crescents track combo points on the current 
 
 The HUD rechecks player buffs every quarter second as well as on buff changes. It shows tenths of a second for timers under 31 seconds. **Ready** means the ability's cooldown is over. Range, positioning and other cast requirements can still prevent use.
 
-The client’s cooldown takes priority. If it is delayed or missing after a successful cast, a **~** marks an estimate. Blade Flurry uses 120 seconds and Elune’s Light uses 180 seconds. Shank II uses 8–10 seconds based on the Flash of Steel rank implied by `/rhud gain`. A failed cast or global cooldown alone starts no timer. Buff durations, including Slice and Dice, come from the client. A dash means the corresponding timer is unavailable or the buff is absent.
+The HUD keeps timers running while hidden between pulls. A **~** marks an estimate and a dash means a timer is unavailable or a buff is absent. Live durations take priority. A failed cast or global cooldown alone starts no timer.
+
+- **Slice and Dice** uses the buff expiry when available. If the client loses the buff reading, the HUD remembers its last confirmed expiry. For a successful cast with no readable buff, it estimates the duration from the points held before spending, assuming 3/3 Improved Slice and Dice. If points are unavailable it assumes one point. Death and a reported removal of the tracked buff clear the estimate. An early dispel without a removal event may leave an estimate until expiry.
+- **Shank II** uses 8–10 seconds based on the Flash of Steel rank implied by `/rhud gain` when the client returns an empty or premature zero reading. The six-second Venom buff can also identify the start of Shank’s cooldown if the cast event is missing.
+- **Blade Flurry** uses 120 seconds and **Elune’s Light** uses 180 seconds when cooldown readings are missing after a successful cast.
 
 ## Controls
 

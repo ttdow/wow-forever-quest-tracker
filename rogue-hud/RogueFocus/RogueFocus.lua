@@ -213,7 +213,7 @@ local function anchor()
 end
 local function update()
     local now = GetTime()
-    local s = preview and HUD.sample(now) or HUD.read(now)
+    local s = preview and HUD.sample(now) or HUD.read(now, db.gain)
     if preview or unlocked or db.always or s.combat or s.enemy then
         mode:SetText((preview and "PREVIEW   " or "") .. (unlocked and "DRAG TO MOVE  ·  /rhud lock" or ""))
         root:Show()
@@ -290,7 +290,7 @@ local function initParts(parts)
 end
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
-events:SetScript("OnEvent", function(_, event, unit, castGUID, spellID)
+events:SetScript("OnEvent", function(_, event, unit, arg2, arg3, arg4)
     if event == "PLAYER_LOGIN" then
         if type(RogueFocusDB) ~= "table" then RogueFocusDB = {} end
         db = RogueFocusDB
@@ -302,7 +302,9 @@ events:SetScript("OnEvent", function(_, event, unit, castGUID, spellID)
         anchor()
         for key, tile in pairs(tiles) do tile.icon:SetTexture(HUD.texture(HUD.spells[key]) or 134400) end
         events:RegisterUnitEvent("UNIT_AURA", "player")
+        events:RegisterUnitEvent("UNIT_SPELLCAST_SENT", "player")
         events:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
+        events:RegisterEvent("PLAYER_DEAD")
         events:RegisterEvent("PLAYER_ENTERING_WORLD")
         events:RegisterEvent("PLAYER_TARGET_CHANGED")
         events:RegisterEvent("PLAYER_REGEN_DISABLED")
@@ -321,12 +323,18 @@ events:SetScript("OnEvent", function(_, event, unit, castGUID, spellID)
             say("Restart WoW to load the new options window.")
         end
     end
-    if event == "UNIT_SPELLCAST_SUCCEEDED" then
+    if event == "UNIT_SPELLCAST_SENT" then
+        -- SENT includes a target name before the cast GUID and spell ID.
+        if unit == "player" then HUD.sent(arg4, arg3, GetTime()) end
+        return
+    elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
         if unit ~= "player" then return end
-        HUD.cast(spellID, GetTime(), db.gain)
+        HUD.cast(arg3, GetTime(), db.gain, arg2)
+    elseif event == "PLAYER_DEAD" then
+        HUD.clearSlice()
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "UNIT_AURA" then
-        HUD.refreshAuras()
+        HUD.refreshAuras(GetTime(), event == "UNIT_AURA" and arg2 or nil)
     end
     if event == "PLAYER_REGEN_DISABLED" or (event == "PLAYER_TARGET_CHANGED" and UnitCanAttack("player", "target")) then
         if options then options.close() end
@@ -352,11 +360,12 @@ SlashCmdList.ROGUEFOCUS = function(input)
     if cmd == "timers" then
         local now = GetTime()
         HUD.refreshAuras(now)
-        local state = HUD.read(now)
+        local state = HUD.read(now, db.gain)
         say(preview and "Live timers (HUD is in preview)" or "Live timers")
         for _, key in ipairs({"shank", "slice", "flurry", "light"}) do
             local active = key == "shank" and "venom" or key
             local effect = key == "shank" and "Venom " or "Buff "
+            if key == "slice" and state.sliceEstimated then effect = effect .. "~" end
             local cd = key == "slice" and "" or ("  CD " .. (state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))
             say(names[key] .. cd .. "  " .. effect .. HUD.timer(state[active .. "Left"]))
         end

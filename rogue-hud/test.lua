@@ -124,7 +124,8 @@ assert(HUD.cue("shank",HUD.read(now+0.3),35)=="8.1s")
 cd[1329549]={startTime=now+2,duration=1}
 assert(HUD.cue("shank",HUD.read(now+2),35)=="6.4s")
 cd[1329549]={startTime=0,duration=0}
-assert(HUD.read(now+3).shank==0)
+assert(HUD.cue("shank",HUD.read(now+3),35)=="~5.4s")
+assert(HUD.read(now+8.4).shank==0)
 HUD.cast(13877,now,35)
 HUD.cast(1259799,now,35)
 HUD.cast(secret,now,35)
@@ -401,3 +402,81 @@ enemy,hp=true,100
 event("PLAYER_TARGET_CHANGED")
 assert(not editor.visible and not root.mouse)
 print("Saved layout, legacy settings and standalone editor tests passed.")
+
+-- Two pulls with no usable timer data while the HUD is hidden.
+now=1000
+combat,enemy,hp,combo,power=true,true,700,2,75
+RogueFocusDB.always=false
+C_UnitAuras={GetPlayerAuraBySpellID=function(id) return aura[id] end}
+C_Spell={GetSpellCooldown=function(id) return cd[id] end}
+GetSpellCooldown,UnitBuff=nil,nil
+aura,cd={},{}
+event("PLAYER_REGEN_DISABLED")
+event("UNIT_SPELLCAST_SENT","player","target","first",6774)
+combo=1 -- refunded point
+event("UNIT_SPELLCAST_SUCCEEDED","player","first",6774)
+assert(HUD.cue("slice",HUD.read(now),35)=="~17.4s")
+aura[6774]={expirationTime=now+17.4,auraInstanceID=56}
+event("UNIT_AURA","player",{})
+assert(HUD.cue("slice",HUD.read(now),35)=="17.4s")
+now=1001
+cd[1329549]={startTime=now,duration=8}
+event("UNIT_SPELLCAST_SUCCEEDED","player","second",1329549)
+now=1002
+combat,enemy=false,false
+aura[6774]=nil
+cd[1329549]={startTime=0,duration=0}
+event("UNIT_AURA","player",{})
+event("PLAYER_REGEN_ENABLED")
+event("PLAYER_TARGET_CHANGED")
+assert(not root.visible)
+now=1004
+events.scripts.OnUpdate(events,2)
+assert(not root.visible)
+now=1005
+labels={}
+enemy=true
+event("PLAYER_TARGET_CHANGED")
+assert(root.visible and labels["~12.4s"] and labels["~4.0s"] and not labels.Down)
+now=1009
+assert(HUD.read(now).shank==0)
+event("UNIT_AURA","player",{removedAuraInstanceIDs={56}})
+assert(not HUD.read(now).sliceLeft)
+-- A failed request starts nothing. A success persists through a target change.
+event("UNIT_SPELLCAST_SENT","player","target","failed",6774)
+assert(not HUD.read(now).sliceLeft)
+event("UNIT_SPELLCAST_SENT","player","target","third",6774)
+combo=0
+event("UNIT_SPELLCAST_SUCCEEDED","player","third",6774)
+enemy=false
+event("PLAYER_TARGET_CHANGED")
+now=1012
+enemy=true
+event("PLAYER_TARGET_CHANGED")
+assert(HUD.cue("slice",HUD.read(now),35)=="~10.1s")
+event("PLAYER_DEAD")
+assert(not HUD.read(now).sliceLeft)
+aura[1310703]={expirationTime=now+6}
+event("UNIT_AURA","player")
+assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+now=1018
+assert(HUD.cue("shank",HUD.read(now),35)=="~2.0s")
+now=1020
+assert(HUD.cue("shank",HUD.read(now),35)=="Ready")
+cd[1329549]=nil
+event("UNIT_SPELLCAST_SUCCEEDED","player","fourth",1329549)
+now=1028
+assert(HUD.cue("shank",HUD.read(now),35)=="~Ready")
+for cp=1,5 do
+    combo=cp
+    local guid="refresh"..cp
+    event("UNIT_SPELLCAST_SENT","player","target",guid,6774)
+    combo=0
+    event("UNIT_SPELLCAST_SUCCEEDED","player",guid,6774)
+    local state=HUD.read(now)
+    assert(state.sliceEstimated and math.abs(state.sliceLeft-(6+cp*3)*1.45)<0.001)
+    now=now+4
+end
+now=now+27
+assert(not HUD.read(now).sliceLeft)
+print("Hidden HUD, successive pulls, combo point spend, removal and Venom recovery passed.")

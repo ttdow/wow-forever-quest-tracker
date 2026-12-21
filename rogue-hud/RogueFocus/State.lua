@@ -8,6 +8,42 @@ local function readable(v)
     return v
 end
 
+local function targetPoints()
+    if GetComboPoints then return readable(GetComboPoints("player", "target")) end
+    return readable(UnitPower("player", 4))
+end
+
+-- Points can already be spent (or refunded by Ruthlessness) on cast success.
+local sent, lastPoints, pointsAt, slice, sliceInstance
+function HUD.sent(id, guid, now)
+    id = readable(id)
+    if id ~= spells.slice and id ~= 5171 then return end
+    sent = { guid = readable(guid), time = now, points = targetPoints(), old = HUD.ends.slice }
+end
+
+function HUD.clearSlice()
+    sent, lastPoints, pointsAt, slice = nil, nil, nil, nil
+    HUD.ends.slice = nil
+end
+
+local function startSlice(guid, now)
+    guid = readable(guid)
+    local request = sent
+    sent = nil
+    if request and (now - request.time > 2 or (guid and request.guid and guid ~= request.guid)) then
+        request = nil
+    end
+    local points = request and request.points
+    if not points or points < 1 then
+        points = pointsAt and now - pointsAt < 0.4 and lastPoints or 1
+    end
+    -- This character has 3/3 Improved Slice and Dice. Use the one-point
+    -- minimum when neither pre-spend sample is available.
+    slice = { expires = now + (6 + 3 * math.min(points, 5)) * 1.45,
+        previous = request and request.old }
+    lastPoints, pointsAt = nil, nil
+end
+
 function HUD.texture(id)
     if C_Spell and C_Spell.GetSpellTexture then return C_Spell.GetSpellTexture(id) end
     if GetSpellTexture then return GetSpellTexture(id) end
@@ -36,14 +72,19 @@ end
 -- from an attempted cast, damage event, or the shared global cooldown.
 local running = {}
 local durations = { [spells.flurry] = 120, [spells.light] = 180 }
-function HUD.cast(id, now, gain)
+local function shankDuration(gain)
+    -- Shank II gains 3 more Energy and loses 0.4s per Flash of Steel rank.
+    local ranks = math.max(0, math.min(5, math.floor((gain - 20) / 3)))
+    return 10 - 0.4 * ranks
+end
+function HUD.cast(id, now, gain, guid)
     id = readable(id)
-    local duration = durations[id]
-    if id == spells.shank then
-        -- Shank II gains 3 more Energy and loses 0.4s per Flash of Steel rank.
-        local ranks = math.max(0, math.min(5, math.floor((gain - 20) / 3)))
-        duration = 10 - 0.4 * ranks
+    if id == spells.slice or id == 5171 then
+        startSlice(guid, now)
+        return
     end
+    local duration = durations[id]
+    if id == spells.shank then duration = shankDuration(gain) end
     if duration then running[id] = { expires = now + duration, cast = now } end
 end
 
@@ -55,9 +96,16 @@ local function cooldown(id, now)
         return remaining
     end
     if last and now < last.expires then
+        -- Between pulls Shank may return zero even after a confirmed cooldown.
+        if id == spells.shank and remaining == 0 and not gcd then
+            return last.expires - now, true
+        end
         if not remaining or gcd or (last.cast and now - last.cast < 0.5) then
             return last.expires - now, last.cast ~= nil
         end
+    end
+    if id == spells.shank and not remaining and last and last.cast then
+        return 0, true
     end
     running[id] = nil
     return remaining
@@ -67,14 +115,23 @@ local tracked = { [spells.slice] = "slice", [5171] = "slice", [spells.venom] = "
     [spells.flurry] = "flurry", [spells.light] = "light" }
 local nextScan = 0
 HUD.ends = {}
-function HUD.refreshAuras(now)
+function HUD.refreshAuras(now, changes)
     now = now or GetTime()
+    changes = readable(changes)
+    local removed = changes and readable(changes.removedAuraInstanceIDs)
+    if slice and slice.instance and removed then
+        for _, instance in ipairs(removed) do
+            if readable(instance) == slice.instance then slice = nil break end
+        end
+    end
     local ends = {}
-    local function remember(id, expires)
+    sliceInstance = nil
+    local function remember(id, expires, instance)
         local key = tracked[readable(id)]
         expires = readable(expires)
         if key and expires and expires > now and expires > (ends[key] or 0) then
             ends[key] = expires
+            if key == "slice" then sliceInstance = readable(instance) end
         end
     end
     local direct = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
@@ -82,7 +139,7 @@ function HUD.refreshAuras(now)
     if direct then
         for id in pairs(tracked) do
             local aura = readable(direct(id))
-            if aura then remember(id, aura.expirationTime) end
+            if aura then remember(id, aura.expirationTime, aura.auraInstanceID) end
         end
     end
     -- Some clients expose a buff in the player list before lookup by spell ID works.
@@ -91,7 +148,7 @@ function HUD.refreshAuras(now)
             if indexed then
                 local aura = readable(indexed("player", i, "HELPFUL"))
                 if not aura then break end
-                remember(aura.spellId, aura.expirationTime)
+                remember(aura.spellId, aura.expirationTime, aura.auraInstanceID)
             else
                 local name, _, _, _, _, expires, _, _, _, spell = UnitBuff("player", i)
                 if not readable(name) then break end
@@ -103,12 +160,8 @@ function HUD.refreshAuras(now)
     nextScan = now + 0.25
 end
 
-local function targetPoints()
-    if GetComboPoints then return readable(GetComboPoints("player", "target")) end
-    return readable(UnitPower("player", 4))
-end
-
-function HUD.read(now)
+local lastVenom
+function HUD.read(now, gain)
     if now >= nextScan then HUD.refreshAuras(now) end
     local target = readable(UnitExists("target"))
     local alive = target and not readable(UnitIsDeadOrGhost("target"))
@@ -118,6 +171,16 @@ function HUD.read(now)
         energy = readable(UnitPower("player", 3)), cap = readable(UnitPowerMax("player", 3)),
         enemy = enemy, combat = readable(UnitAffectingCombat("player")),
     }
+    -- Venom is a separate six-second buff. Its application also anchors
+    -- Shank if the client did not deliver a readable spellcast event.
+    local venom = HUD.ends.venom
+    if venom and venom > now and venom ~= lastVenom then
+        lastVenom = venom
+        local last = running[spells.shank]
+        if not last or last.expires <= now + 0.2 then
+            HUD.cast(spells.shank, venom - 6, gain or 35)
+        end
+    end
     state.shank, state.shankEstimated = cooldown(spells.shank, now)
     state.flurry, state.flurryEstimated = cooldown(spells.flurry, now)
     state.light, state.lightEstimated = cooldown(spells.light, now)
@@ -129,10 +192,23 @@ function HUD.read(now)
             state.power = readable(UnitPower("target", powerType))
             state.maxPower = readable(UnitPowerMax("target", powerType))
         end
-        if enemy then state.points = targetPoints() end
+        if enemy then
+            state.points = targetPoints()
+            if state.points and state.points > 0 then lastPoints, pointsAt = state.points, now end
+        end
     end
     for key, expires in pairs(HUD.ends) do
         if expires > now then state[key .. "Left"] = expires - now end
+    end
+    if slice then
+        if state.sliceLeft and HUD.ends.slice ~= slice.previous then
+            -- Retain the last confirmed expiry across intermittent empty reads.
+            slice.expires, slice.instance = HUD.ends.slice, sliceInstance
+        elseif now >= slice.expires then
+            slice = nil
+        else
+            state.sliceLeft, state.sliceEstimated = slice.expires - now, true
+        end
     end
     return state
 end
@@ -170,14 +246,15 @@ end
 function HUD.cue(key, state, gain)
     local cd, active = state[key], state[key .. "Left"]
     if key == "slice" then
-        if active and active > 3 then return HUD.timer(active), "Active", "active" end
+        local timer = (state.sliceEstimated and "~" or "") .. HUD.timer(active)
+        if active and active > 3 then return timer, "Active", "active" end
         local enough = (state.points or 0) > 0 and (state.energy or 0) >= 25
         local hint = enough and "Refresh" or ((state.points or 0) == 0 and "Build 1 CP" or "Pool 25")
         if not active then
             if state.combat and state.enemy then return "Down", enough and "Apply" or hint, "urgent" end
             return "—", "Inactive", "idle"
         end
-        return HUD.timer(active), hint, active <= 1 and "urgent" or "soon"
+        return timer, hint, active <= 1 and "urgent" or "soon"
     end
     local note = ""
     local timer = (state[key .. "Estimated"] and "~" or "") .. HUD.timer(cd)
@@ -194,6 +271,6 @@ function HUD.cue(key, state, gain)
         return HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
     end
     if not cd then return "—", note ~= "" and note or "Unavailable", "idle" end
-    if cd == 0 then return "Ready", note, "ready" end
+    if cd == 0 then return timer, note, "ready" end
     return timer, note ~= "" and note or "Cooldown", cd <= (key == "shank" and 2 or 5) and "soon" or "idle"
 end
