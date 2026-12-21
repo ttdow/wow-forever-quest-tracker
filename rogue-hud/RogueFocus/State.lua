@@ -65,8 +65,10 @@ end
 
 function HUD.read(now)
     local target = readable(UnitExists("target"))
-    local enemy = target and readable(UnitCanAttack("player", "target")) and not readable(UnitIsDeadOrGhost("target"))
+    local alive = target and not readable(UnitIsDeadOrGhost("target"))
+    local enemy = alive and readable(UnitCanAttack("player", "target"))
     local state = {
+        playerHP = readable(UnitHealth("player")), playerMaxHP = readable(UnitHealthMax("player")),
         energy = readable(UnitPower("player", 3)), cap = readable(UnitPowerMax("player", 3)),
         enemy = enemy, combat = readable(UnitAffectingCombat("player")),
         shank = cooldown(spells.shank, now), flurry = cooldown(spells.flurry, now),
@@ -74,6 +76,12 @@ function HUD.read(now)
     }
     if target then
         state.hp, state.maxHP = readable(UnitHealth("target")), readable(UnitHealthMax("target"))
+        local powerType = alive and readable(UnitPowerType("target"))
+        if powerType then
+            state.powerType = powerType
+            state.power = readable(UnitPower("target", powerType))
+            state.maxPower = readable(UnitPowerMax("target", powerType))
+        end
         if enemy then state.points = targetPoints() end
     end
     for key, expires in pairs(HUD.ends) do
@@ -83,10 +91,15 @@ function HUD.read(now)
 end
 
 function HUD.sample(now)
-    -- Four-second phases show the alert, ready and active states without combat.
+    -- Cycle through the common target resources and alert states.
     local t = now % 16
+    local resource = math.floor(t / 4) % 3
+    local maxPower = resource == 0 and 4200 or 100
     return {
         combat = true, enemy = true, energy = math.floor(98 - (t % 8) * 6), cap = 110,
+        playerHP = math.floor(4950 + 950 * math.cos(t * math.pi / 8)), playerMaxHP = 5900,
+        powerType = ({0, 3, 1})[resource + 1], maxPower = maxPower,
+        power = math.floor(maxPower * (0.55 + 0.35 * math.sin(t))),
         hp = math.floor(86400 - t * 3800), maxHP = 95000, points = math.floor(t / 2) % 5 + 1,
         shank = math.max(0, 6 - t % 8), venomLeft = t % 8 < 4 and 4 - t % 8 or nil,
         sliceLeft = t < 13 and 13 - t or nil,

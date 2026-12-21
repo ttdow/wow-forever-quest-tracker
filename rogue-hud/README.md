@@ -1,16 +1,18 @@
 # Rogue Focus
 
-A standalone, read-only HUD for a level 60 WoW Forever Rogue. It targets interface 16001 (client 1.60.1). The standard Lua API and compatibility paths have been tested with simulated game events. Loading third-party addons and combat data availability still need confirmation in the Forever client.
+A standalone, read-only HUD for a level 60 WoW Forever Rogue. It targets interface 16001 (client 1.60.1).
 
 ## Setup
 
-Place the entire `RogueFocus` folder inside `_forever_/Interface/AddOns/`. Check that `RogueFocus.toc` is directly under `AddOns/RogueFocus/`. Exit the game completely and relaunch it. On your Rogue, look for the Rogue Focus chat message. If an AddOns menu is present, confirm the addon is enabled. If the client does not load addons, the slash commands will be unavailable.
+Place the entire `RogueFocus` folder inside `_forever_/Interface/AddOns/`. Check that `RogueFocus.toc` and `Crescent.tga` are directly under `AddOns/RogueFocus/`. Exit the game completely and relaunch it so the client can discover the new files. On your Rogue, look for the Rogue Focus chat message.
 
 1. Out of combat, type `/rhud test` to preview the warning states.
-2. Type `/rhud unlock`, then drag the panel below your character. Try `/rhud scale 0.85` if it overlaps your unit frames.
-3. Type `/rhud lock` to leave preview and make the panel click-through. It appears in combat or with a living hostile target. Preview and movement also end on entering combat.
+2. Type `/rhud unlock`, then drag the HUD to center the crescents around your character. Try `/rhud gap 24` for more space or `/rhud scale 0.85` for a smaller HUD.
+3. Type `/rhud lock` to leave preview and make the HUD click-through. It appears in combat or with a living hostile target. Preview and movement also end on entering combat or selecting a hostile target.
 
-The upper row shows current and maximum Energy, target HP and health percentage. Five segments and a count track combo points on your current target. The Energy marker is the maximum Energy that leaves room for the full net Shank gain before passive regeneration.
+The left crescents show your health and Energy. The right crescents show target health and the target's current resource, such as Mana, Energy or Rage. The inner arc disappears if the target has no resource pool. Health turns red at 25% or less. The white mark on your Energy arc shows how much room to leave for Shank before passive regeneration. Energy turns orange above that mark.
+
+Five segments and a count below the crescents track combo points on the current target. Both layouts show the same four ability timers.
 
 | Tile | Cues |
 | --- | --- |
@@ -23,16 +25,18 @@ Timers use the client’s reported cooldown and aura times. A global cooldown is
 ## Controls
 
 - `/rhud` shows help.
-- `/rhud test` toggles the animated preview.
+- `/rhud arcs` selects the default crescent layout. `/rhud panel` restores the compact Energy and target health bars. Each layout remembers its position and scale separately.
+- `/rhud gap 14` sets how far each side moves outward in UI units, from 0 to 64.
+- `/rhud test` toggles an animated preview that cycles through Mana, Energy and Rage.
 - `/rhud unlock` and `/rhud lock` enable and disable dragging.
 - `/rhud scale 1.2` sets the size between 0.6 and 2.
 - `/rhud pulse` switches between pulsing and steady color alerts.
 - `/rhud always` toggles visibility outside combat without an enemy.
 - `/rhud gain 35` sets the net Energy gain for Shank II with 5/5 Flash of Steel. Use 20 with no points in the talent. Each point adds 3.
-- `/rhud reset` restores the default position and scale.
+- `/rhud reset` restores the current layout's default position and scale, plus the gap in crescent mode.
 
 Settings are per character. The addon uses normal game APIs only and never casts abilities, changes your bindings or modifies Blizzard's frames. To remove it, exit the game and remove just the `RogueFocus` folder from AddOns.
 
 ## Development
 
-Run `lua5.1 rogue-hud/test.lua` from the repository root. The tests simulate combat state, cooldowns, active effects, movement, preview, protected values and target changes. Only the three files in the RogueFocus folder are required in game.
+Run `lua5.1 rogue-hud/test.lua` from the repository root. The tests simulate combat state, cooldowns, active effects, movement, preview, protected values, layout changes and target resources. Only the five files in the RogueFocus folder are required in game.

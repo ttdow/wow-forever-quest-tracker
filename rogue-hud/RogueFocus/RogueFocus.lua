@@ -1,8 +1,12 @@
 local _, HUD = ...
 local _, class = UnitClass("player")
 if class ~= "ROGUE" then return end
+if not HUD.createCrescents then
+    print("Rogue Focus needs its new crescent files. Exit WoW fully and relaunch it to finish the update.")
+    return
+end
 
-local W, H = 464, 144
+local W, H, ARC_H = 464, 144, 436
 local palette = {
     idle = {0.68, 0.76, 0.83}, ready = {0.39, 1.00, 0.65}, active = {0.36, 0.83, 1.00},
     soon = {1.00, 0.76, 0.25}, urgent = {1.00, 0.34, 0.28},
@@ -12,33 +16,39 @@ root:SetSize(W, H)
 root:SetFrameStrata("MEDIUM")
 root:SetMovable(true)
 root:SetClampedToScreen(true)
-root:EnableMouse(false)
 root:Hide()
 local db, preview, unlocked
-local function box(x, y, w, h, r, g, b, a, layer)
-    local tex = root:CreateTexture(nil, layer or "ARTWORK")
-    tex:SetPoint("TOPLEFT", root, "TOPLEFT", x, -y)
+local crescents = HUD.createCrescents(root)
+local panel = CreateFrame("Frame", nil, root)
+panel:SetSize(W, H)
+panel:SetPoint("BOTTOM", root, "BOTTOM")
+local bars = CreateFrame("Frame", nil, panel)
+bars:SetAllPoints(panel)
+local function box(x, y, w, h, r, g, b, a, layer, owner)
+    local tex = (owner or panel):CreateTexture(nil, layer or "ARTWORK")
+    tex:SetPoint("TOPLEFT", owner or panel, "TOPLEFT", x, -y)
     tex:SetSize(w, h)
     tex:SetColorTexture(r, g, b, a or 1)
     return tex
 end
-local function label(x, y, w, size, align)
-    local f = root:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+local function label(x, y, w, size, owner)
+    local f = (owner or panel):CreateFontString(nil, "OVERLAY", "GameFontNormal")
     f:SetFont(STANDARD_TEXT_FONT, size, "OUTLINE")
     f:SetTextColor(1, 1, 1)
-    f:SetPoint("TOPLEFT", root, "TOPLEFT", x, -y)
+    f:SetPoint("TOPLEFT", owner or panel, "TOPLEFT", x, -y)
     f:SetSize(w, size + 5)
-    f:SetJustifyH(align or "CENTER")
+    f:SetJustifyH("CENTER")
     return f
 end
-box(0, 0, W, H, 0.025, 0.032, 0.043, 0.89, "BACKGROUND")
-local mode = label(0, -22, W, 14)
+box(0, 0, W, 39, 0.025, 0.032, 0.043, 0.89, "BACKGROUND", bars)
+box(0, 39, W, H - 39, 0.025, 0.032, 0.043, 0.89, "BACKGROUND")
+local mode = label(0, -22, W, 14, root)
 local function bar(x)
-    box(x, 7, 222, 30, 0.10, 0.12, 0.15, 1, "BORDER")
-    return { fill = box(x, 7, 222, 30, 1, 1, 1), text = label(x, 9, 222, 20) }
+    box(x, 7, 222, 30, 0.10, 0.12, 0.15, 1, "BORDER", bars)
+    return { fill = box(x, 7, 222, 30, 1, 1, 1, 1, "ARTWORK", bars), text = label(x, 9, 222, 20, bars) }
 end
 local energy, health = bar(7), bar(235)
-local threshold = box(7, 7, 2, 30, 1, 0.96, 0.78, 0.9, "OVERLAY")
+local threshold = box(7, 7, 2, 30, 1, 0.96, 0.78, 0.9, "OVERLAY", bars)
 local points = {}
 for i = 1, 5 do
     points[i] = box(7 + (i - 1) * 91, 42, 86, 11, 0.2, 0.2, 0.2)
@@ -51,13 +61,13 @@ for i, key in ipairs({"shank", "slice", "flurry", "light"}) do
     local tile = {
         back = box(x, 59, 111, 78, 0.1, 0.1, 0.1, 1, "BORDER"),
         stripe = box(x, 59, 111, 3, 1, 1, 1),
-        icon = root:CreateTexture(nil, "ARTWORK"),
+        icon = panel:CreateTexture(nil, "ARTWORK"),
         title = label(x, 64, 111, 13),
         timer = label(x + 31, 84, 79, 21),
         note = label(x, 114, 111, 13),
     }
     tile.icon:SetSize(26, 26)
-    tile.icon:SetPoint("TOPLEFT", root, "TOPLEFT", x + 6, -84)
+    tile.icon:SetPoint("TOPLEFT", panel, "TOPLEFT", x + 6, -84)
     tile.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     tile.title:SetText(names[key])
     tiles[key] = tile
@@ -74,7 +84,7 @@ local function paintBar(b, value, max, r, g, blue, text)
     b.text:SetText(text)
 end
 
-local function render(s, now)
+local function renderBars(s)
     local e, cap = s.energy, s.cap
     local hp, total = s.hp, s.maxHP
     local hasEnergy = e and cap and cap > 0
@@ -84,11 +94,15 @@ local function render(s, now)
         hasEnergy and ("Energy  " .. e .. " / " .. cap) or "Energy  —")
     if hasEnergy and cap > db.gain then
         threshold:ClearAllPoints()
-        threshold:SetPoint("TOPLEFT", root, "TOPLEFT", 7 + 222 * (cap - db.gain) / cap, -7)
+        threshold:SetPoint("TOPLEFT", bars, "TOPLEFT", 7 + 222 * (cap - db.gain) / cap, -7)
         threshold:Show()
     else threshold:Hide() end
     paintBar(health, hp, total, 0.08, 0.50, 0.32,
         hasHP and string.format("HP  %d   %d%%", hp, math.ceil(100 * hp / total)) or "Target HP  —")
+end
+
+local function render(s, now)
+    if db.arcs then crescents:render(s, db) else renderBars(s) end
     for i, pip in ipairs(points) do
         if i <= (s.points or 0) then pip:SetColorTexture(1, 0.32, 0.16)
         else pip:SetColorTexture(0.17, 0.19, 0.22) end
@@ -115,8 +129,20 @@ end
 
 local function anchor()
     root:ClearAllPoints()
-    root:SetScale(db.scale)
-    root:SetPoint("CENTER", UIParent, "CENTER", db.x, db.y)
+    if db.arcs then
+        root:SetSize(W, ARC_H)
+        root:SetScale(db.arcScale)
+        root:SetPoint("CENTER", UIParent, "CENTER", db.arcX, db.arcY)
+        bars:Hide()
+        crescents:place(db.gap)
+        crescents:Show()
+    else
+        root:SetSize(W, H)
+        root:SetScale(db.scale)
+        root:SetPoint("CENTER", UIParent, "CENTER", db.x, db.y)
+        crescents:Hide()
+        bars:Show()
+    end
 end
 local function update()
     local now = GetTime()
@@ -137,11 +163,13 @@ local function stop(self)
     local px, py = UIParent:GetCenter()
     if x and px then
         local ratio = UIParent:GetEffectiveScale() / self:GetEffectiveScale()
-        db.x, db.y = x - px * ratio, y - py * ratio
+        x, y = x - px * ratio, y - py * ratio
+        if db.arcs then db.arcX, db.arcY = x, y else db.x, db.y = x, y end
         anchor()
     end
 end
 root:SetScript("OnDragStop", stop)
+root:EnableMouse(false)
 local function say(text) print("|cff74eab0Rogue Focus|r  " .. text) end
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
@@ -149,7 +177,8 @@ events:SetScript("OnEvent", function(_, event, unit)
     if event == "PLAYER_LOGIN" then
         if type(RogueFocusDB) ~= "table" then RogueFocusDB = {} end
         db = RogueFocusDB
-        for key, value in pairs({x = 0, y = -155, scale = 1, pulse = true, always = false, gain = 35}) do
+        for key, value in pairs({x = 0, y = -155, scale = 1,
+            arcs = true, arcX = 0, arcY = -57, arcScale = 1, gap = 14, pulse = true, always = false, gain = 35}) do
             if type(db[key]) ~= type(value) then db[key] = value end
         end
         anchor()
@@ -166,7 +195,7 @@ events:SetScript("OnEvent", function(_, event, unit)
             elapsed = 0
             update()
         end)
-        say("/rhud test to preview  ·  /rhud unlock to move  ·  /rhud for help")
+        say("/rhud test to preview  ·  /rhud arcs or /rhud panel  ·  /rhud for help")
     end
     if event == "PLAYER_LOGIN" or event == "PLAYER_ENTERING_WORLD" or event == "UNIT_AURA" then
         HUD.refreshAuras()
@@ -191,13 +220,21 @@ SlashCmdList.ROGUEFOCUS = function(input)
         return
     end
     if cmd == "test" then preview = not preview
+    elseif cmd == "arcs" or cmd == "panel" then
+        if unlocked then stop(root) end
+        db.arcs = cmd == "arcs"
+    elseif cmd == "gap" and tonumber(arg) then
+        db.gap = math.max(0, math.min(64, tonumber(arg)))
     elseif cmd == "unlock" then unlocked = true
     elseif cmd == "lock" or cmd == "reset" then
         if unlocked then stop(root) end
         unlocked, preview = false, false
-        if cmd == "reset" then db.x, db.y, db.scale = 0, -155, 1 end
+        if cmd == "reset" then
+            if db.arcs then db.arcX, db.arcY, db.arcScale, db.gap = 0, -57, 1, 14
+            else db.x, db.y, db.scale = 0, -155, 1 end
+        end
     elseif cmd == "scale" and tonumber(arg) then
-        db.scale = math.max(0.6, math.min(2, tonumber(arg)))
+        db[db.arcs and "arcScale" or "scale"] = math.max(0.6, math.min(2, tonumber(arg)))
     elseif cmd == "gain" and tonumber(arg) then
         db.gain = math.max(0, math.min(100, math.floor(tonumber(arg))))
         say("Net Shank gain set to " .. db.gain .. " Energy.")
@@ -208,7 +245,7 @@ SlashCmdList.ROGUEFOCUS = function(input)
         db.pulse = not db.pulse
         say(db.pulse and "Pulsing alerts on." or "Steady alerts.")
     else
-        say("/rhud test, unlock, lock, scale 1.2, reset, always, pulse, gain 35")
+        say("/rhud arcs, panel, gap 14, test, unlock, lock, scale 1.2, reset, always, pulse, gain 35")
         return
     end
     root:EnableMouse(unlocked or false)

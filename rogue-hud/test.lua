@@ -4,19 +4,28 @@ local function load(name)
     assert(loadfile("rogue-hud/RogueFocus/" .. name .. ".lua"))("RogueFocus", HUD)
 end
 load("State")
+load("Crescents")
 
 local now, power, cap, hp, combo = 100, 75, 110, 600, 4
+local powerType, value, maxPower = 0, 1250, 2500
 local enemy, combat = true, true
 local aura, cd = {}, {}
 function UnitClass() return "Rogue", "ROGUE" end
 function GetTime() return now end
-function UnitPower(unit, kind) if kind == 3 then return power else return combo end end
-function UnitPowerMax() return cap end
+function UnitPowerType(unit) assert(unit == "target") return powerType end
+function UnitPower(unit, kind)
+    if unit == "target" then assert(kind == powerType) return value end
+    if kind == 3 then return power else return combo end
+end
+function UnitPowerMax(unit, kind)
+    if unit == "target" then assert(kind == powerType) return maxPower end
+    return cap
+end
 function UnitExists() return enemy end
 function UnitCanAttack() return enemy end
 function UnitIsDeadOrGhost() return hp == 0 end
-function UnitHealth() return hp end
-function UnitHealthMax() return 1000 end
+function UnitHealth(unit) return unit == "player" and 4500 or hp end
+function UnitHealthMax(unit) return unit == "player" and 5000 or 1000 end
 function UnitAffectingCombat() return combat end
 function InCombatLockdown() return combat end
 function GetComboPoints(p,t) assert(p=="player" and t=="target") return combo end
@@ -78,20 +87,27 @@ now=now+5
 check("flurry","ready","Ready")
 assert(HUD.read(now).points==1)
 hp=0
-assert(not HUD.read(now).points)
+assert(not HUD.read(now).points and not HUD.read(now).power)
 enemy,combat=false,false
 assert(not HUD.read(now).points and not HUD.read(now).hp)
 check("slice","idle","—")
 print("Cooldown, GCD, Energy, buff and target tests passed.")
 
 local root, events
-local labels={}
+local labels, arcs = {}, {}
 local function widget()
     local w={visible=true,scripts={},scale=1}
-    for _,k in ipairs({"SetPoint","ClearAllPoints","SetFont","SetTextColor","SetJustifyH",
-        "SetMovable","SetFrameStrata","SetClampedToScreen","SetTexCoord","SetWidth","SetSize",
-        "SetTexture","SetColorTexture","RegisterForDrag","RegisterUnitEvent","RegisterEvent",
+    for _,k in ipairs({"SetAllPoints","ClearAllPoints","SetFont","SetTextColor","SetJustifyH",
+        "SetMovable","SetFrameStrata","SetClampedToScreen","SetRotation","SetWidth",
+        "SetColorTexture","RegisterForDrag","RegisterUnitEvent","RegisterEvent",
         "StartMoving","StopMovingOrSizing"}) do w[k]=function()end end
+    function w:SetPoint(...)self.point={...}end
+    function w:SetSize(width,height)self.width,self.height=width,height end
+    function w:SetTexCoord(...)self.uv={...}end
+    function w:SetVertexColor(...)self.color={...}end
+    function w:SetTexture(path)
+        if path=="Interface\\AddOns\\RogueFocus\\Crescent.tga" then arcs[#arcs+1]=self end
+    end
     function w:SetScript(k,v)self.scripts[k]=v end
     function w:CreateTexture()return widget()end
     function w:CreateFontString()return widget()end
@@ -106,29 +122,57 @@ local function widget()
 end
 UIParent=widget()
 SlashCmdList={}
-function CreateFrame(kind,name)
+function CreateFrame(kind,name,parent)
     local w=widget()
-    if name then root=w else events=w end
+    if name then root=w elseif not parent then events=w end
     return w
 end
+RogueFocusDB={x=12,y=-180,scale=0.9}
 load("RogueFocus")
 local function event(k)events.scripts.OnEvent(events,k)end
 event("PLAYER_LOGIN")
 assert(not root.visible)
+assert(RogueFocusDB.arcs and root.scale==1 and #arcs==8)
+assert(HUD.sample(0).powerType==0 and HUD.sample(4).powerType==3 and HUD.sample(8).powerType==1)
 local cmd=SlashCmdList.ROGUEFOCUS
 cmd("test")
 assert(root.visible and not root.mouse)
 cmd("unlock")
 assert(root.mouse)
 root.scripts.OnDragStop(root)
-assert(RogueFocusDB.x==100 and RogueFocusDB.y==-100)
+assert(RogueFocusDB.arcX==100 and RogueFocusDB.arcY==-100)
 cmd("scale 1.25")
 assert(root.scale==1.25)
 combat,enemy,hp,combo,power=true,true,700,2,91
 labels={}
 event("PLAYER_REGEN_DISABLED")
 assert(not root.mouse and root.visible)
-assert(labels["2 CP"] and labels["Energy  91 / 110"] and labels["HP  700   70%"])
+assert(labels["2 CP"] and labels["Energy  91 / 110"] and labels["Target  700  ·  70%"])
+assert(labels["You  4500  ·  90%"] and labels["Mana  1250 / 2500"])
+assert(arcs[2].uv[1]==0 and arcs[2].uv[2]==1)
+assert(arcs[8].uv[1]==1 and arcs[8].uv[2]==0 and arcs[8].uv[3]==0.5 and arcs[8].uv[4]==1)
+assert(math.abs(arcs[8].height - 160*0.86)<0.001)
+cmd("gap 26")
+assert(arcs[1].point[4]==-106 and arcs[5].point[4]==106)
+powerType,value,maxPower=1,0,100
+event("PLAYER_TARGET_CHANGED")
+assert(labels["Rage  0 / 100"] and arcs[7].visible and not arcs[8].visible)
+powerType,value,hp=3,100,200
+event("PLAYER_TARGET_CHANGED")
+assert(labels["Energy  100 / 100"] and arcs[8].visible and arcs[8].color[2]==0.85)
+assert(arcs[6].color[1]==1 and arcs[6].color[2]==0.36)
+maxPower=0
+event("PLAYER_TARGET_CHANGED")
+assert(not arcs[7].visible and not arcs[8].visible)
+powerType,hp=secret,secret
+event("PLAYER_TARGET_CHANGED")
+assert(not arcs[5].visible and not arcs[6].visible and not arcs[7].visible)
+hp=700
+cmd("panel")
+assert(root.scale==0.9 and root.point[4]==12 and root.point[5]==-180 and labels["HP  700   70%"])
+cmd("arcs")
+assert(root.scale==1.25 and RogueFocusDB.gap==26)
+cmd("panel")
 hp,power,combo=secret,secret,secret
 events.scripts.OnUpdate(events,0.1)
 assert(labels["Target HP  —"] and labels["Energy  —"])
@@ -140,6 +184,11 @@ cmd("always")
 assert(root.visible)
 cmd("reset")
 assert(RogueFocusDB.x==0 and RogueFocusDB.y==-155 and root.scale==1)
+cmd("arcs")
+cmd("reset")
+assert(root.scale==1 and RogueFocusDB.arcY==-57 and RogueFocusDB.gap==14)
+assert(not arcs[5].visible and not arcs[7].visible)
+print("Crescent geometry, layout settings and resource changes passed.")
 cmd("pulse")
 assert(not RogueFocusDB.pulse)
 C_UnitAuras,C_Spell,GetComboPoints=nil,nil,nil
