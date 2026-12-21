@@ -1,5 +1,5 @@
-import { subtletyActions, resolveSubtlety } from "./subtlety.js?v=2";
-import { DAMAGE_COOLDOWNS, runEncounter, TICKS_PER_SECOND } from "./encounter.js?v=9";
+import { subtletyActions, resolveSubtlety } from "./subtlety.js?v=3";
+import { DAMAGE_COOLDOWNS, runEncounter, targetEnd, TICKS_PER_SECOND } from "./encounter.js?v=10";
 import { TALENT_TREES } from "./talent-data.js?v=1";
 
 export const SINISTER_STRIKE_RANKS = [
@@ -332,14 +332,15 @@ function storeDamage(marks, time, damage) {
   if (!marks) return;
   for (let i = marks.length - 1; i >= 0; i--) {
     if (marks[i].time <= time) {
-      if (time < marks[i].time + 60) marks[i].stored += damage;
+      if (time < marks[i].time + 60 && time < marks[i].targetEnd) marks[i].stored += damage;
       break;
     }
   }
 }
 
-function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0, time = 0) {
-  const outcome = rollOutcome(attack.outcomeTables[buffs], random());
+function recordAttack(attack, random, damageBySource, extraSwing, procs, buffs = 0, points = 0, time = 0, cold = false) {
+  const table = attack.outcomeTables[buffs];
+  const outcome = rollOutcome(cold ? meleeCritOutcomes(table, 1) : table, random());
   const [min, max] = (points > 0 ? attack.finisherRanges?.[points] : undefined) ?? attack.baseRange;
   const rolledDamage = min + random() * (max - min) + timedDamageBonus(attack, buffs, points);
   const damageScale = outcome.damageRange
@@ -460,7 +461,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
   let min = Infinity;
   let max = -Infinity;
   let totalPoints = 0;
-  for (const { count, buffs, points } of active) {
+  for (const { count, buffs, points, cold } of active) {
     const [baseLow, baseHigh] = (points > 0 ? finisherRanges?.[points] : undefined) ?? range;
     const bonus = timedDamageBonus(source, buffs, points);
     const low = baseLow + bonus;
@@ -468,7 +469,7 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
     min = Math.min(min, low);
     max = Math.max(max, high);
     totalPoints += count * points;
-    const outcomes = outcomeTables[buffs];
+    const outcomes = cold ? meleeCritOutcomes(outcomeTables[buffs], 1) : outcomeTables[buffs];
     for (const outcome of outcomes) {
       const { name, probability, multiplier } = outcome;
       const previous = mixedOutcomes.get(name)?.probability ?? 0;
@@ -488,6 +489,25 @@ function summarizeAttack(source, index, duration, damageAfterArmour) {
     expectedDps: attempts > 0 ? damage / duration : 0,
     meanDamagePerLandedHit: landedChance > 0 ? damage / (attempts || 1) / landedChance : 0,
   };
+}
+
+function encounterSchedule({ meleeInterruptions, targetSwitchSeconds }) {
+  const ticks = seconds => {
+    const value = seconds * TICKS_PER_SECOND;
+    if (!Number.isSafeInteger(value) || value < 1 || typeof seconds !== "number") {
+      throw new RangeError("Use positive intervals in steps of 0.1 seconds.");
+    }
+    return value;
+  };
+  const schedule = {};
+  if (meleeInterruptions) {
+    const every = ticks(meleeInterruptions.every);
+    const length = ticks(meleeInterruptions.length);
+    if (length >= every) throw new RangeError("Melee downtime must be shorter than the interruption interval.");
+    schedule.interruptions = { every, length };
+  }
+  if (targetSwitchSeconds != null) schedule.switchTicks = ticks(targetSwitchSeconds);
+  return schedule;
 }
 
 function prepareDamage(settings) {
@@ -516,6 +536,7 @@ function prepareDamage(settings) {
   const energyCap = maximumEnergy(talents);
   const cooldowns = {
     ...requestedCooldowns,
+    coldBlood: Boolean(talents.coldBlood && requestedCooldowns.coldBlood !== false),
     ...(talents.bladeFlurry === 0 && { bladeFlurry: false }),
     ...(talents.adrenalineRush === 0 && { adrenalineRush: false }),
   };
@@ -671,6 +692,7 @@ function prepareDamage(settings) {
     slice: slice && !deepSub ? sliceAndDiceActions(slice, sliceAndDicePoints, talents) : undefined,
   };
   const encounter = {
+    ...encounterSchedule(settings),
     rotationSamples: settings.rotationSamples ?? DEFAULT_ROTATION_SAMPLES,
     rotation, energyCap, durationTicks, end: fightEnd, speeds: [mainHand.speed, offHand.speed],
     selected: cooldowns, timing: cooldownTiming, slicePoints: slice ? sliceAndDicePoints : 0, finisherPoints,
@@ -689,6 +711,14 @@ function prepareDamage(settings) {
   const crusaderAp = hasCrusader ? CRUSADER_STRENGTH * (crusaderUptime[0] + crusaderUptime[1]) : 0;
   const apDps = attackPower / 14;
   const casts = timing.counts;
+  function specialCounts(name, points = 0) {
+    const variants = attackCounts(casts[name], points);
+    const cold = casts[`cold_${name}`];
+    if (cold) cold.forEach((count, buffs) => {
+      if (count) variants.push({ count, buffs, points, cold: true });
+    });
+    return variants;
+  }
   const defiasUptime = timing.defiasUptime;
   const defiasCrit = defiasJuggernaut?.swamp ? 0.04 : 0.02;
   const withDefias = (outcomes) => meleeCritOutcomes(outcomes, defiasCrit, defiasUptime);
@@ -730,7 +760,7 @@ function prepareDamage(settings) {
       strike.bonusDamage, aggressionMultiplier),
     apCoefficient: normalizedSpeed / 14 * aggressionMultiplier,
     zealDamage: zealDamage * aggressionMultiplier,
-    variants: attackCounts(casts.strike),
+    variants: specialCounts("strike"),
     outcomes: withDefias(strikeTable),
     felstrikerTable: felstrikerSpecial?.map((outcome, index) => ({ ...outcome, multiplier: strikeTable[index].multiplier })),
     procChance: effects.mainProc,
@@ -760,7 +790,7 @@ function prepareDamage(settings) {
       range: finisherRanges[evisceratePoints],
       finisherRanges,
       apCoefficient: EVISCERATE_AP_PER_POINT * finisherMultiplier,
-      variants: finisherRanges.slice(1).flatMap((_, index) => attackCounts(casts[`finisher${index + 1}`], index + 1)),
+      variants: finisherRanges.slice(1).flatMap((_, index) => specialCounts(`finisher${index + 1}`, index + 1)),
       outcomes: withDefias(specialTable),
       felstrikerTable: felstrikerSpecial,
       procChance: effects.mainProc,
@@ -898,6 +928,15 @@ function prepareDamage(settings) {
   }
   const poisonChance = INSTANT_POISON_PROC_CHANCE + 0.02 * talents.improvedPoisons;
   const poisonDamageMultiplier = 1 + 0.04 * talents.vilePoisons;
+  // Effective partial resistance scales the whole hit, including AP and Venom, without rerolling applications.
+  function poisonScale(resisted = 0) {
+    if (!Number.isFinite(resisted) || resisted < 0 || resisted > 100) {
+      throw new RangeError("Set poison damage resisted to 0–100%.");
+    }
+    return poisonDamageMultiplier * (1 - resisted / 100);
+  }
+  const instantScale = poisonScale(settings.instantResisted);
+  const deadlyScale = poisonScale(settings.deadlyResisted);
   const poisonBaseCrit = settings.poisonBaseCrit ?? DEFAULT_POISON_BASE_CRIT;
   if (!Number.isFinite(poisonBaseCrit) || poisonBaseCrit < 0 || poisonBaseCrit > 100) {
     throw new RangeError("Enter a base poison crit chance from 0 to 100%.");
@@ -917,17 +956,17 @@ function prepareDamage(settings) {
       type: "poison",
       poisonRank: poison.rank,
       name: `Instant Poison ${poison.rank}`,
-      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT, 0, poisonDamageMultiplier),
-      apCoefficient: INSTANT_POISON_AP_COEFFICIENT * poisonDamageMultiplier,
+      range: rawRange(poison, attackPower * INSTANT_POISON_AP_COEFFICIENT, 0, instantScale),
+      apCoefficient: INSTANT_POISON_AP_COEFFICIENT * instantScale,
       variants: attackCounts(eligibleHits),
       outcomes: poisonOutcomes,
       procChance: 0,
       damageMultiplier: 1,
     });
   }
-  const deadlyCoefficient = DEADLY_POISON_AP_COEFFICIENT * poisonDamageMultiplier;
+  const deadlyCoefficient = DEADLY_POISON_AP_COEFFICIENT * deadlyScale;
   const deadlyByRank = new Map([...poisons].filter(({ value }) => value).map(({ value, tickDamage }) =>
-    [value, tickDamage * poisonDamageMultiplier + attackPower * deadlyCoefficient]));
+    [value, tickDamage * deadlyScale + attackPower * deadlyCoefficient]));
   if (deadlyByRank.size) {
     const tickDamage = [...deadlyByRank.values()];
     const maxBuffAp = argentAp + CRUSADER_STRENGTH * crusaderChances.filter(Boolean).length;
@@ -974,7 +1013,8 @@ function prepareDamage(settings) {
     ...(rotation.slice && { sliceAndDice: { uptime: timing.uptime.slice, casts: timing.casts.slice } }),
     cooldownResults: Object.entries(DAMAGE_COOLDOWNS)
       .filter(([key]) => cooldowns[key])
-      .map(([key, { name }]) => ({ name, casts: timing.casts[key], uptime: timing.uptime[key] })),
+      .map(([key, { name }]) => ({ name, casts: timing.casts[key], uptime: timing.uptime[key] }))
+      .concat(cooldowns.coldBlood ? [{ name: "Cold Blood", casts: timing.casts.coldBlood }] : []),
   };
 }
 
@@ -1038,7 +1078,8 @@ function resolveIronfoe(events, chance, random, fire) {
   }
 }
 
-function resolvePeriodicProc(events, chances, random, duration, effect) {
+function resolvePeriodicProc(events, chances, random, encounter, effect) {
+  const duration = encounter.durationTicks;
   const interval = effect.interval * TICKS_PER_SECOND;
   const activeTicks = effect.duration * TICKS_PER_SECOND;
   let expiry = 0;
@@ -1058,8 +1099,9 @@ function resolvePeriodicProc(events, chances, random, duration, effect) {
   for (const { time, hand, landed } of events) {
     if (!landed || !chances[hand] || random() >= chances[hand]) continue;
     tickThrough(time);
-    uptimeTicks += Math.min(duration, time + activeTicks) - Math.min(duration, Math.max(time, expiry));
-    expiry = time + activeTicks;
+    const end = Math.min(targetEnd(time, duration, encounter.switchTicks), time + activeTicks);
+    uptimeTicks += end - Math.min(duration, Math.max(time, expiry));
+    expiry = end;
     nextTick = time + interval;
     applications++;
   }
@@ -1123,8 +1165,9 @@ function resolveDeadlyPoison(hits, encounter, apCoefficient, critChance, critRan
     }
     stacks = Math.min(stacks + 1, DEADLY_POISON_STACK_LIMIT);
     damagePerStack = Math.max(damagePerStack, hit.damagePerStack);
-    uptime += Math.min(duration, hit.time + lifetime) - Math.min(duration, Math.max(hit.time, expiry));
-    expiry = hit.time + lifetime;
+    const end = Math.min(targetEnd(hit.time, duration, encounter.switchTicks), hit.time + lifetime);
+    uptime += end - Math.min(duration, Math.max(hit.time, expiry));
+    expiry = end;
   }
   tickThrough(duration);
   return { applications: hits.length, ticks, stackTicks, uptime: uptime / duration, damage, rolledDamage, expectedCritTicks };
@@ -1210,7 +1253,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
   if (handOfJustice) counts.handOfJustice = newCounts();
   if (ironfoeChance) counts.ironfoe = newCounts();
   for (let points = 1; points <= COMBO_POINT_CAP; points++) counts[`finisher${points}`] = newCounts();
-  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
+  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0, coldBlood: 0 };
   const uptime = { ...casts };
   const armorEnergize = { procs: 0, restored: 0, wasted: 0 };
   let defiasUptime = 0;
@@ -1250,12 +1293,13 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
       if (landed || hand === 0) meleeEvents?.push({ time, buffs, landed, hand, mainSwing: hand === 0 });
       return landed;
     });
-    const cast = (action, light, points, time) => {
+    const cast = (action, light, points, time, cold) => {
       const buffs = buffState ? buffState.at(time, light) : Number(light);
       const shank = action.type === "shank";
       if (action.type === "mark" || action.type === "rupture" || action.type === "garrote") return random() >= action.avoid;
       const name = action.type === "finisher" ? `finisher${points}` : action.type;
-      counts[name][buffs]++;
+      if (cold) (counts[`cold_${name}`] ??= newCounts())[buffs]++;
+      else counts[name][buffs]++;
       const avoidance = buffs & FELSTRIKER && !shank
         ? encounter.felstrikerAvoidance[2] : action.avoid;
       const landed = random() >= avoidance;
@@ -1281,7 +1325,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
     armorEnergize.restored += result.armorEnergize.restored;
     for (const buff of Object.keys(casts)) {
       casts[buff] += result.casts[buff];
-      uptime[buff] += result.uptime[buff];
+      uptime[buff] += result.uptime[buff] ?? 0;
     }
     for (let light = 0; !buffState && light <= 1; light++) {
       counts.main[light] += result.swings[0][light];
@@ -1305,7 +1349,7 @@ function sampleEncounter(encounter, handOfJustice, swingAvoidance, defiasChance,
     for (const [index, [type, chances]] of periodicEntries.entries()) {
       if (!chances.some(Boolean)) continue;
       const procRandom = seededRandom(89 + trial * 0x4a9f81d7 + index * 0x9e3779b9);
-      const result = resolvePeriodicProc(meleeEvents, chances, procRandom, encounter.durationTicks, PERIODIC_PROCS[type]);
+      const result = resolvePeriodicProc(meleeEvents, chances, procRandom, encounter, PERIODIC_PROCS[type]);
       for (const key of Object.keys(result)) periodic[type][key] += result[key];
     }
     if (buffState) {
@@ -1427,20 +1471,23 @@ function sampleDamage(settings, estimate, seed) {
     row.tickDamage = (row.tickDamage ?? 0) + normal * (1 + crit);
     row.attempts++;
   }
-  const cast = (action, light, points, time) => {
+  const cast = (action, light, points, time, cold) => {
     const buffs = buffState ? buffState.at(time, light) : Number(light);
     if (venom && action.type === "shank") procs.venomStarts.push(time);
     if (sub && special.has(action.type)) {
       if (random() < action.avoid) return false;
       const event = { type: action.type, time, points, stored: 0,
+        targetEnd: targetEnd(time, encounter.durationTicks, encounter.switchTicks),
         ap: settings.attackPower + bonusAttackPower(buffs, encounter.argentAp ?? 0),
         crit: settings.crit + 100 * temporaryCritBonus(buffs, encounter.blackhandCrit ?? 0) };
       events.push(event);
       if (action.type === "mark") procs.marks.push(event);
       return true;
     }
-    const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time);
-    if (sub && landed && action.type === "strike") events.push({ time, type: "strike" });
+    const landed = recordAttack(abilityAttacks[action.type], random, damageBySource, extraSwing, procs, buffs, points, time, cold);
+    if (sub && landed && action.type === "strike") {
+      events.push({ time, type: "strike", targetEnd: targetEnd(time, encounter.durationTicks, encounter.switchTicks) });
+    }
     const shank = action.type === "shank";
     if (hits && landed) hits.push({ time, buffs });
     if (landed) buffState?.onHit(time, shank ? 1 : 0, shank);
@@ -1499,7 +1546,7 @@ function sampleDamage(settings, estimate, seed) {
       });
     }
     for (const { attack, effect, chances, random } of periodicAttacks) {
-      const { ticks } = resolvePeriodicProc(meleeEvents, chances, random, settings.duration * TICKS_PER_SECOND, effect);
+      const { ticks } = resolvePeriodicProc(meleeEvents, chances, random, encounter, effect);
       damageBySource[attack.index] += ticks * effect.damage;
     }
     if (deadlyAttack) {

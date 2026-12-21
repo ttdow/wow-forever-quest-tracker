@@ -8,7 +8,7 @@
   <title>Rogue damage simulator · WoW Forever</title>
   <link rel="stylesheet" href="../style.css?v=62">
   <link rel="stylesheet" href="./simulator.css?v=20">
-  <script type="module" src="./page.js?v=82"></script>
+  <script type="module" src="./page.js?v=83"></script>
 </head>
 <body>
   <main class="sim-page">
@@ -86,6 +86,21 @@
           <label>Fight length (seconds)<input name="duration" type="number" min="10" max="300" step="any" required></label>
         </div>
         <details class="sim-weapon sim-rogue-talents">
+          <summary>Encounter options</summary>
+          <div class="sim-talent-groups">
+            <label class="sim-option"><input name="interruptMelee" type="checkbox" aria-controls="sim-interruption-fields"> Interrupt melee contact</label>
+            <div class="sim-fields" id="sim-interruption-fields" hidden>
+              <label>Interrupt every (seconds)<input name="interruptEvery" type="number" value="15" min="0.1" step="0.1" required disabled></label>
+              <label>Seconds out of melee<input name="interruptLength" type="number" value="5" min="0.1" step="0.1" required disabled></label>
+            </div>
+            <label class="sim-option"><input name="switchTargets" type="checkbox" aria-controls="sim-switch-fields"> Replace target periodically</label>
+            <div class="sim-fields" id="sim-switch-fields" hidden>
+              <label>Replace target every (seconds)<input name="switchEvery" type="number" value="30" min="0.1" step="0.1" required disabled></label>
+              <p class="sim-muted sim-full-width sim-field-help">The old target dies and a fresh one with the same stats appears. Combo points and effects on the old target expire.</p>
+            </div>
+          </div>
+        </details>
+        <details class="sim-weapon sim-rogue-talents">
           <summary>Weapon skills</summary>
           <p id="weapon-skills-help" class="sim-muted sim-compare-help">Base skills before item and set bonuses. Blank uses 5 × Rogue level. Equipped bonuses apply automatically, and weapons of the same type share a skill.</p>
           <div class="sim-fields" aria-describedby="weapon-skills-help" role="group" aria-label="Base weapon skills">
@@ -109,6 +124,12 @@
             <label>Poison crit before Malice and buffs (%)
               <input name="poisonBaseCrit" type="number" min="0" max="100" step="0.1" required>
             </label>
+            <label>Instant damage resisted (%)
+              <input name="instantResisted" type="number" min="0" max="100" step="any" value="0" required>
+            </label>
+            <label>Deadly damage resisted (%)
+              <input name="deadlyResisted" type="number" min="0" max="100" step="any" value="0" required>
+            </label>
           </div>
         </fieldset>
         <details class="sim-weapon sim-rogue-talents">
@@ -129,6 +150,7 @@
           <legend>Damage cooldowns</legend>
           <label class="sim-option"><input name="bladeFlurry" type="checkbox">Blade Flurry</label>
           <label class="sim-option"><input name="adrenalineRush" type="checkbox">Adrenaline Rush</label>
+          <label class="sim-option"><input name="coldBlood" type="checkbox" checked>Cold Blood</label>
           <label class="sim-option"><input name="elunesLight" type="checkbox">Elune’s Light</label>
           <label class="sim-armour-option">Cooldown timing
             <select name="cooldownTiming" disabled>
@@ -501,6 +523,7 @@
       <p>Crusader rolls on landed swings from the enchanted weapon. Sinister Strike, Eviscerate and Hack and Slash extra swings use the main hand. Shank uses the off hand. The chance per hit is unhasted weapon speed divided by 60. Each proc starts or refreshes that hand’s Holy Strength buff. Haste and extra attacks can raise actual procs per minute.</p>
       <p>Blade Flurry costs 25 Energy and gives 20% more melee attack speed for 15 seconds on a 2-minute cooldown. It multiplies with Slice and Dice and adds no cleave damage in this single-target model. Adrenaline Rush doubles Energy regeneration for 15 seconds on a 5-minute cooldown. Both use the global cooldown. Swing progress carries through haste changes.</p>
       <p>Elune’s Light adds 10 percentage points of crit for 15 seconds on a 3-minute cooldown and can be used during the global cooldown. Align mode can hold it for up to 15 seconds to overlap Blade Flurry and Adrenaline Rush when possible, while preserving the number of uses.</p>
+      <p>Cold Blood has a 3-minute cooldown. The simulator pairs it with Eviscerate, or with the builder when Eviscerate is disabled. Misses, dodges and parries leave it active until the next eligible hit. During melee interruptions, swing progress and the rotation pause while Energy regenerates and buffs, cooldowns and effects on living targets continue.</p>
       <p>The model uses Classic-style estimates for armour, glancing blows, and melee attack chances against the selected target Defense. Sinister Strike uses 1.7-second normalization for daggers and 2.4 seconds for other one-handed weapons.</p>
       <p>Each Hack and Slash rank adds 1 percentage point of crit for dagger or fist attacks, or 1 percentage point of extra-swing chance for landed sword or axe attacks. Extra swings use the normal main-hand hit table, leave the regular swing timer in place, and cannot trigger another extra swing.</p>
       <p>Hack and Slash with a main-hand mace reduces target armour for both hands and abilities. The 5/5 armour setting defaults to 15% and scales with rank. Use about 9% at 5/5 to reproduce the measured effect on Saltwater Snapjaws. Dual Wield Specialization sets off-hand damage to 50%, 75%, or 100% of full damage at ranks 0, 1, or 2.</p>
@@ -511,7 +534,7 @@
       <p>Keris of Zul’Serak applies Numbing Pain on eligible hits by the dagger. The damage estimate assumes ticks before Nature resistance and resets the 10-second effect and its tick timer on reapplication. Only ticks within the fight count.</p>
       <p>Instant Poison has a 20% chance per eligible landed hit to deal immediate Nature damage, adding 1% of attack power to each proc. Deadly Poison has a 30% chance to apply or refresh a 12-second debuff. It deals Nature damage every 3 seconds, adding an estimated 1.25% of attack power per stack per tick. Both hands share the five-stack limit. Rank V requires the Handbook of Deadly Poison V.</p>
       <p>Instant procs and Deadly ticks can crit for 1.5× damage. The adjustable 7% starting estimate gives 12% with 5/5 Malice. It represents the other sources of poison crit in the log sample and stays fixed across gear swaps. Elune’s Light and Blackhand’s Breadth apply when damage occurs.</p>
-      <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Venom raises both chances by 20 percentage points and multiplies poison damage by 1.30 for six seconds starting with the Shank cast. Deadly Poison checks the bonus at tick time. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. Poison DPS assumes active coatings and is estimated before Nature resistance.</p>
+      <p>Improved Poisons adds 2 percentage points to proc chance per rank, and Vile Poisons adds 4% damage per rank. Venom raises both chances by 20 percentage points and multiplies poison damage by 1.30 for six seconds starting with the Shank cast. Deadly Poison checks the bonus at tick time. Sinister Strike and Eviscerate use the main-hand coating, and Shank uses the off-hand coating. The damage resisted settings apply an average reduction to each poison while keeping proc and stack rates the same.</p>
       <p>Armor Energize restores up to 20 Energy per proc. Each landed autoattack rolls independently using its weapon’s base speed. Optional Windfury Totem strikes can also trigger Armor Energize and Hand of Justice.</p>
       <p>Thrash Blade and Flurry Axe can grant extra main-hand swings. The model excludes Poised, other finishers and target death. Windfury Totem is the only optional group buff. <a href="https://github.com/ttdow/wow-forever-quest-tracker/blob/main/rogue-model/research.md">Research and sources</a></p>
     </details>

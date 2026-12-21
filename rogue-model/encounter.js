@@ -1,10 +1,16 @@
-import { chooseSubtlety, afterSubtlety } from "./subtlety.js?v=1";
+import { chooseSubtlety, afterSubtlety } from "./subtlety.js?v=3";
 // At 10 Energy per second, each tick restores one Energy before Adrenaline Rush.
 export const TICKS_PER_SECOND = 10;
 const GCD = TICKS_PER_SECOND;
 const REFRESH_WINDOW = GCD;
 const FINISHER_WINDOW = 3 * GCD;
 const ARMOR_ENERGY_PER_PROC = 20;
+const COLD_BLOOD_COOLDOWN = 180 * TICKS_PER_SECOND;
+
+// The replacement arrives immediately when the previous target dies.
+export function targetEnd(time, duration, interval) {
+  return interval ? Math.min(duration, (Math.floor((time + 1e-8) / interval) + 1) * interval) : duration;
+}
 
 export const DAMAGE_COOLDOWNS = {
   bladeFlurry: { name: "Blade Flurry", cooldown: 120 * TICKS_PER_SECOND, duration: 15 * TICKS_PER_SECOND, cost: 25, haste: 0.20 },
@@ -107,7 +113,10 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     state.points = rotation.sub.talents.premeditation * 2;
     state.sub = { freeUntil: 0, markReady: 0, ghostReady: 0, garroteUntil: 0, ruptureUntil: 0 };
   }
-  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
+  const casts = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0, coldBlood: 0 };
+  let coldReady = 0;
+  let coldArmed = false;
+  const { interruptions, switchTicks } = encounter;
   const uptime = { bladeFlurry: 0, adrenalineRush: 0, elunesLight: 0, slice: 0 };
   const lightWindows = [];
   const lightStarts = [];
@@ -136,7 +145,12 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     state.time = time;
     if (time > 0) state.energy = forecastEnergy(state.energy, time - 1, time, state.rushUntil, energyCap);
     if (time > 0 && time === state.lightUntil) lightWindows.push([lightStart, progress]);
-    const action = time >= state.gcdUntil ? chooseAction(state, encounter) : undefined;
+    if (switchTicks && time > 0 && time < durationTicks && time % switchTicks === 0) {
+      state.points = 0;
+      if (state.sub) state.sub.garroteUntil = state.sub.ruptureUntil = 0;
+    }
+    const paused = interruptions && time >= interruptions.every && time % interruptions.every < interruptions.length;
+    const action = !paused && time >= state.gcdUntil ? chooseAction(state, encounter) : undefined;
     if (action === DAMAGE_COOLDOWNS.adrenalineRush) {
       casts.adrenalineRush++;
       state.next.adrenalineRush = time + action.cooldown;
@@ -148,7 +162,7 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
       state.flurryUntil = time + action.duration;
       state.energy -= action.cost;
     }
-    if (shouldUseElune(state, encounter)) {
+    if (!paused && shouldUseElune(state, encounter)) {
       const elune = DAMAGE_COOLDOWNS.elunesLight;
       casts.elunesLight++;
       lightStarts.push(time);
@@ -159,7 +173,17 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     if (action) state.gcdUntil = time + GCD;
     if (action?.type) {
       const before = state.points;
-      const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points, time);
+      // Activate off the GCD. Logged dodges and misses leave the aura on the player.
+      const eligible = action.type === "finisher" || action.type === "strike";
+      if (encounter.selected.coldBlood && !coldArmed && time >= coldReady
+          && (action.type === "finisher" || (!encounter.finishers && action.type === "strike"))) {
+        casts.coldBlood++;
+        coldReady = time + COLD_BLOOD_COOLDOWN;
+        coldArmed = true;
+      }
+      const cold = coldArmed && eligible;
+      const landed = action.type === "slice" || attack(action, time < state.lightUntil, state.points, time, cold);
+      if (landed && cold) coldArmed = false;
       let outcome = landed ? action.landed : action.avoided;
       if (landed && action.comboPointReturn && random() < action.returnChance) outcome = action.comboPointReturn;
       state.energy -= outcome.cost;
@@ -179,6 +203,8 @@ export function runEncounter(encounter, random, attack, swing, armorProcRandom =
     if (flurry) uptime.bladeFlurry += step;
     if (time < state.rushUntil) uptime.adrenalineRush += step;
     if (time < state.lightUntil) uptime.elunesLight += step;
+    // Freeze swing progress without banking a burst of attacks when contact resumes.
+    if (paused) continue;
     const sliceHaste = rotation.slice?.haste ?? 0;
     const flurryHaste = flurry ? 1 + DAMAGE_COOLDOWNS.bladeFlurry.haste : 1;
     const nextProgress = progress + (step + sliceStep * sliceHaste) * flurryHaste;

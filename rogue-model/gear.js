@@ -1,7 +1,7 @@
 import { GUIDE_ITEMS } from "./gear-guides.js?v=11";
 import { slotEnchant } from "./enchants.js?v=4";
 import { rogueBaseStats } from "./character-stats.js?v=2";
-import { meleeTalentBonuses } from "./simulator.js?v=50";
+import { meleeTalentBonuses } from "./simulator.js?v=51";
 
 export const ARMOR_ENERGIZE_REFERENCE_PPM = 0.85;
 

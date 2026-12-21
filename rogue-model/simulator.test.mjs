@@ -163,6 +163,68 @@ test("poison crit changes damage independently of application and stacking", () 
   }
 });
 
+test("effective resistance scales each poison independently, including Venom damage", () => {
+  const scenario = { talents: { venom: 1, vilePoisons: 5 }, shankRank: "II", rotationSamples: 64, trials: 64 };
+  const [instant, deadly] = mixedPoisons(scenario);
+  const [resistedInstant, resistedDeadly] = mixedPoisons({ ...scenario, instantResisted: 48, deadlyResisted: 100 });
+  assert.ok(instant.meanDps > 0 && deadly.meanDps > 0);
+  assert.ok(Math.abs(resistedInstant.meanDps - instant.meanDps * 0.52) < 1e-8);
+  assert.ok(Math.abs(resistedInstant.expectedDps - instant.expectedDps * 0.52) < 1e-8);
+  assert.equal(resistedDeadly.meanDps, 0);
+  assert.deepEqual(resistedDeadly.periodic, deadly.periodic);
+  assert.deepEqual(resistedInstant.outcomes, instant.outcomes);
+  assert.throws(() => mixedPoisons({ ...scenario, deadlyResisted: 101 }), /poison damage resisted/);
+});
+
+test("Cold Blood preserves avoidance and pays off only on the next eligible landed hit", () => {
+  const { baseline } = gearComparison({
+    ...settings, duration: 12, eviscerateRank: "VIII", evisceratePoints: 2,
+    rotationSamples: 128, trials: 64, talents: { coldBlood: 1 },
+  }, weapons, weapons, {});
+  const ready = simulate(baseline);
+  const disabled = simulate({ ...baseline, cooldowns: { coldBlood: false } });
+  const unlearned = simulate({ ...baseline, talents: {}, cooldowns: { coldBlood: true } });
+  const evis = result => result.attacks.find(row => row.type === "finisher");
+  assert.deepEqual(disabled, unlearned);
+  assert.equal(evis(ready).attempts, evis(disabled).attempts);
+  assert.equal(evis(ready).outcomes[1].probability, evis(disabled).outcomes[1].probability);
+  assert.ok(evis(ready).expectedDps > evis(disabled).expectedDps);
+  assert.equal(ready.expectedDps, estimateDamage(baseline).expectedDps);
+  assert.ok(ready.cooldownResults.find(row => row.name === "Cold Blood").casts > 0);
+
+  const { encounter } = estimateDamage({ ...baseline, duration: 185, eviscerateRank: "" });
+  const attempts = [];
+  const { casts } = runEncounter(encounter, () => 0, (action, light, points, time, cold) => {
+    if (cold) attempts.push(time);
+    return time > 0;
+  });
+  assert.equal(casts.coldBlood, 2);
+  assert.deepEqual(attempts.slice(0, 2), [0, 10]);
+  assert.ok(attempts[2] >= 1800);
+});
+
+test("melee gaps retain existing Deadly stacks while target replacements reset them and combo points", () => {
+  const overrides = { duration: 40, eviscerateRank: "VIII", evisceratePoints: 5, trials: 96, rotationSamples: 96 };
+  const { baseline } = gearComparison({
+    ...settings, ...overrides, mainHand: { poisonRank: "deadly:IV" }, offHand: { poisonRank: "deadly:IV" },
+  }, weapons, weapons, {});
+  const run = options => simulate({ ...baseline, ...options });
+  const plain = run();
+  const pause = run({ meleeInterruptions: { every: 10, length: 5 } });
+  const replace = run({ targetSwitchSeconds: 2.5 });
+  const both = run({ meleeInterruptions: { every: 10, length: 5 }, targetSwitchSeconds: 2.5 });
+  const deadly = result => result.attacks.find(row => row.type === "deadlyPoison");
+  assert.ok(pause.attacks[0].attempts < plain.attacks[0].attempts);
+  assert.equal(replace.attacks[0].attempts, plain.attacks[0].attempts);
+  assert.equal(both.attacks[0].attempts, pause.attacks[0].attempts);
+  assert.ok(deadly(pause).attempts > 0 && deadly(pause).periodic.averageStacks > 1);
+  for (const output of [replace, both]) {
+    assert.equal(deadly(output).attempts, 0);
+    assert.equal(output.attacks.find(row => row.type === "finisher").attempts, 0);
+  }
+  assert.throws(() => run({ meleeInterruptions: { every: 5, length: 5 } }), /downtime must be shorter/);
+});
+
 test("both poisons add Malice once and use live crit buffs at damage time", () => {
   const talents = { malice: 5, improvedPoisons: 5, vilePoisons: 5 };
   const checkCrit = ([instant, deadly], chance) => {

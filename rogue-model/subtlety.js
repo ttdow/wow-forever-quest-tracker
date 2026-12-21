@@ -19,7 +19,7 @@ export function chooseSubtlety(state, encounter) {
   const { time, energy, points, sub } = state;
   const { end, rotation, builders, finishers, energyCap } = encounter;
   const { talents, immune, ghost, garrote, mark, rupture } = rotation.sub;
-  const remaining = end - time;
+  const remaining = Math.min(end, encounter.switchTicks ? time + encounter.switchTicks - time % encounter.switchTicks : end) - time;
   const pay = action => energy >= action.energyCost ? action : undefined;
   function spend(action) {
     if (!action || !sub.discount) return action && pay(action);
@@ -68,7 +68,7 @@ export function afterSubtlety(state, action, landed, points, talents, random) {
 // Snapshot AP on bleed application. Hemorrhage is checked at each tick.
 // Rank IV Death Mark is paid only once the full six seconds have elapsed.
 export function resolveSubtlety(events, duration, talents, deal, random) {
-  const marks = events.filter(e => e.type === "mark" && e.time + 60 <= duration);
+  const marks = events.filter(e => e.type === "mark" && e.time + 60 <= (e.targetEnd ?? duration));
   const hems = events.filter(e => e.type === "strike");
   for (const event of events) {
     const { time, type, ap, points } = event;
@@ -78,14 +78,14 @@ export function resolveSubtlety(events, duration, talents, deal, random) {
     const ticks = (garrote ? 6 : 3 + points) + 2 * talents.bloodSplatter;
     const base = garrote ? (109 + ap * 0.03) * (1 + talents.opportunity * 0.02)
       : (41 + 6 * points + ap * 0.01 * points) * (1 + talents.serratedBlades * 0.10);
-    const expiry = Math.min(time + interval * ticks, duration);
+    const expiry = Math.min(time + interval * ticks, event.targetEnd ?? duration);
     for (let t = time + interval; t <= expiry; t += interval) {
-      const bonus = hems.some(h => h.time <= t && t < h.time + 150);
+      const bonus = hems.some(h => h.targetEnd === event.targetEnd && h.time <= t && t < h.time + 150);
       const normal = base * (bonus ? 1.4 : 1);
       const crit = Math.min(1, (event.crit ?? 0) / 100);
       const value = normal * (crit && random() < crit ? 2 : 1);
       deal(type, value, normal, crit);
-      for (const mark of marks) if (t > mark.time && t <= mark.time + 60) mark.stored += 2 * value;
+      for (const mark of marks) if (event.targetEnd === mark.targetEnd && t > mark.time && t <= mark.time + 60) mark.stored += 2 * value;
     }
   }
   for (const { points, ap, crit, stored } of marks) {

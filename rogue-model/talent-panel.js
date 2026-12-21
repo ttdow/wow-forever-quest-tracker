@@ -9,6 +9,7 @@ const effects = {
   improvedSliceAndDice: "Extends Slice and Dice by 15% per rank.",
   lethality: "Increases the builder crit damage bonus.",
   vigor: "Adds 5 maximum Energy per rank.",
+  coldBlood: "Unlocks the Cold Blood cooldown in Simulator.",
   venom: "Shank adds 20 percentage points of poison application chance and 30% poison damage for 6 seconds.",
   serratedBlades: "Ignores 3% armour and adds 10% Rupture damage per rank.",
   hemorrhage: "Replaces Sinister Strike. Deals 145% weapon damage or 210% with a main-hand dagger. Boosts bleeds by 40% for 15 seconds.",

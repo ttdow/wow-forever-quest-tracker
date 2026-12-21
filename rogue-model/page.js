@@ -1,10 +1,10 @@
 import {
   attackTable, DEADLY_POISON_RANKS, DEFAULT_POISON_BASE_CRIT, estimateDamage, EVISCERATE_RANKS, INSTANT_POISON_RANKS, maximumEnergy,
   NUMBING_PAIN, SHANK_RANKS, simulate, SINISTER_STRIKE_RANKS, SLICE_AND_DICE_RANKS,
-} from "./simulator.js?v=50";
-import { withStatChanges } from "./gear.js?v=43";
-import { mountGearPanel } from "./gear-panel.js?v=60";
-import { mountTalentPanel } from "./talent-panel.js?v=27";
+} from "./simulator.js?v=51";
+import { withStatChanges } from "./gear.js?v=44";
+import { mountGearPanel } from "./gear-panel.js?v=61";
+import { mountTalentPanel } from "./talent-panel.js?v=28";
 import { ENCHANT_SLOTS, slotEnchant } from "./enchants.js?v=4";
 import { statTooltip } from "./stat-tooltip.js?v=2";
 
@@ -296,6 +296,7 @@ function dpsPerAttackPower(settings, baselineDps) {
 function readScenario({ focusInvalid = false } = {}) {
   syncRanks();
   syncTalentSettings();
+  syncEncounterSettings();
   const invalid = Array.from(fields).find((field) => field.willValidate && !field.validity.valid);
   if (invalid) {
     if (focusInvalid) {
@@ -321,6 +322,7 @@ function readScenario({ focusInvalid = false } = {}) {
     cooldowns: {
       bladeFlurry: !fields.bladeFlurry.disabled && fields.bladeFlurry.checked,
       adrenalineRush: !fields.adrenalineRush.disabled && fields.adrenalineRush.checked,
+      coldBlood: !fields.coldBlood.disabled && fields.coldBlood.checked,
       elunesLight: fields.elunesLight.checked,
     },
     cooldownTiming: fields.cooldownTiming.disabled ? "immediate" : fields.cooldownTiming.value,
@@ -331,6 +333,12 @@ function readScenario({ focusInvalid = false } = {}) {
     windfuryTotem: fields.windfuryTotem.checked,
     targetBleedImmune: fields.targetBleedImmune.checked,
     poisonBaseCrit: fields.poisonBaseCrit.valueAsNumber,
+    instantResisted: fields.instantResisted.valueAsNumber,
+    deadlyResisted: fields.deadlyResisted.valueAsNumber,
+    ...(fields.interruptMelee.checked && { meleeInterruptions: {
+      every: fields.interruptEvery.valueAsNumber, length: fields.interruptLength.valueAsNumber,
+    } }),
+    ...(fields.switchTargets.checked && { targetSwitchSeconds: fields.switchEvery.valueAsNumber }),
     mainHand: { poisonRank: fields.mainHandPoisonRank.value },
     offHand: { poisonRank: fields.offHandPoisonRank.value },
     offHandMaceArmour: fields.offHandMaceArmour.checked,
@@ -363,8 +371,14 @@ function render({ baseline: settings, statBreakdown, equipped, unmodeled, agilit
   const targetType = fields.target.value === "other" ? "" : ` · ${fields.target.selectedOptions[0].textContent}`;
   const area = fields.area.value === "other" ? "" : ` · ${fields.area.selectedOptions[0].textContent}`;
   const [mainSkill, offSkill] = result.effectiveWeaponSkills;
+  const encounterOptions = [
+    settings.meleeInterruptions && `Out of melee for ${settings.meleeInterruptions.length}s every ${settings.meleeInterruptions.every}s`,
+    settings.targetSwitchSeconds && `Fresh target every ${settings.targetSwitchSeconds}s`,
+    settings.instantResisted > 0 && `Instant Poison ${settings.instantResisted}% resisted`,
+    settings.deadlyResisted > 0 && `Deadly Poison ${settings.deadlyResisted}% resisted`,
+  ].filter(Boolean).map(option => ` · ${option}`).join("");
   document.getElementById("sim-scenario").textContent =
-    `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${result.energyCap} maximum Energy · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}`;
+    `Target Defense ${result.targetDefense}${targetType}${area} · Main hand ${mainSkill} skill · Off hand ${offSkill} skill · ${result.energyCap} maximum Energy · ${settings.duration}s · ${position} · ${reduction}% damage reduction from armour${effectiveArmour}${sliceAndDice}${encounterOptions}`;
   const gearEffects = [];
   if (settings.meleeHaste) gearEffects.push(`Enchant haste · ${formatProbability.format(settings.meleeHaste)}`);
   if (result.crusaderUptime) {
@@ -404,7 +418,7 @@ function render({ baseline: settings, statBreakdown, equipped, unmodeled, agilit
   const cooldownSummary = document.getElementById("sim-cooldown-summary");
   cooldownSummary.hidden = !result.cooldownResults;
   cooldownSummary.textContent = result.cooldownResults?.map(({ name, casts, uptime }) =>
-    `${name} · ${formatDamage.format(casts)} casts · ${formatProbability.format(uptime)} uptime`).join(" / ") ?? "";
+    `${name} · ${formatDamage.format(casts)} casts${uptime === undefined ? "" : ` · ${formatProbability.format(uptime)} uptime`}`).join(" / ") ?? "";
   const cooldownComparison = document.getElementById("sim-cooldown-comparison");
   cooldownComparison.hidden = fields.cooldownTiming.disabled;
   if (!cooldownComparison.hidden) {
@@ -446,7 +460,7 @@ function syncTalentSettings() {
     field.closest("label").hidden = sub;
   }
   document.getElementById("sim-energy-cap").value = maximumEnergy(talents);
-  for (const key of ["bladeFlurry", "adrenalineRush"]) {
+  for (const key of ["bladeFlurry", "adrenalineRush", "coldBlood"]) {
     fields.namedItem(key).disabled = talents[key] === 0;
   }
   fields.cooldownTiming.disabled = !fields.elunesLight.checked
@@ -454,6 +468,18 @@ function syncTalentSettings() {
       const field = fields.namedItem(key);
       return !field.disabled && field.checked;
     });
+}
+
+function syncEncounterSettings() {
+  const interrupt = fields.interruptMelee.checked;
+  const switches = fields.switchTargets.checked;
+  document.getElementById("sim-interruption-fields").hidden = !interrupt;
+  document.getElementById("sim-switch-fields").hidden = !switches;
+  fields.interruptEvery.disabled = fields.interruptLength.disabled = !interrupt;
+  fields.switchEvery.disabled = !switches;
+  fields.interruptLength.setCustomValidity(interrupt
+      && fields.interruptLength.valueAsNumber >= fields.interruptEvery.valueAsNumber
+    ? "Melee downtime must be shorter than the interruption interval." : "");
 }
 
 function invalidateSimulation() {
@@ -736,7 +762,9 @@ async function loadPreset() {
   talentPanel.setLevel(fields.level.valueAsNumber);
   syncRanks();
   syncTalentSettings();
+  syncEncounterSettings();
   form.addEventListener("input", () => {
+    syncEncounterSettings();
     invalidateSimulation();
     gearPanel.clearResults();
   });
@@ -759,6 +787,7 @@ async function loadPreset() {
     // The browser applies form defaults after the reset event.
     requestAnimationFrame(() => {
       syncRanks();
+      syncEncounterSettings();
       talentPanel.setLevel(fields.level.valueAsNumber);
       gearPanel.clearResults();
       runSimulation();
