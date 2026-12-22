@@ -122,19 +122,19 @@ assert(not HUD.read(now+8).shank)
 now=520
 cd[1329549]={startTime=0,duration=0}
 HUD.cast(1329549,now,35)
-assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+assert(HUD.cue("shank",HUD.read(now),35)=="8.0s")
 cd[1329549]={startTime=now,duration=8.4}
 assert(HUD.cue("shank",HUD.read(now+0.3),35)=="8.1s")
 cd[1329549]={startTime=now+2,duration=1}
 assert(HUD.cue("shank",HUD.read(now+2),35)=="6.4s")
 cd[1329549]={startTime=0,duration=0}
-assert(HUD.cue("shank",HUD.read(now+3),35)=="~5.4s")
+assert(HUD.cue("shank",HUD.read(now+3),35)=="5.4s")
 assert(HUD.read(now+8.4).shank==0)
 HUD.cast(13877,now,35)
 HUD.cast(1259799,now,35)
 HUD.cast(secret,now,35)
-assert(HUD.cue("flurry",HUD.read(now+15),35)=="~1:45")
-assert(HUD.cue("light",HUD.read(now+15),35)=="~2:45")
+assert(HUD.cue("flurry",HUD.read(now+15),35)=="1:45")
+assert(HUD.cue("light",HUD.read(now+15),35)=="2:45")
 now=800
 assert(not HUD.read(now).light and not HUD.read(now).flurry)
 print("Late aura updates, cast timing and cooldown recovery passed.")
@@ -162,6 +162,7 @@ local function widget()
     end
     function w:GetValue()return self.value end
     function w:SetPoint(...)self.point={...}end
+    function w:SetAllPoints(region)self.anchor=region end
     function w:SetSize(width,height)self.width,self.height=width,height end
     function w:SetTexCoord(...)self.uv={...}end
     function w:SetVertexColor(...)self.color={...}end
@@ -211,10 +212,18 @@ function CreateFrame(kind,name,parent)
         w.SetHideCountdownNumbers=function()end
         w.SetCooldownFromDurationObject=function(self, duration) self.durationObject=duration end
     elseif kind=="StatusBar" then
-        w.SetStatusBarTexture=function(self) self.statusTexture=widget() end
+        w.CreateMaskTexture=function()return widget()end
+        w.SetStatusBarTexture=function(self, path)
+            self.statusTexture=widget()
+            self.statusTexture.path=path
+            self.statusTexture.AddMaskTexture=function(texture, mask)texture.mask=mask end
+        end
         w.GetStatusBarTexture=function(self)return self.statusTexture end
         w.SetStatusBarColor=function()end
-        w.SetValue=function(self,value)self.nativeValue=value end
+        w.SetValue=function(self,value)
+            self.nativeValue=value
+            self.statusTexture:SetTexCoord(0,1,0,1)
+        end
     end
     if name=="RogueFocusPanel" then root=w
     elseif name=="RogueFocusEditor" then editor=w
@@ -253,9 +262,9 @@ assert(not root.mouse and root.visible)
 assert(labels["2 CP"] and labels["Energy  91 / 110"] and labels["Target  700  ·  70%"])
 assert(labels["You  4500  ·  90%"] and labels["Mana  1250 / 2500"])
 event("UNIT_SPELLCAST_SUCCEEDED","party1","cast",1329549)
-assert(not labels["~8.0s"])
+assert(not labels["8.0s"])
 event("UNIT_SPELLCAST_SUCCEEDED","player","cast",1329549)
-assert(labels["~8.0s"])
+assert(labels["8.0s"])
 now=now+0.4
 cd[1329549]={startTime=now-0.4,duration=8}
 events.scripts.OnUpdate(events,0.1)
@@ -284,6 +293,10 @@ for _, control in ipairs(controls) do
     if control.kind=="StatusBar" and control.visible then nativeHealth=control end
 end
 assert(nativeHealth and nativeHealth.nativeValue==secret)
+assert(nativeHealth.anchor==arcs[5])
+local healthMask=nativeHealth.statusTexture.mask
+assert(healthMask.anchor==arcs[5] and healthMask.uv[1]==1 and healthMask.uv[2]==0)
+assert(nativeHealth.statusTexture.uv[1]==0 and nativeHealth.statusTexture.uv[2]==1)
 hp=700
 cmd("panel")
 assert(root.scale==0.9 and root.point[4]==12 and root.point[5]==-180 and labels["HP  700   70%"])
@@ -437,7 +450,7 @@ event("PLAYER_REGEN_DISABLED")
 event("UNIT_SPELLCAST_SENT","player","target","first",6774)
 combo=1 -- refunded point
 event("UNIT_SPELLCAST_SUCCEEDED","player","first",6774)
-assert(HUD.cue("slice",HUD.read(now),35)=="~17.4s")
+assert(HUD.cue("slice",HUD.read(now),35)=="17.4s")
 aura[6774]={expirationTime=now+17.4,auraInstanceID=56}
 event("UNIT_AURA","player",{})
 assert(HUD.cue("slice",HUD.read(now),35)=="17.4s")
@@ -459,7 +472,7 @@ now=1005
 labels={}
 enemy=true
 event("PLAYER_TARGET_CHANGED")
-assert(root.visible and labels["~12.4s"] and labels["~4.0s"] and not labels.Down)
+assert(root.visible and labels["12.4s"] and labels["4.0s"] and not labels.Down)
 now=1009
 assert(HUD.read(now).shank==0)
 event("UNIT_AURA","player",{removedAuraInstanceIDs={56}})
@@ -475,20 +488,20 @@ event("PLAYER_TARGET_CHANGED")
 now=1012
 enemy=true
 event("PLAYER_TARGET_CHANGED")
-assert(HUD.cue("slice",HUD.read(now),35)=="~10.1s")
+assert(HUD.cue("slice",HUD.read(now),35)=="10.1s")
 event("PLAYER_DEAD")
 assert(not HUD.read(now).sliceLeft)
 aura[1310703]={expirationTime=now+6}
 event("UNIT_AURA","player")
-assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+assert(HUD.cue("shank",HUD.read(now),35)=="8.0s")
 now=1018
-assert(HUD.cue("shank",HUD.read(now),35)=="~2.0s")
+assert(HUD.cue("shank",HUD.read(now),35)=="2.0s")
 now=1020
 assert(HUD.cue("shank",HUD.read(now),35)=="Ready")
 cd[1329549]=nil
 event("UNIT_SPELLCAST_SUCCEEDED","player","fourth",1329549)
 now=1028
-assert(HUD.cue("shank",HUD.read(now),35)=="~Ready")
+assert(HUD.cue("shank",HUD.read(now),35)=="Ready")
 for cp=1,5 do
     combo=cp
     local guid="refresh"..cp
@@ -554,7 +567,7 @@ event("COMBAT_LOG_EVENT_UNFILTERED")
 assert(not HUD.read(now).shank)
 source="player"
 event("COMBAT_LOG_EVENT_UNFILTERED")
-assert(HUD.cue("shank",HUD.read(now),35)=="~8.0s")
+assert(HUD.cue("shank",HUD.read(now),35)=="8.0s")
 spell,combo=6774,2
 event("UNIT_SPELLCAST_SENT","player","target","tracked",6774)
 event("UNIT_SPELLCAST_SUCCEEDED","player",secret,secret)
@@ -591,7 +604,7 @@ event("UNIT_AURA","player",{updatedAuraInstanceIDs={123}})
 now=1301
 labels={}
 events.scripts.OnUpdate(events,1)
-assert(bulkQueries==0 and labels["~7.0s"] and labels["~12.1s"] and labels["1:50"])
+assert(bulkQueries==0 and labels["7.0s"] and labels["12.1s"] and labels["1:50"])
 event("UNIT_AURA","player",{addedAuras={{spellId=6774,expirationTime=now+16,auraInstanceID=124}}})
 assert(HUD.read(now).sliceLeft==16 and HUD.read(now).shank==7)
 assert(bulkQueries==0)
@@ -606,13 +619,19 @@ event("UNIT_SPELLCAST_SUCCEEDED","player","light",1259799)
 now=1402
 local flurryText, flurryCD = HUD.cue("flurry",HUD.read(now),35)
 local lightText, lightCD = HUD.cue("light",HUD.read(now),35)
-assert(flurryText=="~13.0s" and flurryCD=="CD ~1:58")
-assert(lightText=="~13.0s" and lightCD=="CD ~2:58")
+assert(flurryText=="13.0s" and flurryCD=="CD 1:58")
+assert(lightText=="13.0s" and lightCD=="CD 2:58")
 event("UNIT_AURA","player",{addedAuras={{spellId=13877,expirationTime=1415,auraInstanceID=300}}})
 assert(HUD.cue("flurry",HUD.read(now),35)=="13.0s")
 event("UNIT_AURA","player",{removedAuraInstanceIDs={300}})
-assert(HUD.cue("flurry",HUD.read(now),35)=="~1:58")
-assert(HUD.cue("light",HUD.read(now),35)=="~13.0s")
+assert(HUD.cue("flurry",HUD.read(now),35)=="1:58")
+assert(HUD.cue("light",HUD.read(now),35)=="13.0s")
 now=1415
-assert(HUD.cue("light",HUD.read(now),35)=="~2:45")
+assert(HUD.cue("light",HUD.read(now),35)=="2:45")
 print("Long buffs and cooldowns recover independently from missing reads.")
+output={}
+print=function(line)output[#output+1]=line end
+cmd("timers")
+print=originalPrint
+assert(output[4]:find("CD 1:45",1,true) and output[5]:find("CD 2:45",1,true))
+for _, line in ipairs(output) do assert(not line:find("~",1,true)) end

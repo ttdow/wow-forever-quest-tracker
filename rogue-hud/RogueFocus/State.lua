@@ -411,7 +411,7 @@ end
 function HUD.cue(key, state, gain)
     local cd, active = state[key], state[key .. "Left"]
     if key == "slice" then
-        local timer = (state.sliceEstimated and "~" or "") .. HUD.timer(active)
+        local timer = HUD.timer(active)
         if active and active > 3 then return timer, "Active", "active" end
         local enough = (state.points or 0) > 0 and (state.energy or 0) >= 25
         local hint = enough and "Refresh" or ((state.points or 0) == 0 and "Build 1 CP" or "Pool 25")
@@ -422,7 +422,7 @@ function HUD.cue(key, state, gain)
         return timer, hint, active <= 1 and "urgent" or "soon"
     end
     local note = ""
-    local timer = (state[key .. "Estimated"] and "~" or "") .. HUD.timer(cd)
+    local timer = HUD.timer(cd)
     if key == "shank" then
         if state.venomLeft then note = "Venom " .. HUD.timer(state.venomLeft) end
         if cd and cd <= 2 and state.energy and state.cap then
@@ -433,7 +433,7 @@ function HUD.cue(key, state, gain)
             end
         end
     elseif active then
-        return (state[key .. "BuffEstimated"] and "~" or "") .. HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
+        return HUD.timer(active), "CD " .. timer, active <= 3 and "soon" or "active"
     end
     if not cd then return "—", note ~= "" and note or "Unavailable", "idle" end
     if cd == 0 then return timer, note, "ready" end

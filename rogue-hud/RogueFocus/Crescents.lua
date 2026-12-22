@@ -45,8 +45,14 @@ local function arc(parent, side, scale)
                 native = CreateFrame("StatusBar", nil, parent)
                 native:SetAllPoints(back)
                 native:SetOrientation("VERTICAL")
-                native:SetStatusBarTexture(texture)
-                native:GetStatusBarTexture():SetTexCoord(left, right, 0, 1)
+                -- The status bar rewrites its fill coordinates when its value
+                -- changes. Mirror a stationary mask instead of the fill.
+                native:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8")
+                local mask = native:CreateMaskTexture()
+                mask:SetTexture(texture, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+                mask:SetAllPoints(back)
+                mask:SetTexCoord(left, right, 0, 1)
+                native:GetStatusBarTexture():AddMaskTexture(mask)
             end
             back:Show()
             fill:Hide()

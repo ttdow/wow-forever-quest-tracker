@@ -396,9 +396,8 @@ SlashCmdList.ROGUEFOCUS = function(input)
         for _, key in ipairs({"shank", "slice", "flurry", "light"}) do
             local active = key == "shank" and "venom" or key
             local effect = key == "shank" and "Venom " or "Buff "
-            if (key == "slice" and state.sliceEstimated) or state[key .. "BuffEstimated"] then effect = effect .. "~" end
             local native = state[key .. "Native"] and "client display"
-            local cd = key == "slice" and "" or ("  CD " .. (native or ((state[key .. "Estimated"] and "~" or "") .. HUD.timer(state[key]))))
+            local cd = key == "slice" and "" or ("  CD " .. (native or HUD.timer(state[key])))
             say(names[key] .. cd .. "  " .. effect .. (key == "slice" and native or HUD.timer(state[active .. "Left"])))
         end
         return
