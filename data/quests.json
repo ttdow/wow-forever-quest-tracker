@@ -73749,5 +73749,1529 @@
     "prerequisites": [],
     "previousQuests": [],
     "notes": "The encounter is level 60. The pickup, minimum level and faction eligibility have not been verified."
+  },
+  {
+    "id": "6388",
+    "zone": "Loch Modan",
+    "level": 10,
+    "name": "Gryth Thurden",
+    "stage": "Thelsamar flight tutorial",
+    "giver": "Golnir Bouldertoe",
+    "coordinates": "51.5, 26.3",
+    "area": "Hall of Explorers, Ironforge",
+    "objective": "Bring the Honorary Picks to Gryth Thurden at the Ironforge flight point.",
+    "areaConfidence": "High",
+    "notes": "Dwarf or Gnome.",
+    "prerequisites": [
+      {
+        "id": "6391",
+        "name": "Ride to Ironforge",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6387",
+    "zone": "Loch Modan",
+    "level": 10,
+    "name": "Honor Students",
+    "stage": "Thelsamar flight tutorial",
+    "giver": "Brock Stoneseeker",
+    "coordinates": "37.0, 47.8",
+    "area": "Thelsamar",
+    "objective": "Take Brock's List to Thorgrum Borrelson at the Thelsamar flight point.",
+    "areaConfidence": "High",
+    "notes": "Dwarf or Gnome.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6392",
+    "zone": "Loch Modan",
+    "level": 10,
+    "name": "Return to Brock",
+    "stage": "Thelsamar flight tutorial",
+    "giver": "Gryth Thurden",
+    "coordinates": "55.5, 47.7",
+    "area": "The Great Forge, Ironforge",
+    "objective": "Fly to Thelsamar and give the Honorary Picks to Brock Stoneseeker.",
+    "areaConfidence": "High",
+    "notes": "Dwarf or Gnome.",
+    "prerequisites": [
+      {
+        "id": "6388",
+        "name": "Gryth Thurden",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6391",
+    "zone": "Loch Modan",
+    "level": 10,
+    "name": "Ride to Ironforge",
+    "stage": "Thelsamar flight tutorial",
+    "giver": "Thorgrum Borrelson",
+    "coordinates": "33.9, 50.9",
+    "area": "Thelsamar flight point",
+    "objective": "Fly to Ironforge and give Brock's List to Golnir Bouldertoe.",
+    "areaConfidence": "High",
+    "notes": "Dwarf or Gnome.",
+    "prerequisites": [
+      {
+        "id": "6387",
+        "name": "Honor Students",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "86667",
+    "zone": "Loch Modan",
+    "level": 10,
+    "name": "Snowbound",
+    "stage": "",
+    "giver": "Grenhild Darktalon",
+    "coordinates": "36.4, 48.2",
+    "area": "Thelsamar",
+    "objective": "Fill the jar with snow near South Gate Pass, then deliver it to Norric Lochthane on the northwest shore.",
+    "areaConfidence": "High",
+    "notes": "Forever quest.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "414",
+    "zone": "Loch Modan",
+    "level": 10,
+    "minimumLevel": 8,
+    "name": "Stout to Kadrell",
+    "stage": "",
+    "giver": "Mountaineer Barleybrew",
+    "coordinates": "86.3, 48.8",
+    "area": "South Gate Outpost, Dun Morogh",
+    "objective": "Take the Cask of Shimmer Stout to Mountaineer Kadrell in Thelsamar, Loch Modan.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/414/stout-to-kadrell",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "413",
+        "name": "Shimmer Stout",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "416",
+    "zone": "Loch Modan",
+    "level": 11,
+    "name": "Rat Catching",
+    "stage": "",
+    "giver": "Mountaineer Kadrell",
+    "coordinates": "34.8, 47.0",
+    "area": "Thelsamar",
+    "objective": "Collect 12 Tunnel Rat Ears at Silver Stream Mine for Mountaineer Kadrell.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "418",
+    "zone": "Loch Modan",
+    "level": 11,
+    "name": "Thelsamar Blood Sausages",
+    "stage": "",
+    "giver": "Vidra Hearthstove",
+    "coordinates": "34.8, 49.3",
+    "area": "Thelsamar",
+    "objective": "Collect 3 Bear Meat, 3 Boar Intestines and 3 Spider Ichor for Vidra Hearthstove.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "224",
+    "zone": "Loch Modan",
+    "level": 12,
+    "name": "In Defense of the King's Lands",
+    "stage": "Part 1 of 4",
+    "giver": "Mountaineer Cobbleflint",
+    "coordinates": "22.1, 73.2",
+    "area": "Valley of Kings",
+    "objective": "Kill 10 Stonesplinter Troggs and 10 Stonesplinter Scouts.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "267",
+    "zone": "Loch Modan",
+    "level": 12,
+    "name": "The Trogg Threat",
+    "stage": "",
+    "giver": "Captain Rugelfuss",
+    "coordinates": "23.3, 73.8",
+    "area": "Valley of Kings",
+    "objective": "Collect 8 Trogg Stone Teeth for Captain Rugelfuss.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94473",
+    "zone": "Loch Modan",
+    "level": 13,
+    "minimumLevel": 10,
+    "name": "Fire Sapta",
+    "stage": "Repeatable · Replacement Fire Sapta",
+    "giver": "Braldir Ashmantle",
+    "coordinates": "32, 66",
+    "area": "Braldir's camp, west of the Loch",
+    "objective": "Speak to Braldir Ashmantle for a replacement Fire Sapta.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94473/fire-sapta",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94466",
+        "name": "Call of Fire",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "94466",
+    "zone": "Loch Modan",
+    "level": 14,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Reagents",
+    "giver": "Braldir Ashmantle",
+    "coordinates": "32.1, 66.1",
+    "area": "Braldir's camp, west of the Loch",
+    "objective": "Bring 1 Fire Tar and 1 Reagent Pouch to Braldir Ashmantle in Loch Modan.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94466/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94465",
+        "name": "Call of Fire",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94467",
+    "zone": "Loch Modan",
+    "level": 14,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Shrine of Eternal Flame",
+    "giver": "Braldir Ashmantle",
+    "coordinates": "32.1, 66.1",
+    "area": "Braldir's camp, west of the Loch",
+    "objective": "Defeat the Minor Manifestation of Fire, and place the Glowing Ember in the brazier atop the Shrine of Eternal Flame.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94467/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94466",
+        "name": "Call of Fire",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94468",
+    "zone": "Loch Modan",
+    "level": 14,
+    "minimumLevel": 10,
+    "name": "Call of Fire",
+    "stage": "Fire Totem · Dun Morogh",
+    "giver": "Brazier of the Dormant Flame",
+    "coordinates": "31.9, 64.5",
+    "area": "Shrine of Eternal Flame",
+    "objective": "Bring the Torch of Eternal Flame to Bruegs Kindleborn in Dun Morogh.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94468/call-of-fire",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94467",
+        "name": "Call of Fire",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1338",
+    "zone": "Loch Modan",
+    "level": 14,
+    "name": "Stormpike's Order",
+    "stage": "",
+    "giver": "Mountaineer Stormpike",
+    "coordinates": "24.7, 18.3",
+    "area": "North Gate guard tower",
+    "objective": "Bring Stormpike's Request to Furen Longbeard in the Dwarven District of Stormwind.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "1339",
+        "name": "Mountaineer Stormpike's Task",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "454",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "After the Ambush",
+    "stage": "",
+    "giver": "Huldar",
+    "coordinates": "52.2, 69.2",
+    "area": "Road to the excavation site",
+    "objective": "Speak with Miran after the ambush.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "273",
+        "name": "Resupplying the Excavation",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2038",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Bingles' Missing Supplies",
+    "stage": "",
+    "giver": "Bingles Blastenheimer",
+    "coordinates": "63.6, 47.8",
+    "area": "East shore of the Loch",
+    "objective": "Recover Bingles' wrench, screwdriver, hammer and blastencapper from the trogg camps on the northern islands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "2039",
+        "name": "Find Bingles",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "385",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Crocolisk Hunting",
+    "stage": "",
+    "giver": "Marek Ironheart",
+    "coordinates": "81.8, 61.8",
+    "area": "The Farstrider Lodge",
+    "objective": "Collect 5 Crocolisk Meat and 6 Crocolisk Skins for Marek Ironheart.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "298",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Excavation Progress Report",
+    "stage": "",
+    "giver": "Prospector Ironband",
+    "coordinates": "65.9, 65.6",
+    "area": "Ironband's Excavation Site",
+    "objective": "Take Ironband's Progress Report to Jern Hornhelm in Thelsamar.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "307",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Filthy Paws",
+    "stage": "",
+    "giver": "Mountaineer Stormpike",
+    "coordinates": "24.7, 18.3",
+    "area": "North Gate guard tower",
+    "objective": "Collect 4 loads of Miners' Gear in Silver Stream Mine and bring them to Mountaineer Stormpike.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "1339",
+        "name": "Mountaineer Stormpike's Task",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "2039",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Find Bingles",
+    "stage": "",
+    "giver": "Gnoarn",
+    "coordinates": "69.5, 50.7",
+    "area": "Tinker Town, Ironforge",
+    "objective": "Find Bingles Blastenheimer at his crashed gyrocopter on the east shore of the Loch.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "237",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "In Defense of the King's Lands",
+    "stage": "Part 2 of 4",
+    "giver": "Mountaineer Gravelgaw",
+    "coordinates": "23.4, 76.2",
+    "area": "Valley of Kings",
+    "objective": "Kill 10 Stonesplinter Skullthumpers and 10 Stonesplinter Seers.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "224",
+        "name": "In Defense of the King's Lands",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "263",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "In Defense of the King's Lands",
+    "stage": "Part 3 of 4",
+    "giver": "Mountaineer Wallbang",
+    "coordinates": "23.4, 74.6",
+    "area": "Valley of Kings",
+    "objective": "Kill 10 Stonesplinter Shaman and 10 Stonesplinter Bonesnappers.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "237",
+        "name": "In Defense of the King's Lands",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1339",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Mountaineer Stormpike's Task",
+    "stage": "",
+    "giver": "Mountaineer Kadrell",
+    "coordinates": "34.8, 47.0",
+    "area": "Thelsamar",
+    "objective": "Speak with Mountaineer Stormpike at the North Gate guard tower.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "302",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Powder to Ironband",
+    "stage": "",
+    "giver": "Prospector Stormpike",
+    "coordinates": "74.4, 12.0",
+    "area": "Hall of Explorers, Ironforge",
+    "objective": "Speak with Jern Hornhelm in Thelsamar to arrange the expedition's powder shipment.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "301",
+        "name": "Report to Ironforge",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "309",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Protecting the Shipment",
+    "stage": "",
+    "giver": "Miran",
+    "coordinates": "52.2, 69.4",
+    "area": "Road to the excavation site",
+    "objective": "Escort Miran and the shipment to the excavation site, then report to Prospector Ironband.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "454",
+        "name": "After the Ambush",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "301",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Report to Ironforge",
+    "stage": "",
+    "giver": "Jern Hornhelm",
+    "coordinates": "37.2, 47.4",
+    "area": "Thelsamar",
+    "objective": "Deliver Ironband's Progress Report to Prospector Stormpike in Ironforge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "298",
+        "name": "Excavation Progress Report",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "273",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Resupplying the Excavation",
+    "stage": "",
+    "giver": "Jern Hornhelm",
+    "coordinates": "37.2, 47.4",
+    "area": "Thelsamar",
+    "objective": "Find Huldar, Miran and Saean on the road to Ironband's Excavation Site.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "302",
+        "name": "Powder to Ironband",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "353",
+    "zone": "Loch Modan",
+    "level": 15,
+    "name": "Stormpike's Delivery",
+    "stage": "",
+    "giver": "Grimand Elmore",
+    "coordinates": "51.8, 12.1",
+    "area": "Dwarven District, Stormwind",
+    "objective": "Deliver the package to Mountaineer Stormpike in northern Loch Modan.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "1097",
+        "name": "Elmore's Task",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ],
+        "zone": "Elwynn Forest"
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "1338",
+        "name": "Stormpike's Order",
+        "evidence": "quest-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/1338/"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "257",
+    "zone": "Loch Modan",
+    "level": 16,
+    "name": "A Hunter's Boast",
+    "stage": "",
+    "giver": "Daryl the Youngling",
+    "coordinates": "83.4, 65.2",
+    "area": "The Farstrider Lodge",
+    "objective": "Kill 6 Mountain Buzzards and return to Daryl the Youngling within 15 minutes.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "86758",
+    "zone": "Loch Modan",
+    "level": 16,
+    "name": "Twisting the Knife",
+    "stage": "",
+    "giver": "Marek Ironheart",
+    "coordinates": "81.8, 61.8",
+    "area": "The Farstrider Lodge",
+    "objective": "Defeat Daggerfang and return Marek's Croc-Hunting Knife.",
+    "areaConfidence": "High",
+    "notes": "Forever quest.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "258",
+    "zone": "Loch Modan",
+    "level": 17,
+    "name": "A Hunter's Challenge",
+    "stage": "",
+    "giver": "Daryl the Youngling",
+    "coordinates": "83.4, 65.2",
+    "area": "The Farstrider Lodge",
+    "objective": "Kill 5 Elder Mountain Boars and return to Daryl the Youngling within 12 minutes.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "257",
+        "name": "A Hunter's Boast",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "86585",
+    "zone": "Loch Modan",
+    "level": 17,
+    "name": "Banner of the Fallen",
+    "stage": "",
+    "giver": "Mountaineer Ylva",
+    "coordinates": "31.8, 86.2",
+    "area": "Southern road to the Valley of Kings",
+    "objective": "Raise the Banner of Ironforge, defeat Headsplitter and report to Captain Rugelfuss.",
+    "areaConfidence": "High",
+    "notes": "Forever quest.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "217",
+    "zone": "Loch Modan",
+    "level": 17,
+    "name": "In Defense of the King's Lands",
+    "stage": "Part 4 of 4",
+    "giver": "Captain Rugelfuss",
+    "coordinates": "23.2, 73.8",
+    "area": "Valley of Kings",
+    "objective": "Kill Grawmug, Gnasher and Brawler in the trogg cave, then report to Captain Rugelfuss.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "263",
+        "name": "In Defense of the King's Lands",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "267",
+        "name": "The Trogg Threat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "250",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 1 of 7",
+    "giver": "Chief Engineer Hinderweir VII",
+    "coordinates": "46.0, 13.6",
+    "area": "Stonewrought Dam",
+    "objective": "Inspect the suspicious barrel on the eastern ramp for a clue about the Dark Iron dwarves.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "199",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 2 of 7",
+    "giver": "Suspicious Barrel",
+    "coordinates": "56.1, 13.3",
+    "area": "Stonewrought Dam",
+    "objective": "Bring the Strange Smelling Powder to Chief Engineer Hinderweir VII.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "250",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "161",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 3 of 7",
+    "giver": "Chief Engineer Hinderweir VII",
+    "coordinates": "46.0, 13.6",
+    "area": "Stonewrought Dam",
+    "objective": "Take the powder to Ashlan Stonesmirk at Dun Modr in the Wetlands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "199",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "274",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 4 of 7",
+    "giver": "Ashlan Stonesmirk",
+    "coordinates": "50.0, 18.2",
+    "area": "Dun Modr, Wetlands",
+    "objective": "Take the Disarming Colloid back to Chief Engineer Hinderweir VII at the dam.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "161",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "278",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 5 of 7",
+    "giver": "Chief Engineer Hinderweir VII",
+    "coordinates": "46.0, 13.6",
+    "area": "Stonewrought Dam",
+    "objective": "Collect a Lurker Venom, a Mo'grosh Crystal and a Crocolisk Tear.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "274",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "280",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 6 of 7",
+    "giver": "Chief Engineer Hinderweir VII",
+    "coordinates": "46.0, 13.6",
+    "area": "Stonewrought Dam",
+    "objective": "Swim to the base of the dam and add the Disarming Mixture to the explosive charge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "278",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "86613",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "Excavation Tools",
+    "stage": "",
+    "giver": "Excavation Tools",
+    "coordinates": "66.3, 66.7 (one spawn)",
+    "area": "Ironband's Excavation Site",
+    "objective": "Loot a pickaxe on the scaffolding to start the quest. Collect 6 Excavation Tools and return to the dig camp.",
+    "areaConfidence": "Approximate",
+    "notes": "Forever quest. Several pickaxes in the dig site can start it.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "297",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "Gathering Idols",
+    "stage": "",
+    "giver": "Magmar Fellhew",
+    "coordinates": "64.9, 66.7",
+    "area": "Ironband's Excavation Site",
+    "objective": "Collect 8 Carved Stone Idols for Magmar Fellhew.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "436",
+        "name": "Ironband's Excavation",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "436",
+    "zone": "Loch Modan",
+    "level": 18,
+    "name": "Ironband's Excavation",
+    "stage": "",
+    "giver": "Jern Hornhelm",
+    "coordinates": "37.2, 47.4",
+    "area": "Thelsamar",
+    "objective": "Speak with Magmar Fellhew at Ironband's Excavation Site.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "255",
+    "zone": "Loch Modan",
+    "level": 19,
+    "name": "Mercenaries",
+    "stage": "",
+    "giver": "Magistrate Bluntnose",
+    "coordinates": "34.6, 44.5",
+    "area": "Thelsamar",
+    "objective": "Kill 4 Mo'grosh Ogres, 4 Mo'grosh Brutes and 4 Mo'grosh Enforcers.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "283",
+    "zone": "Loch Modan",
+    "level": 20,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 7 of 7",
+    "giver": "Explosive Charge",
+    "coordinates": "50.6, 14.4",
+    "area": "The Loch, below Stonewrought Dam",
+    "objective": "Tell Chief Engineer Hinderweir VII that you disarmed the charge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "280",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "86614",
+    "zone": "Loch Modan",
+    "level": 20,
+    "name": "Silver of the Waves",
+    "stage": "",
+    "giver": "Discarded Fishing Toolbox",
+    "coordinates": "45.6, 43.4 / 48.1, 39.6 / 48.9, 54.2 / 50.6, 53.4",
+    "area": "The Loch",
+    "objective": "Recover the silver hair clip from the submerged toolbox and return it to Khara Deepwater at the fishing dock.",
+    "areaConfidence": "Approximate",
+    "notes": "Forever quest. The toolbox can appear at several underwater locations.",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "271",
+    "zone": "Loch Modan",
+    "level": 20,
+    "name": "Vyrin's Revenge",
+    "stage": "Part 1 of 2",
+    "giver": "Vyrin Swiftwind",
+    "coordinates": "81.8, 64.2",
+    "area": "The Farstrider Lodge",
+    "objective": "Slay Ol' Sooty and show his head to Daryl the Youngling.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "258",
+        "name": "A Hunter's Challenge",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "531",
+    "zone": "Loch Modan",
+    "level": 20,
+    "name": "Vyrin's Revenge",
+    "stage": "Part 2 of 2",
+    "giver": "Daryl the Youngling",
+    "coordinates": "83.4, 65.2",
+    "area": "The Farstrider Lodge",
+    "objective": "Take Ol' Sooty's head to Vyrin Swiftwind.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "271",
+        "name": "Vyrin's Revenge",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94616",
+    "zone": "Loch Modan",
+    "level": 20,
+    "minimumLevel": 20,
+    "name": "Water Sapta",
+    "stage": "Repeatable · Replacement Water Sapta",
+    "giver": "Norric Lochthane",
+    "coordinates": "41.8, 19",
+    "area": "Norric's house, northwest shore",
+    "objective": "Speak to Norric Lochthane for a replacement Water Sapta.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94616/water-sapta",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94501",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "468",
+    "zone": "Loch Modan",
+    "level": 21,
+    "name": "Report to Mountaineer Rockgar",
+    "stage": "",
+    "giver": "Mountaineer Kadrell",
+    "coordinates": "34.8, 47.0",
+    "area": "Thelsamar",
+    "objective": "Speak with Mountaineer Rockgar at Algaz Station.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "455",
+    "zone": "Loch Modan",
+    "level": 21,
+    "name": "The Algaz Gauntlet",
+    "stage": "",
+    "giver": "Mountaineer Rockgar",
+    "coordinates": "25.5, 10.5",
+    "area": "Algaz Station",
+    "objective": "Traverse Dun Algaz, slay 8 Dragonmaw Scouts and 6 Dragonmaw Grunts, then report to Valstag Ironjaw in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "468",
+        "name": "Report to Mountaineer Rockgar",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94495",
+    "zone": "Loch Modan",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Wetlands introduction",
+    "giver": "Norric Lochthane",
+    "coordinates": "41.9, 19",
+    "area": "Norric's house, northwest shore",
+    "objective": "Find Hervdana Saegrund in the Wetlands.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94495/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94494",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "256",
+    "zone": "Loch Modan",
+    "level": 22,
+    "name": "WANTED: Chok'sul",
+    "stage": "",
+    "giver": "Wanted Poster",
+    "coordinates": "37.2, 46.4",
+    "area": "Thelsamar",
+    "objective": "Bring Chok'sul's head to Magistrate Bluntnose.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94502",
+    "zone": "Loch Modan",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Westfall",
+    "giver": "Norric Lochthane",
+    "coordinates": "41.9, 19",
+    "area": "Norric's house, northwest shore",
+    "objective": "Drink the Water Sapta at Stendel’s Pond in Westfall, defeat the corrupted water elemental, and bring its bracers to the Forgotten Shrine.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94502/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94501",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "467",
+    "zone": "Loch Modan",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Stonegear's Search",
+    "stage": "",
+    "giver": "Mountaineer Kadrell",
+    "coordinates": "34.2, 47.8",
+    "area": "Thelsamar",
+    "objective": "Speak with Pilot Stonegear at Steelgrill’s Depot.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/467/stonegears-search",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "notes": "Pilot Longbeard also offers this in Ironforge’s Military Ward (72.4, 93.6).",
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "79975",
+    "zone": "Loch Modan",
+    "level": 32,
+    "name": "Eagle's Fist",
+    "stage": "Cozy Sleeping Bag",
+    "giver": "Carved Figurine",
+    "coordinates": "49.5, 12.8",
+    "area": "Stonewrought Dam",
+    "objective": "From the figurine on the ledge below the dam, travel to the Messenger Bag near Thoradin Wall in Arathi Highlands.",
+    "areaConfidence": "High",
+    "notes": "Available to both factions.",
+    "prerequisites": [
+      {
+        "id": "79974",
+        "name": "Wet Job",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "707",
+    "zone": "Loch Modan",
+    "level": 37,
+    "name": "Ironband Wants You!",
+    "stage": "Agmond's Fate introduction",
+    "giver": "Prospector Stormpike",
+    "coordinates": "74.6, 11.7",
+    "area": "Hall of Explorers, Ironforge",
+    "objective": "Speak with Prospector Ironband at Ironband's Excavation Site in Loch Modan.",
+    "areaConfidence": "Approximate",
+    "notes": "Alliance; No class restriction recorded; Minimum level 30; Uses Ironforge city-map coordinates from the Classic NPC reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/707/ironband-wants-you",
+      "https://github.com/cmangos/classic-db/releases/tag/latest",
+      "https://github.com/Questie/QuestieDB/blob/e1652ce62113c152da682baf2d6fb85f1396bcfb/data/Forever/foreverNpcDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "minimumLevel": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "704",
+    "zone": "Loch Modan",
+    "level": 38,
+    "name": "Agmond's Fate",
+    "stage": "",
+    "giver": "Prospector Ironband",
+    "coordinates": "65.9, 65.6",
+    "area": "Ironband's Excavation Site",
+    "objective": "Collect 4 Carved Stone Urns in the outdoor section of Uldaman and return to Prospector Ironband.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 30",
+    "sources": [
+      "https://foreverchanges.pro/quest/704/agmonds-fate",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "quest": "foreverchanges",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "foreverchanges",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [
+      {
+        "id": "739",
+        "name": "Murdaloc",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "738",
+    "zone": "Loch Modan",
+    "level": 38,
+    "name": "Find Agmond",
+    "stage": "Agmond's Fate introduction",
+    "giver": "Prospector Ironband",
+    "coordinates": "65.9, 65.6",
+    "area": "Ironband's Excavation Site",
+    "objective": "Find Agmond's remains in the southwestern Badlands.",
+    "areaConfidence": "Approximate",
+    "notes": "Alliance; No class restriction recorded; Minimum level 30",
+    "sources": [
+      "https://foreverchanges.pro/quest/738/find-agmond",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "minimumLevel": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [
+      {
+        "id": "707",
+        "name": "Ironband Wants You!",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2500",
+    "zone": "Loch Modan",
+    "level": 39,
+    "name": "Badlands Reagent Run",
+    "stage": "Uldaman Reagent Run prerequisite",
+    "giver": "Ghak Healtouch",
+    "coordinates": "37.1, 49.4",
+    "area": "Thelsamar",
+    "objective": "Collect 5 Buzzard Gizzards, 10 Crag Coyote Fangs and 5 Rock Elemental Shards in the Badlands.",
+    "areaConfidence": "Approximate",
+    "notes": "Alliance; No class restriction recorded; Minimum level 36",
+    "sources": [
+      "https://foreverchanges.pro/quest/2500/badlands-reagent-run",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "minimumLevel": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "17",
+    "zone": "Loch Modan",
+    "level": 42,
+    "name": "Uldaman Reagent Run",
+    "stage": "",
+    "giver": "Ghak Healtouch",
+    "coordinates": "37.1, 49.4",
+    "area": "Thelsamar",
+    "objective": "Bring 12 Magenta Fungus Caps to Ghak Healtouch in Thelsamar.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 38",
+    "sources": [
+      "https://foreverchanges.pro/quest/17/uldaman-reagent-run",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "quest": "foreverchanges",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "foreverchanges",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [
+      {
+        "id": "2500",
+        "name": "Badlands Reagent Run",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3201",
+    "zone": "Loch Modan",
+    "level": 48,
+    "name": "At Last!",
+    "stage": "Key to Searing Gorge",
+    "giver": "Curator Thorius",
+    "coordinates": "71.5, 15.7",
+    "area": "Hall of Explorers, Ironforge",
+    "objective": "Bring the Proof of Deed to Mountaineer Pebblebitty at the Loch Modan gate.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "3182",
+        "name": "Proof of Deed",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3182",
+    "zone": "Loch Modan",
+    "level": 48,
+    "name": "Proof of Deed",
+    "stage": "Key to Searing Gorge",
+    "giver": "Mountaineer Pebblebitty",
+    "coordinates": "18.2, 84.0",
+    "area": "Searing Gorge gate, Loch Modan",
+    "objective": "Take Margol's Gigantic Horn to Curator Thorius at the Hall of Explorers in Ironforge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "3181",
+        "name": "The Horn of the Beast",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3181",
+    "zone": "Loch Modan",
+    "level": 48,
+    "name": "The Horn of the Beast",
+    "stage": "Key to Searing Gorge",
+    "giver": "Margol's Gigantic Horn (item)",
+    "coordinates": "73.5, 82.3",
+    "area": "Searing Gorge",
+    "objective": "Loot Margol the Rager and take his gigantic horn to Mountaineer Pebblebitty at the Loch Modan gate.",
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "prerequisites": [],
+    "previousQuests": []
   }
 ]
