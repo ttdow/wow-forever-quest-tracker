@@ -131,7 +131,7 @@ Periodic damage assumes one aura per effect. A refresh restarts its tick timer a
 
 The optional setting assumes continuous coverage. The December 19 UBRS run recorded 165 landed Windfury strikes and six dodges. Four Armor Energize grants followed Windfury within 34 ms without a landed auto in the preceding 100 ms. Across the pooled sample, Windfury preceded all seven grants without a nearby auto. This is timing evidence for a separate trigger.
 
-The rank 3 approximation uses a 20% chance on landed regular main-hand swings, Sinister Strike, Eviscerate and Shank. A proc rolls a separate physical main-hand special with 315 bonus AP for that strike only. Chance, eligible hands and bonus AP are estimates. A landed proc can trigger Armor Energize and Hand of Justice. Windfury cannot recursively trigger itself. The model omits unverified interactions with coatings, enchants and other procs.
+The rank 3 approximation uses a 20% chance on landed regular main-hand swings, Sinister Strike, Eviscerate and Shank. A proc rolls a separate physical main-hand special with 315 bonus AP for that strike only. Chance, eligible hands and bonus AP are estimates. A landed proc can trigger Armor Energize, Hand of Justice and the main-hand poison. The December 26 Elder Tangleclaw log recorded separate Deadly Poison attempts from Sinister Strike and its Windfury follow-up. Windfury strikes triggered by off-hand Shank also applied the main-hand Deadly Poison. Windfury cannot recursively trigger itself.
 
 ## Item sets
 

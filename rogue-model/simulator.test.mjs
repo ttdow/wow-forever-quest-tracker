@@ -467,3 +467,25 @@ test("optional Windfury adds a distinct attack, HoJ opportunities and Armor Ener
     unbuffed.attacks.find(a => a.type === "handOfJustice").attempts);
   assert.equal(buffed.armorEnergize.procs * 20, buffed.armorEnergize.restored + buffed.armorEnergize.wasted);
 });
+
+test("Windfury rolls the main-hand coating for Instant and Deadly Poison", () => {
+  const { baseline } = gearComparison(settings, weapons, weapons, {});
+  const fight = (mainPoison, offPoison, windfuryTotem) => simulate({
+    ...baseline, hit: 100, expertise: 100, windfuryTotem,
+    mainHand: { ...baseline.mainHand, poisonRank: mainPoison },
+    offHand: { ...baseline.offHand, poisonRank: offPoison },
+  });
+  const attack = (result, type) => result.attacks.find(row => row.type === type);
+
+  const plainInstant = fight("VI", "deadly:IV", false);
+  const windInstant = fight("VI", "deadly:IV", true);
+  const addedRolls = attack(windInstant, "poison").attempts - attack(plainInstant, "poison").attempts;
+  assert.ok(Math.abs(addedRolls - attack(windInstant, "windfury").attempts) < 1e-8);
+  assert.ok(attack(windInstant, "poison").meanDps > attack(plainInstant, "poison").meanDps);
+
+  const plainDeadly = fight("deadly:IV", "VI", false);
+  const windDeadly = fight("deadly:IV", "VI", true);
+  assert.equal(attack(windDeadly, "poison").attempts, attack(plainDeadly, "poison").attempts);
+  assert.ok(attack(windDeadly, "deadlyPoison").periodic.applications >
+    attack(plainDeadly, "deadlyPoison").periodic.applications);
+});

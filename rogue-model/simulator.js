@@ -832,6 +832,7 @@ function prepareDamage(settings) {
       variants: attackCounts(casts.windfury),
       outcomes: withDefias(specialTable), felstrikerTable: felstrikerSpecial,
       procChance: 0,
+      coating: mainHand.poisonRank,
     });
   }
   sources.forEach(setOutcomeTables);
