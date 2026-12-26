@@ -247,7 +247,7 @@ async function show(raid = false) {
     if ('showPopover' in HTMLElement.prototype) attachTooltip = tooltips?.attachTooltip;
     const profiles = await Promise.all(Object.keys(BUILDS).map(async key => {
       const suffix = key === 'combat' ? '' : '-' + key;
-      const response = await fetch('./data/rogue-' + (raid ? 'raid-' : '') + 'bis' + suffix + '.json?v=17');
+      const response = await fetch('./data/rogue-' + (raid ? 'raid-' : '') + 'bis' + suffix + '.json?v=18');
       if (!response.ok) throw new Error('Gear rankings unavailable');
       return [key, await response.json()];
     }));

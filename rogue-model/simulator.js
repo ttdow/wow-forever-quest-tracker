@@ -812,6 +812,7 @@ function prepareDamage(settings) {
       felstrikerTable: felstrikerTable(false, { ...offTableOptions, canMiss: false }),
       coating: offHand.poisonRank,
       procChance: effects.offProc,
+      itemProc: offHand.itemProc === "flurryAxe" ? procFor(1) : undefined,
       ...trinketChances(offHand),
     });
   }

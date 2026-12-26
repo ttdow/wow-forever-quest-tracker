@@ -358,6 +358,23 @@ test("Shank rolls only off-hand Crusader and the triggering attack gets no bonus
   assert.ok(result.attacks[2].max > result.attacks[2].baseRange[1]);
 });
 
+test("Shank can trigger an off-hand Flurry Axe before either autoattack", () => {
+  const gear = { mainHand: item("22384"), offHand: item("871") };
+  const { baseline } = gearComparison({ ...settings, shankRank: "II", duration: 1.2 }, gear, gear, {});
+  const build = { ...baseline, hit: 100, expertise: 100 };
+  const proc = result => result.attacks.find(attack => attack.type === "flurryAxe");
+  const estimate = estimateDamage(build);
+  assert.equal(estimate.attacks[0].attempts, 0);
+  assert.equal(estimate.attacks[1].attempts, 0);
+  assert.equal(estimate.attacks.find(attack => attack.type === "shank").attempts, 1);
+  assert.equal(proc(estimate).attempts, 1.9 * build.offHand.speed / 60);
+  assert.deepEqual(proc(estimate).baseRange, estimate.attacks[0].baseRange);
+
+  const guaranteed = simulate({ ...build, weaponProcRates: { flurryAxe: 40 }, trials: 32 });
+  assert.ok(proc(guaranteed).meanDps > 0);
+  assert.equal(proc(estimateDamage({ ...build, weaponProcRates: { flurryAxe: 0 } })), undefined);
+});
+
 test("both Crusader buffs can overlap, refresh and expire independently", () => {
   const enchants = { mainHand: "crusader", offHand: "crusader" };
   const plain = { mainHand: weapons.mainHand, offHand: item("24222") };
