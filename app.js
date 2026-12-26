@@ -10,6 +10,19 @@ const seasonalLists = ['Feast of Winter Veil'];
 const tierList = name => `${name} Tier 0.5`;
 const tierLists = classLists.map(tierList);
 const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
+const questProfessionPanel = $('#quest-professions');
+const leatherworkingSelect = $('#quest-leatherworking');
+const questProfessionToggles = [...questProfessionPanel.querySelectorAll('input[type="checkbox"]')];
+let questProfessions;
+
+function readQuestProfessions() {
+  questProfessions = QuestProfessions.load();
+  leatherworkingSelect.value = questProfessions.leatherworking;
+  for (const input of questProfessionToggles) input.checked = questProfessions.enabled.includes(input.value);
+  $('#quest-profession-character').textContent = activeClass();
+}
+
+readQuestProfessions();
 const tierTab = $('#tier-tab');
 const bisTab = $('#bis-tab');
 const raidBisTab = $('#raid-bis-tab');
@@ -107,8 +120,32 @@ function profileList(zone) {
 function loadProfileQuests() {
   const name = activeClass();
   state.quests = questCatalog.filter(quest => profileList(quest.zone) === quest.zone &&
-    (!quest.classes || quest.classes.includes(name)));
+    (!quest.classes || quest.classes.includes(name)) && matchesQuestProfessions(quest.requiresProfession));
   state.forwardLinks = buildForwardLinks(state.quests);
+}
+
+function matchesQuestProfessions(requirement) {
+  if (!requirement) return true;
+  if (requirement.name !== 'Leatherworking') return questProfessions.enabled.includes(requirement.name);
+  const specialization = questProfessions.leatherworking;
+  if (specialization === 'None') return false;
+  if (requirement.specialization) return specialization === requirement.specialization;
+  if (requirement.teachesSpecialization) {
+    return specialization === 'Unspecialized' || specialization === requirement.teachesSpecialization;
+  }
+  return true;
+}
+
+function validQuestProfession(requirement) {
+  if (requirement === undefined) return true;
+  if (!requirement || (requirement.minSkill !== undefined &&
+    (!Number.isInteger(requirement.minSkill) || requirement.minSkill < 1))) return false;
+  const { name, specialization, teachesSpecialization } = requirement;
+  if (name !== 'Leatherworking') {
+    return QuestProfessions.names.includes(name) && specialization === undefined && teachesSpecialization === undefined;
+  }
+  if (specialization !== undefined && teachesSpecialization !== undefined) return false;
+  return [specialization, teachesSpecialization].every(value => value === undefined || QuestProfessions.specializations.includes(value));
 }
 
 function completionCounts(quests) {
@@ -547,6 +584,13 @@ function render() {
       const stage = document.createElement('span');
       stage.className = 'stage'; stage.textContent = quest.stage; label.append(stage);
     }
+    if (quest.requiresProfession) {
+      const { name, minSkill, specialization } = quest.requiresProfession;
+      const requirement = document.createElement('span');
+      requirement.className = 'stage';
+      requirement.textContent = `Requires ${specialization ? specialization + ' ' : ''}${name}${minSkill ? ' ' + minSkill : ''}`;
+      label.append(requirement);
+    }
     toggle.append(label);
     name.append(toggle);
     const level = cell('', 'level-cell');
@@ -618,6 +662,8 @@ characterSelect.addEventListener('change', () => {
     $('#character-error').hidden = false;
     return;
   }
+  readQuestProfessions();
+  $('#quest-profession-error').hidden = true;
   if (state.loaded) {
     loadProfileQuests();
     readQuestProgress();
@@ -630,6 +676,27 @@ characterSelect.addEventListener('change', () => {
     state.zone = zone;
   }
   if (state.loaded || state.section !== 'quests') render();
+});
+
+questProfessionPanel.addEventListener('change', () => {
+  const error = $('#quest-profession-error');
+  try {
+    const settings = {
+      leatherworking: leatherworkingSelect.value,
+      enabled: questProfessionToggles.filter(input => input.checked).map(input => input.value),
+    };
+    QuestProfessions.save(settings);
+    questProfessions = settings;
+    error.hidden = true;
+  } catch {
+    readQuestProfessions();
+    error.hidden = false;
+    return;
+  }
+  if (state.loaded) {
+    loadProfileQuests();
+    render();
+  }
 });
 
 bisTab.addEventListener('click', () => selectBiS(false));
@@ -678,6 +745,7 @@ try {
     stringFields.every(key => typeof quest[key] === 'string') &&
     /^\d+$/.test(quest.id) && Number.isInteger(quest.level) && quest.level >= 0 &&
     (quest.classes === undefined || (Array.isArray(quest.classes) && quest.classes.every(name => classLists.includes(name)))) &&
+    validQuestProfession(quest.requiresProfession) &&
     ['prerequisites', 'previousQuests'].every(key => quest[key] === undefined ||
       (Array.isArray(quest[key]) && quest[key].every(reference => reference &&
         typeof reference.id === 'string' && /^\d+$/.test(reference.id) &&
@@ -707,10 +775,14 @@ try {
 }
 
 window.addEventListener('storage', event => {
+  if (event.key === QuestProfessions.key || event.key === null) {
+    readQuestProfessions();
+    if (state.loaded) loadProfileQuests();
+  }
   if (!state.loaded) return;
-  if (event.key !== QuestProgress.key && event.key !== null) return;
-  readQuestProgress();
-  render();
+  const progressChanged = event.key === QuestProgress.key || event.key === null;
+  if (progressChanged) readQuestProgress();
+  if (progressChanged || event.key === QuestProfessions.key) render();
 });
 
 window.addEventListener('hashchange', () => {

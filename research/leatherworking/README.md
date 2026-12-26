@@ -13,3 +13,11 @@ Binding labels refer to the crafted output and link to that item's record. The `
 The checkbox marks a recipe as known. Filter the list to find recipes you still need. This browser saves the collection by recipe spell ID.
 
 The browser loads the [checked-in recipe data](../../data/professions/leatherworking.json). Each entry uses the recipe's spell ID and includes its output, ingredient IDs and quantities, skill thresholds, patterns, and available sources. A static checkout or GitHub Pages serves the catalog without an API key or build step.
+
+## Quest availability
+
+Open **Quest professions** to set Leatherworking and its specialty for the current character. The initial settings use Tribal for Rogue and None for Warrior and Shaman. Each character can also toggle Skinning, Cooking, Fishing, and First Aid quests, which initially remain visible.
+
+Unspecialized leatherworkers can see quests that teach a specialty. A specialized leatherworker sees the quest for their own specialty and general Leatherworking quests. Known skill thresholds appear in expanded quest details. Completion stays saved when a quest is hidden, and the recipe reference pages are available to every character.
+
+Azshara's Dragonscale Leatherworking quest teaches the specialty at skill 225. Onyxia's The Journey Has Just Begun requires Leatherworking 300 and has no specialty requirement in the reviewed quest records. The profession flags also cover Camping skill quests, Felwood's Skinning salve hand-ins, and the documented Cooking and Fishing requirements. Crafted goods that any character can deliver, such as transferable Craftsman's Writ items, do not imply a profession requirement. [Dragonscale quest](https://foreverdb.net/quest/5141-dragonscale-leatherworking) · [Onyxia quest](https://zephras.com/forever/enUS/quest/7497/) · [Questie Forever corrections](https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua)

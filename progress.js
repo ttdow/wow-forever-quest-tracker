@@ -22,6 +22,36 @@
     },
   });
 
+  const questProfessionNames = Object.freeze(['Skinning', 'Cooking', 'Fishing', 'First Aid']);
+  const leatherworkingSpecializations = Object.freeze(['Tribal', 'Elemental', 'Dragonscale']);
+  const questProfessionKey = () => `wow-forever:quest-professions:v1:${directory}:character-${character}`;
+
+  function validateQuestProfessions(settings) {
+    if (!settings || !['None', 'Unspecialized', ...leatherworkingSpecializations].includes(settings.leatherworking) ||
+      !Array.isArray(settings.enabled) || !settings.enabled.every(name => questProfessionNames.includes(name))) {
+      throw new Error('Invalid quest professions.');
+    }
+    return settings;
+  }
+
+  globalThis.QuestProfessions = Object.freeze({
+    names: questProfessionNames,
+    specializations: leatherworkingSpecializations,
+    get key() { return questProfessionKey(); },
+    load() {
+      try {
+        const raw = localStorage.getItem(questProfessionKey());
+        if (raw !== null) return validateQuestProfessions(JSON.parse(raw));
+      } catch {
+        // Use defaults when this profile has no readable settings.
+      }
+      return { leatherworking: character === '1' ? 'Tribal' : 'None', enabled: [...questProfessionNames] };
+    },
+    save(settings) {
+      localStorage.setItem(questProfessionKey(), JSON.stringify(validateQuestProfessions(settings)));
+    },
+  });
+
   function progressStore(legacyKey) {
     // Character 1 keeps the existing key so prior saves are available in place.
     const key = () => character === '1' ? legacyKey : `${legacyKey}:character-${character}`;

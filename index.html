@@ -8,8 +8,8 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=81">
-  <script src="./progress.js?v=63" defer></script>
+  <link rel="stylesheet" href="./style.css?v=82">
+  <script src="./progress.js?v=64" defer></script>
   <script src="./drops.js?v=93" defer></script>
   <script src="./enemies.js?v=4" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
@@ -17,7 +17,7 @@
   <script src="./recipe-guide.js?v=5" defer></script>
   <script src="./professions.js?v=61" defer></script>
   <script src="./rogue-bis.js?v=17" defer></script>
-  <script src="./app.js?v=112" defer></script>
+  <script src="./app.js?v=113" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -37,6 +37,26 @@
         <div class="progress-block"><p id="progress-text" aria-live="polite">Loading quests…</p><progress id="progress" max="1" value="0" aria-label="Zone completion"></progress></div>
       </div>
     </header>
+    <details id="quest-professions" class="quest-professions">
+      <summary>Quest professions <span id="quest-profession-character"></span></summary>
+      <div class="quest-profession-fields">
+        <label for="quest-leatherworking">Leatherworking</label>
+        <select id="quest-leatherworking">
+          <option>None</option>
+          <option>Unspecialized</option>
+          <option>Tribal</option>
+          <option>Elemental</option>
+          <option>Dragonscale</option>
+        </select>
+        <div class="quest-profession-toggles" role="group" aria-label="Other profession quests to show">
+          <label><input type="checkbox" value="Skinning"> Skinning</label>
+          <label><input type="checkbox" value="Cooking"> Cooking</label>
+          <label><input type="checkbox" value="Fishing"> Fishing</label>
+          <label><input type="checkbox" value="First Aid"> First Aid</label>
+        </div>
+      </div>
+      <p id="quest-profession-error" class="quest-profession-error" role="alert" hidden>Could not save quest professions.</p>
+    </details>
     <nav id="zone-navigation" class="zone-navigation" aria-label="Main navigation">
       <div class="zone-groups">
         <button type="button" data-zone-group="zones" aria-expanded="false" aria-controls="zones-list" disabled>Zones</button>

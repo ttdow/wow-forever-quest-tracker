@@ -474,7 +474,11 @@
     "areaConfidence": "High",
     "notes": "Alliance; cooking reward; Classic reference; in character completion export",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Cooking",
+      "minSkill": 1
+    }
   },
   {
     "id": "489",
@@ -858,7 +862,11 @@
     "areaConfidence": "High",
     "notes": "Profession-specific quest; not necessarily available to every character",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "First Aid",
+      "minSkill": 20
+    }
   },
   {
     "id": "97943",
@@ -873,7 +881,11 @@
     "areaConfidence": "High",
     "notes": "Profession-specific quest; not necessarily available to every character",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 20
+    }
   },
   {
     "id": "97949",
@@ -888,7 +900,11 @@
     "areaConfidence": "High",
     "notes": "Profession-specific quest; not necessarily available to every character",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 20
+    }
   },
   {
     "id": "96606",
@@ -1770,7 +1786,11 @@
     "areaConfidence": "High",
     "notes": "",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 1
+    }
   },
   {
     "id": "2118",
@@ -17072,7 +17092,10 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing"
+    }
   },
   {
     "id": "8194",
@@ -17101,7 +17124,11 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 1
+    }
   },
   {
     "id": "8221",
@@ -17130,7 +17157,10 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing"
+    }
   },
   {
     "id": "8224",
@@ -17159,7 +17189,10 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing"
+    }
   },
   {
     "id": "8225",
@@ -17188,7 +17221,10 @@
       "faction": "foreverchanges"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing"
+    }
   },
   {
     "id": "8551",
@@ -18710,7 +18746,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 1
+    }
   },
   {
     "id": "4113",
@@ -20158,7 +20198,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 1
+    }
   },
   {
     "id": "6031",
@@ -28624,7 +28668,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 1
+    }
   },
   {
     "id": "89015",
@@ -28659,7 +28707,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 1
+    }
   },
   {
     "id": "90813",
@@ -30195,7 +30247,12 @@
       "faction": "forever-records"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Leatherworking",
+      "minSkill": 225,
+      "teachesSpecialization": "Dragonscale"
+    }
   },
   {
     "id": "94316",
@@ -43804,7 +43861,11 @@
       "faction": "foreverchanges-and-questie-baseline"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Cooking",
+      "minSkill": 285
+    }
   },
   {
     "id": "8308",
@@ -43943,7 +44004,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Cooking",
+      "minSkill": 285
+    }
   },
   {
     "id": "8314",
@@ -44062,7 +44127,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Cooking",
+      "minSkill": 285
+    }
   },
   {
     "id": "8318",
@@ -56619,7 +56688,11 @@
       "faction": "questie-and-current-record"
     },
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 1
+    }
   },
   {
     "id": "91752",
@@ -57099,7 +57172,11 @@
       }
     ],
     "previousQuests": [],
-    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify.",
+    "requiresProfession": {
+      "name": "First Aid",
+      "minSkill": 20
+    }
   },
   {
     "id": "97920",
@@ -57137,7 +57214,11 @@
       }
     ],
     "previousQuests": [],
-    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify.",
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 20
+    }
   },
   {
     "id": "97922",
@@ -57175,7 +57256,11 @@
       }
     ],
     "previousQuests": [],
-    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify.",
+    "requiresProfession": {
+      "name": "Leatherworking",
+      "minSkill": 20
+    }
   },
   {
     "id": "97924",
@@ -57213,7 +57298,11 @@
       }
     ],
     "previousQuests": [],
-    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify."
+    "notes": "An equivalent Great Outdoors quest in another starting zone can also qualify.",
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 20
+    }
   },
   {
     "id": "99127",
@@ -69496,7 +69585,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "First Aid",
+      "minSkill": 20
+    }
   },
   {
     "id": "96050",
@@ -69527,7 +69620,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Fishing",
+      "minSkill": 20
+    }
   },
   {
     "id": "96056",
@@ -69558,7 +69655,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Skinning",
+      "minSkill": 20
+    }
   },
   {
     "id": "96031",
@@ -69589,7 +69690,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Leatherworking",
+      "minSkill": 20
+    }
   },
   {
     "id": "384",
@@ -73246,7 +73351,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Cooking",
+      "minSkill": 300
+    }
   },
   {
     "id": "8827",
@@ -73500,7 +73609,11 @@
         ]
       }
     ],
-    "previousQuests": []
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Leatherworking",
+      "minSkill": 300
+    }
   },
   {
     "id": "7507",
