@@ -40,16 +40,17 @@ local function arc(parent, side, scale)
     local native
     function ring:draw(value, cap, color, isHealth, protected)
         if protected and (cap == nil or cap > 0) then
+            -- Hide the custom layers before creating or updating the native fill.
+            back:Hide()
+            fill:Hide()
+            text:Hide()
             if not native then
                 native = CreateFrame("StatusBar", nil, parent)
+                native:Hide()
                 native:SetAllPoints(back)
                 native:SetOrientation("VERTICAL")
                 native:SetStatusBarTexture(texture)
             end
-            -- Draw only the native crescent while health or power is protected.
-            back:Hide()
-            fill:Hide()
-            text:Hide()
             local rangeOK = pcall(native.SetMinMaxValues, native, 0, protected[2])
             local valueOK = rangeOK and pcall(native.SetValue, native, protected[1])
             if valueOK then

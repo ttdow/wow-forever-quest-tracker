@@ -216,6 +216,7 @@ function CreateFrame(kind,name,parent)
     elseif kind=="StatusBar" then
         w.CreateMaskTexture=function()return widget()end
         w.SetStatusBarTexture=function(self, path)
+            assert(not self.visible and not self.anchor.visible)
             self.statusTexture=widget()
             self.statusTexture.path=path
         end
@@ -648,3 +649,53 @@ cmd("timers")
 print=originalPrint
 assert(output[4]:find("CD 1:45",1,true) and output[5]:find("CD 2:45",1,true))
 for _, line in ipairs(output) do assert(not line:find("~",1,true)) end
+
+-- Each resource gets one fill, including when protection changes mid-fight.
+local firstArc, firstControl = #arcs, #controls
+local crescentFrame = HUD.createCrescents(UIParent)
+local slots = {
+    { value="playerHP", cap="playerMaxHP" },
+    { value="energy", cap="cap" },
+    { value="hp", cap="maxHP" },
+    { value="power", cap="maxPower" },
+}
+local function verifyCrescents(modes)
+    local state = { powerType=0, protected={} }
+    for i, slot in ipairs(slots) do
+        if modes[i]=="custom" then
+            state[slot.value],state[slot.cap]=50,100
+        elseif modes[i]=="native" then
+            state[slot.cap]=100
+            state.protected[slot.value]={secret,100}
+        else
+            state[slot.cap]=0
+            state.protected[slot.value]={secret,0}
+        end
+    end
+    crescentFrame:render(state,{gain=35})
+    for i, mode in ipairs(modes) do
+        local backdrop, fill = arcs[firstArc+2*i-1], arcs[firstArc+2*i]
+        local allocated, shown = 0, 0
+        for j = firstControl+1,#controls do
+            local frame = controls[j]
+            if frame.kind=="StatusBar" and frame.anchor==backdrop then
+                allocated=allocated+1
+                if frame.visible then shown=shown+1 end
+                assert(frame.statusTexture.path==fill.texturePath)
+            end
+        end
+        assert(allocated<=1, "Crescent allocated duplicate native bars")
+        assert(shown==(mode=="native" and 1 or 0))
+        assert(fill.visible==(mode=="custom"))
+        assert(backdrop.visible==(mode=="custom"))
+    end
+end
+verifyCrescents({"custom","custom","custom","custom"})
+verifyCrescents({"native","native","native","native"})
+verifyCrescents({"custom","native","custom","native"})
+verifyCrescents({"native","custom","native","custom"})
+verifyCrescents({"native","native","absent","absent"})
+verifyCrescents({"custom","custom","custom","absent"})
+verifyCrescents({"native","native","native","native"})
+verifyCrescents({"custom","custom","custom","custom"})
+print("One fill per available resource on both sides through repeated rendering changes.")
