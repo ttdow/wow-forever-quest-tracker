@@ -167,7 +167,9 @@ local function widget()
     function w:SetTexCoord(...)self.uv={...}end
     function w:SetVertexColor(...)self.color={...}end
     function w:SetTexture(path)
-        if path=="Interface\\AddOns\\RogueFocus\\Crescent.tga" then arcs[#arcs+1]=self end
+        self.texturePath=path
+        if path=="Interface\\AddOns\\RogueFocus\\Crescent.tga"
+            or path=="Interface\\AddOns\\RogueFocus\\CrescentRight.tga" then arcs[#arcs+1]=self end
     end
     function w:SetScript(k,v)self.scripts[k]=v end
     function w:CreateTexture()return widget()end
@@ -216,9 +218,7 @@ function CreateFrame(kind,name,parent)
         w.SetStatusBarTexture=function(self, path)
             self.statusTexture=widget()
             self.statusTexture.path=path
-            self.statusTexture.AddMaskTexture=function(texture, mask)texture.mask=mask end
         end
-        w.GetStatusBarTexture=function(self)return self.statusTexture end
         w.SetStatusBarColor=function()end
         w.SetValue=function(self,value)
             self.nativeValue=value
@@ -270,7 +270,8 @@ cd[1329549]={startTime=now-0.4,duration=8}
 events.scripts.OnUpdate(events,0.1)
 assert(labels["7.6s"])
 assert(arcs[2].uv[1]==0 and arcs[2].uv[2]==1)
-assert(arcs[8].uv[1]==1 and arcs[8].uv[2]==0 and arcs[8].uv[3]==0.5 and arcs[8].uv[4]==1)
+assert(arcs[8].texturePath=="Interface\\AddOns\\RogueFocus\\CrescentRight.tga")
+assert(arcs[8].uv[1]==0 and arcs[8].uv[2]==1 and arcs[8].uv[3]==0.5 and arcs[8].uv[4]==1)
 assert(math.abs(arcs[8].height - 160*0.86)<0.001)
 cmd("gap 26")
 local player,target=arcs[1].point[2],arcs[5].point[2]
@@ -285,19 +286,31 @@ assert(arcs[6].color[1]==1 and arcs[6].color[2]==0.36)
 maxPower=0
 event("PLAYER_TARGET_CHANGED")
 assert(not arcs[7].visible and not arcs[8].visible)
-powerType,hp=secret,secret
+powerType,hp,value=secret,secret,secret
 event("PLAYER_TARGET_CHANGED")
-assert(arcs[5].visible and not arcs[6].visible and not arcs[7].visible)
+assert(not arcs[5].visible and not arcs[6].visible and not arcs[7].visible and not arcs[8].visible)
 local nativeHealth
 for _, control in ipairs(controls) do
-    if control.kind=="StatusBar" and control.visible then nativeHealth=control end
+    if control.kind=="StatusBar" and control.visible then
+        assert(not nativeHealth, "A target without a power pool should only show its health crescent")
+        nativeHealth=control
+    end
 end
 assert(nativeHealth and nativeHealth.nativeValue==secret)
 assert(nativeHealth.anchor==arcs[5])
-local healthMask=nativeHealth.statusTexture.mask
-assert(healthMask.anchor==arcs[5] and healthMask.uv[1]==1 and healthMask.uv[2]==0)
+assert(nativeHealth.statusTexture.path==arcs[5].texturePath)
 assert(nativeHealth.statusTexture.uv[1]==0 and nativeHealth.statusTexture.uv[2]==1)
-hp=700
+maxPower=100
+event("PLAYER_TARGET_CHANGED")
+local nativePower
+for _, control in ipairs(controls) do
+    if control.kind=="StatusBar" and control.visible and control.anchor==arcs[7] then nativePower=control end
+end
+assert(nativePower and nativePower.statusTexture.path==arcs[7].texturePath)
+assert(not arcs[7].visible and not arcs[8].visible)
+hp,value,maxPower=700,0,0
+event("PLAYER_TARGET_CHANGED")
+assert(arcs[5].visible and arcs[6].visible and not nativeHealth.visible and not nativePower.visible)
 cmd("panel")
 assert(root.scale==0.9 and root.point[4]==12 and root.point[5]==-180 and labels["HP  700   70%"])
 cmd("arcs")

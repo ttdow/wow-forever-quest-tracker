@@ -1,8 +1,8 @@
 local _, HUD = ...
 
--- One half-ring mirrored for the right side. In 320-unit coordinates the
+-- Each side has its own half-ring texture. In 320-unit coordinates the
 -- visible strip runs from y = -132 to +132 with a centreline radius of 150.
-local texture = "Interface\\AddOns\\RogueFocus\\Crescent.tga"
+local textureBase = "Interface\\AddOns\\RogueFocus\\Crescent"
 local halfAngle = math.asin(132 / 150)
 local inner = 0.86
 local resources = {
@@ -19,12 +19,11 @@ local high = { "Energy", 1, 0.57, 0.14 }
 
 local function arc(parent, side, scale)
     local ring = {}
-    local left, right = 0, 1
-    if side == 1 then left, right = 1, 0 end
+    -- The native status bar controls its own texture coordinates.
+    local texture = textureBase .. (side == 1 and "Right.tga" or ".tga")
     local back = parent:CreateTexture(nil, "BACKGROUND")
     back:SetSize(160 * scale, 320 * scale)
     back:SetTexture(texture)
-    back:SetTexCoord(left, right, 0, 1)
     back:SetVertexColor(0.22, 0.25, 0.30, 0.88)
     local fill = parent:CreateTexture(nil, "ARTWORK")
     fill:SetTexture(texture)
@@ -40,21 +39,15 @@ local function arc(parent, side, scale)
     -- a fill percentage for the custom texture.
     local native
     function ring:draw(value, cap, color, isHealth, protected)
-        if protected then
+        if protected and (cap == nil or cap > 0) then
             if not native then
                 native = CreateFrame("StatusBar", nil, parent)
                 native:SetAllPoints(back)
                 native:SetOrientation("VERTICAL")
-                -- The status bar rewrites its fill coordinates when its value
-                -- changes. Mirror a stationary mask instead of the fill.
-                native:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8")
-                local mask = native:CreateMaskTexture()
-                mask:SetTexture(texture, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-                mask:SetAllPoints(back)
-                mask:SetTexCoord(left, right, 0, 1)
-                native:GetStatusBarTexture():AddMaskTexture(mask)
+                native:SetStatusBarTexture(texture)
             end
-            back:Show()
+            -- Draw only the native crescent while health or power is protected.
+            back:Hide()
             fill:Hide()
             text:Hide()
             local rangeOK = pcall(native.SetMinMaxValues, native, 0, protected[2])
@@ -84,7 +77,7 @@ local function arc(parent, side, scale)
             -- Equal changes in value travel equal distances along the arc.
             local height = 160 + 150 * math.sin((2 * fraction - 1) * halfAngle)
             fill:SetSize(160 * scale, height * scale)
-            fill:SetTexCoord(left, right, 1 - height / 320, 1)
+            fill:SetTexCoord(0, 1, 1 - height / 320, 1)
             fill:Show()
         else
             fill:Hide()

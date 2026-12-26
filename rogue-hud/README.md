@@ -4,7 +4,7 @@ A standalone, read-only HUD for a level 60 WoW Forever Rogue. It targets interfa
 
 ## Setup
 
-Place the entire `RogueFocus` folder inside `_forever_/Interface/AddOns/`. Check that `RogueFocus.toc` and `Crescent.tga` are directly under `AddOns/RogueFocus/`. Exit the game completely and relaunch it so the client can discover the new files. On your Rogue, look for the Rogue Focus chat message.
+Place the entire `RogueFocus` folder inside `_forever_/Interface/AddOns/`. Check that `RogueFocus.toc`, `Crescent.tga` and `CrescentRight.tga` are directly under `AddOns/RogueFocus/`. Exit the game completely and relaunch it so the client can discover the new files. On your Rogue, look for the Rogue Focus chat message.
 
 ## Layout and opacity
 
@@ -56,4 +56,4 @@ Settings are per character. The addon uses normal game APIs only and never casts
 
 ## Development
 
-Run `lua5.1 rogue-hud/test.lua` from the repository root. The tests simulate combat state, cooldowns, active effects, movement, preview, protected values, target resources, settings registration, editing and saved layout restoration. Only the six files in the RogueFocus folder are required in game.
+Run `lua5.1 rogue-hud/test.lua` from the repository root. The tests simulate combat state, cooldowns, active effects, movement, preview, protected values, target resources, settings registration, editing and saved layout restoration. Only the files in the RogueFocus folder are required in game.
