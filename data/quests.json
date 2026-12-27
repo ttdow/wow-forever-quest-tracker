@@ -6709,7 +6709,17 @@
       "giver": "forever",
       "pickupLocation": "forever"
     },
-    "prerequisites": [],
+    "prerequisites": [
+      {
+        "id": "484",
+        "name": "Young Crocolisk Skins",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "zone": "Wetlands"
+      }
+    ],
     "previousQuests": []
   },
   {
@@ -8652,15 +8662,17 @@
     "level": 31,
     "name": "Fallen in the Fen",
     "stage": "Songblade — return to Dorin",
-    "giver": "",
+    "giver": "Daewyn Songblade's body",
     "coordinates": "",
-    "area": "",
+    "area": "Excavation Site: Wetlands (orc camp)",
     "objective": "Return to Dorin Songblade in Lakeshire (Redridge Mountains).",
-    "areaConfidence": "Unknown",
-    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; Quest start and pickup location are not recorded; do not infer a giver from the turn-in NPC; Earlier quest links are observed offer order, not confirmed mandatory prerequisites",
+    "areaConfidence": "High",
+    "notes": "Starts inside the instance. No outdoor coordinates.",
     "sources": [
       "https://foreverdb.net/quest/95795",
-      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands",
+      "https://zephras.com/forever/enUS/quest/95795/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
     ],
     "evidence": {
       "quest": "forever",
@@ -8669,18 +8681,17 @@
       "giver": "unknown",
       "pickupLocation": "unknown"
     },
-    "prerequisites": [],
-    "previousQuests": [
+    "prerequisites": [
       {
         "id": "95772",
         "name": "Songblade Search",
-        "evidence": "forever",
+        "evidence": "forever-records",
         "sources": [
-          "https://foreverdb.net/quest/95795"
-        ],
-        "relation": "Offered after"
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
       }
-    ]
+    ],
+    "previousQuests": []
   },
   {
     "id": "95809",
@@ -8688,15 +8699,17 @@
     "level": 31,
     "name": "Heartwoven",
     "stage": "Grassman — return to Caitlin",
-    "giver": "",
+    "giver": "Ardin Grassman",
     "coordinates": "",
-    "area": "",
+    "area": "Excavation Site: Wetlands (platform near Relic Guardian)",
     "objective": "Return to Caitlin Grassman in Menethil Harbor.",
-    "areaConfidence": "Unknown",
-    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; Quest start and pickup location are not recorded; do not infer a giver from the turn-in NPC; Earlier quest links are observed offer order, not confirmed mandatory prerequisites",
+    "areaConfidence": "High",
+    "notes": "Starts inside the instance. No outdoor coordinates.",
     "sources": [
       "https://foreverdb.net/quest/95809",
-      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands",
+      "https://zephras.com/forever/enUS/quest/95809/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
     ],
     "evidence": {
       "quest": "forever",
@@ -8705,18 +8718,17 @@
       "giver": "unknown",
       "pickupLocation": "unknown"
     },
-    "prerequisites": [],
-    "previousQuests": [
+    "prerequisites": [
       {
         "id": "95647",
         "name": "Lost in the Thicket Things",
-        "evidence": "forever",
+        "evidence": "forever-records",
         "sources": [
-          "https://foreverdb.net/quest/95809"
-        ],
-        "relation": "Offered after"
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
       }
-    ]
+    ],
+    "previousQuests": []
   },
   {
     "id": "95810",
@@ -8724,15 +8736,16 @@
     "level": 31,
     "name": "Lost Relic Carry",
     "stage": "Titan Relic — return to Whelgar",
-    "giver": "",
+    "giver": "Titan Relic (item)",
     "coordinates": "",
-    "area": "",
+    "area": "Excavation Site: Wetlands (Relic Guardian)",
     "objective": "Bring the Titan Relic to Prospector Whelgar in the Wetlands excavation site.",
-    "areaConfidence": "Unknown",
-    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; Quest start and pickup location are not recorded; do not infer a giver from the turn-in NPC",
+    "areaConfidence": "High",
+    "notes": "Loot the Titan Relic from Relic Guardian to start.",
     "sources": [
       "https://foreverdb.net/quest/95810",
-      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands",
+      "https://zephras.com/forever/enUS/quest/95810/"
     ],
     "evidence": {
       "quest": "forever",
@@ -8767,18 +8780,18 @@
       "giver": "forever",
       "pickupLocation": "forever"
     },
-    "prerequisites": [],
-    "previousQuests": [
+    "prerequisites": [
       {
         "id": "95810",
         "name": "Lost Relic Carry",
-        "evidence": "forever",
+        "evidence": "forever-records",
         "sources": [
-          "https://foreverdb.net/quest/98824"
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
         ],
-        "relation": "Offered after"
+        "zone": "Excavation Site: Wetlands"
       }
-    ]
+    ],
+    "previousQuests": []
   },
   {
     "id": "463",
@@ -75248,5 +75261,2579 @@
     "notes": "",
     "prerequisites": [],
     "previousQuests": []
+  },
+  {
+    "id": "3861",
+    "zone": "Wetlands",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "CLUCK!",
+    "stage": "",
+    "giver": "Chicken",
+    "coordinates": "21.0, 70.1 (one spawn)",
+    "area": "Fields southeast of Menethil Harbor",
+    "objective": "Use /chicken until a chicken offers the quest. Buy Special Chicken Feed from Farmer Saldean and use /cheer to turn it in.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "repeatable": true,
+    "sources": [
+      "https://foreverchanges.pro/quest/3861/cluck",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "notes": "Repeatable. Use the Special Chicken Feed sold in Westfall on a local chicken."
+  },
+  {
+    "id": "274",
+    "zone": "Wetlands",
+    "level": 18,
+    "name": "A Dark Threat Looms",
+    "stage": "Part 4 of 7",
+    "giver": "Ashlan Stonesmirk",
+    "coordinates": "50.0, 18.2",
+    "area": "Dun Modr",
+    "objective": "Take the Disarming Colloid back to Chief Engineer Hinderweir VII at the dam.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "161",
+        "name": "A Dark Threat Looms",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "78146",
+    "zone": "Wetlands",
+    "level": 20,
+    "name": "Goaz Scrolls",
+    "stage": "",
+    "giver": "Scrolls (object)",
+    "coordinates": "33.6, 47.9",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Collect the Goaz Scrolls and bring them to Garion Wendell in Stormwind.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/78146",
+      "https://zephras.com/forever/enUS/quest/78146/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "942",
+    "zone": "Wetlands",
+    "level": 20,
+    "name": "The Absent Minded Prospector",
+    "stage": "Part 4 of 5",
+    "giver": "Chief Archaeologist Greywhisker",
+    "coordinates": "31.4, 84.2",
+    "area": "Darnassus",
+    "objective": "Take fossil to Archaeologist Flagongut in Menethil Harbor",
+    "areaConfidence": "High",
+    "notes": "Darnassus pickup; seen in Forever",
+    "prerequisites": [
+      {
+        "id": "741",
+        "name": "The Absent Minded Prospector",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/942"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98459",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "A Lack of Virtue",
+    "stage": "",
+    "giver": "Tom \"Half-fish\" Wilson",
+    "coordinates": "51.2, 66.5",
+    "area": "Southshore, Hillsbrad Foothills",
+    "objective": "Bring Tom's Gift to Bart Tidewater in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98459",
+      "https://zephras.com/forever/enUS/quest/98459/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "469",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "Daily Delivery",
+    "stage": "",
+    "giver": "Einar Stonegrip",
+    "coordinates": "49.8, 39.4",
+    "area": "The Green Belt roadside",
+    "objective": "Deliver the Bundle of Crocolisk Skins to James Halloran in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/469",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "455",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "The Algaz Gauntlet",
+    "stage": "",
+    "giver": "Mountaineer Rockgar",
+    "coordinates": "25.5, 10.5",
+    "area": "Algaz Station, Loch Modan",
+    "objective": "Traverse Dun Algaz, slay 8 Dragonmaw Scouts and 6 Dragonmaw Grunts, then report to Valstag Ironjaw in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "468",
+        "name": "Report to Mountaineer Rockgar",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "463",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "The Greenwarden",
+    "stage": "Greenwarden — prerequisite chain for Horrors in the Highland",
+    "giver": "First Mate Fitzsimmons",
+    "coordinates": "10.9, 59.6",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Find Rethiel the Greenwarden in The Green Belt (Wetlands).",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20 (Classic reference); Quest and pickup observed in Forever; Included as part of the prerequisite chain reported by Gurkenklaus in Wowhead comment #6440044 on 2026-10-02",
+    "sources": [
+      "https://foreverdb.net/quest/463",
+      "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "instancePrerequisite": "community"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "276",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "Tramping Paws",
+    "stage": "Greenwarden — prerequisite chain for Horrors in the Highland",
+    "giver": "Rethiel the Greenwarden",
+    "coordinates": "56.3, 40.4",
+    "area": "The Green Belt",
+    "objective": "Kill 15 Mosshide Gnolls and 10 Mosshide Mongrels, then return to Rethiel the Greenwarden in the Wetlands.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20 (Classic reference); Quest and pickup observed in Forever; Included as part of the prerequisite chain reported by Gurkenklaus in Wowhead comment #6440044 on 2026-10-02",
+    "sources": [
+      "https://foreverdb.net/quest/276",
+      "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "instancePrerequisite": "community"
+    },
+    "prerequisites": [
+      {
+        "id": "463",
+        "name": "The Greenwarden",
+        "evidence": "community",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98461",
+    "zone": "Wetlands",
+    "level": 21,
+    "name": "Unrequited Love",
+    "stage": "",
+    "giver": "Archaeologist Hollee",
+    "coordinates": "37.44, 41.84",
+    "area": "Auberdine, Darkshore",
+    "objective": "Deliver Hollee's Note to Tarrel Rockweaver on the bridge out of Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98461",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98282",
+    "zone": "Wetlands",
+    "level": 22,
+    "name": "Alchemical Hazards",
+    "stage": "",
+    "giver": "Caitlin Grassman",
+    "coordinates": "11.9, 58.8",
+    "area": "Menethil Harbor",
+    "objective": "Collect an Unruptured Stalker Gland from Thelgen Rock for Caitlin Grassman.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98282",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "94495",
+    "zone": "Wetlands",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Wetlands introduction",
+    "giver": "Norric Lochthane",
+    "coordinates": "41.9, 19",
+    "area": "Norric's house, Loch Modan",
+    "objective": "Find Hervdana Saegrund in the Wetlands.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94495/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94494",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94497",
+    "zone": "Wetlands",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Wetlands waterfall",
+    "giver": "Hervdana Saegrund",
+    "coordinates": "65.7, 76.4",
+    "area": "Hervdana's cave, southeastern Wetlands",
+    "objective": "Fill the Empty Brown Waterskin at the bottom of the waterfalls below Hervdana's cave and return it to her in the Wetlands.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94497/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94495",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94499",
+    "zone": "Wetlands",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Stonewatch Falls",
+    "giver": "Hervdana Saegrund",
+    "coordinates": "65.7, 76.4",
+    "area": "Hervdana's cave, southeastern Wetlands",
+    "objective": "Fill the Empty Red Waterskin at Stonewatch Falls near the Nightcrawler Murlocs and return to Hervdana Saegrund in the Wetlands.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94499/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94497",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "279",
+    "zone": "Wetlands",
+    "level": 22,
+    "name": "Claws from the Deep",
+    "stage": "",
+    "giver": "Karl Boran",
+    "coordinates": "8.3, 58.5",
+    "area": "Menethil Harbor",
+    "objective": "Kill 12 Bluegill Murlocs and bring Gobbler's Head to Karl Boran.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/279",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "466",
+    "zone": "Wetlands",
+    "level": 22,
+    "minimumLevel": 20,
+    "name": "Search for Incendicite",
+    "stage": "",
+    "giver": "Pilot Stonegear",
+    "coordinates": "49.6, 48.6",
+    "area": "Steelgrill’s Depot, Dun Morogh",
+    "objective": "Collect 6 loads of Incendicite Ore from the cave northwest of Dun Algaz in the Wetlands.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/466/search-for-incendicite",
+      "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "467",
+        "name": "Stonegear's Search",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/83878a60fcfa7170884304f001743f608fdc34f9/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98197",
+    "zone": "Wetlands",
+    "level": 22,
+    "name": "Spoils of War",
+    "stage": "",
+    "giver": "Valstag Ironjaw",
+    "coordinates": "10.1, 56.8",
+    "area": "Menethil Keep",
+    "objective": "Recover 6 Khaz Modan Timber and 30 Khaz Modan Iron from the waters around Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98197",
+      "https://zephras.com/forever/enUS/quest/98197/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "484",
+    "zone": "Wetlands",
+    "level": 22,
+    "name": "Young Crocolisk Skins",
+    "stage": "",
+    "giver": "James Halloran",
+    "coordinates": "8.5, 55.7",
+    "area": "Menethil Harbor",
+    "objective": "Bring James Halloran 6 Young Crocolisk Skins from Young Wetlands Crocolisks.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/484",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "469",
+        "name": "Daily Delivery",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "94500",
+    "zone": "Wetlands",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Astranaar",
+    "giver": "Hervdana Saegrund",
+    "coordinates": "65.7, 76.4",
+    "area": "Hervdana's cave, southeastern Wetlands",
+    "objective": "Fill the Unfilled Blue Waterskin at the waters of Astranaar in Ashenvale and return to Hervdana Saegrund in the Wetlands.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94500/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94499",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "94501",
+    "zone": "Wetlands",
+    "level": 23,
+    "minimumLevel": 20,
+    "name": "Call of Water",
+    "stage": "Water Totem · Thelsamar",
+    "giver": "Hervdana Saegrund",
+    "coordinates": "65.7, 76.4",
+    "area": "Hervdana's cave, southeastern Wetlands",
+    "objective": "Bring the Vial of Purest Water to Norric Lochthane in Loch Modan.",
+    "classes": [
+      "Shaman"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94501/call-of-water",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://www.warcrafttavern.com/forever/guides/dwarf-shaman-totem-quests/"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "94500",
+        "name": "Call of Water",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "277",
+    "zone": "Wetlands",
+    "level": 23,
+    "name": "Fire Taboo",
+    "stage": "Greenwarden — prerequisite chain for Horrors in the Highland",
+    "giver": "Rethiel the Greenwarden",
+    "coordinates": "56.3, 40.6",
+    "area": "The Green Belt",
+    "objective": "Bring Rethiel the Greenwarden 9 Crude Flints.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20 (Classic reference); Quest and pickup observed in Forever; Included as part of the prerequisite chain reported by Gurkenklaus in Wowhead comment #6440044 on 2026-10-02",
+    "sources": [
+      "https://foreverdb.net/quest/277",
+      "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "instancePrerequisite": "community"
+    },
+    "prerequisites": [
+      {
+        "id": "276",
+        "name": "Tramping Paws",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/277",
+          "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "470",
+    "zone": "Wetlands",
+    "level": 24,
+    "name": "Digging Through the Ooze",
+    "stage": "",
+    "giver": "Sida",
+    "coordinates": "11.8, 58.0",
+    "area": "Menethil Harbor",
+    "objective": "Recover Sida's Bag from an ooze near Ironbeard's Tomb and return it to Sida.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/470",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "305",
+    "zone": "Wetlands",
+    "level": 24,
+    "name": "In Search of the Excavation Team",
+    "stage": "Part 1 of 2",
+    "giver": "Tarrel Rockweaver",
+    "coordinates": "11.5, 52.2",
+    "area": "Bridge out of Menethil Harbor",
+    "objective": "Speak to Merrin Rockweaver at Whelgar's Excavation Site.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/305",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98461",
+        "name": "Unrequited Love",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "306",
+    "zone": "Wetlands",
+    "level": 24,
+    "name": "In Search of the Excavation Team",
+    "stage": "Part 2 of 2",
+    "giver": "Merrin Rockweaver",
+    "coordinates": "38.8, 52.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Return to Tarrel Rockweaver with Merrin's note.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/306",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "305",
+        "name": "In Search of the Excavation Team",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "294",
+    "zone": "Wetlands",
+    "level": 24,
+    "name": "Ormer's Revenge",
+    "stage": "Part 1 of 3",
+    "giver": "Ormer Ironbraid",
+    "coordinates": "38.0, 51.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Kill 10 Mottled Screechers and 10 Mottled Raptors.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/294",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "943",
+    "zone": "Wetlands",
+    "level": 24,
+    "name": "The Absent Minded Prospector",
+    "stage": "Part 5 of 5",
+    "giver": "Archaeologist Flagongut",
+    "coordinates": "10.8, 60.4",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Retrieve Stone of Relu and Flagongut's Fossil in Wetlands",
+    "areaConfidence": "High",
+    "notes": "Pickup actually in Wetlands; Classic reference",
+    "prerequisites": [
+      {
+        "id": "942",
+        "name": "The Absent Minded Prospector",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/943"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98190",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "A Friend of the Family",
+    "stage": "Part 1 of 2",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.8, 57.4",
+    "area": "Menethil Keep",
+    "objective": "Bring the Menethil Statuette to Highlord Bolvar Fordragon in Stormwind Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98190",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98189",
+        "name": "Return the Statuette",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98191",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "A Friend of the Family",
+    "stage": "Part 2 of 2",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.0, 38.6",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Bring the Menethil Statuette to Lord Grayson Shadowbreaker at the Cathedral of Light.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98191",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98190",
+        "name": "A Friend of the Family",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "281",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "Reclaiming Goods",
+    "stage": "",
+    "giver": "Karl Boran",
+    "coordinates": "8.4, 58.6",
+    "area": "Menethil Harbor",
+    "objective": "Search the Damaged Crate at the Bluegill murloc camp for the Menethil Statuette.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/281",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "279",
+        "name": "Claws from the Deep",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "286",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "Return the Statuette",
+    "stage": "Part 1 of 2",
+    "giver": "Half-buried Barrel",
+    "coordinates": "14.0, 34.8",
+    "area": "Bluegill Marsh",
+    "objective": "Take the Menethil Statuette to Karl Boran in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/286",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "285",
+        "name": "Search More Hovels",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98189",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "Return the Statuette",
+    "stage": "Part 2 of 2",
+    "giver": "Karl Boran",
+    "coordinates": "8.4, 58.6",
+    "area": "Menethil Harbor",
+    "objective": "Bring the Menethil Statuette to Captain Stoutfist in Menethil Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98189",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "286",
+        "name": "Return the Statuette",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "285",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "Search More Hovels",
+    "stage": "",
+    "giver": "Sealed Barrel",
+    "coordinates": "13.6, 38.2",
+    "area": "Bluegill Marsh",
+    "objective": "Search the Half-buried Barrel farther along the coast.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/285",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "284",
+        "name": "The Search Continues",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "284",
+    "zone": "Wetlands",
+    "level": 25,
+    "name": "The Search Continues",
+    "stage": "",
+    "giver": "Damaged Crate",
+    "coordinates": "13.5, 41.4",
+    "area": "Bluegill Marsh",
+    "objective": "Search the Sealed Barrel at the next murloc camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/284",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "281",
+        "name": "Reclaiming Goods",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "471",
+    "zone": "Wetlands",
+    "level": 26,
+    "name": "Apprentice's Duties",
+    "stage": "",
+    "giver": "James Halloran",
+    "coordinates": "8.5, 55.7",
+    "area": "Menethil Harbor",
+    "objective": "Bring James Halloran 6 Giant Crocolisk Skins from Giant Wetlands Crocolisks.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/471",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "484",
+        "name": "Young Crocolisk Skins",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "275",
+    "zone": "Wetlands",
+    "level": 26,
+    "name": "Blisters on the Land",
+    "stage": "Greenwarden — prerequisite chain for Horrors in the Highland",
+    "giver": "Rethiel the Greenwarden",
+    "coordinates": "56.3, 40.4",
+    "area": "The Green Belt",
+    "objective": "Kill 12 Fen Creepers, then return to Rethiel the Greenwarden in the Wetlands.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20 (Classic reference); Quest and pickup observed in Forever; Included as part of the prerequisite chain reported by Gurkenklaus in Wowhead comment #6440044 on 2026-10-02",
+    "sources": [
+      "https://foreverdb.net/quest/275",
+      "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "instancePrerequisite": "community"
+    },
+    "prerequisites": [
+      {
+        "id": "277",
+        "name": "Fire Taboo",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/275",
+          "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98072",
+    "zone": "Wetlands",
+    "level": 27,
+    "name": "Crocs of the Sky",
+    "stage": "",
+    "giver": "James Halloran",
+    "coordinates": "8.5, 55.7",
+    "area": "Menethil Harbor",
+    "objective": "Collect 8 Pristine Crimson Scales from whelps in eastern Wetlands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98072",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "471",
+        "name": "Apprentice's Duties",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "295",
+    "zone": "Wetlands",
+    "level": 27,
+    "name": "Ormer's Revenge",
+    "stage": "Part 2 of 3",
+    "giver": "Ormer Ironbraid",
+    "coordinates": "38.0, 51.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Kill 10 Mottled Scytheclaws and 10 Mottled Razormaws.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/295",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "294",
+        "name": "Ormer's Revenge",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "288",
+    "zone": "Wetlands",
+    "level": 27,
+    "name": "The Third Fleet",
+    "stage": "",
+    "giver": "First Mate Fitzsimmons",
+    "coordinates": "10.9, 59.6",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Buy a Flagon of Dwarven Honeymead for First Mate Fitzsimmons.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/288",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "299",
+    "zone": "Wetlands",
+    "level": 27,
+    "name": "Uncovering the Past",
+    "stage": "",
+    "giver": "Prospector Whelgar",
+    "coordinates": "38.8, 52.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Recover the Ados, Modr, Golm and Neru tablet fragments.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/299",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1701",
+    "zone": "Wetlands",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Fire Hardened Mail",
+    "stage": "Elite",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Dwarven District, Stormwind City",
+    "objective": "Bring Furen Longbeard 50 Scorched Spider Fangs from the Wetlands, 12 Charred Horns and a Galvanized Horn from chimaeras in Stonetalon Mountains, and a Vial of Phlogiston from Roogug in Razorfen Kraul.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1701/fire-hardened-mail",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverdb.net/quest/1701",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1702",
+        "name": "The Shieldsmith",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98221",
+    "zone": "Wetlands",
+    "level": 28,
+    "name": "From the Ashes",
+    "stage": "",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.9, 57.4",
+    "area": "Menethil Keep",
+    "objective": "Destroy all four sets of Attack Plans in the Angerfang Encampment.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98221",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98815",
+    "zone": "Wetlands",
+    "level": 28,
+    "name": "Highland Hides",
+    "stage": "Excavation Site: Wetlands",
+    "giver": "James Halloran",
+    "coordinates": "8.6, 55.8",
+    "area": "Menethil Harbor",
+    "objective": "Return 4 Thicket Raptor Hides to James Halloran, the tanner, in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; No confirmed prerequisite recorded in the current source",
+    "sources": [
+      "https://foreverdb.net/quest/98815",
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "484",
+        "name": "Young Crocolisk Skins",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "zone": "Wetlands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "473",
+    "zone": "Wetlands",
+    "level": 28,
+    "name": "Report to Captain Stoutfist",
+    "stage": "",
+    "giver": "Valstag Ironjaw",
+    "coordinates": "10.1, 56.9",
+    "area": "Menethil Keep",
+    "objective": "Speak to Captain Stoutfist in Menethil Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/473",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "455",
+        "name": "The Algaz Gauntlet",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/473/"
+        ],
+        "zone": "Loch Modan"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "464",
+    "zone": "Wetlands",
+    "level": 28,
+    "name": "War Banners",
+    "stage": "",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.8, 57.4",
+    "area": "Menethil Keep",
+    "objective": "Collect 8 Dragonmaw War Banners for Captain Stoutfist.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/464",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "473",
+        "name": "Report to Captain Stoutfist",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "322",
+    "zone": "Wetlands",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "Blessed Arm",
+    "stage": "",
+    "giver": "Glorin Steelbrow",
+    "coordinates": "10.6, 60.6",
+    "area": "Menethil Harbor, Wetlands",
+    "objective": "After either ingot quest, take the Crate of Lightforge Ingots to Grimand Elmore in Stormwind.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/322/blessed-arm",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "324",
+        "name": "The Lost Ingots",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "526",
+        "name": "Lightforge Ingots",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "98208",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Bloom of the Heavens",
+    "stage": "Part 1 of 2",
+    "giver": "Sylessa Duskwhisper",
+    "coordinates": "8.0, 55.9",
+    "area": "Menethil Harbor",
+    "objective": "Recover Nord'el from the wreck island southeast of Menethil Harbor and return to Sylessa Duskwhisper.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98208",
+      "https://zephras.com/forever/enUS/quest/98208/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98209",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Bloom of the Heavens",
+    "stage": "Part 2 of 2",
+    "giver": "Sylessa Duskwhisper",
+    "coordinates": "8.0, 55.9",
+    "area": "Menethil Harbor",
+    "objective": "Deliver Nord'el to Thundris Windweaver in Auberdine, Darkshore.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98209",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98208",
+        "name": "Bloom of the Heavens",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98240",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Crimson Crate Delivery",
+    "stage": "",
+    "giver": "James Halloran",
+    "coordinates": "8.6, 55.6",
+    "area": "Menethil Harbor",
+    "objective": "Take the Crimson Crate to Howin Kindfeather east of Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98240",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98072",
+        "name": "Crocs of the Sky",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "526",
+    "zone": "Wetlands",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "Lightforge Ingots",
+    "stage": "Glorin Steelbrow version",
+    "giver": "Glorin Steelbrow",
+    "coordinates": "10.6, 60.6",
+    "area": "Menethil Harbor, Wetlands",
+    "objective": "Collect 5 Lightforge Ingots from Bluegill Murlocs near the Flying Osprey wreck and return to Glorin Steelbrow.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "alternativeTo": "324",
+    "notes": "Alternate pickup for the same Lightforge Ingot step as #324.",
+    "sources": [
+      "https://foreverchanges.pro/quest/526/lightforge-ingots",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://foreverdb.net/quest/526"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "321",
+        "name": "Lightforge Iron",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "321",
+    "zone": "Wetlands",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "Lightforge Iron",
+    "stage": "",
+    "giver": "Glorin Steelbrow",
+    "coordinates": "10.6, 60.6",
+    "area": "Menethil Harbor, Wetlands",
+    "objective": "Search the Waterlogged Chest near the Flying Osprey wreck in the Wetlands.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/321/lightforge-iron",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "270",
+        "name": "The Doomed Fleet",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "296",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Ormer's Revenge",
+    "stage": "Part 3 of 3",
+    "giver": "Ormer Ironbraid",
+    "coordinates": "38.0, 51.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Kill Sarltooth and bring his talon to Ormer Ironbraid.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/296",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "295",
+        "name": "Ormer's Revenge",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98245",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Razormaw Needling",
+    "stage": "",
+    "giver": "Howin Kindfeather",
+    "coordinates": "49.3, 42.1",
+    "area": "Road east of Menethil Harbor",
+    "objective": "Collect 10 Razormaw Incisors in Raptor Ridge for Howin Kindfeather.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98245",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98240",
+        "name": "Crimson Crate Delivery",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      },
+      {
+        "id": "98230",
+        "name": "This Land Was Their Land",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "289",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "The Cursed Crew",
+    "stage": "",
+    "giver": "First Mate Fitzsimmons",
+    "coordinates": "10.9, 59.6",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Kill 13 Cursed Sailors and 5 Cursed Marines. Take First Mate Snellig's Snuffbox back to Fitzsimmons.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/289",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "288",
+        "name": "The Third Fleet",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "270",
+    "zone": "Wetlands",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "The Doomed Fleet",
+    "stage": "",
+    "giver": "Bishop Farthing",
+    "coordinates": "49.9, 46",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Speak with Glorin Steelbrow at Menethil Harbor in the Wetlands.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/270/the-doomed-fleet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "269",
+        "name": "Seeking Wisdom",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "324",
+    "zone": "Wetlands",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "The Lost Ingots",
+    "stage": "Waterlogged Chest version",
+    "giver": "Waterlogged Chest",
+    "coordinates": "12.1, 64.2",
+    "area": "Flying Osprey wreck, Wetlands",
+    "objective": "Collect 5 Lightforge Ingots from Bluegill Murlocs near the Flying Osprey wreck and return to Glorin Steelbrow.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "notes": "Alternate pickup for the same Lightforge Ingot step as #526.",
+    "sources": [
+      "https://foreverchanges.pro/quest/324/the-lost-ingots",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "321",
+        "name": "Lightforge Iron",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98230",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "This Land Was Their Land",
+    "stage": "",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.8, 57.4",
+    "area": "Menethil Keep",
+    "objective": "Find Howin Kindfeather near the road east of Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98230",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "474",
+        "name": "Defeat Nek'rosh",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "98223",
+        "name": "Old Habits",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98246",
+    "zone": "Wetlands",
+    "level": 29,
+    "name": "Trying Times",
+    "stage": "",
+    "giver": "Howin Kindfeather",
+    "coordinates": "49.3, 42.1",
+    "area": "Road east of Menethil Harbor",
+    "objective": "Gather 12 Perfect Razormaw Eggs in Raptor Ridge for Howin Kindfeather.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98246",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98230",
+        "name": "This Land Was Their Land",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "98283",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Carnage",
+    "stage": "",
+    "giver": "Rethiel the Greenwarden",
+    "coordinates": "56.2, 40.4",
+    "area": "The Green Belt",
+    "objective": "Collect Malignant Rotclaw Flesh, defeat Carnage and bring Carnage's head to Rethiel the Greenwarden.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98283",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "275",
+        "name": "Blisters on the Land",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "293",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Cleansing the Eye",
+    "stage": "",
+    "giver": "Glorin Steelbrow",
+    "coordinates": "10.6, 60.5",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Bring the Cursed Eye of Paleth to Archbishop Benedictus at the Cathedral of Light in Stormwind.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/293",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "292",
+        "name": "The Eye of Paleth",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98291",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Death to the Dragonmaw",
+    "stage": "",
+    "giver": "Howin Kindfeather",
+    "coordinates": "49.3, 42.1",
+    "area": "Road east of Menethil Harbor",
+    "objective": "Kill 8 Dragonmaw Reclaimers, 5 Dragonmaw Soulbinders and 3 Dragonmaw Infiltrators in Dragonmaw Retreat.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98291",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98245",
+        "name": "Razormaw Needling",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "98246",
+        "name": "Trying Times",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "472",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Fall of Dun Modr",
+    "stage": "",
+    "giver": "Harlo Barnaby",
+    "coordinates": "10.8, 55.9",
+    "area": "Menethil Harbor",
+    "objective": "Find Longbraid the Grim near Dun Modr.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/472",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1132",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Fiora Longears",
+    "stage": "",
+    "giver": "Red Jack Flint",
+    "coordinates": "10.0, 58.0",
+    "area": "Menethil Harbor",
+    "objective": "Speak to Fiora Longears in Theramore.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1132",
+      "https://zephras.com/forever/enUS/quest/1132/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98293",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Forced Disarmament",
+    "stage": "",
+    "giver": "Dragonmaw Armaments",
+    "coordinates": "58.8, 45.1",
+    "area": "Dragonmaw Retreat",
+    "objective": "Collect 30 Dragonmaw Armaments and deliver them to Captain Stoutfist in Menethil Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98293",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "290",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Lifting the Curse",
+    "stage": "",
+    "giver": "First Mate Fitzsimmons",
+    "coordinates": "10.9, 59.6",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Kill Captain Halyndor for the Intrepid Strongbox Key and open the ship's submerged strongbox.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/290",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "289",
+        "name": "The Cursed Crew",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "87491",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "Spark of Freedom",
+    "stage": "",
+    "giver": "Captive Fire Elemental",
+    "coordinates": "45.7, 16.6",
+    "area": "Dun Modr",
+    "objective": "Escort the Captive Fire Elemental out of Dun Modr.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/87491",
+      "https://zephras.com/forever/enUS/quest/87491/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "303",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "The Dark Iron War",
+    "stage": "",
+    "giver": "Motley Garmason",
+    "coordinates": "49.7, 18.3",
+    "area": "Dun Modr",
+    "objective": "Kill 15 Dark Iron Dwarves, 5 Dark Iron Tunnelers, 5 Dark Iron Saboteurs and 5 Dark Iron Demolitionists.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/303",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "292",
+    "zone": "Wetlands",
+    "level": 30,
+    "name": "The Eye of Paleth",
+    "stage": "",
+    "giver": "Intrepid's Locked Strongbox",
+    "coordinates": "14.5, 24.0",
+    "area": "Intrepid shipwreck",
+    "objective": "Bring the Cursed Eye of Paleth to Glorin Steelbrow in Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/292",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "290",
+        "name": "Lifting the Curse",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "88756",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Bring Back a Bang",
+    "stage": "",
+    "giver": "Ashlan Stonesmirk",
+    "coordinates": "50.0, 18.2",
+    "area": "Dun Modr",
+    "objective": "Retrieve 3 Stolen Explosives from the Dark Iron dwarf camps on Direforge Hill.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/88756",
+      "https://zephras.com/forever/enUS/quest/88756/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "95646",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Horrors in the Highland",
+    "stage": "Excavation Site: Wetlands",
+    "giver": "Rethiel the Greenwarden",
+    "coordinates": "56.3, 40.4",
+    "area": "The Green Belt",
+    "objective": "Kill a Highland Horror within Excavation Sites and bring its root core to Rethiel the Greenwarden in the Wetlands.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; Requires the Greenwarden quest chain according to Gurkenklaus, Wowhead comment #6440044 (2026-10-02)",
+    "sources": [
+      "https://foreverdb.net/quest/95646",
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands",
+      "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "prerequisites": "community"
+    },
+    "prerequisites": [
+      {
+        "id": "275",
+        "name": "Blisters on the Land",
+        "evidence": "community",
+        "sources": [
+          "https://www.wowhead.com/forever/quest=95646/horrors-in-the-highland#comments:id=6440044"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "95647",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Lost in the Thicket Things",
+    "stage": "Excavation Site: Wetlands",
+    "giver": "Caitlin Grassman",
+    "coordinates": "11.9, 58.8",
+    "area": "Menethil Harbor",
+    "objective": "Find Ardin Grassman in the Excavation Sites.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; not established as a required prerequisite; Earlier quest links are observed offer order, not confirmed mandatory prerequisites",
+    "sources": [
+      "https://foreverdb.net/quest/95647",
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "95737",
+        "name": "Seeking Caitlin",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/95647"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "465",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Nek'rosh's Gambit",
+    "stage": "",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.8, 57.4",
+    "area": "Menethil Keep",
+    "objective": "Use the Dwarven Tinder to destroy the Dragonmaw catapult in Angerfang Encampment.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/465",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "464",
+        "name": "War Banners",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/465/"
+        ]
+      },
+      {
+        "id": "98221",
+        "name": "From the Ashes",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/465/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98223",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Old Habits",
+    "stage": "",
+    "giver": "Tattered Spellbook",
+    "coordinates": "53.5, 54.5",
+    "area": "Nek'rosh's camp, eastern Wetlands",
+    "objective": "While Defeat Nek'rosh is active, loot the Tattered Spellbook and take it to Captain Stoutfist.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98223",
+      "https://zephras.com/forever/enUS/quest/98223/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "474",
+        "name": "Defeat Nek'rosh",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/98223/"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "634",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Plea to the Alliance",
+    "stage": "",
+    "giver": "Rhag Garmason",
+    "coordinates": "49.9, 18.2",
+    "area": "Dun Modr",
+    "objective": "Speak to Captain Nials at Refuge Pointe in Arathi Highlands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/634",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "633",
+        "name": "The Thandol Span",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98824",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Prehistoric Prism",
+    "stage": "Titan Relic — delivery to Ironforge",
+    "giver": "Prospector Whelgar",
+    "coordinates": "38.8, 52.3",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Bring the Titan Relic to High Explorer Magellas in Ironforge's Hall of Explorers.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level not recorded; Quest observed in Forever; Earlier quest links are observed offer order, not confirmed mandatory prerequisites",
+    "sources": [
+      "https://foreverdb.net/quest/98824",
+      "https://foreverdb.net/dungeon/2998-excavation-site-wetlands"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "95810",
+        "name": "Lost Relic Carry",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ],
+        "zone": "Excavation Site: Wetlands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "631",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "The Thandol Span",
+    "stage": "Part 1 of 3",
+    "giver": "Rhag Garmason",
+    "coordinates": "49.9, 18.2",
+    "area": "Dun Modr",
+    "objective": "Find Ol' Rustlocke at the Thandol Span.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/631",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "632",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "The Thandol Span",
+    "stage": "Part 2 of 3",
+    "giver": "Ebenezer Rustlocke's Corpse",
+    "coordinates": "51.3, 8.0",
+    "area": "Thandol Span",
+    "objective": "Bring Rustlocke's parchment to Rhag Garmason.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/632",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "631",
+        "name": "The Thandol Span",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "633",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "The Thandol Span",
+    "stage": "Part 3 of 3",
+    "giver": "Rhag Garmason",
+    "coordinates": "49.9, 18.2",
+    "area": "Dun Modr",
+    "objective": "Destroy the Dark Iron explosives cache north of the Thandol Span.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/633",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "632",
+        "name": "The Thandol Span",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98216",
+    "zone": "Wetlands",
+    "level": 31,
+    "name": "Understanding Our Present",
+    "stage": "",
+    "giver": "Prospector Whelgar",
+    "coordinates": "38.8, 52.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Use the Goaz Stone near the Goaz Warder and bring its Titanic Keystone to Prospector Whelgar.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98216",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "299",
+        "name": "Uncovering the Past",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "474",
+    "zone": "Wetlands",
+    "level": 32,
+    "name": "Defeat Nek'rosh",
+    "stage": "",
+    "giver": "Dragonmaw Catapult",
+    "coordinates": "47.5, 46.9",
+    "area": "Angerfang Encampment",
+    "objective": "Kill Chieftain Nek'rosh and take his head to Captain Stoutfist.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/474",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "465",
+        "name": "Nek'rosh's Gambit",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98313",
+    "zone": "Wetlands",
+    "level": 32,
+    "name": "For Further Study",
+    "stage": "",
+    "giver": "Prospector Whelgar",
+    "coordinates": "38.8, 52.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Take the Whelgar Relic Package to Historian Karnik in Ironforge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98313",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98310",
+        "name": "Gleaning Our Future",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98310",
+    "zone": "Wetlands",
+    "level": 32,
+    "name": "Gleaning Our Future",
+    "stage": "",
+    "giver": "Prospector Whelgar",
+    "coordinates": "38.8, 52.2",
+    "area": "Whelgar's Excavation Site",
+    "objective": "Activate Ados, Modr, Golm and Neru with the Goaz Stone and bring their hearts to Prospector Whelgar.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98310",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98216",
+        "name": "Understanding Our Present",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "87318",
+    "zone": "Wetlands",
+    "level": 33,
+    "name": "Hearts of the Lost",
+    "stage": "",
+    "giver": "Corma Villard",
+    "coordinates": "49.9, 12.6",
+    "area": "Wetlands side of Thandol Span",
+    "objective": "Find Essene Villard by the Thandol Span.",
+    "areaConfidence": "High",
+    "notes": "Available to Warrior and Shaman among the tracked classes.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/87318",
+      "https://zephras.com/forever/enUS/quest/87318/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Warrior",
+      "Shaman"
+    ]
+  },
+  {
+    "id": "1248",
+    "zone": "Wetlands",
+    "level": 33,
+    "name": "The Missing Diplomat",
+    "stage": "Part 10 of 17",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trade District, Stormwind City",
+    "objective": "Speak to Mikhail at the Menethil Harbor inn.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1248",
+      "https://zephras.com/forever/enUS/quest/1248/"
+    ],
+    "prerequisites": [
+      {
+        "id": "1247",
+        "name": "The Missing Diplomat",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1249",
+    "zone": "Wetlands",
+    "level": 33,
+    "name": "The Missing Diplomat",
+    "stage": "Part 11 of 17",
+    "giver": "Mikhail",
+    "coordinates": "10.6, 60.7",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Subdue Tapoke Jahn before he escapes. Report back to Mikhail.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1249",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1248",
+        "name": "The Missing Diplomat",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1250",
+    "zone": "Wetlands",
+    "level": 33,
+    "name": "The Missing Diplomat",
+    "stage": "Part 12 of 17",
+    "giver": "Tapoke \"Slim\" Jahn",
+    "coordinates": "10.6, 60.3",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Speak to Mikhail after subduing Tapoke Jahn.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1250",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1249",
+        "name": "The Missing Diplomat",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1264",
+    "zone": "Wetlands",
+    "level": 33,
+    "name": "The Missing Diplomat",
+    "stage": "Part 13 of 17",
+    "giver": "Mikhail",
+    "coordinates": "10.6, 60.7",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Find Commander Samaul in Dustwallow Marsh.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1264",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1250",
+        "name": "The Missing Diplomat",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "304",
+    "zone": "Wetlands",
+    "level": 34,
+    "name": "A Grim Task",
+    "stage": "",
+    "giver": "Longbraid the Grim",
+    "coordinates": "49.8, 18.3",
+    "area": "Dun Modr",
+    "objective": "Kill Balgaras the Foul and bring his ear to Longbraid the Grim.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/304",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "472",
+        "name": "Fall of Dun Modr",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "98297",
+    "zone": "Wetlands",
+    "level": 34,
+    "name": "Stopping the Cycle",
+    "stage": "",
+    "giver": "Howin Kindfeather",
+    "coordinates": "49.3, 42.1",
+    "area": "Road east of Menethil Harbor",
+    "objective": "Defeat the Subdued Dragonspawn at the Dragonmaw Gates.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98297",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98291",
+        "name": "Death to the Dragonmaw",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98300",
+    "zone": "Wetlands",
+    "level": 34,
+    "name": "Word to Ironforge",
+    "stage": "",
+    "giver": "Howin Kindfeather",
+    "coordinates": "49.3, 42.1",
+    "area": "Road east of Menethil Harbor",
+    "objective": "Take Howin's Missive to King Magni Bronzebeard in Ironforge.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98300",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98297",
+        "name": "Stopping the Cycle",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1301",
+    "zone": "Wetlands",
+    "level": 35,
+    "name": "James Hyal",
+    "stage": "Part 1 of 2",
+    "giver": "Connor Rivers",
+    "coordinates": "51.1, 95.5",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Speak to Vincent Hyal at Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1301",
+      "https://zephras.com/forever/enUS/quest/1301/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1302",
+    "zone": "Wetlands",
+    "level": 35,
+    "name": "James Hyal",
+    "stage": "Part 2 of 2",
+    "giver": "Vincent Hyal",
+    "coordinates": "10.8, 60.4",
+    "area": "Deepwater Tavern, Menethil Harbor",
+    "objective": "Speak to Clerk Lendry in Theramore Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1302",
+      "https://zephras.com/forever/enUS/quest/1302/"
+    ],
+    "prerequisites": [
+      {
+        "id": "1301",
+        "name": "James Hyal",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97171",
+    "zone": "Wetlands",
+    "level": 40,
+    "name": "Your First Horse",
+    "stage": "Human · Apprentice Riding required",
+    "giver": "Unger Statforth",
+    "coordinates": "8.6, 54.3",
+    "area": "Menethil Harbor",
+    "objective": "Learn Apprentice Riding, then inspect the Pinto, Brown, Chestnut and Black Stallion horses.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97171",
+      "https://zephras.com/forever/enUS/quest/97171/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "97045"
   }
 ]
