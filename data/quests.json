@@ -51356,11 +51356,11 @@
       {
         "id": "5845",
         "name": "Of Lost Honor",
-        "evidence": "questie",
+        "evidence": "forever-records",
         "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://nether.wowhead.com/forever/tooltip/quest/5845"
-        ]
+          "https://zephras.com/forever/enUS/quest/5845/"
+        ],
+        "zone": "Eastern Plaguelands"
       }
     ],
     "previousQuests": [],
@@ -51673,11 +51673,11 @@
       {
         "id": "5462",
         "name": "The Dying, Ras Frostwhisper",
-        "evidence": "questie",
+        "evidence": "forever-records",
         "sources": [
-          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
-          "https://foreverchanges.pro/quest/5462/the-dying-ras-frostwhisper"
-        ]
+          "https://zephras.com/forever/enUS/quest/5462/"
+        ],
+        "zone": "Western Plaguelands"
       }
     ],
     "previousQuests": [],
@@ -51825,7 +51825,38 @@
       "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
     ],
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [
+      {
+        "id": "5066",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5066/"
+        ],
+        "zone": "Western Plaguelands",
+        "relation": "Offered after"
+      },
+      {
+        "id": "5090",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5090/"
+        ],
+        "zone": "Western Plaguelands",
+        "relation": "Offered after"
+      },
+      {
+        "id": "5091",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5091/"
+        ],
+        "zone": "Western Plaguelands",
+        "relation": "Offered after"
+      }
+    ]
   },
   {
     "id": "5097",
@@ -77835,5 +77866,3754 @@
     "prerequisites": [],
     "previousQuests": [],
     "alternativeTo": "97045"
+  },
+  {
+    "id": "5066",
+    "zone": "Western Plaguelands",
+    "level": 50,
+    "name": "A Call to Arms: The Plaguelands!",
+    "stage": "Stormwind introduction",
+    "giver": "Crier Goodman",
+    "coordinates": "56.4, 74.1",
+    "area": "Trade District, Stormwind City",
+    "objective": "Report to Commander Ashlam Valorfist at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5066",
+      "https://zephras.com/forever/enUS/quest/5066/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5090",
+    "zone": "Western Plaguelands",
+    "level": 50,
+    "name": "A Call to Arms: The Plaguelands!",
+    "stage": "Ironforge introduction",
+    "giver": "Courier Hammerfall",
+    "coordinates": "55.9, 81.4",
+    "area": "Ironforge",
+    "objective": "Report to Commander Ashlam Valorfist at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5090",
+      "https://zephras.com/forever/enUS/quest/5090/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "5066"
+  },
+  {
+    "id": "5091",
+    "zone": "Western Plaguelands",
+    "level": 50,
+    "name": "A Call to Arms: The Plaguelands!",
+    "stage": "Darnassus introduction",
+    "giver": "Herald Moonstalker",
+    "coordinates": "47.8, 82.0",
+    "area": "Darnassus",
+    "objective": "Report to Commander Ashlam Valorfist at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5091",
+      "https://zephras.com/forever/enUS/quest/5091/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "5066"
+  },
+  {
+    "id": "5021",
+    "zone": "Western Plaguelands",
+    "level": 52,
+    "name": "Better Late Than Never",
+    "stage": "Part 1 of 2",
+    "giver": "Janice Felstone",
+    "coordinates": "38.4, 54.0",
+    "area": "Felstone Field",
+    "objective": "Find Janice's parcel in the barn at Felstone Field.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5021",
+      "https://zephras.com/forever/enUS/quest/5021/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5022",
+    "zone": "Western Plaguelands",
+    "level": 52,
+    "name": "Better Late Than Never",
+    "stage": "Part 2 of 2",
+    "giver": "Janice's Parcel",
+    "coordinates": "38.7, 55.4",
+    "area": "Felstone Field",
+    "objective": "Ask Royal Factor Bathrilor in Stormwind City Hall about Emma Felstone.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5022",
+      "https://zephras.com/forever/enUS/quest/5022/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5021",
+        "name": "Better Late Than Never",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5021/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5092",
+    "zone": "Western Plaguelands",
+    "level": 52,
+    "name": "Clear the Way",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp",
+    "objective": "Kill 10 Skeletal Flayers and 10 Slavering Ghouls at Sorrow Hill, then report to Commander Ashlam Valorfist.",
+    "minimumLevel": 50,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5092/clear-the-way",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "5066",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5066/"
+        ],
+        "relation": "Offered after"
+      },
+      {
+        "id": "5090",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5090/"
+        ],
+        "relation": "Offered after"
+      },
+      {
+        "id": "5091",
+        "name": "A Call to Arms: The Plaguelands!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5091/"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "5050",
+    "zone": "Western Plaguelands",
+    "level": 52,
+    "name": "Good Luck Charm",
+    "stage": "",
+    "giver": "Ol' Emma",
+    "coordinates": "60.2, 57.0",
+    "area": "Canals, Stormwind City",
+    "objective": "Bring Emma's half of the lucky charm back to Janice Felstone.",
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5050",
+      "https://zephras.com/forever/enUS/quest/5050/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5048",
+        "name": "Good Natured Emma",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5048/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5048",
+    "zone": "Western Plaguelands",
+    "level": 52,
+    "name": "Good Natured Emma",
+    "stage": "",
+    "giver": "Royal Factor Bathrilor",
+    "coordinates": "57.2, 48.1",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Find Ol' Emma in Stormwind and deliver Janice's parcel.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5048",
+      "https://zephras.com/forever/enUS/quest/5048/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5022",
+        "name": "Better Late Than Never",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5022/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5218",
+    "zone": "Western Plaguelands",
+    "level": 53,
+    "name": "Felstone Field Cauldron",
+    "stage": "",
+    "giver": "Scourge Cauldron",
+    "coordinates": "37.2, 56.8",
+    "area": "Felstone Field",
+    "objective": "Use 1 Arcane Quickener, 6 Osseous Agitators and 4 Runecloth at the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5218",
+      "https://zephras.com/forever/enUS/quest/5218/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5237",
+        "name": "Mission Accomplished!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5237/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5217",
+    "zone": "Western Plaguelands",
+    "level": 53,
+    "name": "Return to Chillwind Camp",
+    "stage": "Felstone Field",
+    "giver": "Scourge Cauldron",
+    "coordinates": "37.2, 56.8",
+    "area": "Felstone Field",
+    "objective": "Take the filled Felstone Field bottle to High Priestess MacDonnell.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5217",
+      "https://zephras.com/forever/enUS/quest/5217/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5216",
+        "name": "Target: Felstone Field",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5216/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5216",
+    "zone": "Western Plaguelands",
+    "level": 53,
+    "name": "Target: Felstone Field",
+    "stage": "Scourge Cauldron chain",
+    "giver": "High Priestess MacDonnell",
+    "coordinates": "43.0, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Kill the Cauldron Lord at Felstone Field, take its key and sample the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5216",
+      "https://zephras.com/forever/enUS/quest/5216/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5215",
+        "name": "The Scourge Cauldrons",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5215/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5215",
+    "zone": "Western Plaguelands",
+    "level": 53,
+    "name": "The Scourge Cauldrons",
+    "stage": "Scourge Cauldron chain",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84.0",
+    "area": "Chillwind Camp",
+    "objective": "Speak to High Priestess MacDonnell at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5215",
+      "https://zephras.com/forever/enUS/quest/5215/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5092",
+        "name": "Clear the Way",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5092/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4984",
+    "zone": "Western Plaguelands",
+    "level": 54,
+    "name": "The Wildlife Suffers Too",
+    "stage": "Part 1 of 2",
+    "giver": "Mulgris Deepriver",
+    "coordinates": "53.6, 64.6",
+    "area": "Writhing Haunt",
+    "objective": "Kill 8 Diseased Wolves for Mulgris Deepriver.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4984",
+      "https://zephras.com/forever/enUS/quest/4984/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5051",
+    "zone": "Western Plaguelands",
+    "level": 54,
+    "name": "Two Halves Become One",
+    "stage": "",
+    "giver": "Janice Felstone",
+    "coordinates": "38.4, 54.0",
+    "area": "Felstone Field",
+    "objective": "Kill the Jabbering Ghoul for the other half, reassemble the charm and return it to Janice.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5051",
+      "https://zephras.com/forever/enUS/quest/5051/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5050",
+        "name": "Good Luck Charm",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5050/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "92842",
+    "zone": "Western Plaguelands",
+    "name": "A Cousin Abroad",
+    "level": 55,
+    "minimumLevel": 55,
+    "giver": "Argent Officer Pureheart",
+    "area": "Chillwind Camp",
+    "coordinates": "43.0, 83.6",
+    "stage": "Hyjal introduction",
+    "objective": "Look for Quintus Wainworth below the Tainted Foothills in Mount Hyjal (79.9, 70.8).",
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "notes": "The pickup is from an Alliance quest giver. The Horde introduction uses the separate ID 97319.",
+    "sources": [
+      "https://foreverchanges.pro/quest/92842/a-cousin-abroad",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "availability": "forever-records"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5903",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "A Plague Upon Thee",
+    "stage": "Part 1 of 3",
+    "giver": "Nathaniel Dumah",
+    "coordinates": "43.4, 84.8",
+    "area": "Chillwind Camp",
+    "objective": "Use the Empty Termite Jar at mounds in Plaguewood, Eastern Plaguelands, to collect 100 termites.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5903",
+      "https://zephras.com/forever/enUS/quest/5903/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5904",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "A Plague Upon Thee",
+    "stage": "Part 2 of 3",
+    "giver": "Nathaniel Dumah",
+    "coordinates": "43.4, 84.8",
+    "area": "Chillwind Camp",
+    "objective": "Place the barrel of termites in the crate at Northridge Lumber Mill.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5904",
+      "https://zephras.com/forever/enUS/quest/5904/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5903",
+        "name": "A Plague Upon Thee",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5903/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6389",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "A Plague Upon Thee",
+    "stage": "Part 3 of 3",
+    "giver": "Termite Barrel",
+    "coordinates": "48.3, 32.0",
+    "area": "Northridge Lumber Mill",
+    "objective": "Release the termites and take the barrel back to Nathaniel Dumah.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6389",
+      "https://zephras.com/forever/enUS/quest/6389/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5904",
+        "name": "A Plague Upon Thee",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5904/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5401",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Argent Dawn Commission",
+    "stage": "Argent Dawn",
+    "giver": "Argent Officer Pureheart",
+    "coordinates": "43.0, 83.5",
+    "area": "Chillwind Camp",
+    "objective": "Speak to Argent Officer Pureheart to receive an Argent Dawn Commission trinket.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5401",
+      "https://zephras.com/forever/enUS/quest/5401/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5404",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Corruptor's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Argent Officer Pureheart",
+    "coordinates": "43.0, 83.5",
+    "area": "Chillwind Camp",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 1 Corruptor's Scourgestone.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5404",
+      "https://zephras.com/forever/enUS/quest/5404/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5221",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Dalson's Tears Cauldron",
+    "stage": "",
+    "giver": "Scourge Cauldron",
+    "coordinates": "46.2, 51.9",
+    "area": "Dalson's Tears",
+    "objective": "Use 1 Arcane Quickener, 5 Somatic Intensifiers and 4 Runecloth at the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5221",
+      "https://zephras.com/forever/enUS/quest/5221/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5237",
+        "name": "Mission Accomplished!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5237/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5403",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Invader's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Argent Officer Pureheart",
+    "coordinates": "43.0, 83.5",
+    "area": "Chillwind Camp",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 10 Invader's Scourgestones.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5403",
+      "https://zephras.com/forever/enUS/quest/5403/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5142",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Little Pamela",
+    "stage": "Darrowshire chain",
+    "giver": "Marlene Redpath",
+    "coordinates": "49.2, 78.4",
+    "area": "Sorrow Hill",
+    "objective": "Find Pamela Redpath in Darrowshire, Eastern Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5142",
+      "https://zephras.com/forever/enUS/quest/5142/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5059",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Locked Away",
+    "stage": "Outhouse",
+    "giver": "Outhouse",
+    "coordinates": "48.1, 49.6",
+    "area": "Dalson's Tears",
+    "objective": "Kill the Wandering Skeleton for the Outhouse Key and open the outhouse.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5059",
+      "https://zephras.com/forever/enUS/quest/5059/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5058",
+        "name": "Mrs. Dalson's Diary",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5058/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5060",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Locked Away",
+    "stage": "Cabinet",
+    "giver": "Locked Cabinet",
+    "coordinates": "47.4, 49.6",
+    "area": "Dalson's Tears",
+    "objective": "Defeat Farmer Dalson, take the Cabinet Key and open the upstairs cabinet.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5060",
+      "https://zephras.com/forever/enUS/quest/5060/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5059",
+        "name": "Locked Away",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5059/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5402",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Minion's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Argent Officer Pureheart",
+    "coordinates": "43.0, 83.5",
+    "area": "Chillwind Camp",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 20 Minion's Scourgestones.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5402",
+      "https://zephras.com/forever/enUS/quest/5402/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5058",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Mrs. Dalson's Diary",
+    "stage": "",
+    "giver": "Mrs. Dalson's Diary",
+    "coordinates": "47.8, 50.7",
+    "area": "Dalson's Tears",
+    "objective": "Read Mrs. Dalson's diary on the barn floor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5058",
+      "https://zephras.com/forever/enUS/quest/5058/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5220",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Return to Chillwind Camp",
+    "stage": "Dalson's Tears",
+    "giver": "Scourge Cauldron",
+    "coordinates": "46.2, 51.9",
+    "area": "Dalson's Tears",
+    "objective": "Take the filled Dalson's Tears bottle to High Priestess MacDonnell.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5220",
+      "https://zephras.com/forever/enUS/quest/5220/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5219",
+        "name": "Target: Dalson's Tears",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5219/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5223",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Return to Chillwind Camp",
+    "stage": "Writhing Haunt",
+    "giver": "Scourge Cauldron",
+    "coordinates": "53.0, 65.6",
+    "area": "Writhing Haunt",
+    "objective": "Take the filled Writhing Haunt bottle to High Priestess MacDonnell.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5223",
+      "https://zephras.com/forever/enUS/quest/5223/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5222",
+        "name": "Target: Writhing Haunt",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5222/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5533",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Scholomance",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp",
+    "objective": "Speak with Alchemist Arbington in Chillwind Camp.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5533/scholomance",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5533"
+    ],
+    "prerequisites": [
+      {
+        "id": "5097",
+        "name": "All Along the Watchtowers",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5097/all-along-the-watchtowers"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5219",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Target: Dalson's Tears",
+    "stage": "Scourge Cauldron chain",
+    "giver": "High Priestess MacDonnell",
+    "coordinates": "43.0, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Kill the Cauldron Lord at Dalson's Tears, take its key and sample the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5219",
+      "https://zephras.com/forever/enUS/quest/5219/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5217",
+        "name": "Return to Chillwind Camp",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5217/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5222",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Target: Writhing Haunt",
+    "stage": "Scourge Cauldron chain",
+    "giver": "High Priestess MacDonnell",
+    "coordinates": "43.0, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Kill the Cauldron Lord at Writhing Haunt, take its key and sample the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5222",
+      "https://zephras.com/forever/enUS/quest/5222/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5220",
+        "name": "Return to Chillwind Camp",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5220/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5224",
+    "zone": "Western Plaguelands",
+    "level": 55,
+    "name": "Writhing Haunt Cauldron",
+    "stage": "",
+    "giver": "Scourge Cauldron",
+    "coordinates": "53.0, 65.6",
+    "area": "Writhing Haunt",
+    "objective": "Use 1 Arcane Quickener, 5 Somatic Intensifiers and 4 Runecloth at the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5224",
+      "https://zephras.com/forever/enUS/quest/5224/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5237",
+        "name": "Mission Accomplished!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5237/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "4971",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "A Matter of Time",
+    "stage": "",
+    "giver": "Chromie",
+    "coordinates": "39.5, 66.8",
+    "area": "Andorhal",
+    "objective": "Use the Temporal Displacer at the silos and kill 15 Temporal Parasites.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4971",
+      "https://zephras.com/forever/enUS/quest/4971/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5153",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "A Strange Historian",
+    "stage": "Darrowshire chain",
+    "giver": "Marlene Redpath",
+    "coordinates": "49.2, 78.4",
+    "area": "Sorrow Hill",
+    "objective": "Recover Joseph's Wedding Ring from the grave outside Marlene's house and bring it to Chromie in Andorhal.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5153",
+      "https://zephras.com/forever/enUS/quest/5153/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5152",
+        "name": "Auntie Marlene",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5152/"
+        ],
+        "zone": "Eastern Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5097",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "All Along the Watchtowers",
+    "stage": "Skeleton Key",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84",
+    "area": "Chillwind Camp",
+    "objective": "Use the Beacon Torch in the doorways of the four watchtowers in Andorhal. Return the torch to Commander Ashlam Valorfist.",
+    "minimumLevel": 50,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5097/all-along-the-watchtowers",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5097"
+    ],
+    "prerequisites": [
+      {
+        "id": "5092",
+        "name": "Clear the Way",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5092/clear-the-way"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5210",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Brother Carlin",
+    "stage": "Darrowshire chain",
+    "giver": "Chromie",
+    "coordinates": "39.4, 66.8",
+    "area": "Andorhal",
+    "objective": "Bring the Extended Annals to Carlin Redpath at Light's Hope Chapel.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5210",
+      "https://zephras.com/forever/enUS/quest/5210/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5154",
+        "name": "The Annals of Darrowshire",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5154/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4972",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Counting Out Time",
+    "stage": "First turn-in",
+    "giver": "Chromie",
+    "coordinates": "39.5, 66.8",
+    "area": "Andorhal",
+    "objective": "Recover 5 Andorhal Watches from lockboxes in the ruins.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4972",
+      "https://zephras.com/forever/enUS/quest/4972/"
+    ],
+    "prerequisites": [
+      {
+        "id": "4971",
+        "name": "A Matter of Time",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/4971/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4973",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Counting Out Time",
+    "stage": "",
+    "giver": "Chromie",
+    "coordinates": "39.5, 66.8",
+    "area": "Andorhal",
+    "objective": "Recover 5 Andorhal Watches for another Attuned Dampener.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4973",
+      "https://zephras.com/forever/enUS/quest/4973/"
+    ],
+    "prerequisites": [
+      {
+        "id": "4972",
+        "name": "Counting Out Time",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/4972/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "4986",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Glyphed Oaken Branch",
+    "stage": "",
+    "giver": "Mulgris Deepriver",
+    "coordinates": "53.7, 64.7",
+    "area": "Writhing Haunt",
+    "objective": "Take the Glyphed Oaken Branch to the Cenarion Circle in Darnassus.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4986",
+      "https://zephras.com/forever/enUS/quest/4986/"
+    ],
+    "prerequisites": [
+      {
+        "id": "4985",
+        "name": "The Wildlife Suffers Too",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/4985/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5168",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Heroes of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel, Eastern Plaguelands",
+    "objective": "Recover Davil's Libram from Hearthglen and Redpath's Shield from Gahrron's Withering in Western Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5168",
+      "https://zephras.com/forever/enUS/quest/5168/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5210",
+        "name": "Brother Carlin",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5210/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5154",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "The Annals of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Chromie",
+    "coordinates": "39.4, 66.8",
+    "area": "Andorhal",
+    "objective": "Find the Annals of Darrowshire in the ruined Andorhal town hall and bring the book to Chromie.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5154",
+      "https://zephras.com/forever/enUS/quest/5154/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5153",
+        "name": "A Strange Historian",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5153/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4985",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "The Wildlife Suffers Too",
+    "stage": "Part 2 of 2",
+    "giver": "Mulgris Deepriver",
+    "coordinates": "53.6, 64.6",
+    "area": "Writhing Haunt",
+    "objective": "Kill 8 Diseased Grizzlies for Mulgris Deepriver.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/4985",
+      "https://zephras.com/forever/enUS/quest/4985/"
+    ],
+    "prerequisites": [
+      {
+        "id": "4984",
+        "name": "The Wildlife Suffers Too",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/4984/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6004",
+    "zone": "Western Plaguelands",
+    "level": 56,
+    "name": "Unfinished Business",
+    "stage": "Part 1 of 3",
+    "giver": "Kirsta Deepshadow",
+    "coordinates": "52.0, 28.0",
+    "area": "Northridge road",
+    "objective": "Kill 2 Scarlet Medics, 2 Scarlet Hunters, 2 Scarlet Magi and 2 Scarlet Knights.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6004",
+      "https://zephras.com/forever/enUS/quest/6004/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5801",
+    "zone": "Western Plaguelands",
+    "level": 57,
+    "name": "Fire Plume Forged",
+    "stage": "Alliance Scholomance key · min. level 55 · Alliance",
+    "giver": "Krinkle Goodsteel",
+    "coordinates": "51.5, 28.8",
+    "area": "Gadgetzan, Tanaris",
+    "objective": "Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake to forge the Unfinished Skeleton Key. Bring the Unfinished Skeleton Key to Alchemist Arbington at Chillwind Point, Western Plaguelands.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5801/fire-plume-forged",
+      "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "5538",
+        "name": "Mold Rhymes With...",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/0e6f3386b2a31b76b1b103e1d3aa6f4f6a7797ba/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5538",
+    "zone": "Western Plaguelands",
+    "level": 57,
+    "name": "Mold Rhymes With...",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp",
+    "objective": "Bring the Imbued Skeletal Fragments and 15 gold to Krinkle Goodsteel in Gadgetzan.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5538/mold-rhymes-with",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5538"
+    ],
+    "prerequisites": [
+      {
+        "id": "5537",
+        "name": "Skeletal Fragments",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5537/skeletal-fragments"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7790",
+    "zone": "Western Plaguelands",
+    "level": 57,
+    "name": "River Ends",
+    "stage": "Skyborne chain",
+    "giver": "Fallen Skyborne",
+    "coordinates": "70.1, 44.1",
+    "area": "Thondroril River",
+    "objective": "Investigate the fallen Skyborne and follow the river north to the Argent Wayfinder on the eastern bank.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7790",
+      "https://zephras.com/forever/enUS/quest/7790/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5537",
+    "zone": "Western Plaguelands",
+    "level": 57,
+    "name": "Skeletal Fragments",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp",
+    "objective": "Collect 15 Skeletal Fragments from skeletons in the Western Plaguelands and bring them to Alchemist Arbington.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5537/skeletal-fragments",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5537"
+    ],
+    "prerequisites": [
+      {
+        "id": "5533",
+        "name": "Scholomance",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5533/scholomance"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6023",
+    "zone": "Western Plaguelands",
+    "level": 57,
+    "name": "Unfinished Business",
+    "stage": "Part 2 of 3",
+    "giver": "Kirsta Deepshadow",
+    "coordinates": "52.0, 28.0",
+    "area": "Northridge road",
+    "objective": "Kill Huntsman Radley and Cavalier Durgen.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6023",
+      "https://zephras.com/forever/enUS/quest/6023/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6004",
+        "name": "Unfinished Business",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6004/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5227",
+    "zone": "Western Plaguelands",
+    "level": 58,
+    "name": "Gahrron's Withering Cauldron",
+    "stage": "",
+    "giver": "Scourge Cauldron",
+    "coordinates": "62.5, 58.5",
+    "area": "Gahrron's Withering",
+    "objective": "Use 1 Arcane Quickener, 4 Ectoplasmic Resonators and 4 Runecloth at the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5227",
+      "https://zephras.com/forever/enUS/quest/5227/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5237",
+        "name": "Mission Accomplished!",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5237/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5237",
+    "zone": "Western Plaguelands",
+    "level": 58,
+    "name": "Mission Accomplished!",
+    "stage": "Scourge Cauldron chain",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84.0",
+    "area": "Chillwind Camp",
+    "objective": "Speak with Commander Ashlam Valorfist after sampling all four cauldrons.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5237",
+      "https://zephras.com/forever/enUS/quest/5237/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5226",
+        "name": "Return to Chillwind Camp",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5226/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5226",
+    "zone": "Western Plaguelands",
+    "level": 58,
+    "name": "Return to Chillwind Camp",
+    "stage": "Gahrron's Withering",
+    "giver": "Scourge Cauldron",
+    "coordinates": "62.5, 58.5",
+    "area": "Gahrron's Withering",
+    "objective": "Take the filled Gahrron's Withering bottle to High Priestess MacDonnell.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5226",
+      "https://zephras.com/forever/enUS/quest/5226/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5225",
+        "name": "Target: Gahrron's Withering",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5225/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5225",
+    "zone": "Western Plaguelands",
+    "level": 58,
+    "name": "Target: Gahrron's Withering",
+    "stage": "Scourge Cauldron chain",
+    "giver": "High Priestess MacDonnell",
+    "coordinates": "43.0, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Kill the Cauldron Lord at Gahrron's Withering, take its key and sample the cauldron.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5225",
+      "https://zephras.com/forever/enUS/quest/5225/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5223",
+        "name": "Return to Chillwind Camp",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5223/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6025",
+    "zone": "Western Plaguelands",
+    "level": 58,
+    "name": "Unfinished Business",
+    "stage": "Part 3 of 3",
+    "giver": "Kirsta Deepshadow",
+    "coordinates": "52.0, 28.0",
+    "area": "Northridge road",
+    "objective": "Scout Hearthglen from the upper tower and report back to Kirsta Deepshadow.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6025",
+      "https://zephras.com/forever/enUS/quest/6025/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6023",
+        "name": "Unfinished Business",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6023/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "211",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Alas, Andorhal",
+    "stage": "",
+    "giver": "Commander Ashlam Valorfist",
+    "coordinates": "42.7, 84.0",
+    "area": "Chillwind Camp",
+    "objective": "Defeat Araj the Summoner in Andorhal and bring his Phylactery Shard to Commander Ashlam Valorfist.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/211",
+      "https://zephras.com/forever/enUS/quest/211/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5097",
+        "name": "All Along the Watchtowers",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5097/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5803",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Araj's Scarab",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp",
+    "objective": "Defeat Araj the Summoner in Andorhal and take the scarab from his phylactery. Return it to Alchemist Arbington.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5803/arajs-scarab",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5803"
+    ],
+    "prerequisites": [
+      {
+        "id": "5801",
+        "name": "Fire Plume Forged",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5801/fire-plume-forged"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5343",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Barov Family Fortune",
+    "stage": "Barov family",
+    "giver": "Weldon Barov",
+    "coordinates": "43.5, 83.7",
+    "area": "Chillwind Camp",
+    "objective": "Collect the deeds to Caer Darrow, Brill, Tarren Mill, and Southshore inside Scholomance. Return all four to Weldon Barov.",
+    "minimumLevel": 52,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5343/barov-family-fortune",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5343"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5166",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Breastplate of the Chromatic Flight",
+    "stage": "Chromatic armor",
+    "giver": "Catalogue of the Wayward (object)",
+    "coordinates": "39.3, 66.6",
+    "area": "Andorhal",
+    "objective": "Bring Jeziba a Chromatic Carapace from Gyth, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 10 Frayed Abomination Stitchings.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5166/breastplate-of-the-chromatic-flight",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5166",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5164",
+        "name": "Catalogue of the Wayward",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5164",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Catalogue of the Wayward",
+    "stage": "Chromatic armor",
+    "giver": "Jeziba",
+    "coordinates": "39.4, 66.8",
+    "area": "Andorhal",
+    "objective": "Read the Catalogue of the Wayward beside Jeziba in Andorhal.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5164"
+    ],
+    "prerequisites": [
+      {
+        "id": "5162",
+        "name": "Wrath of the Blue Flight",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5162/wrath-of-the-blue-flight"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5521",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Chromatic Mantle of the Dawn",
+    "stage": "Argent Dawn",
+    "giver": "Argent Quartermaster Lightspark",
+    "coordinates": "42.8, 83.7",
+    "area": "Chillwind Camp",
+    "objective": "At Exalted with the Argent Dawn, turn in 25 Valor Tokens to unlock the Chromatic Mantle.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5521",
+      "https://zephras.com/forever/enUS/quest/5521/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5507",
+        "name": "Mantles of the Dawn",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5507/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5382",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Doctor Theolen Krastinov, the Butcher",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow",
+    "objective": "Defeat Doctor Theolen Krastinov inside Scholomance and burn the remains of Eva and Lucien Sarkhoff in his room. Return to Eva outside.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5382/doctor-theolen-krastinov-the-butcher",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5382",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6184",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Flint Shadowmore",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Find Flint Shadowmore at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6184",
+      "https://zephras.com/forever/enUS/quest/6184/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6183",
+        "name": "Honor the Dead",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6183/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6183",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Honor the Dead",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak to Mathias Shaw about the missing SI:7 agents.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6183",
+      "https://zephras.com/forever/enUS/quest/6183/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6182",
+        "name": "The First and the Last",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6182/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5944",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "In Dreams",
+    "stage": "",
+    "giver": "Highlord Taelan Fordring",
+    "coordinates": "42.0, 14.8",
+    "area": "Mardenholde Keep, Hearthglen",
+    "objective": "Escort Taelan Fordring out of Hearthglen, then speak to Tirion after the confrontation.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5944",
+      "https://zephras.com/forever/enUS/quest/5944/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5862",
+        "name": "Scarlet Subterfuge",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5862/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5384",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Kirtonos the Herald",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow",
+    "objective": "Use the Blood of Innocents at the Brazier of the Herald on the porch to summon Kirtonos. Defeat him and return to Eva Sarkhoff.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5384/kirtonos-the-herald",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5384",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5515",
+        "name": "Krastinov's Bag of Horrors",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5515/krastinovs-bag-of-horrors"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5515",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Krastinov's Bag of Horrors",
+    "stage": "Ras Frostwhisper",
+    "giver": "Eva Sarkhoff",
+    "coordinates": "70.2, 73.7",
+    "area": "Caer Darrow",
+    "objective": "Defeat Jandice Barov, loot Krastinov’s Bag of Horrors, and bring it to Eva Sarkhoff.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5515/krastinovs-bag-of-horrors",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5515"
+    ],
+    "prerequisites": [
+      {
+        "id": "5382",
+        "name": "Doctor Theolen Krastinov, the Butcher",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5382/doctor-theolen-krastinov-the-butcher"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5167",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Legplates of the Chromatic Defier",
+    "stage": "Chromatic armor",
+    "giver": "Catalogue of the Wayward (object)",
+    "coordinates": "39.3, 66.6",
+    "area": "Andorhal",
+    "objective": "Bring Jeziba a Chromatic Carapace from Gyth, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5167/legplates-of-the-chromatic-defier",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5167",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5164",
+        "name": "Catalogue of the Wayward",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://foreverchanges.pro/quest/5164/catalogue-of-the-wayward"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5507",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Mantles of the Dawn",
+    "stage": "Argent Dawn",
+    "giver": "Argent Quartermaster Lightspark",
+    "coordinates": "42.8, 83.7",
+    "area": "Chillwind Camp",
+    "objective": "At Revered with the Argent Dawn, turn in 10 Valor Tokens to unlock single-resistance shoulder mantles.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5507",
+      "https://zephras.com/forever/enUS/quest/5507/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5848",
+    "level": 60,
+    "name": "Of Love and Family",
+    "stage": "Recover the painting",
+    "giver": "Artist Renfray",
+    "coordinates": "65.8, 75.4",
+    "area": "Caer Darrow",
+    "objective": "Take the painting from behind the Unfinished Painting near Archivist Galford in the Scarlet Bastion. Bring it to Tirion Fordring.",
+    "minimumLevel": 52,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5848",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5848/of-love-and-family",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3f97b4021755455883a5f5fc0ebd9f1587f5ba1a/.contrib/.db/forever/dungeons%20%26%20raids/stratholme.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5846",
+        "name": "Of Love and Family",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5846/of-love-and-family"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Western Plaguelands"
+  },
+  {
+    "id": "5862",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Scarlet Subterfuge",
+    "stage": "",
+    "giver": "Myranda the Hag",
+    "coordinates": "50.8, 77.8",
+    "area": "Uther's Tomb",
+    "objective": "Use Myranda's Scarlet Illusion to take Tirion's Gift to Taelan Fordring in Hearthglen.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5862",
+      "https://zephras.com/forever/enUS/quest/5862/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5861",
+        "name": "Find Myranda",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5861/"
+        ],
+        "zone": "Eastern Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5721",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Battle of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Chromie",
+    "coordinates": "39.5, 66.8",
+    "area": "Andorhal",
+    "objective": "Place the Relic Bundle in Darrowshire. Keep Davil alive through Horgus, protect Redpath until he turns, then defeat Redpath the Corrupted and speak with his spirit.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5721",
+      "https://zephras.com/forever/enUS/quest/5721/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5941",
+        "name": "Return to Chromie",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5941/"
+        ],
+        "zone": "Eastern Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6186",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Blightcaller Cometh",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Flint Shadowmore",
+    "coordinates": "43.6, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Report what you learned about Nathanos Marris to Highlord Bolvar Fordragon.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6186",
+      "https://zephras.com/forever/enUS/quest/6186/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6185",
+        "name": "The Eastern Plagues",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6185/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5462",
+    "level": 60,
+    "name": "The Dying, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper · Bring the keepsake",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow",
+    "objective": "Bring the Keepsake of Remembrance to Leonid Barthalomew the Revered at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5462",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5462/the-dying-ras-frostwhisper"
+    ],
+    "prerequisites": [
+      {
+        "id": "5461",
+        "name": "The Human, Ras Frostwhisper",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://nether.wowhead.com/forever/tooltip/quest/5461"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Western Plaguelands"
+  },
+  {
+    "id": "6185",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Eastern Plagues",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Flint Shadowmore",
+    "coordinates": "43.6, 84.5",
+    "area": "Chillwind Camp",
+    "objective": "Recover Rutger's, Fredo's and Turyen's SI:7 insignias near the Marris Stead in Eastern Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6185",
+      "https://zephras.com/forever/enUS/quest/6185/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6184",
+        "name": "Flint Shadowmore",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6184/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6182",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The First and the Last",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.4",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Speak with Master Mathias Shaw in the Stormwind Barracks.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6182",
+      "https://zephras.com/forever/enUS/quest/6182/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5461",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Human, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow",
+    "objective": "Recover the Keepsake of Remembrance from Stromgarde Keep in the Arathi Highlands and bring it to Magistrate Marduke.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5461/the-human-ras-frostwhisper",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5461",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5384",
+        "name": "Kirtonos the Herald",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5384/kirtonos-the-herald"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5505",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Key to Scholomance",
+    "stage": "Skeleton Key",
+    "giver": "Alchemist Arbington",
+    "coordinates": "42.7, 83.8",
+    "area": "Chillwind Camp",
+    "objective": "Speak to Alchemist Arbington to receive the Skeleton Key.",
+    "minimumLevel": 55,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5505/the-key-to-scholomance",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5505",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5803",
+        "name": "Araj's Scarab",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5803/arajs-scarab"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5344",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Last Barov",
+    "stage": "Barov family",
+    "giver": "Weldon Barov",
+    "coordinates": "43.5, 83.7",
+    "area": "Chillwind Camp",
+    "objective": "Defeat Alexi Barov at the Bulwark in Tirisfal Glades and return his head to Weldon Barov.",
+    "minimumLevel": 52,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5344/the-last-barov",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5344"
+    ],
+    "prerequisites": [
+      {
+        "id": "5343",
+        "name": "Barov Family Fortune",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5343/barov-family-fortune"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5466",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "The Lich, Ras Frostwhisper",
+    "stage": "Ras Frostwhisper",
+    "giver": "Magistrate Marduke",
+    "coordinates": "70.6, 74.1",
+    "area": "Caer Darrow",
+    "objective": "Use the Soulbound Keepsake on Ras Frostwhisper while he is alive. Defeat him after he becomes human and take his head to Magistrate Marduke.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5466/the-lich-ras-frostwhisper",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5466",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5465",
+        "name": "Soulbound Keepsake",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5465/soulbound-keepsake"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "84395",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Undead Potatoes",
+    "stage": "",
+    "giver": "Undead Potatoes (book)",
+    "coordinates": "38.0, 54.4",
+    "area": "Felstone Field",
+    "objective": "Find Undead Potatoes and take it to the Alliance librarian in the Stormwind Mage Tower.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/84395",
+      "https://zephras.com/forever/enUS/quest/84395/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5162",
+    "zone": "Western Plaguelands",
+    "level": 60,
+    "name": "Wrath of the Blue Flight",
+    "giver": "Haleh",
+    "area": "Mazthoril, Winterspring",
+    "coordinates": "54.5, 51.2",
+    "stage": "Blue Dragonflight · Andorhal handoff",
+    "objective": "Find Jeziba in Andorhal, Western Plaguelands (39.4, 66.8).",
+    "faction": "Both",
+    "minimumLevel": 57,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5162/wrath-of-the-blue-flight",
+      "https://questing.wiki/wow-forever/quests/5162/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "5161",
+        "name": "Wrath of the Blue Flight",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5903",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "A Plague Upon Thee",
+    "stage": "Part 1 of 3",
+    "giver": "Nathaniel Dumah",
+    "coordinates": "43.4, 84.8",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Use the Empty Termite Jar at mounds in Plaguewood, Eastern Plaguelands, to collect 100 termites.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5903",
+      "https://zephras.com/forever/enUS/quest/5903/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5503",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Argent Dawn Commission",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Speak to Duke Nicholas Zverenhoff to receive an Argent Dawn Commission trinket.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5503",
+      "https://zephras.com/forever/enUS/quest/5503/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6164",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Augustus' Receipt Book",
+    "stage": "",
+    "giver": "Augustus the Touched",
+    "coordinates": "11.3, 26.5",
+    "area": "Terrordale",
+    "objective": "Recover Augustus' Receipt Book from the upstairs room of his old house.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6164",
+      "https://zephras.com/forever/enUS/quest/6164/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5508",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Corruptor's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 1 Corruptor's Scourgestone.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5508",
+      "https://zephras.com/forever/enUS/quest/5508/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5211",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Defenders of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Kill Diseased Flayers and speak to 15 Darrowshire Spirits they release.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5211",
+      "https://zephras.com/forever/enUS/quest/5211/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5241",
+        "name": "Uncle Carlin",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5241/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5509",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Invader's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 10 Invader's Scourgestones.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5509",
+      "https://zephras.com/forever/enUS/quest/5509/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5510",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Minion's Scourgestones",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Equip the Argent Dawn Commission while fighting undead. Turn in 20 Minion's Scourgestones.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5510",
+      "https://zephras.com/forever/enUS/quest/5510/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "5149",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Pamela's Doll",
+    "stage": "Darrowshire chain",
+    "giver": "Pamela Redpath",
+    "coordinates": "31.1, 78.0",
+    "area": "Darrowshire",
+    "objective": "Find the three pieces of Pamela's doll and combine them.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5149",
+      "https://zephras.com/forever/enUS/quest/5149/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "5142",
+        "name": "Little Pamela",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5142/"
+        ],
+        "zone": "Western Plaguelands",
+        "relation": "Offered after"
+      },
+      {
+        "id": "5601",
+        "name": "Sister Pamela",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5601/"
+        ],
+        "zone": "Winterspring",
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "5601",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Sister Pamela",
+    "giver": "Jessica Redpath",
+    "area": "Everlook, Winterspring",
+    "coordinates": "61.3, 39.0",
+    "stage": "Darrowshire · Introduction",
+    "objective": "Find Pamela Redpath in the ruins of Darrowshire in Eastern Plaguelands.",
+    "faction": "Both",
+    "minimumLevel": 50,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5601/sister-pamela",
+      "https://questing.wiki/wow-forever/quests/5601/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6021",
+    "zone": "Eastern Plaguelands",
+    "level": 55,
+    "name": "Zaeldarr the Outcast",
+    "stage": "",
+    "giver": "Caretaker Alen",
+    "coordinates": "69.8, 53.7",
+    "area": "South of Light's Hope Chapel",
+    "objective": "Kill Zaeldarr in the Undercroft crypt and bring his head to Caretaker Alen.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6021",
+      "https://zephras.com/forever/enUS/quest/6021/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5152",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Auntie Marlene",
+    "stage": "Darrowshire chain",
+    "giver": "Pamela Redpath",
+    "coordinates": "31.1, 78.0",
+    "area": "Darrowshire",
+    "objective": "Speak to Marlene Redpath in Sorrow Hill, Western Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5152",
+      "https://zephras.com/forever/enUS/quest/5152/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5149",
+        "name": "Pamela's Doll",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5149/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5543",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Blood Tinged Skies",
+    "stage": "Tirion Fordring",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Kill 30 Plaguebats.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5543",
+      "https://zephras.com/forever/enUS/quest/5543/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5544",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Carrion Grubbage",
+    "stage": "Tirion Fordring",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Collect 15 Slabs of Carrion Worm Meat from grubs and devourers.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5544",
+      "https://zephras.com/forever/enUS/quest/5544/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5542",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Demon Dogs",
+    "stage": "Tirion Fordring",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Kill 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5542",
+      "https://zephras.com/forever/enUS/quest/5542/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5246",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Fragments of the Past",
+    "giver": "Aurora Skycaller",
+    "area": "Northpass Tower",
+    "coordinates": "46.5, 16.0",
+    "stage": "Kel’Theril · Azshara detour",
+    "objective": "Retrieve the Sacred Highborne Writings from the Temple of Zin-Malor in Azshara and bring them to Aurora Skycaller near Northpass Tower.",
+    "faction": "Alliance",
+    "minimumLevel": 53,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=5246/fragments-of-the-past",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "identity": "questie",
+      "objective": "questie",
+      "level": "questie",
+      "giver": "questie"
+    },
+    "prerequisites": [
+      {
+        "id": "5245",
+        "name": "Troubled Spirits of Kel'Theril",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5168",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Heroes of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Recover Davil's Libram from Hearthglen and Redpath's Shield from Gahrron's Withering in Western Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5168",
+      "https://zephras.com/forever/enUS/quest/5168/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5210",
+        "name": "Brother Carlin",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5210/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5742",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Redemption",
+    "stage": "Tirion Fordring",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Listen to Tirion Fordring's story.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5742",
+      "https://zephras.com/forever/enUS/quest/5742/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5542",
+        "name": "Demon Dogs",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5542/"
+        ]
+      },
+      {
+        "id": "5543",
+        "name": "Blood Tinged Skies",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5543/"
+        ]
+      },
+      {
+        "id": "5544",
+        "name": "Carrion Grubbage",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5544/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5241",
+    "zone": "Eastern Plaguelands",
+    "level": 56,
+    "name": "Uncle Carlin",
+    "stage": "Darrowshire chain",
+    "giver": "Pamela Redpath",
+    "coordinates": "31.1, 78.0",
+    "area": "Darrowshire",
+    "objective": "Find Carlin Redpath at Light's Hope Chapel.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5241",
+      "https://zephras.com/forever/enUS/quest/5241/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5149",
+        "name": "Pamela's Doll",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5149/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97986",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Argent Arbiter",
+    "stage": "Skyborne chain",
+    "giver": "Argent Medic",
+    "coordinates": "70.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Find the Argent Medic at the field camp northwest of Blackwood Lake.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97986",
+      "https://zephras.com/forever/enUS/quest/97986/"
+    ],
+    "prerequisites": [
+      {
+        "id": "8152",
+        "name": "Rapid Escape",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/8152/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98109",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Bleeding Edge",
+    "stage": "Skyborne chain",
+    "giver": "Argent Medic",
+    "coordinates": "40.6, 35.4",
+    "area": "Argent field camp, northwest of Blackwood Lake",
+    "objective": "Find Adon northwest of Northdale on the road toward Quel'Thalas.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98109",
+      "https://zephras.com/forever/enUS/quest/98109/"
+    ],
+    "prerequisites": [
+      {
+        "id": "97986",
+        "name": "Argent Arbiter",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/97986/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5247",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Fragments of the Past",
+    "giver": "Aurora Skycaller",
+    "area": "Northpass Tower",
+    "coordinates": "46.5, 16.0",
+    "stage": "Kel’Theril · Restore the crystal",
+    "objective": "Bring Aurora an Enchanted Thorium Bar, 5 Crystal Restores, and a Vial of Dire Water. Get the water from the pool in Dire Maul.",
+    "faction": "Alliance",
+    "minimumLevel": 53,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://www.wowhead.com/forever/quest=5247/fragments-of-the-past",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "identity": "questie",
+      "objective": "questie",
+      "level": "questie",
+      "giver": "questie"
+    },
+    "prerequisites": [
+      {
+        "id": "5246",
+        "name": "Fragments of the Past",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5781",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Of Forgotten Memories",
+    "stage": "",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Recover Taelan's Hammer from his grave at the Undercroft.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5781",
+      "https://zephras.com/forever/enUS/quest/5781/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5742",
+        "name": "Redemption",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5742/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "8152",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Rapid Escape",
+    "stage": "Skyborne chain",
+    "giver": "Argent Wayfinder",
+    "coordinates": "4.0, 33.1",
+    "area": "Thondroril River",
+    "objective": "Take the muddy clues to the Argent Medic at Light's Hope Chapel.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/8152",
+      "https://zephras.com/forever/enUS/quest/8152/"
+    ],
+    "prerequisites": [
+      {
+        "id": "7790",
+        "name": "River Ends",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/7790/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "7790",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "River Ends",
+    "stage": "Skyborne chain",
+    "giver": "Fallen Skyborne",
+    "coordinates": "8.0, 55.4",
+    "area": "Thondroril River, eastern bank",
+    "objective": "Investigate the fallen Skyborne and follow the river north to the Argent Wayfinder on the eastern bank.",
+    "areaConfidence": "High",
+    "notes": "Alternative pickup on the Eastern Plaguelands side of the river.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/7790",
+      "https://zephras.com/forever/enUS/quest/7790/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97987",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Stormwind's High Order",
+    "stage": "Skyborne chain",
+    "giver": "Adon",
+    "coordinates": "50.9, 11.7",
+    "area": "Northwest of Northdale",
+    "objective": "Speak to Saera Wirraway in Stormwind.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97987",
+      "https://zephras.com/forever/enUS/quest/97987/"
+    ],
+    "prerequisites": [
+      {
+        "id": "98109",
+        "name": "Bleeding Edge",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/98109/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5181",
+    "zone": "Eastern Plaguelands",
+    "level": 57,
+    "name": "Villains of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Recover the Skull of Horgus from Blackwood Lake and the Shattered Sword of Marduk from the Infectis Scar.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5181",
+      "https://zephras.com/forever/enUS/quest/5181/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5210",
+        "name": "Brother Carlin",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5210/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5845",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "Of Lost Honor",
+    "stage": "",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Retrieve the Symbol of Lost Honor from the water at Northdale.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5845",
+      "https://zephras.com/forever/enUS/quest/5845/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5781",
+        "name": "Of Forgotten Memories",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5781/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5846",
+    "level": 58,
+    "name": "Of Love and Family",
+    "stage": "Find the artist",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Speak to Artist Renfray on Caer Darrow in the Western Plaguelands about the missing painting.",
+    "minimumLevel": 52,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5846",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5846/of-love-and-family"
+    ],
+    "prerequisites": [
+      {
+        "id": "5845",
+        "name": "Of Lost Honor",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://nether.wowhead.com/forever/tooltip/quest/5845"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5529",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "Plagued Hatchlings",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel",
+    "objective": "Kill 20 Plagued Hatchlings in Scholomance and return to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5529/plagued-hatchlings",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5529"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6026",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "That's Asking A Lot",
+    "stage": "",
+    "giver": "Smokey LaRue",
+    "coordinates": "70.9, 48.4",
+    "area": "Light's Hope Chapel",
+    "objective": "Bring Smokey LaRue 2 Thorium Bars, 1 Golden Rod, 8 Hi-Explosive Bombs and 8 Unstable Triggers.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6026",
+      "https://zephras.com/forever/enUS/quest/6026/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5065",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "The Lost Tablets of Mosh'aru",
+    "stage": "Mosh'aru tablets · Third and fourth · min. level 40",
+    "giver": "Prospector Ironboot",
+    "area": "Gadgetzan, Tanaris",
+    "coordinates": "66.9, 24",
+    "objective": "Recover the Third and Fourth Mosh'aru Tablets at Zul'Mashar in the Eastern Plaguelands. Return them to Prospector Ironboot in Tanaris.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5065/the-lost-tablets-of-mosharu",
+      "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+    ],
+    "evidence": {
+      "quest": "current-index-and-classic-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "3528",
+        "name": "The God Hakkar",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/3b5a8ce4def64a4277b670c3f62c5954f679b325/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5248",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "Tormented By the Past",
+    "giver": "Aurora Skycaller",
+    "area": "Northpass Tower",
+    "coordinates": "46.5, 16.0",
+    "stage": "Kel’Theril · Return",
+    "objective": "Bring the Crystal of Zin-Malor to a Remorseful Highborne spirit at Lake Kel’Theril (56.1, 44.4).",
+    "faction": "Alliance",
+    "minimumLevel": 53,
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5248/tormented-by-the-past",
+      "https://questing.wiki/wow-forever/quests/5248/",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "objective": "forever",
+      "level": "forever",
+      "giver": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "5247",
+        "name": "Fragments of the Past",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6041",
+    "zone": "Eastern Plaguelands",
+    "level": 58,
+    "name": "When Smokey Sings, I Get Violent",
+    "stage": "",
+    "giver": "Smokey LaRue",
+    "coordinates": "70.9, 48.4",
+    "area": "Light's Hope Chapel",
+    "objective": "Use Smokey's Special Compound to destroy 8 marked Scourge structures in Plaguewood.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6041",
+      "https://zephras.com/forever/enUS/quest/6041/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6026",
+        "name": "That's Asking A Lot",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6026/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5263",
+    "level": 60,
+    "name": "Above and Beyond",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Kill Baron Rivendare and bring his head to Duke Nicholas Zverenhoff at Light’s Hope Chapel.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5263",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5263/above-and-beyond"
+    ],
+    "prerequisites": [
+      {
+        "id": "5262",
+        "name": "The Truth Comes Crashing Down",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5262/the-truth-comes-crashing-down"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5531",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Betina Bigglezink",
+    "stage": "Dawn's Gambit",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Take the Frozen Eggs from Leonid to Betina Bigglezink at Light’s Hope Chapel.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5531/betina-bigglezink",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5531"
+    ],
+    "prerequisites": [
+      {
+        "id": "5522",
+        "name": "Leonid Barthalomew",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5522/leonid-barthalomew"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5517",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Chromatic Mantle of the Dawn",
+    "stage": "Argent Dawn",
+    "giver": "Quartermaster Miranda Breechlock",
+    "coordinates": "71.8, 50.2",
+    "area": "Light's Hope Chapel",
+    "objective": "At Exalted with the Argent Dawn, turn in 25 Valor Tokens to unlock the Chromatic Mantle.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5517",
+      "https://zephras.com/forever/enUS/quest/5517/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5513",
+        "name": "Mantles of the Dawn",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5513/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4771",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Dawn's Gambit",
+    "stage": "Dawn's Gambit",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel",
+    "objective": "Bring Dawn’s Gambit into the Viewing Room in Scholomance and place it on the floor. Defeat Vectus and return to Betina Bigglezink.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4771/dawns-gambit",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4771"
+    ],
+    "prerequisites": [
+      {
+        "id": "5531",
+        "name": "Betina Bigglezink",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5531/betina-bigglezink"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "9664",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Establishing New Outposts",
+    "stage": "World PvP",
+    "giver": "Emissary Whitebeard",
+    "coordinates": "71.5, 49.7",
+    "area": "Light's Hope Chapel",
+    "objective": "Capture Crown Guard, Eastwall, Northpass and Plaguewood towers, then report back to Emissary Whitebeard.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/9664",
+      "https://zephras.com/forever/enUS/quest/9664/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5861",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Find Myranda",
+    "stage": "",
+    "giver": "Tirion Fordring",
+    "coordinates": "5.2, 35.6",
+    "area": "Thondroril River",
+    "objective": "Take Tirion's Gift to Myranda the Hag near Uther's Tomb.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5861",
+      "https://zephras.com/forever/enUS/quest/5861/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5848",
+        "name": "Of Love and Family",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5848/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6024",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Hameya's Plea",
+    "stage": "",
+    "giver": "Torn Scroll",
+    "coordinates": "22.9, 73.0",
+    "area": "The Undercroft",
+    "objective": "Kill Infiltrator Hameya at Zul'Mashar and use his key on the mound behind the Undercroft.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6024",
+      "https://zephras.com/forever/enUS/quest/6024/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5942",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Hidden Treasures",
+    "stage": "Darrowshire chain",
+    "giver": "Pamela Redpath",
+    "coordinates": "31.1, 78.0",
+    "area": "Darrowshire",
+    "objective": "Use Joseph's Key on the chest outside Pamela's ruined house.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5942",
+      "https://zephras.com/forever/enUS/quest/5942/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5721",
+        "name": "The Battle of Darrowshire",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5721/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5243",
+    "level": 60,
+    "name": "Houses of the Holy",
+    "stage": "",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Collect 5 Stratholme Holy Water from supply crates and bring them to Leonid Barthalomew the Revered.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5243",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5243/houses-of-the-holy"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5264",
+    "level": 60,
+    "name": "Lord Maxwell Tyrosus",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Speak with Lord Maxwell Tyrosus inside the church at Light's Hope Chapel.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5264",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5264/lord-maxwell-tyrosus"
+    ],
+    "prerequisites": [
+      {
+        "id": "5263",
+        "name": "Above and Beyond",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5263/above-and-beyond"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5513",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Mantles of the Dawn",
+    "stage": "Argent Dawn",
+    "giver": "Quartermaster Miranda Breechlock",
+    "coordinates": "71.8, 50.2",
+    "area": "Light's Hope Chapel",
+    "objective": "At Revered with the Argent Dawn, turn in 10 Valor Tokens to unlock single-resistance shoulder mantles.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5513",
+      "https://zephras.com/forever/enUS/quest/5513/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5206",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Marauders of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Use the Mystic Crystal on Fetid Skulls from Scourge Champions to make 5 Resonating Skulls.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5206",
+      "https://zephras.com/forever/enUS/quest/5206/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5168",
+        "name": "Heroes of Darrowshire",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5168/"
+        ]
+      },
+      {
+        "id": "5181",
+        "name": "Villains of Darrowshire",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5181/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5463",
+    "level": 60,
+    "name": "Menethil's Gift",
+    "stage": "Ras Frostwhisper · Place the keepsake",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Place the Keepsake of Remembrance on Menethil’s Gift in Baron Rivendare’s room.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5463",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5463/menethils-gift"
+    ],
+    "prerequisites": [
+      {
+        "id": "5462",
+        "name": "The Dying, Ras Frostwhisper",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5462/the-dying-ras-frostwhisper"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "6187",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Order Must Be Restored",
+    "stage": "World raid",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.4",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Defeat Nathanos Blightcaller at the Marris Stead and bring his head back to Highlord Bolvar Fordragon.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6187",
+      "https://zephras.com/forever/enUS/quest/6187/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6186",
+        "name": "The Blightcaller Cometh",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6186/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5941",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Return to Chromie",
+    "stage": "Darrowshire chain",
+    "giver": "Carlin Redpath",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Bring the Relic Bundle to Chromie in Andorhal.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5941",
+      "https://zephras.com/forever/enUS/quest/5941/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5206",
+        "name": "Marauders of Darrowshire",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5206/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5465",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "Soulbound Keepsake",
+    "stage": "Ras Frostwhisper",
+    "giver": "Leonid Barthalomew the Revered",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Take the Soulbound Keepsake from Light’s Hope Chapel back to Magistrate Marduke in Caer Darrow.",
+    "minimumLevel": 57,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5465/soulbound-keepsake",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/5465",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/scholomance.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5464",
+        "name": "Menethil's Gift",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5464/menethils-gift"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5213",
+    "level": 60,
+    "name": "The Active Agent",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel",
+    "objective": "Find the Scourge Data in a ziggurat after defeating its guard. Return it to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5213",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5213/the-active-agent"
+    ],
+    "prerequisites": [
+      {
+        "id": "5212",
+        "name": "The Flesh Does Not Lie",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5212/the-flesh-does-not-lie"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5251",
+    "level": 60,
+    "name": "The Archivist",
+    "stage": "Argent Dawn",
+    "giver": "Duke Nicholas Zverenhoff",
+    "coordinates": "71.6, 50.1",
+    "area": "Light's Hope Chapel",
+    "objective": "Kill Archivist Galford and burn the Scarlet Archive inside the Scarlet Bastion.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5251",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5251/the-archivist"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5265",
+    "level": 60,
+    "name": "The Argent Hold",
+    "stage": "Argent Dawn",
+    "giver": "Lord Maxwell Tyrosus",
+    "coordinates": "71.9, 48.3",
+    "area": "Light's Hope Chapel",
+    "objective": "Open the Argent Hold in the church and claim your reward.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5265",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5265/the-argent-hold"
+    ],
+    "prerequisites": [
+      {
+        "id": "5264",
+        "name": "Lord Maxwell Tyrosus",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5264/lord-maxwell-tyrosus"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5721",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "The Battle of Darrowshire",
+    "stage": "Darrowshire chain",
+    "giver": "Chromie",
+    "coordinates": "39.5, 66.8",
+    "area": "Andorhal, Western Plaguelands",
+    "objective": "Place the Relic Bundle in Darrowshire. Keep Davil alive through Horgus, protect Redpath until he turns, then defeat Redpath the Corrupted and speak with his spirit.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5721",
+      "https://zephras.com/forever/enUS/quest/5721/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5941",
+        "name": "Return to Chromie",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5941/"
+        ],
+        "zone": "Eastern Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6185",
+    "zone": "Eastern Plaguelands",
+    "level": 60,
+    "name": "The Eastern Plagues",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Flint Shadowmore",
+    "coordinates": "43.6, 84.5",
+    "area": "Chillwind Camp, Western Plaguelands",
+    "objective": "Recover Rutger's, Fredo's and Turyen's SI:7 insignias near the Marris Stead in Eastern Plaguelands.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6185",
+      "https://zephras.com/forever/enUS/quest/6185/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6184",
+        "name": "Flint Shadowmore",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6184/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5212",
+    "level": 60,
+    "name": "The Flesh Does Not Lie",
+    "stage": "",
+    "giver": "Betina Bigglezink",
+    "coordinates": "71.7, 49.9",
+    "area": "Light's Hope Chapel",
+    "objective": "Collect 20 Plagued Flesh Samples from enemies in Stratholme and bring them to Betina Bigglezink.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5212",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5212/the-flesh-does-not-lie"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5214",
+    "level": 60,
+    "name": "The Great Ezra Grimm",
+    "stage": "",
+    "giver": "Smokey LaRue",
+    "coordinates": "70.9, 48.4",
+    "area": "Light's Hope Chapel",
+    "objective": "Open the tobacco crate outside Ezra Grimm’s smoke shop in King's Square to summon him. Defeat him and bring Grimm’s Premium Tobacco to Smokey LaRue.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5214",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5214/the-great-fras-siabi",
+      "https://nether.wowhead.com/forever/tooltip/npc/11058"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5281",
+    "level": 60,
+    "name": "The Restless Souls",
+    "stage": "Find Egan",
+    "giver": "Caretaker Alen",
+    "coordinates": "69.8, 53.6",
+    "area": "Light's Hope Chapel",
+    "objective": "Find Egan at a cottage in Terrordale, Eastern Plaguelands (11.4, 26.6).",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5281",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5281/the-restless-souls"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
+  },
+  {
+    "id": "5282",
+    "level": 60,
+    "name": "The Restless Souls",
+    "stage": "Free the souls",
+    "giver": "Egan",
+    "coordinates": "11.4, 26.6",
+    "area": "Terrordale",
+    "objective": "Use Egan’s Blaster on Ghostly or Spectral Citizens until restless souls emerge. Use it again to free 15 souls and return to Egan.",
+    "minimumLevel": 55,
+    "faction": "Both",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/5282",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverchanges.pro/quest/5282/the-restless-souls"
+    ],
+    "prerequisites": [
+      {
+        "id": "5281",
+        "name": "The Restless Souls",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+          "https://foreverchanges.pro/quest/5281/the-restless-souls"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "zone": "Eastern Plaguelands"
   }
 ]

@@ -31,7 +31,7 @@ let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
 let zoneSort = sortControl.value;
-const zones = ['Teldrassil', 'Elwynn Forest', 'Dun Morogh', 'Westfall', 'Loch Modan', 'Wetlands', 'Duskwood', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Alterac Valley', 'Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
+const zones = ['Teldrassil', 'Elwynn Forest', 'Dun Morogh', 'Westfall', 'Loch Modan', 'Wetlands', 'Duskwood', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Western Plaguelands', 'Eastern Plaguelands', 'Alterac Valley', 'Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
 const raids = globalThis.DungeonDrops?.raids ?? [];
 const questLists = [...zones, ...raids, ...seasonalLists];
 // Suggested leveling bands; keep the underlying names stable for routes and saves.
@@ -41,6 +41,8 @@ const suggestedLevels = {
   'Dun Morogh': [1, 12],
   'Loch Modan': [10, 18],
   'Wetlands': [20, 30],
+  'Western Plaguelands': [46, 57],
+  'Eastern Plaguelands': [54, 59],
   'Westfall': [9, 18],
   'Duskwood': [19, 30],
   'Darkshore': [10, 20],
