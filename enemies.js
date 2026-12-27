@@ -13,6 +13,10 @@ const guides = {
     reference: 'Bosses only. ≈ indicates estimated HP.',
   },
   'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true },
+  'Stratholme Undead': {
+    file: 'stratholme-undead', source: 'stratholme#enemies',
+    reference: 'Combat stats and move lists use Classic references. Kill times come from ForeverDB.',
+  },
   'Scholomance': { file: 'scholomance', source: 'scholomance#enemies', classic: true },
   'Hall of Thanes': { file: 'hall-of-thanes', source: 'hall-of-thanes#enemies' },
   'Ruins of Lordaeron': { file: 'ruins-of-lordaeron', source: 'lordaeron-shadowfang#ruins-of-lordaeron-enemies' },

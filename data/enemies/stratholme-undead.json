@@ -1,0 +1,1238 @@
+{
+  "zone": "Stratholme Undead",
+  "enemies": [
+    {
+      "id": 10435,
+      "name": "Magistrate Barthilas",
+      "group": "boss",
+      "level": "58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        28710,
+        28710
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3435,
+      "swing": 2.4,
+      "killSeconds": 31.1,
+      "kills": 14,
+      "note": "Flees the chapel when approached from the Service Gate and reappears near Slaughter Square. Drops the Key to the City.",
+      "moves": [
+        16792,
+        14099,
+        10887,
+        16793
+      ]
+    },
+    {
+      "id": 10437,
+      "name": "Nerub'enkan",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        30520,
+        30520
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4739,
+      "swing": 2.0,
+      "killSeconds": 33.4,
+      "kills": 12,
+      "note": "Guards a ziggurat. Clear the Thuzadin Acolytes inside after the fight.",
+      "moves": [
+        6016,
+        4962,
+        16418,
+        17235
+      ]
+    },
+    {
+      "id": 10436,
+      "name": "Baroness Anastari",
+      "group": "boss",
+      "level": "59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        35535,
+        35535
+      ],
+      "mana": [
+        9476,
+        9476
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "killSeconds": 82.8,
+      "kills": 12,
+      "note": "Guards a ziggurat. Clear the Thuzadin Acolytes inside after the fight.",
+      "moves": [
+        16565,
+        16867,
+        18327,
+        17244
+      ]
+    },
+    {
+      "id": 10438,
+      "name": "Maleki the Pallid",
+      "group": "boss",
+      "level": "61",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        22010,
+        22010
+      ],
+      "mana": [
+        8812,
+        8812
+      ],
+      "armor": 2073,
+      "swing": 2.0,
+      "killSeconds": 38.3,
+      "kills": 12,
+      "note": "Guards a ziggurat. Interrupt Drain Life to prevent him from healing, then clear the Thuzadin Acolytes inside.",
+      "moves": [
+        12556,
+        17503,
+        16869,
+        17238,
+        17243
+      ]
+    },
+    {
+      "id": 10439,
+      "name": "Ramstein the Gorger",
+      "group": "boss",
+      "level": "61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        28296,
+        28296
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4091,
+      "swing": 2.5,
+      "killSeconds": 29.5,
+      "kills": 12,
+      "note": "Spawns after the Bile Spewers and Venom Belchers in Slaughter Square die. Mindless Undead and Black Guard Sentries follow.",
+      "moves": [
+        15088,
+        5568,
+        17307
+      ]
+    },
+    {
+      "id": 10440,
+      "name": "Baron Rivendare",
+      "group": "boss",
+      "level": "62",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        46620,
+        46620
+      ],
+      "mana": [
+        12840,
+        12840
+      ],
+      "armor": 3555,
+      "swing": 2.0,
+      "killSeconds": 52.6,
+      "kills": 12,
+      "note": "Final boss. Ranged players can stay outside Unholy Aura. Kill the skeletons before Rivendare can sacrifice them to heal.",
+      "moves": [
+        17467,
+        15708,
+        15754,
+        17393,
+        17473
+      ]
+    },
+    {
+      "id": 11121,
+      "name": "Black Guard Swordsmith",
+      "group": "boss",
+      "level": "61–62",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        9432,
+        9711
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4391,
+      "swing": 1.133,
+      "killSeconds": 13.6,
+      "kills": 9,
+      "note": "Summoned by interacting with the Blacksmithing Plans on the ground in the Gauntlet.",
+      "moves": [
+        16867
+      ]
+    },
+    {
+      "id": 11143,
+      "name": "Postmaster Malown",
+      "group": "boss",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        15873,
+        15873
+      ],
+      "mana": [
+        2434,
+        2434
+      ],
+      "armor": 3075,
+      "swing": 2.2,
+      "resistance": "Fire 180, Nature 180, Frost 180, Shadow 180, Arcane 180",
+      "note": "Summoned after opening three postboxes across Stratholme. One postbox is in Elders’ Square near the Service Gate.",
+      "moves": [
+        16331,
+        6253,
+        12542,
+        12741,
+        13338
+      ]
+    },
+    {
+      "id": 10809,
+      "name": "Stonespine",
+      "group": "rare",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Rare Elite",
+      "health": [
+        15260,
+        15260
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 7582,
+      "swing": 2.0,
+      "killSeconds": 25.3,
+      "kills": 4,
+      "note": "Rare gargoyle that patrols between Nerub’enkan’s and Baroness Anastari’s ziggurats.",
+      "moves": [
+        14331
+      ]
+    },
+    {
+      "id": 10411,
+      "name": "Eye of Naxxramas",
+      "group": "trash",
+      "level": "55–57",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        261,
+        278
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3380,
+      "swing": 2.0,
+      "note": "In the Gauntlet. Kill it before it finishes calling for reinforcements.",
+      "moves": [
+        16380,
+        16381
+      ]
+    },
+    {
+      "id": 10405,
+      "name": "Plague Ghoul",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8352,
+        8613
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3435,
+      "swing": 1.8,
+      "note": "Found in both wings. Watch for its enrage at low health.",
+      "moves": [
+        18950,
+        15088,
+        8599,
+        16458,
+        15584
+      ]
+    },
+    {
+      "id": 10406,
+      "name": "Ghoul Ravener",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 1.4,
+      "moves": [
+        18950,
+        16172,
+        16553
+      ]
+    },
+    {
+      "id": 10407,
+      "name": "Fleshflayer Ghoul",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8883,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        18950,
+        8876,
+        13738
+      ]
+    },
+    {
+      "id": 10408,
+      "name": "Rockwing Gargoyle",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8352,
+        8613
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4294,
+      "swing": 1.6,
+      "note": "Found in the Gauntlet and summoned by Eye of Naxxramas.",
+      "moves": [
+        13444
+      ]
+    },
+    {
+      "id": 10409,
+      "name": "Rockwing Screecher",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4361,
+      "swing": 1.6,
+      "note": "Pull it back from other packs to reduce the risk of extra enemies when feared.",
+      "moves": [
+        16997,
+        8715,
+        13730
+      ]
+    },
+    {
+      "id": 10412,
+      "name": "Crypt Crawler",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "moves": [
+        15471,
+        16418
+      ]
+    },
+    {
+      "id": 10413,
+      "name": "Crypt Beast",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8883,
+        9156
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "moves": [
+        16428,
+        4962
+      ]
+    },
+    {
+      "id": 10463,
+      "name": "Shrieking Banshee",
+      "group": "trash",
+      "level": "57–58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8352,
+        8613
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3435,
+      "swing": 2.0,
+      "moves": [
+        16868,
+        3589
+      ]
+    },
+    {
+      "id": 10464,
+      "name": "Wailing Banshee",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        8613,
+        8883
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3489,
+      "swing": 2.0,
+      "moves": [
+        17105,
+        19645
+      ]
+    },
+    {
+      "id": 10398,
+      "name": "Thuzadin Shadowcaster",
+      "group": "trash",
+      "level": "58–59",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6030,
+        6219
+      ],
+      "mana": [
+        10922,
+        11196
+      ],
+      "armor": 1770,
+      "swing": 2.0,
+      "resistance": "Shadow 177",
+      "moves": [
+        16429,
+        11443,
+        15232
+      ]
+    },
+    {
+      "id": 10400,
+      "name": "Thuzadin Necromancer",
+      "group": "trash",
+      "level": "60–61",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "health": [
+        6219,
+        6603
+      ],
+      "mana": [
+        11196,
+        11750
+      ],
+      "armor": 2073,
+      "swing": 2.0,
+      "moves": [
+        12420,
+        16431,
+        16430
+      ]
+    },
+    {
+      "id": 10399,
+      "name": "Thuzadin Acolyte",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Humanoid",
+      "rank": "Normal",
+      "health": [
+        2961,
+        3052
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Clear every acolyte inside each of the three ziggurats to open the way to Slaughter Square.",
+      "moves": []
+    },
+    {
+      "id": 10416,
+      "name": "Bile Spewer",
+      "group": "trash",
+      "level": "59–60",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        14805,
+        15260
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Abomination in Slaughter Square.",
+      "moves": [
+        3417,
+        16809,
+        16865
+      ]
+    },
+    {
+      "id": 10417,
+      "name": "Venom Belcher",
+      "group": "trash",
+      "level": "60–61",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        15260,
+        15720
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4091,
+      "swing": 2.0,
+      "note": "Abomination in Slaughter Square.",
+      "moves": [
+        8601,
+        16866
+      ]
+    },
+    {
+      "id": 10441,
+      "name": "Plagued Rat",
+      "group": "add",
+      "level": "55",
+      "type": "Critter",
+      "rank": "Normal",
+      "health": [
+        784,
+        784
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4350,
+      "swing": 2.0,
+      "note": "Can spawn when a portcullis trap closes on the party.",
+      "moves": [
+        16448
+      ]
+    },
+    {
+      "id": 10461,
+      "name": "Plagued Insect",
+      "group": "add",
+      "level": "55",
+      "type": "Critter",
+      "rank": "Normal",
+      "health": [
+        784,
+        784
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4350,
+      "swing": 2.0,
+      "note": "Can spawn when a portcullis trap closes on the party.",
+      "moves": [
+        16460
+      ]
+    },
+    {
+      "id": 10536,
+      "name": "Plagued Maggot",
+      "group": "add",
+      "level": "55",
+      "type": "Critter",
+      "rank": "Normal",
+      "health": [
+        784,
+        784
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 4350,
+      "swing": 2.0,
+      "note": "Can spawn when a portcullis trap closes on the party.",
+      "moves": [
+        16449
+      ]
+    },
+    {
+      "id": 11142,
+      "name": "Undead Postman",
+      "group": "add",
+      "level": "57–58",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6960,
+        7177
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3435,
+      "swing": 2.0,
+      "note": "Appears when Stratholme postboxes are opened.",
+      "moves": [
+        16331,
+        7713,
+        5137
+      ]
+    },
+    {
+      "id": 8477,
+      "name": "Skeletal Servant",
+      "group": "add",
+      "type": "Undead",
+      "rank": "Normal",
+      "note": "Summoned by Thuzadin Necromancers.",
+      "moves": []
+    },
+    {
+      "id": 10577,
+      "name": "Crypt Scarab",
+      "group": "add",
+      "type": "Beast",
+      "rank": "Normal",
+      "note": "Temporary swarm from Nerub’enkan or a Crypt Crawler.",
+      "moves": [
+        16420
+      ]
+    },
+    {
+      "id": 10876,
+      "name": "Undead Scarab",
+      "group": "add",
+      "level": "57",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        1949,
+        1949
+      ],
+      "mana": [
+        5340,
+        5340
+      ],
+      "armor": 1714,
+      "swing": 2.0,
+      "resistance": "Shadow 84",
+      "note": "Raised by Nerub’enkan.",
+      "moves": [
+        13298
+      ]
+    },
+    {
+      "id": 10697,
+      "name": "Bile Slime",
+      "group": "add",
+      "level": "59–60",
+      "type": "Uncategorized",
+      "rank": "Normal",
+      "health": [
+        861,
+        915
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3791,
+      "swing": 2.0,
+      "note": "Spawned by Bile Spewers during combat and on death.",
+      "moves": []
+    },
+    {
+      "id": 11030,
+      "name": "Mindless Undead",
+      "group": "add",
+      "level": "56–57",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        1080,
+        1114
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3380,
+      "swing": 2.0,
+      "note": "Rushes into Slaughter Square after Ramstein dies.",
+      "moves": []
+    },
+    {
+      "id": 10394,
+      "name": "Black Guard Sentry",
+      "group": "add",
+      "level": "58–59",
+      "type": "Undead",
+      "rank": "Elite",
+      "health": [
+        6891,
+        7107
+      ],
+      "mana": [
+        4578,
+        4738
+      ],
+      "armor": 2832,
+      "swing": 2.0,
+      "note": "Follows the Mindless Undead wave. Defeat the sentries to open Baron Rivendare’s chamber.",
+      "moves": [
+        15623,
+        17439
+      ]
+    },
+    {
+      "id": 11197,
+      "name": "Mindless Skeleton",
+      "group": "add",
+      "level": "60",
+      "type": "Undead",
+      "rank": "Normal",
+      "health": [
+        296,
+        306
+      ],
+      "mana": [
+        0,
+        0
+      ],
+      "armor": 3380,
+      "swing": 2.0,
+      "note": "Raised by Baron Rivendare. Destroy it before Death Pact.",
+      "moves": [
+        17472
+      ]
+    }
+  ],
+  "spells": {
+    "3417": {
+      "name": "Thrash",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Melee hits can trigger two extra swings."
+    },
+    "3589": {
+      "name": "Deafening Screech",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Silences nearby players for 8 sec."
+    },
+    "4962": {
+      "name": "Encasing Webs",
+      "school": "Physical",
+      "cast": "2s cast",
+      "effect": "Roots the target and doubles the time between its attacks for 6 sec."
+    },
+    "5137": {
+      "name": "Call of the Grave",
+      "school": "Shadow",
+      "cast": "On death",
+      "effect": "Curses a target to take delayed Shadow damage after 60 sec."
+    },
+    "5568": {
+      "name": "Trample",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Deals melee damage to nearby players."
+    },
+    "6016": {
+      "name": "Pierce Armor",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Halves the target’s armor for 20 sec."
+    },
+    "6253": {
+      "name": "Backhand",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Stuns the target for 2 sec."
+    },
+    "7713": {
+      "name": "Wailing Dead",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces all attributes of nearby players for 6 sec."
+    },
+    "8599": {
+      "name": "Enrage",
+      "school": "Physical",
+      "cast": "Low health",
+      "effect": "Increases melee attack speed and damage."
+    },
+    "8601": {
+      "name": "Slowing Poison",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Poison can slow movement by 30% and increase the time between attacks by 25% for 25 sec."
+    },
+    "8715": {
+      "name": "Terrifying Howl",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Fears nearby players for 3 sec."
+    },
+    "8876": {
+      "name": "Thrash",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Melee hits can trigger two extra swings."
+    },
+    "10887": {
+      "name": "Crowd Pummel",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Deals damage around Barthilas and can interrupt spellcasting with a 5 sec. lockout."
+    },
+    "11443": {
+      "name": "Cripple",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Reduces the target’s Strength and movement speed by half and doubles the time between attacks for 15 sec."
+    },
+    "12420": {
+      "name": "Summon Skeletal Servant",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Summons a Skeletal Servant."
+    },
+    "12542": {
+      "name": "Fear",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Fears one player for 4 sec."
+    },
+    "12556": {
+      "name": "Frost Armor",
+      "school": "Frost",
+      "cast": "Aura",
+      "effect": "Raises Maleki’s armor and can chill enemies that strike him in melee."
+    },
+    "12741": {
+      "name": "Curse of Weakness",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces nearby players’ physical damage for 2 min."
+    },
+    "13298": {
+      "name": "Poison",
+      "school": "Nature",
+      "cast": "On hit",
+      "effect": "Poisons the target, dealing Nature damage every 3 sec. for 30 sec."
+    },
+    "13338": {
+      "name": "Curse of Tongues",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Slows the target’s spellcasting for 15 sec."
+    },
+    "13444": {
+      "name": "Sunder Armor",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces armor for 30 sec. and stacks up to five times."
+    },
+    "13730": {
+      "name": "Demoralizing Shout",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces the melee attack power of nearby players for 30 sec."
+    },
+    "13738": {
+      "name": "Rend",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Applies a bleed that ticks every 3 sec. for 15 sec."
+    },
+    "14099": {
+      "name": "Mighty Blow",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Hits the target and knocks it back."
+    },
+    "14331": {
+      "name": "Vicious Rend",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Applies a bleed that ticks every 3 sec. for 15 sec."
+    },
+    "15088": {
+      "name": "Flurry",
+      "school": "Physical",
+      "cast": "On crit",
+      "effect": "A melee critical strike speeds up the next three attacks."
+    },
+    "15232": {
+      "name": "Shadow Bolt",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Deals Shadow damage to one target."
+    },
+    "15471": {
+      "name": "Enveloping Web",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Roots and silences the target and doubles its time between attacks for 8 sec."
+    },
+    "15584": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits the target and up to two nearby allies."
+    },
+    "15623": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits the target and its nearest ally."
+    },
+    "15708": {
+      "name": "Mortal Strike",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Deals heavy weapon damage and halves healing received by the target for 5 sec."
+    },
+    "15754": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits the target and up to two nearby allies."
+    },
+    "16172": {
+      "name": "Head Crack",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Reduces the target’s Stamina for 20 sec."
+    },
+    "16331": {
+      "name": "Incorporeal Defense",
+      "school": "Physical",
+      "cast": "Aura",
+      "effect": "Increases the caster’s chance to dodge melee attacks."
+    },
+    "16380": {
+      "name": "Greater Invisibility",
+      "school": "Arcane",
+      "cast": "Aura",
+      "effect": "Keeps the Eye invisible until it engages."
+    },
+    "16381": {
+      "name": "Summon Rockwing Gargoyles",
+      "school": "Shadow",
+      "cast": "10s cast",
+      "effect": "Calls two Rockwing Gargoyles."
+    },
+    "16418": {
+      "name": "Crypt Scarabs",
+      "school": "Physical",
+      "cast": "1.5s cast",
+      "effect": "Summons a temporary swarm of six Crypt Scarabs."
+    },
+    "16420": {
+      "name": "Crypt Scarab Confuse",
+      "school": "Physical",
+      "cast": "On spawn",
+      "effect": "Disorients and slows enemies caught by the swarm."
+    },
+    "16428": {
+      "name": "Virulent Poison Proc",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Melee hits can inflict Virulent Poison, which deals damage over time."
+    },
+    "16429": {
+      "name": "Piercing Shadow",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Reduces the target’s Shadow resistance by 100 for 30 min."
+    },
+    "16430": {
+      "name": "Soul Tap",
+      "school": "Shadow",
+      "cast": "12s channel",
+      "effect": "Steals health and mana from the target every 2 sec."
+    },
+    "16431": {
+      "name": "Bone Armor",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Absorbs damage and protects the caster from physical interrupts while the shield holds."
+    },
+    "16448": {
+      "name": "Black Rot",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces the target’s dodge chance by 10% for 30 min."
+    },
+    "16449": {
+      "name": "Maggot Slime",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces melee and ranged attack power for 30 min."
+    },
+    "16458": {
+      "name": "Ghoul Plague",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces movement speed and damage dealt for 30 min."
+    },
+    "16460": {
+      "name": "Festering Bites",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Reduces melee and spell critical strike chance for 30 min."
+    },
+    "16553": {
+      "name": "Ravenous Claw",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Steals health from the target."
+    },
+    "16565": {
+      "name": "Banshee Wail",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Deals Shadow damage to one player."
+    },
+    "16792": {
+      "name": "Furious Anger",
+      "school": "Physical",
+      "cast": "On hit",
+      "effect": "Can build stacks that increase damage and attack speed."
+    },
+    "16793": {
+      "name": "Draining Blow",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Drains 250 health from the target and heals Barthilas."
+    },
+    "16809": {
+      "name": "Spawn Bile Slime",
+      "school": "Physical",
+      "cast": "During combat",
+      "effect": "Spawns a Bile Slime."
+    },
+    "16865": {
+      "name": "Spawn Bile Slimes",
+      "school": "Physical",
+      "cast": "On death",
+      "effect": "Spawns several Bile Slimes when the Bile Spewer dies."
+    },
+    "16866": {
+      "name": "Venom Spit",
+      "school": "Nature",
+      "cast": "2.5s cast",
+      "effect": "Spits poison at nearby players for Nature damage upfront and over 10 sec."
+    },
+    "16867": {
+      "name": "Banshee Curse",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Reduces the chance for nearby players’ attacks to hit for 12 sec."
+    },
+    "16868": {
+      "name": "Banshee Wail",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Deals Shadow damage to one player."
+    },
+    "16869": {
+      "name": "Ice Tomb",
+      "school": "Frost",
+      "cast": "1.5s cast",
+      "effect": "Freezes and stuns the target for 10 sec."
+    },
+    "16997": {
+      "name": "Gargoyle Strike",
+      "school": "Nature",
+      "cast": "1.5s cast",
+      "effect": "Deals Nature damage to one target."
+    },
+    "17105": {
+      "name": "Banshee Curse",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Curses one player, reducing their chance to hit for 12 sec."
+    },
+    "17235": {
+      "name": "Raise Undead Scarab",
+      "school": "Physical",
+      "cast": "1s cast",
+      "effect": "Summons an Undead Scarab."
+    },
+    "17238": {
+      "name": "Drain Life",
+      "school": "Shadow",
+      "cast": "5s channel",
+      "effect": "Drains the target’s health and heals Maleki."
+    },
+    "17243": {
+      "name": "Drain Mana",
+      "school": "Arcane",
+      "cast": "5s channel",
+      "effect": "Drains the target’s mana and restores Maleki’s mana."
+    },
+    "17244": {
+      "name": "Possess",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Controls a party member while Anastari disappears. Bring the controlled player to half health to break the effect."
+    },
+    "17307": {
+      "name": "Knockout",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Knocks a target back and stuns them for 6 sec."
+    },
+    "17393": {
+      "name": "Shadow Bolt",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Deals Shadow damage to one player."
+    },
+    "17439": {
+      "name": "Shadow Shock",
+      "school": "Shadow",
+      "cast": "Instant",
+      "effect": "Deals Shadow damage to one target."
+    },
+    "17467": {
+      "name": "Unholy Aura",
+      "school": "Shadow",
+      "cast": "Aura",
+      "effect": "Deals Shadow damage to nearby players every 2 sec."
+    },
+    "17472": {
+      "name": "Death Pact",
+      "school": "Shadow",
+      "cast": "Triggered",
+      "effect": "The skeleton sacrifices itself when Rivendare uses Death Pact to recover health."
+    },
+    "17473": {
+      "name": "Raise Dead",
+      "school": "Shadow",
+      "cast": "1s cast",
+      "effect": "Raises six Mindless Skeletons. Surviving skeletons are consumed to heal Rivendare."
+    },
+    "17503": {
+      "name": "Frostbolt",
+      "school": "Frost",
+      "cast": "2s cast",
+      "effect": "Deals Frost damage and slows movement for 4 sec."
+    },
+    "18327": {
+      "name": "Silence",
+      "school": "Nature",
+      "cast": "1.5s cast",
+      "effect": "Silences nearby players for 10 sec."
+    },
+    "18950": {
+      "name": "Invisibility and Stealth Detection",
+      "school": "Physical",
+      "cast": "Aura",
+      "effect": "Allows the ghoul to detect stealthed players."
+    },
+    "19645": {
+      "name": "Anti-Magic Shield",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Makes the caster immune to magic for 10 sec."
+    }
+  }
+}

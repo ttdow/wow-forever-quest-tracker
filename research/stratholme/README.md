@@ -4,6 +4,15 @@ The Live route begins at the Main Gate, runs through the Scarlet Bastion, and en
 
 Open **Map** in either wing for entrances, encounters, and local quest objectives. [Stratholme maps](../stratholme-map/README.md)
 
+## Enemies
+
+Open **Dungeons → Stratholme Undead → Enemies** for eight bosses, the rare Stonespine, 15 trash mobs, and 11 encounter adds. The roster covers the Service Gate route through Slaughter Square, the Black Guard Swordsmith summon, and the shared Postmaster Malown event. Search by creature, move, effect, or ID. [Enemies view](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Stratholme+Undead&view=enemies) · [Enemy data](../../data/enemies/stratholme-undead.json)
+
+- **Combat reference.** The roster, health, mana, armor, base swing intervals, and move assignments use map 329 spawns, creature templates, AI actions, and encounter scripts. QuestieDB corroborates the health ranges for the nine loot encounters. Spell descriptions use the corresponding Forever tooltips and the scripted effects. Live tuning can differ. [CMaNGOS Classic SQLite release](https://github.com/cmangos/classic-db/releases/tag/latest) · [Classic data license](../desolace-map/LICENSE-GPL-3.0.txt) · [Stratholme scripts](https://github.com/cmangos/mangos-classic/tree/e3e1c6872e2e9e5b9f97562dcef586d4bfec0a7a/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme) · [Questie Forever NPC records](https://github.com/Questie/QuestieDB/blob/3ceed63714c6ed31eed86e6c0ce2f3aaf597dad0/data/Forever/foreverNpcDB.lua) · [Forever Raise Dead tooltip](https://nether.wowhead.com/forever/tooltip/spell/17473)
+- **Kill times.** Where available, the cards show ForeverDB’s observed kill duration and sample size from its December 19, 2026 snapshot. The samples include groups at different levels. [ForeverDB encounter data](https://foreverdb.net/data/dungeons/329.json)
+
+The Classic SQLite archive used for the combat reference has SHA-256 `ccf7b6bc1f059ccfe6bc69b62776fc7d6395dd4ea9c4adb4af66ffd254088a93`.
+
 ## Quests
 
 - Live has 9 checkable quests and Undead has 10. Both show the repeatable **The Medallion of Faith**. Get the medallion from Malor’s Strongbox on Live. Hand it to Aurius on Undead during the run for **Aurius’ Reckoning**. Shared rows use the same quest IDs for completion. [Live route](https://www.warcrafttavern.com/wow-classic/guides/stratholme-living/) · [Undead route](https://www.warcrafttavern.com/wow-classic/guides/stratholme-undead/)
