@@ -89,6 +89,7 @@ function createRecipeGuide(profession, slug, progress) {
   const error = $('error');
   const saveError = $('save-error');
   const cooking = profession === 'Cooking';
+  const showEffects = cooking || profession === 'Alchemy';
   const stationFilter = $('station');
   const sourceLabels = {
     automatic: `Learned with Apprentice ${profession}`,
@@ -97,6 +98,8 @@ function createRecipeGuide(profession, slug, progress) {
     drop: 'Drop',
     quest: 'Quest',
     object: 'World object',
+    fishing: 'Fishing',
+    craft: 'Crafted',
     unknown: 'Source unverified',
   };
   let entries;
@@ -184,7 +187,7 @@ function createRecipeGuide(profession, slug, progress) {
       skill.append(detail(`Learn at ${recipe.skill.learn}${classicSkill ? ' (Classic reference)' : ''}`));
     } else if (classicSkill) {
       skill.append(detail('Learning skill uses a Classic trainer reference'));
-    } else if (cooking && recipe.skill.learn === null) {
+    } else if (showEffects && recipe.skill.learn === null) {
       skill.append(detail('Learning skill unverified'));
     }
     const currentColor = detail('');
@@ -203,9 +206,9 @@ function createRecipeGuide(profession, slug, progress) {
     }
     appendSources(acquisition, recipe.patterns.length > 1 ? recipe.sources.filter(source => !source.patternId) : recipe.sources, sourceLabels);
     row.append(name, ingredients, skill);
-    if (cooking) {
+    if (showEffects) {
       const effect = cell('Effect');
-      effect.textContent = recipe.effect;
+      effect.textContent = recipe.effect || '—';
       for (const text of recipe.effectDetails ?? []) effect.append(detail(text));
       row.append(effect);
     }
@@ -424,4 +427,5 @@ function createRecipeGuide(profession, slug, progress) {
 globalThis.LeatherworkingGuide = createRecipeGuide('Leatherworking', 'leatherworking', globalThis.LeatherworkingProgress);
 globalThis.FirstAidGuide = createRecipeGuide('First Aid', 'first-aid', globalThis.FirstAidProgress);
 globalThis.CookingGuide = createRecipeGuide('Cooking', 'cooking', globalThis.CookingProgress);
+globalThis.AlchemyGuide = createRecipeGuide('Alchemy', 'alchemy', globalThis.AlchemyProgress);
 })();

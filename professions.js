@@ -183,6 +183,7 @@ const guides = new Map([
   ['Cooking', globalThis.CookingGuide],
   ['Leatherworking', globalThis.LeatherworkingGuide],
   ['First Aid', globalThis.FirstAidGuide],
+  ['Alchemy', globalThis.AlchemyGuide],
 ]);
 
 globalThis.ProfessionGuide = Object.freeze({

@@ -8,14 +8,14 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=82">
-  <script src="./progress.js?v=65" defer></script>
+  <link rel="stylesheet" href="./style.css?v=83">
+  <script src="./progress.js?v=66" defer></script>
   <script src="./drops.js?v=94" defer></script>
   <script src="./enemies.js?v=6" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./map.js?v=95" defer></script>
-  <script src="./recipe-guide.js?v=5" defer></script>
-  <script src="./professions.js?v=61" defer></script>
+  <script src="./recipe-guide.js?v=6" defer></script>
+  <script src="./professions.js?v=62" defer></script>
   <script src="./rogue-bis.js?v=18" defer></script>
   <script src="./app.js?v=119" defer></script>
 </head>
@@ -84,6 +84,7 @@
         <button type="button" data-profession="Cooking" aria-pressed="false">Cooking</button>
         <button type="button" data-profession="First Aid" aria-pressed="false">First Aid</button>
         <button type="button" data-profession="Leatherworking" aria-pressed="false">Leatherworking</button>
+        <button type="button" data-profession="Alchemy" aria-pressed="false">Alchemy</button>
       </div>
     </nav>
     <nav id="views" aria-label="Zone view" hidden>
@@ -307,9 +308,9 @@
       <div id="cooking-error" class="error" role="alert" hidden><span>Could not load Cooking.</span><button id="cooking-retry" type="button">Retry</button></div>
       <p id="cooking-save-error" class="error recipe-save-error" role="alert" hidden></p>
       <div class="table-wrap">
-        <table class="recipe-table cooking-table">
+        <table class="recipe-table recipe-table-effects">
           <caption class="sr-only">Cooking recipes, ingredients, skill thresholds, effects, and learning sources</caption>
-          <colgroup><col class="col-recipe-name"><col class="col-cooking-ingredients"><col class="col-recipe-skill"><col class="col-cooking-effect"><col></colgroup>
+          <colgroup><col class="col-recipe-name"><col class="col-recipe-ingredients"><col class="col-recipe-skill"><col class="col-recipe-effect"><col></colgroup>
           <thead><tr><th scope="col">Recipe</th><th scope="col">Ingredients per craft</th><th scope="col">Skill colors</th><th scope="col">Effect</th><th scope="col">Learn from</th></tr></thead>
           <tbody id="cooking-rows"></tbody>
         </table>
@@ -427,6 +428,69 @@
       </div>
       <p id="first-aid-empty" class="empty" role="status" hidden>No recipes match your filters.</p>
       <footer class="panel-footer"><span id="first-aid-result-count" aria-live="polite"></span><span><a href="https://foreverdb.net/profession/first-aid/leveling" target="_blank" rel="noopener noreferrer">Leveling guide</a> · <a href="./research/first-aid/README.md" target="_blank" rel="noopener noreferrer">Sources</a></span></footer>
+    </section>
+    <section id="alchemy-panel" class="quest-panel" aria-label="Alchemy" hidden>
+      <div class="toolbar">
+        <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="alchemy-search" type="search" placeholder="Search recipes, ingredients, effects, or sources…" aria-label="Search Alchemy recipes, ingredients, effects, or sources"></div>
+        <div class="filters recipe-filters">
+          <label class="sr-only" for="alchemy-collection">Recipe collection</label>
+          <select id="alchemy-collection">
+            <option value="">All recipes</option>
+            <option value="known">Known recipes</option>
+            <option value="needed">Needed recipes</option>
+          </select>
+          <label class="sr-only" for="alchemy-skill">Your Alchemy skill</label>
+          <input id="alchemy-skill" class="recipe-skill-filter" type="number" min="1" max="300" step="1" placeholder="Your Alchemy skill" aria-describedby="alchemy-skill-error">
+          <label class="sr-only" for="alchemy-skill-color">Skill-up colour at your Alchemy skill</label>
+          <select id="alchemy-skill-color" aria-describedby="alchemy-skill-error">
+            <option value="">Any skill-up colour</option>
+            <option value="sort">Sort by skill-up colour</option>
+            <optgroup label="Show only this colour">
+              <option value="red">Red (skill too low)</option>
+              <option value="orange">Orange</option>
+              <option value="yellow">Yellow</option>
+              <option value="green">Green</option>
+              <option value="grey">Grey</option>
+            </optgroup>
+          </select>
+          <label class="sr-only" for="alchemy-source">Acquisition method</label>
+          <select id="alchemy-source">
+            <option value="">All sources</option>
+            <option value="automatic">Learned automatically</option>
+            <option value="trainer">Trainer</option>
+            <option value="vendor">Vendor</option>
+            <option value="drop">Drop</option>
+            <option value="quest">Quest</option>
+            <option value="object">World object</option>
+            <option value="fishing">Fishing</option>
+            <option value="craft">Crafted</option>
+            <option value="unknown">Unknown method</option>
+          </select>
+          <p id="alchemy-skill-error" class="recipe-skill-error" role="status" hidden></p>
+        </div>
+        <div class="recipe-range" role="group" aria-label="Recipe skill range">
+          <label for="alchemy-range-min">Minimum learn skill
+            <input id="alchemy-range-min" type="number" min="1" step="1" placeholder="Any">
+          </label>
+          <label for="alchemy-range-max">Maximum grey skill
+            <input id="alchemy-range-max" type="number" min="1" step="1" placeholder="Any">
+          </label>
+          <p id="alchemy-range-error" role="status" hidden></p>
+        </div>
+      </div>
+      <p class="recipe-note">Enter your skill to sort or filter by colour. Red means your skill is below the learning requirement. A dash means the threshold is unknown. Green is estimated from yellow and grey. Equal thresholds skip the earlier colour.</p>
+      <div id="alchemy-error" class="error" role="alert" hidden><span>Could not load Alchemy.</span><button id="alchemy-retry" type="button">Retry</button></div>
+      <p id="alchemy-save-error" class="error recipe-save-error" role="alert" hidden></p>
+      <div class="table-wrap">
+        <table class="recipe-table recipe-table-effects">
+          <caption class="sr-only">Alchemy recipe collection, ingredients, skill colors, effects, and acquisition sources</caption>
+          <colgroup><col class="col-recipe-name"><col class="col-recipe-ingredients"><col class="col-recipe-skill"><col class="col-recipe-effect"><col></colgroup>
+          <thead><tr><th scope="col">Recipe</th><th scope="col">Ingredients per craft</th><th scope="col">Skill colors</th><th scope="col">Effect</th><th scope="col">Learn from</th></tr></thead>
+          <tbody id="alchemy-rows"></tbody>
+        </table>
+      </div>
+      <p id="alchemy-empty" class="empty" role="status" hidden>No recipes match your filters.</p>
+      <footer class="panel-footer"><span id="alchemy-result-count" aria-live="polite"></span><span><a href="https://foreverdb.net/profession/alchemy/leveling" target="_blank" rel="noopener noreferrer">Leveling guide</a> · <a href="./research/alchemy/README.md" target="_blank" rel="noopener noreferrer">Sources</a></span></footer>
     </section>
   </main>
 </body>

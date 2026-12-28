@@ -77,4 +77,5 @@
   globalThis.LeatherworkingProgress = progressStore(`wow-forever:known-leatherworking:v1:${directory}`);
   globalThis.FirstAidProgress = progressStore(`wow-forever:known-first-aid:v1:${directory}`);
   globalThis.CookingProgress = progressStore(`wow-forever:known-cooking:v1:${directory}`);
+  globalThis.AlchemyProgress = progressStore(`wow-forever:known-alchemy:v1:${directory}`);
 })();
