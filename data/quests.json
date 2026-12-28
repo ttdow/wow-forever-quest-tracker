@@ -86664,5 +86664,4070 @@
     "previousQuests": [],
     "minimumLevel": 15,
     "faction": "Both"
+  },
+  {
+    "id": "579",
+    "zone": "Elwynn Forest",
+    "level": 1,
+    "minimumLevel": 1,
+    "name": "Stormwind Library",
+    "stage": "",
+    "giver": "Donyal Tovald",
+    "coordinates": "75.1, 30.1",
+    "area": "Stormwind Keep library, Stormwind City",
+    "objective": "Trade a Library Scrip to Donyal Tovald for a copy of a book.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/579/stormwind-library",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "332",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Wine Shop Advert",
+    "stage": "",
+    "giver": "Renato Gallina",
+    "coordinates": "63.8, 73.6",
+    "area": "Trade District, Stormwind City",
+    "objective": "Give the Wine Ticket to Suzetta Gallina at the Gallina Winery (60.3, 76.8).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/332/wine-shop-advert",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "333",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Harlan Needs a Resupply",
+    "stage": "",
+    "giver": "Harlan Bagley",
+    "coordinates": "62.3, 67.9",
+    "area": "Trade District, Stormwind City",
+    "objective": "Take Harlan’s Cloth Request to Rema Schneider at the Canal Tailor Shop (58.1, 67.5).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/333/harlan-needs-a-resupply",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "334",
+    "zone": "Elwynn Forest",
+    "level": 2,
+    "minimumLevel": 1,
+    "name": "Package for Thurman",
+    "stage": "",
+    "giver": "Rema Schneider",
+    "coordinates": "58.1, 67.5",
+    "area": "Canal Tailor Shop, Stormwind City",
+    "objective": "Take the Sewing Kit to Thurman Schneider at Larson Clothiers in the Mage Quarter (52.6, 83.4).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/334/package-for-thurman",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "335",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 25,
+    "name": "A Noble Brew",
+    "stage": "Gather the ingredients",
+    "giver": "Zardeth of the Black Claw",
+    "coordinates": "40.1, 85.3",
+    "area": "The Slaughtered Lamb, Stormwind City",
+    "objective": "Gather a Tear of Tilloa in Darkshire and a Musquash Root in the Wetlands. Bring both to Zardeth.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/335/a-noble-brew",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "336",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 25,
+    "name": "A Noble Brew",
+    "stage": "Deliver the stout",
+    "giver": "Zardeth of the Black Claw",
+    "coordinates": "40.1, 85.3",
+    "area": "The Slaughtered Lamb, Stormwind City",
+    "objective": "Deliver Black Claw Stout to Lord Baurles K. Wishock in the Hall of Petitioners (77.9, 48.9).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/336/a-noble-brew",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "335",
+        "name": "A Noble Brew",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "343",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "minimumLevel": 20,
+    "name": "Speaking of Fortitude",
+    "stage": "",
+    "giver": "Brother Kristoff",
+    "coordinates": "55.0, 54.2",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Speak to Milton Sheaf at the Stormwind Keep library (77.1, 30.2) about a book on metallurgy.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/343/speaking-of-fortitude",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "350",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "Look to an Old Friend",
+    "stage": "",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak with Elling Trias at his cheese shop in the Trade District (66.0, 74.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/350/look-to-an-old-friend",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "393",
+        "name": "Shadow of the Past",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "392",
+    "zone": "Elwynn Forest",
+    "level": 29,
+    "minimumLevel": 16,
+    "name": "The Curious Visitor",
+    "stage": "",
+    "giver": "Warden Thelwater",
+    "coordinates": "51.5, 69.4",
+    "area": "Stockades entrance, Stormwind City",
+    "objective": "Deliver the Sealed Description of Thredd’s Visitor to Baros Alexston in Cathedral Square.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/392/the-curious-visitor",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "391",
+        "name": "The Stockade Riots",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "393",
+    "zone": "Elwynn Forest",
+    "level": 29,
+    "minimumLevel": 16,
+    "name": "Shadow of the Past",
+    "stage": "",
+    "giver": "Baros Alexston",
+    "coordinates": "57.7, 47.9",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Take the Sealed Description to Master Mathias Shaw in Old Town.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/393/shadow-of-the-past",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "392",
+        "name": "The Curious Visitor",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "394",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "The Head of the Beast",
+    "stage": "",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Report to Master Mathias Shaw in Old Town (78.3, 70.7).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/394/the-head-of-the-beast",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "434",
+        "name": "The Attack!",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "395",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "Brotherhood's End",
+    "stage": "",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Report to Baros Alexston in Cathedral Square (57.7, 47.9).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/395/brotherhoods-end",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "394",
+        "name": "The Head of the Beast",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "396",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "An Audience with the King",
+    "stage": "",
+    "giver": "Baros Alexston",
+    "coordinates": "57.7, 47.9",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Deliver Baros Alexston’s report to Lady Katrana Prestor at Stormwind Keep (80.1, 38.2).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/396/an-audience-with-the-king",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "395",
+        "name": "Brotherhood's End",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "399",
+    "zone": "Elwynn Forest",
+    "level": 15,
+    "minimumLevel": 10,
+    "name": "Humble Beginnings",
+    "stage": "",
+    "giver": "Baros Alexston",
+    "coordinates": "57.7, 47.9",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Recover Baros Alexston’s compass from his old house in Westfall and return it to him.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/399/humble-beginnings",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "434",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "The Attack!",
+    "stage": "",
+    "giver": "Tyrion",
+    "coordinates": "73.2, 35.6",
+    "area": "Stormwind Keep gardens, Stormwind City",
+    "objective": "Wait in the keep gardens for Lord Gregor Lescovar to meet Marzon the Silent Blade. Kill both and report to Elling Trias.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/434/the-attack",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "2746",
+        "name": "Items of Some Consequence",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "538",
+    "zone": "Elwynn Forest",
+    "level": 38,
+    "minimumLevel": 20,
+    "name": "Southshore",
+    "stage": "",
+    "giver": "Milton Sheaf",
+    "coordinates": "77.1, 30.2",
+    "area": "Stormwind Keep library, Stormwind City",
+    "objective": "Speak with Loremaster Dibbs in Southshore, Hillsbrad Foothills.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/538/southshore"
+    ],
+    "prerequisites": [
+      {
+        "id": "337",
+        "name": "An Old History Book",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "542",
+    "zone": "Elwynn Forest",
+    "level": 38,
+    "minimumLevel": 20,
+    "name": "Return to Milton",
+    "stage": "",
+    "giver": "Loremaster Dibbs",
+    "coordinates": "50.6, 57.1",
+    "area": "Hillsbrad Foothills",
+    "objective": "Deliver the Tomes of Alterac to Milton Sheaf in the Stormwind Keep library.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/542/return-to-milton"
+    ],
+    "prerequisites": [
+      {
+        "id": "540",
+        "name": "Preserving Knowledge",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "543",
+    "zone": "Elwynn Forest",
+    "level": 40,
+    "minimumLevel": 30,
+    "name": "The Perenolde Tiara",
+    "stage": "Elite",
+    "giver": "Count Remington Ridgewell",
+    "coordinates": "76.9, 47.8",
+    "area": "Stormwind City",
+    "objective": "Recover the Perenolde Tiara from Grel’borg the Miser in Alterac and return it to Count Remington Ridgewell.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/543/the-perenolde-tiara",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "690",
+    "zone": "Elwynn Forest",
+    "level": 32,
+    "minimumLevel": 30,
+    "name": "Malin's Request",
+    "stage": "Travel to Refuge Pointe",
+    "giver": "Archmage Malin",
+    "coordinates": "50.5, 87.5",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Speak with Skuerto at Refuge Pointe in the Arathi Highlands.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/690/malins-request"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1015",
+    "zone": "Elwynn Forest",
+    "level": 55,
+    "minimumLevel": 54,
+    "name": "The New Frontier",
+    "stage": "",
+    "giver": "Crier Goodman",
+    "coordinates": "56.4, 74.1",
+    "area": "Stormwind City",
+    "objective": "Speak with Arch Druid Fandral Staghelm at the Cenarion Enclave in Darnassus.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1015/the-new-frontier"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1241",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Contact Jorgen",
+    "giver": "Bishop DeLavey",
+    "coordinates": "80.2, 44.1",
+    "area": "Stormwind City",
+    "objective": "Find Jorgen in Stormwind’s Old Town (76.3, 85.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1241/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1274",
+        "name": "The Missing Diplomat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1242",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Contact Elling Trias",
+    "giver": "Jorgen",
+    "coordinates": "76.3, 85.1",
+    "area": "Stormwind City",
+    "objective": "Deliver Jorgen’s Sealed Note to Elling Trias at the cheese shop (66.0, 74.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1242/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1241",
+        "name": "The Missing Diplomat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1246",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Contact Dashel Stonefist",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Speak to Dashel Stonefist in Old Town (74.3, 59.2).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1246/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1245",
+        "name": "The Missing Diplomat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1247",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Report to Elling Trias",
+    "giver": "Dashel Stonefist",
+    "coordinates": "74.3, 59.2",
+    "area": "Stormwind City",
+    "objective": "Report back to Elling Trias in the Trade District (66.0, 74.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1247/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1447",
+        "name": "The Missing Diplomat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1274",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Speak with Bishop DeLavey",
+    "giver": "Thomas",
+    "coordinates": "49.6, 44.5",
+    "area": "Stormwind City",
+    "objective": "Report to Bishop DeLavey in Stormwind Keep (80.2, 44.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1274/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1363",
+    "zone": "Elwynn Forest",
+    "level": 41,
+    "minimumLevel": 37,
+    "name": "Mazen's Behest",
+    "stage": "Find Acolyte Dellis",
+    "giver": "Mazen Mac'Nadir",
+    "coordinates": "51.8, 74.2",
+    "area": "Stormwind City",
+    "objective": "Find Acolyte Dellis near the Slaughtered Lamb in Stormwind (51.4, 73.8).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1363/mazens-behest",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1364",
+    "zone": "Elwynn Forest",
+    "level": 41,
+    "minimumLevel": 37,
+    "name": "Mazen's Behest",
+    "stage": "The Nethergarde delivery",
+    "giver": "Acolyte Dellis",
+    "coordinates": "51.4, 73.8",
+    "area": "Stormwind City",
+    "objective": "Retrieve Khadgar’s Essays on Dimensional Convergence and deliver them to Watcher Mahar Ba at Nethergarde Keep.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1364/mazens-behest",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "1363",
+        "name": "Mazen's Behest",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ],
+        "relation": "Offered after"
+      }
+    ]
+  },
+  {
+    "id": "1447",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Defeat Dashel Stonefist",
+    "giver": "Dashel Stonefist",
+    "coordinates": "74.3, 59.2",
+    "area": "Stormwind City",
+    "objective": "Subdue Dashel Stonefist in Old Town, then speak to him again.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1447/the-missing-diplomat",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "1246",
+        "name": "The Missing Diplomat",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2745",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "Infiltrating the Castle",
+    "stage": "",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Speak with Tyrion in the Stormwind Keep gardens (73.2, 35.6).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/2745/infiltrating-the-castle",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "350",
+        "name": "Look to an Old Friend",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2746",
+    "zone": "Elwynn Forest",
+    "level": 31,
+    "minimumLevel": 16,
+    "name": "Items of Some Consequence",
+    "stage": "",
+    "giver": "Tyrion",
+    "coordinates": "73.2, 35.6",
+    "area": "Stormwind Keep gardens, Stormwind City",
+    "objective": "Bring 3 Silk Cloth and 2 of Clara’s Fresh Apples to Tyrion in the keep gardens.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/2746/items-of-some-consequence",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "2745",
+        "name": "Infiltrating the Castle",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "3789",
+    "zone": "Elwynn Forest",
+    "level": 50,
+    "minimumLevel": 47,
+    "name": "Assisting Arch Druid Staghelm",
+    "stage": "",
+    "giver": "Innkeeper Allison",
+    "coordinates": "60.4, 75.3",
+    "area": "Stormwind City",
+    "objective": "Speak with Arch Druid Fandral Staghelm in Darnassus.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/3789/assisting-arch-druid-staghelm"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7791",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 12,
+    "name": "A Donation of Wool",
+    "stage": "",
+    "giver": "Clavicus Knavingham",
+    "coordinates": "53.9, 81.7",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Donate 60 Wool Cloth to Clavicus Knavingham for Stormwind reputation.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7791/a-donation-of-wool",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7793",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 26,
+    "name": "A Donation of Silk",
+    "stage": "",
+    "giver": "Clavicus Knavingham",
+    "coordinates": "53.9, 81.7",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Donate 60 Silk Cloth to Clavicus Knavingham for Stormwind reputation.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7793/a-donation-of-silk",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7794",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 40,
+    "name": "A Donation of Mageweave",
+    "stage": "",
+    "giver": "Clavicus Knavingham",
+    "coordinates": "53.9, 81.7",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Donate 60 Mageweave Cloth to Clavicus Knavingham for Stormwind reputation.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7794/a-donation-of-mageweave",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7795",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "A Donation of Runecloth",
+    "stage": "",
+    "giver": "Clavicus Knavingham",
+    "coordinates": "53.9, 81.7",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Donate 60 Runecloth to Clavicus Knavingham for Stormwind reputation.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7795/a-donation-of-runecloth",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "7796",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "Additional Runecloth",
+    "stage": "",
+    "giver": "Clavicus Knavingham",
+    "coordinates": "53.9, 81.7",
+    "area": "Mage Quarter, Stormwind City",
+    "objective": "Donate 20 Runecloth to Clavicus Knavingham for Stormwind reputation.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7796/additional-runecloth",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7795",
+        "name": "A Donation of Runecloth",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "repeatable": true
+  },
+  {
+    "id": "93963",
+    "zone": "Elwynn Forest",
+    "level": 13,
+    "minimumLevel": 7,
+    "name": "Exploring the Alliance",
+    "stage": "",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.0, 38.5",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Receive instructions from Randal Emerson in Stormwind Keep. Visit Magni Bronzebeard, High Tinker Mekkatorque, and Tyrande Whisperwind.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/93963/exploring-the-alliance"
+    ],
+    "prerequisites": [
+      {
+        "id": "94947",
+        "name": "Welcome to Azeroth",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Skyborne"
+    ]
+  },
+  {
+    "id": "94947",
+    "zone": "Elwynn Forest",
+    "level": 13,
+    "minimumLevel": 7,
+    "name": "Welcome to Azeroth",
+    "stage": "",
+    "giver": "Denaaris Stargale",
+    "coordinates": "12.4, 56.3",
+    "area": "Alterac Mountains",
+    "objective": "Take the Skyborne portal to Stormwind and report to Highlord Bolvar Fordragon in Stormwind Keep.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/94947/welcome-to-azeroth"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "races": [
+      "Skyborne"
+    ]
+  },
+  {
+    "id": "95065",
+    "zone": "Elwynn Forest",
+    "level": 12,
+    "minimumLevel": 7,
+    "name": "Fishin' Time",
+    "stage": "",
+    "giver": "Gilbert Gray",
+    "coordinates": "26.3, 47.1",
+    "area": "Stormwind Harbor, Stormwind City",
+    "objective": "Bring 1 Shiny Bauble and 3 Nightcrawlers to Gilbert Gray in Stormwind Harbor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95065/fishin-time",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97220",
+    "zone": "Elwynn Forest",
+    "level": 15,
+    "minimumLevel": 9,
+    "name": "Philmor's Favor",
+    "stage": "",
+    "giver": "Manifest Clerk Philmor",
+    "coordinates": "30.4, 29.1",
+    "area": "Stormwind Harbor, Stormwind City",
+    "objective": "Deliver the Gatehouse Shipment to Trias’ Cheese in the Trade District (66.6, 73.5).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97220/philmors-favor",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97222",
+    "zone": "Elwynn Forest",
+    "level": 15,
+    "minimumLevel": 9,
+    "name": "Gatehouse Goods",
+    "stage": "",
+    "giver": "Elaine Trias",
+    "coordinates": "66.6, 73.5",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Carry the Gatehouse Shipment upstairs in Trias’ Cheese and leave it outside the door.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97222/gatehouse-goods",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "97220",
+        "name": "Philmor's Favor",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97234",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "minimumLevel": 13,
+    "name": "Reading Room",
+    "stage": "",
+    "giver": "Roy Lewells",
+    "coordinates": "38.7, 62.2",
+    "area": "The Park, Stormwind City",
+    "objective": "Bring the wrapped reading material to Donyal Tovald in the Stormwind Keep library (75.2, 30.3).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97234/reading-room",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97237",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "minimumLevel": 13,
+    "name": "Shelf Picked",
+    "stage": "",
+    "giver": "Donyal Tovald",
+    "coordinates": "75.2, 30.3",
+    "area": "Stormwind Keep library, Stormwind City",
+    "objective": "Find Field Accounts of Horde Razings, Trollbane Conquests, The Forsaken Ally, and Cycles of Morality in the library. Return to Roy Lewells.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97237/shelf-picked",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "97234",
+        "name": "Reading Room",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97926",
+    "zone": "Elwynn Forest",
+    "level": 17,
+    "minimumLevel": 13,
+    "name": "Making Do",
+    "stage": "",
+    "giver": "Baros Alexston",
+    "coordinates": "57.6, 47.7",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Take Alexston’s Reply back to Thundris Windweaver in Auberdine, Darkshore.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/97926/making-do"
+    ],
+    "prerequisites": [
+      {
+        "id": "97914",
+        "name": "Expanding Horizons",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98219",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 20,
+    "name": "The Shamed Lieutenant",
+    "stage": "",
+    "giver": "Lord Grayson Shadowbreaker",
+    "coordinates": "48.5, 50.1",
+    "area": "Cathedral of Light, Stormwind City",
+    "objective": "Speak with Lieutenant Farren Orinelle in Southshore, Hillsbrad Foothills.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/98219/the-shamed-lieutenant"
+    ],
+    "prerequisites": [
+      {
+        "id": "98191",
+        "name": "A Friend of the Family",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99435",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "The Great Masquerade",
+    "stage": "Squire Rowe route",
+    "giver": "Squire Rowe",
+    "coordinates": "74.0, 90.4",
+    "area": "Stormwind City gates",
+    "objective": "Have Squire Rowe summon Reginald Windsor, then escort and protect Windsor through Stormwind.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/99435",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "6402",
+        "name": "Stormwind Rendezvous",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "alternativeTo": "6403"
+  },
+  {
+    "id": "120",
+    "zone": "Elwynn Forest",
+    "level": 14,
+    "minimumLevel": 14,
+    "name": "Messenger to Stormwind",
+    "stage": "Report to Stormwind",
+    "giver": "Magistrate Solomon",
+    "coordinates": "24.9, 44.5",
+    "area": "Redridge Mountains",
+    "objective": "Deliver Magistrate Solomon’s report to General Marcus Jonathan at the Valley of Heroes in Stormwind.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/120/messenger-to-stormwind"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "121",
+    "zone": "Elwynn Forest",
+    "level": 14,
+    "minimumLevel": 14,
+    "name": "Messenger to Stormwind",
+    "stage": "Return to Lakeshire",
+    "giver": "General Marcus Jonathan",
+    "coordinates": "69.2, 82.7",
+    "area": "Valley of Heroes, Stormwind City",
+    "objective": "Take General Marcus Jonathan’s response back to Magistrate Solomon in Lakeshire, Redridge Mountains.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/121/messenger-to-stormwind"
+    ],
+    "prerequisites": [
+      {
+        "id": "120",
+        "name": "Messenger to Stormwind",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "212",
+    "zone": "Elwynn Forest",
+    "level": 40,
+    "minimumLevel": 35,
+    "name": "A Meal Served Cold",
+    "stage": "",
+    "giver": "Angus Stern",
+    "coordinates": "51.8, 93.6",
+    "area": "The Blue Recluse, Stormwind City",
+    "objective": "Kill a Cold Eye Basilisk in Stranglethorn Vale and bring its Chilled Basilisk Haunch to Angus Stern. Avoid releasing your spirit during the quest.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/212/a-meal-served-cold",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "563",
+    "zone": "Elwynn Forest",
+    "level": 32,
+    "minimumLevel": 25,
+    "name": "Reassignment",
+    "stage": "",
+    "giver": "Lieutenant Farren Orinelle",
+    "coordinates": "51.5, 58.4",
+    "area": "Hillsbrad Foothills",
+    "objective": "Deliver Lieutenant Farren Orinelle’s report to Major Samuelson in Stormwind Keep.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/563/reassignment"
+    ],
+    "prerequisites": [
+      {
+        "id": "562",
+        "name": "Stormwind Ho!",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "697",
+    "zone": "Elwynn Forest",
+    "level": 39,
+    "minimumLevel": 30,
+    "name": "Malin's Request",
+    "stage": "Return to Archmage Malin",
+    "giver": "Skuerto",
+    "coordinates": "46.7, 47.0",
+    "area": "Arathi Highlands",
+    "objective": "Deliver Skuerto’s Sealed Letter to Archmage Malin in the Stormwind Mage Quarter.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/697/malins-request"
+    ],
+    "prerequisites": [
+      {
+        "id": "696",
+        "name": "Attack on the Tower",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1260",
+    "zone": "Elwynn Forest",
+    "level": 38,
+    "minimumLevel": 33,
+    "name": "Morgan Stern",
+    "stage": "",
+    "giver": "Angus Stern",
+    "coordinates": "51.8, 93.6",
+    "area": "The Blue Recluse, Stormwind City",
+    "objective": "Speak with Morgan Stern in Theramore, Dustwallow Marsh.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1260/morgan-stern"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1271",
+    "zone": "Elwynn Forest",
+    "level": 37,
+    "minimumLevel": 30,
+    "name": "Feast at the Blue Recluse",
+    "stage": "",
+    "giver": "Angus Stern",
+    "coordinates": "51.8, 93.6",
+    "area": "The Blue Recluse, Stormwind City",
+    "objective": "Speak with Angus Stern at the Blue Recluse for a feast in your honor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1271/feast-at-the-blue-recluse"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "135",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "name": "The Defias Brotherhood",
+    "stage": "Defias chain 3/7 · prerequisite",
+    "giver": "Gryan Stoutmantle",
+    "coordinates": "56.3, 47.5",
+    "area": "Westfall",
+    "objective": "Take Wiley’s Note to Master Mathias Shaw in Stormwind Old Town.",
+    "areaConfidence": "High",
+    "notes": "Requires #132.",
+    "prerequisites": [
+      {
+        "id": "132",
+        "name": "The Defias Brotherhood",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/135"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/135/the-defias-brotherhood"
+    ]
+  },
+  {
+    "id": "141",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "name": "The Defias Brotherhood",
+    "stage": "Defias chain 4/7 · prerequisite",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Take Shaw’s report back to Gryan Stoutmantle in Westfall.",
+    "areaConfidence": "High",
+    "notes": "Requires #135.",
+    "prerequisites": [
+      {
+        "id": "135",
+        "name": "The Defias Brotherhood",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/141"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/141/the-defias-brotherhood"
+    ]
+  },
+  {
+    "id": "167",
+    "zone": "Elwynn Forest",
+    "level": 20,
+    "name": "Oh Brother...",
+    "stage": "Standalone · pre-instance tunnel quest",
+    "giver": "Wilder Thistlenettle",
+    "coordinates": "70.3, 40.8",
+    "area": "Stormwind City",
+    "objective": "Defeat Foreman Thistlenettle in the pre-instance tunnels and retrieve his badge.",
+    "areaConfidence": "High",
+    "notes": "Alliance; available from level 15; no long prerequisite chain reported.",
+    "prerequisites": [],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/167/oh-brother"
+    ]
+  },
+  {
+    "id": "168",
+    "zone": "Elwynn Forest",
+    "level": 18,
+    "name": "Collecting Memories",
+    "stage": "Standalone · pre-instance tunnel quest",
+    "giver": "Wilder Thistlenettle",
+    "coordinates": "70.3, 40.8",
+    "area": "Stormwind City",
+    "objective": "Retrieve 4 Miners’ Union Cards from undead miners in the tunnels outside the instance.",
+    "areaConfidence": "High",
+    "notes": "Alliance; available from level 14; no long prerequisite chain reported.",
+    "prerequisites": [],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/168/collecting-memories"
+    ]
+  },
+  {
+    "id": "270",
+    "zone": "Elwynn Forest",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "The Doomed Fleet",
+    "stage": "",
+    "giver": "Bishop Farthing",
+    "coordinates": "49.9, 46.0",
+    "area": "Stormwind City",
+    "objective": "Speak with Glorin Steelbrow at Menethil Harbor in the Wetlands.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/270/the-doomed-fleet",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "269",
+        "name": "Seeking Wisdom",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "325",
+    "zone": "Elwynn Forest",
+    "level": 29,
+    "minimumLevel": 20,
+    "name": "Armed and Ready",
+    "stage": "",
+    "giver": "Grimand Elmore",
+    "coordinates": "59.7, 33.8",
+    "area": "Stormwind City",
+    "objective": "Bring Morbent's Bane to Sven in Duskwood.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/325/armed-and-ready",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "322",
+        "name": "Blessed Arm",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "353",
+    "zone": "Elwynn Forest",
+    "level": 15,
+    "name": "Stormpike's Delivery",
+    "stage": "",
+    "giver": "Grimand Elmore",
+    "coordinates": "59.7, 33.8",
+    "area": "Stormwind City",
+    "objective": "Deliver the package to Mountaineer Stormpike in northern Loch Modan.",
+    "areaConfidence": "High",
+    "notes": "",
+    "prerequisites": [
+      {
+        "id": "1097",
+        "name": "Elmore's Task",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ],
+        "zone": "Elwynn Forest"
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "1338",
+        "name": "Stormpike's Order",
+        "evidence": "quest-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/1338/"
+        ],
+        "relation": "Offered after"
+      }
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/353/stormpikes-delivery"
+    ]
+  },
+  {
+    "id": "373",
+    "zone": "Elwynn Forest",
+    "level": 22,
+    "name": "The Unsent Letter",
+    "stage": "Stormwind hand-in",
+    "giver": "An Unsent Letter (drop from Edwin VanCleef)",
+    "coordinates": "",
+    "area": "The Deadmines — Edwin VanCleef",
+    "objective": "Read VanCleef’s letter and deliver it to Baros Alexston in Stormwind.",
+    "areaConfidence": "High",
+    "notes": "Alliance; available from level 16; starts a separate follow-up storyline leading to The Stockade Riots; later follow-ups not prerequisites to Deadmines.",
+    "prerequisites": [],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/373/the-unsent-letter"
+    ]
+  },
+  {
+    "id": "387",
+    "zone": "Elwynn Forest",
+    "level": 26,
+    "name": "Quell the Uprising",
+    "stage": "Dungeon quest",
+    "giver": "Warden Thelwater",
+    "coordinates": "51.5, 69.4",
+    "area": "Stockades entrance, Stormwind City",
+    "objective": "Kill 10 Defias Prisoners, 8 Defias Convicts, and 8 Defias Insurgents in The Stockades for Warden Thelwater.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 22; Quest and pickup recorded by ForeverDB players in Forever",
+    "sources": [
+      "https://foreverchanges.pro/quest/387/quell-the-uprising",
+      "https://foreverdb.net/quest/387",
+      "https://foreverdb.net/dungeon/34-stormwind-stockade"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "388",
+    "zone": "Elwynn Forest",
+    "level": 26,
+    "name": "The Color of Blood",
+    "stage": "Dungeon quest",
+    "giver": "Nikova Raskol",
+    "coordinates": "76.5, 63.7",
+    "area": "Stormwind City",
+    "objective": "Collect 10 Red Wool Bandanas in The Stockades for Nikova Raskol in Stormwind City.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 22; Quest and pickup recorded by ForeverDB players in Forever",
+    "sources": [
+      "https://foreverchanges.pro/quest/388/the-color-of-blood",
+      "https://foreverdb.net/quest/388",
+      "https://foreverdb.net/dungeon/34-stormwind-stockade"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "389",
+    "zone": "Elwynn Forest",
+    "level": 22,
+    "name": "Bazil Thredd",
+    "stage": "Stockade Riots — introduction",
+    "giver": "Baros Alexston",
+    "coordinates": "57.7, 47.9",
+    "area": "Cathedral Square, Stormwind City",
+    "objective": "Speak with Warden Thelwater at The Stockades in Stormwind City.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 16; Quest and pickup recorded by ForeverDB players in Forever; Requires #373 (The Unsent Letter)",
+    "sources": [
+      "https://foreverchanges.pro/quest/389/bazil-thredd",
+      "https://foreverdb.net/quest/389",
+      "https://foreverdb.net/dungeon/34-stormwind-stockade"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "373",
+        "name": "The Unsent Letter",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/389"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "391",
+    "zone": "Elwynn Forest",
+    "level": 29,
+    "name": "The Stockade Riots",
+    "stage": "Stockade Riots — dungeon quest",
+    "giver": "Warden Thelwater",
+    "coordinates": "51.5, 69.4",
+    "area": "Stockades entrance, Stormwind City",
+    "objective": "Kill Bazil Thredd in The Stockades and bring his head to Warden Thelwater.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 16; Quest and pickup recorded by ForeverDB players in Forever; Requires #389 (Bazil Thredd)",
+    "sources": [
+      "https://foreverchanges.pro/quest/391/the-stockade-riots",
+      "https://foreverdb.net/quest/391",
+      "https://foreverdb.net/dungeon/34-stormwind-stockade"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [
+      {
+        "id": "389",
+        "name": "Bazil Thredd",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/391"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6261",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Dungar Longdrink",
+    "stage": "",
+    "giver": "Osric Strang",
+    "coordinates": "77.2, 61",
+    "area": "Old Town, Stormwind City",
+    "objective": "Bring Osric's Crate to Dungar Longdrink the gryphon master.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6261",
+      "https://foreverchanges.pro/quest/6261/dungar-longdrink",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "6281",
+        "name": "Continue to Stormwind",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Human flight-path quest.",
+    "races": [
+      "Human"
+    ]
+  },
+  {
+    "id": "6281",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Continue to Stormwind",
+    "stage": "",
+    "giver": "Thor",
+    "coordinates": "56.6, 52.6",
+    "area": "Westfall",
+    "objective": "Buy a gryphon ride from the gryphon master Thor, then bring Lewis' Note to Osric Strang, in the shop Limited Immunity, in the Old Town of Stormwind.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/6281/continue-to-stormwind",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "6181",
+        "name": "A Swift Message",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Human flight-path quest.",
+    "races": [
+      "Human"
+    ]
+  },
+  {
+    "id": "7494",
+    "zone": "Elwynn Forest",
+    "level": 57,
+    "name": "Feathermoon Stronghold",
+    "stage": "Alliance · Optional introduction · min. level 54",
+    "giver": "Crier Goodman",
+    "area": "Stormwind City",
+    "coordinates": "56.4, 74.1",
+    "objective": "Speak with Latronicus Moonspear at Feathermoon Stronghold in Feralas. Also offered by Courier Hammerfall in Ironforge and Herald Moonstalker in Darnassus.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/7494/feathermoon-stronghold",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/789b0feb395396c181999063b691f854167595c6/.contrib/.db/forever/dungeons%20%26%20raids/dire%20maul.lua",
+      "https://github.com/Questie/QuestieDB/blob/189e66d3c644ea795a781439dda7a43e6ab17173/data/Forever/foreverQuestDB.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic-reference-in-current-index",
+      "pickupLocation": "classic-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1076",
+    "zone": "Elwynn Forest",
+    "level": 21,
+    "name": "Devils in Westfall",
+    "stage": "Messaging branch — Dust Devil Debris",
+    "giver": "Collin Mauren",
+    "coordinates": "53.0, 86.6",
+    "area": "Stormwind City",
+    "objective": "Collect Dust Devil Debris in Westfall and bring it to Collin Mauren in Stormwind City.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 17; Classic reference details; not yet confirmed by a Forever player; Pickup location is a Classic reference; Cross-zone step in a Stonetalon quest chain; pickup area shown explicitly; Requires #1075 (A Scroll from Mauren); Objective is a Classic reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/1076/devils-in-westfall",
+      "https://foreverdb.net/quest/1076",
+      "https://foreverdb.net/quests/stonetalon-mountains"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic"
+    },
+    "prerequisites": [
+      {
+        "id": "1075",
+        "name": "A Scroll from Mauren",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/1076"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1077",
+    "zone": "Elwynn Forest",
+    "level": 21,
+    "name": "Special Delivery for Gaxim",
+    "stage": "Messaging branch — return to Gaxim",
+    "giver": "Collin Mauren",
+    "coordinates": "53.0, 86.6",
+    "area": "Stormwind City",
+    "objective": "Bring the Scroll of Messaging to Gaxim Rustfizzle in Stonetalon Mountains.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 17; Classic reference details; not yet confirmed by a Forever player; Pickup location is a Classic reference; Cross-zone step in a Stonetalon quest chain; pickup area shown explicitly; Requires #1076 (Devils in Westfall); Objective is a Classic reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/1077/special-delivery-for-gaxim",
+      "https://foreverdb.net/quest/1077",
+      "https://foreverdb.net/quests/stonetalon-mountains"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic"
+    },
+    "prerequisites": [
+      {
+        "id": "1076",
+        "name": "Devils in Westfall",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/1077"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1078",
+    "zone": "Elwynn Forest",
+    "level": 26,
+    "name": "Retrieval for Mauren",
+    "stage": "Mauren's research",
+    "giver": "Collin Mauren",
+    "coordinates": "53.0, 86.6",
+    "area": "Stormwind City",
+    "objective": "Collect 8 Crystalized Scales in Stonetalon Mountains for Collin Mauren in Stormwind City.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 17; Quest recorded by ForeverDB players in Forever; Pickup location is a Classic reference; Cross-zone step in a Stonetalon quest chain; pickup area shown explicitly; Objective is a Classic reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/1078/retrieval-for-mauren",
+      "https://foreverdb.net/quest/1078",
+      "https://foreverdb.net/quests/stonetalon-mountains"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1243",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Deliver the sealed note",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Give the Sealed Note to Watcher Backus in Duskwood.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1243/the-missing-diplomat",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "1242",
+        "name": "The Missing Diplomat",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1245",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 28,
+    "name": "The Missing Diplomat",
+    "stage": "Deliver the Defias Docket",
+    "giver": "Watcher Backus",
+    "coordinates": "74.8, 44.2",
+    "area": "Duskwood",
+    "objective": "Bring the Defias Docket to Elling Trias in Stormwind.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1245/the-missing-diplomat",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "1244",
+        "name": "The Missing Diplomat",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1248",
+    "zone": "Elwynn Forest",
+    "level": 33,
+    "name": "The Missing Diplomat",
+    "stage": "Part 10 of 17",
+    "giver": "Elling Trias",
+    "coordinates": "66.0, 74.1",
+    "area": "Trias’ Cheese, Stormwind City",
+    "objective": "Speak to Mikhail at the Menethil Harbor inn.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/1248/the-missing-diplomat",
+      "https://nether.wowhead.com/forever/tooltip/quest/1248",
+      "https://zephras.com/forever/enUS/quest/1248/"
+    ],
+    "prerequisites": [
+      {
+        "id": "1247",
+        "name": "The Missing Diplomat",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1301",
+    "zone": "Elwynn Forest",
+    "level": 35,
+    "name": "James Hyal",
+    "stage": "Part 1 of 2",
+    "giver": "Connor Rivers",
+    "coordinates": "51.1, 95.5",
+    "area": "Stormwind City",
+    "objective": "Speak to Vincent Hyal at Menethil Harbor.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/1301/james-hyal",
+      "https://nether.wowhead.com/forever/tooltip/quest/1301",
+      "https://zephras.com/forever/enUS/quest/1301/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1448",
+    "zone": "Elwynn Forest",
+    "level": 43,
+    "name": "In Search of The Temple",
+    "stage": "Brohann's investigation · 1",
+    "giver": "Brohann Caskbelly",
+    "coordinates": "69.5, 40.4",
+    "area": "Stormwind City",
+    "objective": "Find the ruins of the Temple of Atal'Hakkar in the Pool of Tears, Swamp of Sorrows (around 70.0, 52.9), then report to Brohann.",
+    "areaConfidence": "High",
+    "notes": "Minimum level 38 · Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1448/in-search-of-the-temple",
+      "https://questing.wiki/wow-forever/quests/1448/",
+      "https://pullcall.com/forever/db/npc/5384-brohann-caskbelly"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "classic-reference",
+      "objective": "classic-reference",
+      "giver": "classic-reference",
+      "pickupLocation": "classic-reference",
+      "faction": "classic-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1449",
+    "zone": "Elwynn Forest",
+    "level": 43,
+    "name": "To The Hinterlands",
+    "stage": "Brohann's investigation · 2",
+    "giver": "Brohann Caskbelly",
+    "coordinates": "69.5, 40.4",
+    "area": "Stormwind City",
+    "objective": "Find High Thane Falstad Wildhammer at Aerie Peak in the Hinterlands (11.8, 46.8).",
+    "areaConfidence": "High",
+    "notes": "Minimum level 38 · Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1449/to-the-hinterlands",
+      "https://questing.wiki/wow-forever/quests/1449/",
+      "https://pullcall.com/forever/db/npc/5384-brohann-caskbelly"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "level": "classic-reference",
+      "objective": "classic-reference",
+      "giver": "classic-reference",
+      "pickupLocation": "classic-reference",
+      "faction": "classic-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1448",
+        "name": "In Search of The Temple",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1475",
+    "zone": "Elwynn Forest",
+    "level": 50,
+    "name": "Into The Temple of Atal'Hakkar",
+    "stage": "Brohann's investigation · 7",
+    "giver": "Brohann Caskbelly",
+    "coordinates": "69.5, 40.4",
+    "area": "Stormwind City",
+    "objective": "Collect 10 Atal'ai Tablets in the temple ruins, including the approach to the instance portal, and return them to Brohann.",
+    "areaConfidence": "High",
+    "notes": "Minimum level 38 · Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1475/into-the-temple-of-atalhakkar",
+      "https://pullcall.com/forever/db/npc/5384-brohann-caskbelly"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "forever-records",
+      "objective": "forever-records",
+      "giver": "forever-records",
+      "pickupLocation": "forever-records",
+      "faction": "forever-records"
+    },
+    "prerequisites": [
+      {
+        "id": "1469",
+        "name": "Rhapsody's Tale",
+        "evidence": "classic-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1477",
+    "zone": "Elwynn Forest",
+    "level": 45,
+    "minimumLevel": 40,
+    "name": "Vital Supplies",
+    "stage": "",
+    "giver": "High Sorcerer Andromath",
+    "coordinates": "48.7, 87.6",
+    "area": "Stormwind City",
+    "objective": "Speak with Watchmaster Sorigal.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1477/vital-supplies",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "1639",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Bartleby the Drunk",
+    "stage": "Defensive Stance · Stormwind route",
+    "giver": "Harry Burlguard",
+    "coordinates": "77.1, 53.3",
+    "area": "Stormwind City",
+    "objective": "Speak with Bartleby.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1639",
+      "https://foreverchanges.pro/quest/1639/bartleby-the-drunk",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1638",
+        "name": "A Warrior's Training",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1640",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Beat Bartleby",
+    "stage": "Defensive Stance · Stormwind route",
+    "giver": "Bartleby",
+    "coordinates": "76.8, 52.5",
+    "area": "Stormwind City",
+    "objective": "Beat Bartleby, then talk to him.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1640",
+      "https://foreverchanges.pro/quest/1640/beat-bartleby",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1639",
+        "name": "Bartleby the Drunk",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1665",
+    "zone": "Elwynn Forest",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "Bartleby's Mug",
+    "stage": "Defensive Stance · Stormwind route",
+    "giver": "Bartleby",
+    "coordinates": "76.8, 52.5",
+    "area": "Stormwind City",
+    "objective": "Bring Bartleby’s Mug to Harry Burlguard in Stormwind to complete the Defensive Stance route.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1665",
+      "https://foreverchanges.pro/quest/1665/bartlebys-mug",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1640",
+        "name": "Beat Bartleby",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1698",
+    "zone": "Elwynn Forest",
+    "level": 20,
+    "minimumLevel": 20,
+    "name": "Yorus Barleybrew",
+    "stage": "",
+    "giver": "Wu Shen",
+    "coordinates": "80.6, 59.9",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak with Yorus Barleybrew.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/1698/yorus-barleybrew",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "areaConfidence": "High"
+  },
+  {
+    "id": "1700",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Grimand Elmore",
+    "stage": "",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Stormwind City",
+    "objective": "Bring Furen's Notes to Grimand Elmore.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1700",
+      "https://foreverchanges.pro/quest/1700/grimand-elmore",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1701",
+        "name": "Fire Hardened Mail",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Human",
+      "Gnome"
+    ]
+  },
+  {
+    "id": "1701",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Fire Hardened Mail",
+    "stage": "Elite",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Stormwind City",
+    "objective": "Bring Furen Longbeard 50 Scorched Spider Fangs from the Wetlands, 12 Charred Horns and a Galvanized Horn from chimaeras in Stonetalon Mountains, and a Vial of Phlogiston from Roogug in Razorfen Kraul.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1701",
+      "https://foreverchanges.pro/quest/1701/fire-hardened-mail",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverdb.net/quest/1701",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1702",
+        "name": "The Shieldsmith",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "1703",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Mathiel",
+    "stage": "",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Stormwind City",
+    "objective": "Bring Furen's Notes to Mathiel.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1703",
+      "https://foreverchanges.pro/quest/1703/mathiel",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1701",
+        "name": "Fire Hardened Mail",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Night Elf"
+    ]
+  },
+  {
+    "id": "1704",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Klockmort Spannerspan",
+    "stage": "",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Stormwind City",
+    "objective": "Bring Furen's Notes to Klockmort Spannerspan.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1704",
+      "https://foreverchanges.pro/quest/1704/klockmort-spannerspan",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1701",
+        "name": "Fire Hardened Mail",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Dwarf",
+      "Gnome"
+    ]
+  },
+  {
+    "id": "1705",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Burning Blood",
+    "stage": "",
+    "giver": "Grimand Elmore",
+    "coordinates": "59.7, 33.8",
+    "area": "Stormwind City",
+    "objective": "Bring 20 vials of Burning Blood and 1 Burning Rock to Grimand Elmore in Stormwind.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1705",
+      "https://foreverchanges.pro/quest/1705/burning-blood",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverdb.net/quest/1705",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1700",
+        "name": "Grimand Elmore",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Human",
+      "Gnome"
+    ]
+  },
+  {
+    "id": "1706",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 20,
+    "name": "Grimand's Armor",
+    "stage": "",
+    "giver": "Grimand Elmore",
+    "coordinates": "59.7, 33.8",
+    "area": "Stormwind City",
+    "objective": "Speak to Grimand Elmore to claim his armor reward.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1706",
+      "https://foreverchanges.pro/quest/1706/grimands-armor",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1705",
+        "name": "Burning Blood",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "races": [
+      "Human",
+      "Gnome"
+    ]
+  },
+  {
+    "id": "1718",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "minimumLevel": 30,
+    "name": "The Islander",
+    "stage": "Berserker Stance · Fray Island",
+    "giver": "Wu Shen",
+    "coordinates": "80.6, 59.9",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak with an Alliance Warrior trainer, such as Wu Shen, then report to Klannoc Macleod on Fray Island off the Barrens coast.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/1718/the-islander",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "areaConfidence": "High"
+  },
+  {
+    "id": "1782",
+    "zone": "Elwynn Forest",
+    "level": 28,
+    "minimumLevel": 20,
+    "name": "Furen's Armor",
+    "stage": "",
+    "giver": "Furen Longbeard",
+    "coordinates": "64.6, 37.2",
+    "area": "Stormwind City",
+    "objective": "Speak to Furen Longbeard to claim his armor reward.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/1782",
+      "https://foreverchanges.pro/quest/1782/furens-armor",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [
+      {
+        "id": "1701",
+        "name": "Fire Hardened Mail",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "2040",
+    "zone": "Elwynn Forest",
+    "level": 20,
+    "name": "Underground Assault",
+    "stage": "Underground Assault chain 2/2 · dungeon quest",
+    "giver": "Shoni the Shilent",
+    "coordinates": "62.6, 34.1",
+    "area": "Stormwind City",
+    "objective": "Recover the Gnoam Sprecklesprocket from Sneed’s Shredder inside The Deadmines.",
+    "areaConfidence": "High",
+    "notes": "Alliance; available from level 15; ForeverDB identifies #2041 as preceding stage.",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "2041",
+        "name": "Speak with Shoni",
+        "evidence": "classic",
+        "sources": [
+          "https://foreverdb.net/quest/2040"
+        ]
+      }
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/2040/underground-assault"
+    ]
+  },
+  {
+    "id": "2281",
+    "giver": "Renzik \"The Shiv\"",
+    "area": "Stormwind City",
+    "coordinates": "78.3, 71.1",
+    "zone": "Elwynn Forest",
+    "name": "Redridge Rendezvous",
+    "level": 16,
+    "stage": "Lockpicking",
+    "faction": "Alliance",
+    "objective": "Meet Lucius on the north side of Lakeshire. The Alliance trainer routes are alternative introductions.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/2281",
+      "https://foreverchanges.pro/quest/2281/redridge-rendezvous",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 16,
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "2260",
+        "name": "Erion's Behest",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2281/redridge-rendezvous",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ],
+        "relation": "Offered after"
+      },
+      {
+        "id": "2298",
+        "name": "Kingly Shakedown",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2281/redridge-rendezvous",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ],
+        "relation": "Offered after"
+      },
+      {
+        "id": "2300",
+        "name": "SI:7",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2281/redridge-rendezvous",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ],
+        "relation": "Offered after"
+      }
+    ],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2360",
+    "giver": "Master Mathias Shaw",
+    "area": "Stormwind City",
+    "coordinates": "78.3, 70.7",
+    "zone": "Elwynn Forest",
+    "name": "Mathias and the Defias",
+    "level": 20,
+    "stage": "Poisons",
+    "faction": "Alliance",
+    "objective": "Leave Stormwind for the southeast corner of Westfall and report to Agent Kearnen.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/2360",
+      "https://foreverchanges.pro/quest/2360/mathias-and-the-defias",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 20,
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2607",
+    "giver": "Master Mathias Shaw",
+    "area": "Stormwind City",
+    "coordinates": "78.3, 70.7",
+    "zone": "Elwynn Forest",
+    "name": "The Touch of Zanzil",
+    "level": 20,
+    "stage": "Poisons",
+    "faction": "Alliance",
+    "objective": "Find Doc Mixilpixil in the cellar of the Stormwind Barracks.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/2607",
+      "https://foreverchanges.pro/quest/2607/the-touch-of-zanzil",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 20,
+    "prerequisites": [
+      {
+        "id": "2359",
+        "name": "Klaven's Tower",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2607/the-touch-of-zanzil",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2608",
+    "giver": "Doc Mixilpixil",
+    "area": "Stormwind City",
+    "coordinates": "80.1, 69.9",
+    "zone": "Elwynn Forest",
+    "name": "The Touch of Zanzil",
+    "level": 20,
+    "stage": "Poisons",
+    "faction": "Alliance",
+    "objective": "Use /lay in front of Doc Mixilpixil so he can examine you.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/2608",
+      "https://foreverchanges.pro/quest/2608/the-touch-of-zanzil",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 20,
+    "prerequisites": [
+      {
+        "id": "2607",
+        "name": "The Touch of Zanzil",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2608/the-touch-of-zanzil",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2609",
+    "giver": "Doc Mixilpixil",
+    "area": "Stormwind City",
+    "coordinates": "80.1, 69.9",
+    "zone": "Elwynn Forest",
+    "name": "The Touch of Zanzil",
+    "level": 20,
+    "stage": "Poisons",
+    "faction": "Alliance",
+    "objective": "Bring the doctor Simple Wildflowers, a Leaded Vial, a Bronze Tube, and Light Chartreuse Silk Thread, one of each.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/2609",
+      "https://foreverchanges.pro/quest/2609/the-touch-of-zanzil",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 20,
+    "prerequisites": [
+      {
+        "id": "2608",
+        "name": "The Touch of Zanzil",
+        "evidence": "forever-records",
+        "sources": [
+          "https://foreverchanges.pro/quest/2609/the-touch-of-zanzil",
+          "https://www.wofwforever.com/en/questlines/rogue-class-quests/"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "2923",
+    "zone": "Elwynn Forest",
+    "level": 26,
+    "name": "Tinkmaster Overspark",
+    "stage": "Techbot — introduction",
+    "giver": "Brother Sarno",
+    "coordinates": "51.1, 48.4",
+    "area": "Stormwind City",
+    "objective": "Speak with Tinkmaster Overspark in Ironforge.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20; Quest observed in Forever",
+    "sources": [
+      "https://foreverchanges.pro/quest/2923/tinkmaster-overspark",
+      "https://foreverdb.net/quest/2923",
+      "https://foreverdb.net/dungeon/90-gnomeregan"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "2928",
+    "zone": "Elwynn Forest",
+    "level": 30,
+    "name": "Gyrodrillmatic Excavationators",
+    "stage": "",
+    "giver": "Shoni the Shilent",
+    "coordinates": "62.6, 34.1",
+    "area": "Stormwind City",
+    "objective": "Bring 24 Robo-mechanical Guts to Shoni the Shilent in Stormwind.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 20; Quest observed in Forever; Objective is a Classic reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/2928/gyrodrillmatic-excavationators",
+      "https://foreverdb.net/quest/2928",
+      "https://foreverdb.net/dungeon/90-gnomeregan"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "classic",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3636",
+    "zone": "Elwynn Forest",
+    "level": 42,
+    "name": "Bring the Light",
+    "stage": "",
+    "giver": "Archbishop Benedictus",
+    "coordinates": "50.3, 45.5",
+    "area": "Stormwind City",
+    "objective": "Slay Amnennar the Coldbringer in Razorfen Downs, then return to Archbishop Benedictus.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 39; Classic-reference details and coordinates",
+    "sources": [
+      "https://foreverchanges.pro/quest/3636/bring-the-light",
+      "https://foreverchanges.pro/quest/3636",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/36684dda55e4aa297de3ea24475a77687b54c620/.contrib/.db/forever/dungeons%20%26%20raids/razorfen%20downs.lua",
+      "https://foreverdb.net/quest/3636"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "minimumLevel": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic",
+      "faction": "foreverchanges"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3765",
+    "zone": "Elwynn Forest",
+    "level": 24,
+    "name": "The Corruption Abroad",
+    "stage": "Corruption chain — introduction",
+    "giver": "Argos Nightwhisper",
+    "coordinates": "36.2, 67.6",
+    "area": "Stormwind City",
+    "objective": "Speak with Gershala Nightwhisper in Auberdine, Darkshore.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 18; Quest recorded by ForeverDB players in Forever",
+    "sources": [
+      "https://foreverchanges.pro/quest/3765/the-corruption-abroad",
+      "https://foreverdb.net/quest/3765",
+      "https://foreverdb.net/dungeon/48-blackfathom-deeps"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "forever",
+      "pickupLocation": "forever"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "3787",
+    "zone": "Elwynn Forest",
+    "level": 50,
+    "name": "Jonespyre's Request",
+    "stage": "Jonespyre — alternate introduction from Stormwind",
+    "giver": "Tannysa",
+    "coordinates": "54.3, 84.1",
+    "area": "Stormwind City",
+    "objective": "Speak with Quintis Jonespyre in Feathermoon Stronghold.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 47; Classic-reference quest details; verified against the current published quest page",
+    "sources": [
+      "https://foreverchanges.pro/quest/3787/jonespyres-request",
+      "https://foreverchanges.pro/quest/3787",
+      "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "foreverchanges"
+    },
+    "prerequisites": [
+      {
+        "id": "3785",
+        "name": "Morrowgrain Research",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4185",
+    "zone": "Elwynn Forest",
+    "level": 54,
+    "name": "The True Masters",
+    "stage": "Alliance Onyxia attunement",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.3",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Speak with Highlord Bolvar Fordragon after speaking with Lady Katrana Prestor.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 48",
+    "sources": [
+      "https://foreverchanges.pro/quest/4185/the-true-masters",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "4184",
+        "name": "The True Masters",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4186",
+    "zone": "Elwynn Forest",
+    "level": 54,
+    "name": "The True Masters",
+    "stage": "Alliance Onyxia attunement",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.3",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Take Bolvar's Decree to Magistrate Solomon in Lakeshire.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 48",
+    "sources": [
+      "https://foreverchanges.pro/quest/4186/the-true-masters",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "4185",
+        "name": "The True Masters",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "4766",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "Mayara Brightwing",
+    "stage": "Doomrigger’s Clasp",
+    "giver": "Count Remington Ridgewell",
+    "coordinates": "76.9, 47.8",
+    "area": "Stormwind City",
+    "objective": "Speak with Mayara Brightwing at Morgan’s Vigil in the Burning Steppes.",
+    "minimumLevel": 57,
+    "faction": "Alliance",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/4766/mayara-brightwing",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://nether.wowhead.com/forever/tooltip/quest/4766"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "5048",
+    "zone": "Elwynn Forest",
+    "level": 52,
+    "name": "Good Natured Emma",
+    "stage": "",
+    "giver": "Royal Factor Bathrilor",
+    "coordinates": "57.2, 48.1",
+    "area": "Stormwind City",
+    "objective": "Find Ol' Emma in Stormwind and deliver Janice's parcel.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5048/good-natured-emma",
+      "https://nether.wowhead.com/forever/tooltip/quest/5048",
+      "https://zephras.com/forever/enUS/quest/5048/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5022",
+        "name": "Better Late Than Never",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5022/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5050",
+    "zone": "Elwynn Forest",
+    "level": 52,
+    "name": "Good Luck Charm",
+    "stage": "",
+    "giver": "Ol' Emma",
+    "coordinates": "60.2, 57.0",
+    "area": "Canals, Stormwind City",
+    "objective": "Bring Emma's half of the lucky charm back to Janice Felstone.",
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5050/good-luck-charm",
+      "https://nether.wowhead.com/forever/tooltip/quest/5050",
+      "https://zephras.com/forever/enUS/quest/5050/"
+    ],
+    "prerequisites": [
+      {
+        "id": "5048",
+        "name": "Good Natured Emma",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/5048/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5066",
+    "zone": "Elwynn Forest",
+    "level": 50,
+    "name": "A Call to Arms: The Plaguelands!",
+    "stage": "Stormwind introduction",
+    "giver": "Crier Goodman",
+    "coordinates": "56.4, 74.1",
+    "area": "Stormwind City",
+    "objective": "Report to Commander Ashlam Valorfist at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/5066/a-call-to-arms-the-plaguelands",
+      "https://nether.wowhead.com/forever/tooltip/quest/5066",
+      "https://zephras.com/forever/enUS/quest/5066/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6141",
+    "zone": "Elwynn Forest",
+    "level": 39,
+    "name": "Brother Anton",
+    "stage": "Scarlet Path — introduction from Stormwind",
+    "giver": "Brother Crowley",
+    "coordinates": "52.6, 43.2",
+    "area": "Cathedral of Light, Stormwind City",
+    "objective": "Speak with Brother Anton in Desolace.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction; Minimum level 34; Quest details are Classic references; not yet observed in Forever; Pickup coordinates are a Classic reference; Objective is a Classic reference",
+    "sources": [
+      "https://foreverchanges.pro/quest/6141/brother-anton",
+      "https://foreverdb.net/quest/6141",
+      "https://foreverdb.net/quests/desolace"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "classic",
+      "objective": "classic",
+      "giver": "classic",
+      "pickupLocation": "classic"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6182",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "The First and the Last",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.3",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Speak with Master Mathias Shaw in the Stormwind Barracks.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/6182/the-first-and-the-last",
+      "https://nether.wowhead.com/forever/tooltip/quest/6182",
+      "https://zephras.com/forever/enUS/quest/6182/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "6183",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "Honor the Dead",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak to Mathias Shaw about the missing SI:7 agents.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/6183/honor-the-dead",
+      "https://nether.wowhead.com/forever/tooltip/quest/6183",
+      "https://zephras.com/forever/enUS/quest/6183/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6182",
+        "name": "The First and the Last",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6182/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6184",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "Flint Shadowmore",
+    "stage": "Nathanos Blightcaller",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.3, 70.7",
+    "area": "Old Town, Stormwind City",
+    "objective": "Find Flint Shadowmore at Chillwind Camp.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6184",
+      "https://zephras.com/forever/enUS/quest/6184/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6183",
+        "name": "Honor the Dead",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6183/"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6187",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "Order Must Be Restored",
+    "stage": "World raid",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.4",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Defeat Nathanos Blightcaller at the Marris Stead and bring his head back to Highlord Bolvar Fordragon.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6187",
+      "https://zephras.com/forever/enUS/quest/6187/"
+    ],
+    "prerequisites": [
+      {
+        "id": "6186",
+        "name": "The Blightcaller Cometh",
+        "evidence": "forever-records",
+        "sources": [
+          "https://zephras.com/forever/enUS/quest/6186/"
+        ],
+        "zone": "Western Plaguelands"
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6402",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "Stormwind Rendezvous",
+    "stage": "Alliance Onyxia attunement",
+    "giver": "Marshal Maxwell",
+    "coordinates": "84.7, 69.0",
+    "area": "Burning Steppes",
+    "objective": "Travel to Stormwind City and venture to the city gates. Speak with Squire Rowe so that he may let Marshal Windsor know that you have arrived.",
+    "areaConfidence": "High",
+    "notes": "Alliance; No class restriction recorded; Minimum level 50",
+    "sources": [
+      "https://foreverchanges.pro/quest/6402/stormwind-rendezvous",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "4322",
+        "name": "Jail Break!",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6403",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "The Great Masquerade",
+    "stage": "Reginald Windsor route",
+    "giver": "Reginald Windsor",
+    "coordinates": "",
+    "area": "Stormwind City gates",
+    "objective": "Follow Reginald Windsor through Stormwind. Protect him from harm!",
+    "areaConfidence": "Approximate",
+    "notes": "Alliance; No class restriction recorded; Minimum level 50",
+    "sources": [
+      "https://foreverchanges.pro/quest/6403/the-great-masquerade",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/832410d86fdf3902d0804d8f84056a119a0c0292/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20depths.lua",
+      "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+    ],
+    "evidence": {
+      "quest": "classic",
+      "level": "foreverchanges",
+      "minimumLevel": "foreverchanges",
+      "objective": "foreverchanges",
+      "giver": "foreverchanges",
+      "pickupLocation": "classic-reference",
+      "faction": "foreverchanges-and-classic"
+    },
+    "prerequisites": [
+      {
+        "id": "6402",
+        "name": "Stormwind Rendezvous",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/download/latest/classic-sqlite-db.zip"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6501",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "The Dragon's Eye",
+    "giver": "Highlord Bolvar Fordragon",
+    "area": "Stormwind Keep, Stormwind City",
+    "coordinates": "80.2, 38.3",
+    "stage": "Onyxia attunement · Delivery",
+    "objective": "Take the Fragment of the Dragon’s Eye from Stormwind to Haleh at Mazthoril in Winterspring.",
+    "faction": "Alliance",
+    "minimumLevel": 50,
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/6501/the-dragons-eye",
+      "https://www.wowhead.com/forever/quest=6501/the-dragons-eye",
+      "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
+      "https://github.com/Questie/QuestieDB/tree/e3c3bc43a0b3532348d68d136d9fdf5d0cbffc1e",
+      "https://github.com/cmangos/classic-db/releases/tag/latest"
+    ],
+    "evidence": {
+      "identity": "questie",
+      "objective": "questie",
+      "level": "questie",
+      "giver": "questie"
+    },
+    "prerequisites": [
+      {
+        "id": "6403",
+        "name": "The Great Masquerade",
+        "evidence": "classic",
+        "sources": [
+          "https://github.com/cmangos/classic-db/releases/tag/latest"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "6681",
+    "giver": "Elegant Letter (from Master Mathias Shaw)",
+    "area": "Stormwind Barracks, Stormwind City",
+    "coordinates": "78.3, 70.7",
+    "zone": "Elwynn Forest",
+    "name": "The Manor, Ravenholdt",
+    "level": 24,
+    "stage": "Ravenholdt",
+    "faction": "Both",
+    "objective": "Train Detect Traps, then ask Master Mathias Shaw for the Elegant Letter. Use it to start the quest, approach the trapped chest on the path to Ravenholdt Manor for the Rite of Cunning, and take the Seal of Ravenholdt to Fahrad.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/6681",
+      "https://foreverchanges.pro/quest/6681/the-manor-ravenholdt",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/",
+      "https://forg.gg/en/forever/tips/rogue-quests",
+      "https://www.wowhead.com/forever/item=17126/elegant-letter",
+      "https://www.wowhead.com/forever/quest=6681/the-manor-ravenholdt",
+      "https://dailyrespawn.com/article/how-to-get-to-ravenholdt-manor-as-a-rogue-in-wow-forever-the-manor-ravenholdt"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records",
+      "giver": "player-report"
+    },
+    "minimumLevel": 24,
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "id": "7496",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Celebrating Good Times",
+    "stage": "Head of Onyxia",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.2, 38.3",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Speak to Major Mattingly in the Valley of Heroes (67.2, 85.5). Choose Onyxia Tooth Pendant, Dragonslayer's Signet or Onyxia Blood Talisman.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7496/celebrating-good-times",
+      "https://nether.wowhead.com/forever/tooltip/quest/7496",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7495",
+        "name": "Victory for the Alliance",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "areaConfidence": "High"
+  },
+  {
+    "id": "7497",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Journey Has Just Begun",
+    "stage": "Leatherworking 300",
+    "giver": "Major Mattingly",
+    "coordinates": "67.2, 85.5",
+    "area": "Stormwind City",
+    "objective": "With Leatherworking 300, speak to Major Mattingly to learn how to craft the Onyxia Scale Cloak.",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/7497/the-journey-has-just-begun",
+      "https://nether.wowhead.com/forever/tooltip/quest/7497",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "7496",
+        "name": "Celebrating Good Times",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/77ca8a688e454353be4da18a977062ae95e23796/.contrib/.db/forever/dungeons%20%26%20raids/1.0%20-%20onyxia%27s%20lair.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "requiresProfession": {
+      "name": "Leatherworking",
+      "minSkill": 300
+    },
+    "areaConfidence": "High"
+  },
+  {
+    "id": "8233",
+    "giver": "Ormok Orgrimmar 43.9 , 54.6 , Anishar Darnassus 37.9 , 20.9 , Miles Dexter Undercity 85.2 , 71.6 , Ormyr Flinteye Dun Morogh 59.6 , 23.5 , Lord Tony Romano",
+    "area": "Stormwind City",
+    "coordinates": "80.3, 68.6",
+    "zone": "Elwynn Forest",
+    "name": "A Simple Request",
+    "level": 52,
+    "stage": "Azure Key · min. level 50",
+    "faction": "Both",
+    "objective": "Pick up the quest from an Alliance Rogue trainer such as Osborne the Night Man in Stormwind, Hulfdan Blackbeard in Ironforge, or Syurna in Darnassus. Meet Lord Jorach Ravenholdt at the manor in Alterac Mountains.",
+    "sources": [
+      "https://foreverchanges.pro/quest/8233/a-simple-request",
+      "https://www.wofwforever.com/en/questlines/rogue-class-quests/",
+      "https://zephras.com/forever/enUS/quest/8233/"
+    ],
+    "evidence": {
+      "identity": "forever-records",
+      "availability": "forever-records",
+      "objective": "forever-records"
+    },
+    "minimumLevel": 50,
+    "prerequisites": [],
+    "previousQuests": [],
+    "classes": [
+      "Rogue"
+    ],
+    "areaConfidence": "High"
+  },
+  {
+    "id": "8417",
+    "zone": "Elwynn Forest",
+    "level": 52,
+    "minimumLevel": 50,
+    "name": "A Troubled Spirit",
+    "stage": "Sunken Temple chain",
+    "giver": "Wu Shen",
+    "coordinates": "80.6, 59.9",
+    "area": "Old Town, Stormwind City",
+    "objective": "Speak with an Alliance Warrior trainer, such as Wu Shen, then find the Fallen Hero of the Horde near the Blasted Lands entrance.",
+    "classes": [
+      "Warrior"
+    ],
+    "faction": "Both",
+    "sources": [
+      "https://foreverchanges.pro/quest/8417/a-troubled-spirit",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua",
+      "https://foreverdb.net/quest/8417",
+      "https://wowhandbook.com/classes/warrior/quests/"
+    ],
+    "evidence": {
+      "quest": "classic-reference",
+      "location": "quest-and-location-reference"
+    },
+    "prerequisites": [],
+    "previousQuests": [],
+    "areaConfidence": "High"
+  },
+  {
+    "id": "92456",
+    "zone": "Elwynn Forest",
+    "level": 33,
+    "name": "A Green Sample",
+    "stage": "",
+    "giver": "Shylamiir",
+    "coordinates": "31.4, 63.0",
+    "area": "Stormwind City",
+    "objective": "Collect a Fel Infused Blossom in The City of Dalaran and bring it to Shylamiir in Stormwind City.",
+    "areaConfidence": "Approximate",
+    "notes": "Alliance (verified in All The Things); No class restriction; Minimum level not recorded; Quest observed in Forever; Quest giver and pickup supplied by All The Things; coordinates independently recorded for Shylamiir as a turn-in NPC",
+    "sources": [
+      "https://foreverchanges.pro/quest/92456/a-green-sample",
+      "https://foreverdb.net/quest/92456",
+      "https://www.wowhead.com/forever/quest=92456",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/e8874812c8a9f9db0c65979c51eb8e9782915c98/.contrib/.db/forever/dungeons%20%26%20raids/city%20of%20dalaran.lua",
+      "https://foreverdb.net/dungeon/2959-city-of-dalaran"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "wowhead",
+      "giver": "community",
+      "pickupLocation": "community",
+      "faction": "community"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "92489",
+    "zone": "Elwynn Forest",
+    "level": 33,
+    "name": "Power Overwhelming",
+    "stage": "",
+    "giver": "High Sorcerer Andromath",
+    "coordinates": "37.6, 81.6",
+    "area": "Stormwind City",
+    "objective": "Defeat Arcanic Enigma (Mana Elemental) in The City of Dalaran and return to High Sorcerer Andromath in Stormwind City.",
+    "areaConfidence": "High",
+    "notes": "Alliance (verified in All The Things); No class restriction; Minimum level not recorded; Quest observed in Forever",
+    "sources": [
+      "https://foreverchanges.pro/quest/92489/power-overwhelming",
+      "https://foreverdb.net/quest/92489",
+      "https://www.wowhead.com/forever/quest=92489",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/e8874812c8a9f9db0c65979c51eb8e9782915c98/.contrib/.db/forever/dungeons%20%26%20raids/city%20of%20dalaran.lua",
+      "https://foreverdb.net/dungeon/2959-city-of-dalaran"
+    ],
+    "evidence": {
+      "quest": "forever",
+      "level": "forever",
+      "objective": "wowhead",
+      "giver": "forever",
+      "pickupLocation": "forever",
+      "faction": "community"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "92748",
+    "zone": "Elwynn Forest",
+    "level": 16,
+    "name": "Explosive Consultation",
+    "stage": "Forever explosives chain 5/11 · prerequisite",
+    "giver": "Alba Fairmoon",
+    "coordinates": "52.5, 53.1",
+    "area": "Westfall",
+    "objective": "Report to Sprite Jumpsprocket at the Dwarven District in Stormwind (61.8, 30.8).",
+    "areaConfidence": "High",
+    "notes": "Requires #92747.",
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "92747",
+        "name": "Moonbrook Espionage",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/92748"
+        ]
+      }
+    ],
+    "sources": [
+      "https://foreverchanges.pro/quest/92748/explosive-consultation",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ]
+  },
+  {
+    "id": "92749",
+    "zone": "Elwynn Forest",
+    "level": 16,
+    "name": "A Dynamite Plan",
+    "stage": "Forever explosives chain 6/11 · prerequisite",
+    "giver": "Sprite Jumpsprocket",
+    "coordinates": "61.8, 30.8",
+    "area": "Dwarven District, Stormwind City",
+    "objective": "Obtain 10 Rough Dynamite and bring them to Sprite Jumpsprocket.",
+    "areaConfidence": "Approximate",
+    "notes": "Requires #92748; dynamite may be crafted, traded or purchased.",
+    "prerequisites": [
+      {
+        "id": "92748",
+        "name": "Explosive Consultation",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "92748",
+        "name": "Explosive Consultation",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/92749"
+        ]
+      }
+    ],
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/92749",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ]
+  },
+  {
+    "id": "92750",
+    "zone": "Elwynn Forest",
+    "level": 16,
+    "name": "Detonation at a Distance",
+    "stage": "Forever explosives chain 7/11 · prerequisite",
+    "giver": "Sprite Jumpsprocket",
+    "coordinates": "61.8, 30.8",
+    "area": "Dwarven District, Stormwind City",
+    "objective": "Ask Jasper Fel in Old Town (80.0, 70.0) for help acquiring a remote detonator.",
+    "areaConfidence": "Approximate",
+    "notes": "Requires #92749; SI:7 is in Old Town.",
+    "prerequisites": [
+      {
+        "id": "92748",
+        "name": "Explosive Consultation",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "92749",
+        "name": "A Dynamite Plan",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/92750"
+        ]
+      }
+    ],
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/92750",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ]
+  },
+  {
+    "id": "92751",
+    "zone": "Elwynn Forest",
+    "level": 16,
+    "name": "Detonation at a Distance",
+    "stage": "Forever explosives chain 8/11 · prerequisite",
+    "giver": "Jasper Fel",
+    "coordinates": "80.0, 70.0",
+    "area": "Old Town, Stormwind City",
+    "objective": "Bring the Remote Detonator Kit to Sprite Jumpsprocket in the Dwarven District.",
+    "areaConfidence": "Approximate",
+    "notes": "Requires #92750; distinct ID from previous Detonation at a Distance.",
+    "prerequisites": [
+      {
+        "id": "92750",
+        "name": "Detonation at a Distance",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "92750",
+        "name": "Detonation at a Distance",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/92751"
+        ]
+      }
+    ],
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/92751",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ]
+  },
+  {
+    "id": "92752",
+    "zone": "Elwynn Forest",
+    "level": 16,
+    "name": "Explosive Consultation",
+    "stage": "Forever explosives chain 9/11 · prerequisite",
+    "giver": "Sprite Jumpsprocket",
+    "coordinates": "61.8, 30.8",
+    "area": "Dwarven District, Stormwind City",
+    "objective": "Return with the Extra-Destructive Explosives to Alba Fairmoon in Westfall.",
+    "areaConfidence": "Approximate",
+    "notes": "Requires #92751; distinct ID from earlier Explosive Consultation.",
+    "prerequisites": [
+      {
+        "id": "92749",
+        "name": "A Dynamite Plan",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      },
+      {
+        "id": "92751",
+        "name": "Detonation at a Distance",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [
+      {
+        "id": "92751",
+        "name": "Detonation at a Distance",
+        "evidence": "forever",
+        "sources": [
+          "https://foreverdb.net/quest/92752"
+        ]
+      }
+    ],
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/92752",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/1%20-%20stormwind%20city.lua"
+    ]
+  },
+  {
+    "id": "95161",
+    "zone": "Elwynn Forest",
+    "level": 22,
+    "minimumLevel": 15,
+    "name": "Remember That I Love You",
+    "stage": "",
+    "giver": "Orphan Matron Nightingale",
+    "coordinates": "56.3, 54.2",
+    "area": "Stormwind City",
+    "objective": "Deliver the Blood-Stained Letter to Avette Fellwood in Duskwood.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95161/remember-that-i-love-you",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverBaseQuest.lua",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://foreverdb.net/quest/95161"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "objective": "current-quest-record",
+      "level": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "92415",
+        "name": "Remember That I Love You",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "95194",
+    "zone": "Elwynn Forest",
+    "level": 53,
+    "name": "Our Man in Theramore",
+    "stage": "Alliance introduction",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.5, 70.8",
+    "area": "Old Town, Stormwind City",
+    "objective": "Find the SI:7 agent on Theramore Isle.",
+    "areaConfidence": "High",
+    "notes": "Minimum level 48 · Alliance",
+    "sources": [
+      "https://foreverchanges.pro/quest/95194/our-man-in-theramore",
+      "https://www.wowhead.com/forever/quest=95194",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/f79803332c8e5eefc2b5840c4ce9efa17880a304/.contrib/.db/forever/dungeons%20%26%20raids/alcaz%20prison.lua",
+      "https://nether.wowhead.com/forever/tooltip/npc/332"
+    ],
+    "evidence": {
+      "quest": "wowhead",
+      "level": "forever-records",
+      "minimumLevel": "addon",
+      "objective": "wowhead",
+      "giver": "addon",
+      "pickupLocation": "addon",
+      "faction": "addon"
+    },
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "96377",
+    "zone": "Elwynn Forest",
+    "level": 53,
+    "name": "State Secrets",
+    "stage": "State Secrets · Alliance option",
+    "giver": "Renzik “The Shiv”",
+    "coordinates": "78.4, 71.0",
+    "area": "Old Town, Stormwind City",
+    "objective": "Deliver the Document Box to Renzik for a Fractured Insignia.",
+    "areaConfidence": "Approximate",
+    "notes": "Minimum level 48 · Alliance · Optional hand-in instead of delivering this Document Box to Rix Xizzix.",
+    "sources": [
+      "https://foreverchanges.pro/quest/96377/state-secrets",
+      "https://www.wowhead.com/forever/quest=96377",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/f79803332c8e5eefc2b5840c4ce9efa17880a304/.contrib/.db/forever/dungeons%20%26%20raids/alcaz%20prison.lua",
+      "https://nether.wowhead.com/forever/tooltip/npc/6946",
+      "https://warcraft.wiki.gg/wiki/Document_Box"
+    ],
+    "evidence": {
+      "quest": "wowhead",
+      "level": "forever-records",
+      "minimumLevel": "addon",
+      "objective": "wowhead",
+      "giver": "addon",
+      "pickupLocation": "addon",
+      "faction": "addon"
+    },
+    "prerequisites": [
+      {
+        "id": "96337",
+        "name": "More Valuable Than Gold",
+        "evidence": "addon",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/f79803332c8e5eefc2b5840c4ce9efa17880a304/.contrib/.db/forever/dungeons%20%26%20raids/alcaz%20prison.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "96676",
+    "zone": "Elwynn Forest",
+    "name": "Unsealing Blackthorne Pact",
+    "level": 59,
+    "minimumLevel": 54,
+    "giver": "Master Mathias Shaw",
+    "area": "Stormwind Barracks, Stormwind City",
+    "coordinates": "78.3, 70.7",
+    "stage": "Elderwild · Alliance",
+    "objective": "Take Mathias Shaw’s Alliance Equipment back to Johun “Punchy” Dillas in Hyjal.",
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/96676",
+      "https://pullcall.com/forever/db/quest/96676-unsealing-blackthorne-pact",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverQuestTraces.lua",
+      "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/traces/foreverNpcTraces.lua"
+    ],
+    "evidence": {
+      "identity": "forever",
+      "level": "forever",
+      "objective": "forever",
+      "giver": "questie",
+      "availability": "forever-records"
+    },
+    "prerequisites": [
+      {
+        "id": "96529",
+        "name": "A Shaw Deal",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/47a4756b775e8c73687fd3066d6c13f0bc43a55e/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97883",
+    "zone": "Elwynn Forest",
+    "level": 60,
+    "name": "End of the Dark Horde",
+    "stage": "Rend’s head · Second hand-in",
+    "giver": "Master Mathias Shaw",
+    "coordinates": "78.4, 70.6",
+    "area": "SI:7, Old Town, Stormwind",
+    "objective": "Bring the Head of Rend Blackhand from Master Mathias Shaw to Major Mattingly in Stormwind.",
+    "minimumLevel": 60,
+    "faction": "Alliance",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97883",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/generated/foreverBaseQuest.lua",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/9d94eb665c504687c90bff9036c7ba4ac22dec6e/.contrib/.db/forever/dungeons%20%26%20raids/blackrock%20spire.lua",
+      "https://nether.wowhead.com/forever/tooltip/npc/332"
+    ],
+    "prerequisites": [
+      {
+        "id": "84377",
+        "name": "End of the Dark Horde",
+        "evidence": "forever-reference",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/data/Forever/foreverQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "97894",
+    "zone": "Elwynn Forest",
+    "level": 17,
+    "minimumLevel": 13,
+    "name": "Business in Auberdine",
+    "stage": "",
+    "giver": "Borgus Steelhand",
+    "coordinates": "59.5, 34.3",
+    "area": "Stormwind City",
+    "objective": "Take the boat from Stormwind Harbor’s southernmost dock to Auberdine and speak with Gorbold Steelhand (38.1, 41.2).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/97894",
+      "https://foreverdb.net/quest/97894-business-in-auberdine"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "97914",
+    "zone": "Elwynn Forest",
+    "level": 17,
+    "name": "Expanding Horizons",
+    "stage": "",
+    "giver": "Thundris Windweaver",
+    "coordinates": "37.4, 40.2",
+    "area": "Darkshore",
+    "objective": "Deliver Thundris' Letter to Baros Alexston in Stormwind",
+    "areaConfidence": "High",
+    "notes": "Forever-specific cross-continent delivery",
+    "prerequisites": [],
+    "previousQuests": [],
+    "sources": [
+      "https://foreverchanges.pro/quest/97914/expanding-horizons"
+    ]
+  },
+  {
+    "id": "98021",
+    "zone": "Elwynn Forest",
+    "level": 13,
+    "minimumLevel": 7,
+    "name": "Journey to Sentinel Hill",
+    "stage": "",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80, 38.5",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Report to Gryan Stoutmantle at Sentinel Hill.",
+    "areaConfidence": "Approximate",
+    "faction": "Alliance",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98021",
+      "https://foreverchanges.pro/quest/98021/journey-to-sentinel-hill",
+      "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "evidence": {
+      "quest": "forever-records",
+      "level": "current-quest-record",
+      "objective": "current-quest-record",
+      "pickupLocation": "published-reference",
+      "faction": "questie-and-current-record"
+    },
+    "prerequisites": [
+      {
+        "id": "94947",
+        "name": "Welcome to Azeroth",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/3d6ad7a607cb17a693858dca58f9e08303402aec/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "notes": "Alliance Skyborne introduction.",
+    "races": [
+      "Skyborne"
+    ]
+  },
+  {
+    "id": "98190",
+    "zone": "Elwynn Forest",
+    "level": 25,
+    "name": "A Friend of the Family",
+    "stage": "Part 1 of 2",
+    "giver": "Captain Stoutfist",
+    "coordinates": "9.9, 57.4",
+    "area": "Wetlands",
+    "objective": "Bring the Menethil Statuette to Highlord Bolvar Fordragon in Stormwind Keep.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/98190/a-friend-of-the-family",
+      "https://nether.wowhead.com/forever/tooltip/quest/98190",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98189",
+        "name": "Return the Statuette",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "98191",
+    "zone": "Elwynn Forest",
+    "level": 25,
+    "name": "A Friend of the Family",
+    "stage": "Part 2 of 2",
+    "giver": "Highlord Bolvar Fordragon",
+    "coordinates": "80.0, 38.5",
+    "area": "Stormwind Keep, Stormwind City",
+    "objective": "Bring the Menethil Statuette to Lord Grayson Shadowbreaker at the Cathedral of Light.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://foreverchanges.pro/quest/98191/a-friend-of-the-family",
+      "https://nether.wowhead.com/forever/tooltip/quest/98191",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/wetlands.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "98190",
+        "name": "A Friend of the Family",
+        "evidence": "forever-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
   }
 ]
