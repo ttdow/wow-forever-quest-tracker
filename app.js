@@ -10,7 +10,7 @@ const seasonalLists = ['Feast of Winter Veil'];
 const pvpLists = ['Alterac Valley', 'Darkspear Islands'];
 const tierList = name => `${name} Tier 0.5`;
 const tierLists = classLists.map(tierList);
-const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
+const activeClass = () => CharacterSelection.className;
 const questProfessionPanel = $('#quest-professions');
 const leatherworkingSelect = $('#quest-leatherworking');
 const questProfessionToggles = [...questProfessionPanel.querySelectorAll('input[type="checkbox"]')];
@@ -20,7 +20,7 @@ function readQuestProfessions() {
   questProfessions = QuestProfessions.load();
   leatherworkingSelect.value = questProfessions.leatherworking;
   for (const input of questProfessionToggles) input.checked = questProfessions.enabled.includes(input.value);
-  $('#quest-profession-character').textContent = activeClass();
+  $('#quest-profession-character').textContent = characterSelect.selectedOptions[0].label;
 }
 
 readQuestProfessions();

@@ -3,19 +3,20 @@
   // Separate projects on the same GitHub Pages domain keep separate saves.
   const directory = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
   const characterKey = `wow-forever:character:v1:${directory}`;
-  const characters = new Set(['1', '2', '3']);
+  const characters = Object.freeze({ '1': 'Rogue', '2': 'Warrior', '3': 'Shaman', '4': 'Rogue' });
   let character = '1';
   try {
     const saved = localStorage.getItem(characterKey);
-    if (characters.has(saved)) character = saved;
+    if (Object.hasOwn(characters, saved)) character = saved;
   } catch {
     // Keep the default selection when storage is unavailable.
   }
 
   globalThis.CharacterSelection = Object.freeze({
     get active() { return character; },
+    get className() { return characters[character]; },
     select(value) {
-      if (!characters.has(value)) throw new RangeError('Unknown character');
+      if (typeof value !== 'string' || !Object.hasOwn(characters, value)) throw new RangeError('Unknown character');
       if (value === character) return;
       localStorage.setItem(characterKey, value);
       character = value;
