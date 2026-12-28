@@ -7,6 +7,7 @@ main { max-width: 1600px; margin: 0 auto; padding: 48px 40px 40px; }
 h1 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 650; letter-spacing: -1px; }
 .header-controls { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
 .character-control { display: grid; gap: 5px; }
+.character-selectors { display: flex; gap: 8px; }
 .character-error { max-width: 15ch; margin: 0; color: #ffb6a7; font-size: 11px; }
 .quest-professions { margin-bottom: 14px; }
 .quest-professions summary { width: fit-content; padding: 8px 12px; border: 1px solid #405046; border-radius: 5px; background: #171e19; cursor: pointer; }
@@ -367,6 +368,7 @@ tr.completed { background: #1b261e; }
 @media (max-width: 700px) {
   main { padding: 26px 16px; }.page-header { align-items: flex-start; margin-bottom: 24px; gap: 14px; }h1 { font-size: 27px; }.progress-block { width: 115px; padding-top: 5px; }.progress-block p { font-size: 10px; line-height: 1.6; }
   .header-controls { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .character-selectors { flex-direction: column; gap: 5px; }
   #selected-zone { flex-basis: 100%; margin: 3px 0 0; }.zone-list { padding: 7px; gap: 4px; }.zone-list button { flex: 1 1 100%; justify-content: space-between; }
   .toolbar { padding: 14px; gap: 10px; }.search-wrap { max-width: none; flex-basis: 100%; }.filters { width: 100%; }.filters select { min-width: 0; flex: 1; }
   table, tbody { display: block; }colgroup, thead { display: none; }tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; padding: 9px 16px 9px 43px; border-top: 1px solid #344237; }tr:first-child { border-top: 0; }

@@ -11,3 +11,9 @@ Reviewed November 23, 2026. The Class tab includes 56 quest IDs for Alliance Rog
 The audit compared the class catalogs with quest class masks and NPC, item, and object start records. It omits Horde-only routes, Season of Discovery rune quests carried in client indexes, and the Rokar Bladeshadow entries, which lacked corroborating Forever quest starts or objectives. Shared prerequisites outside the Rogue list are linked by their own IDs. [Wowhead Forever class index](https://www.wowhead.com/forever/quests/classes/rogue) · [Legacy of Warcraft class index](https://legacyofwarcraft.com/db/forever/quests/rogue.html)
 
 Nine IDs also appear in the geographic lists. Class tracking uses the same IDs, so existing completion marks apply automatically.
+
+## Race selector
+
+The header race selector saves independently for each character. Rogue 2 starts as Gnome. The other profiles start on **Any race**. The selected race filters documented starter quests, riding and flight tutorials, and racial quest branches in the Class and zone lists. The same race requirement applies wherever a quest ID is listed. Changing the race keeps the profile's quest completion.
+
+Gnome Rogues see **Encrypted Memorandum**. Dwarf Rogues see **Encrypted Rune**. Both can still follow **Road to Salvation** and the shared Ironforge trainer chain. The Warrior armor branches follow the race requirements of their prerequisite handoffs. Dwarf is the Alliance Shaman race available in the selector. [Gnome starter](https://foreverchanges.pro/quest/3113/encrypted-memorandum) · [Dwarf starter](https://foreverchanges.pro/quest/3109/encrypted-rune) · [Shared Ironforge route](https://foreverchanges.pro/quest/2218/road-to-salvation) · [Questie Forever corrections](https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua) · [Skyborne class combinations](https://warcraft.wiki.gg/wiki/Skyborne_(playable))

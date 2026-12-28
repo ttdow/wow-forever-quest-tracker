@@ -8,8 +8,8 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=83">
-  <script src="./progress.js?v=67" defer></script>
+  <link rel="stylesheet" href="./style.css?v=84">
+  <script src="./progress.js?v=68" defer></script>
   <script src="./drops.js?v=94" defer></script>
   <script src="./enemies.js?v=6" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
@@ -17,7 +17,7 @@
   <script src="./recipe-guide.js?v=6" defer></script>
   <script src="./professions.js?v=62" defer></script>
   <script src="./rogue-bis.js?v=18" defer></script>
-  <script src="./app.js?v=119" defer></script>
+  <script src="./app.js?v=120" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -26,14 +26,19 @@
       <div><p class="eyebrow">WOW: FOREVER</p><h1>Quest tracker</h1></div>
       <div class="header-controls">
         <div class="character-control">
-          <label class="sr-only" for="character-select">Active character</label>
-          <select id="character-select">
-            <option value="1">Rogue 1</option>
-            <option value="4">Rogue 2</option>
-            <option value="2">Warrior</option>
-            <option value="3">Shaman</option>
-          </select>
+          <div class="character-selectors">
+            <label class="sr-only" for="character-select">Active character</label>
+            <select id="character-select">
+              <option value="1">Rogue 1</option>
+              <option value="4">Rogue 2</option>
+              <option value="2">Warrior</option>
+              <option value="3">Shaman</option>
+            </select>
+            <label class="sr-only" for="race-select">Active character race</label>
+            <select id="race-select"><option value="">Any race</option></select>
+          </div>
           <p id="character-error" class="character-error" role="alert" hidden>Could not save your character selection.</p>
+          <p id="race-error" class="character-error" role="alert" hidden>Could not save your race selection.</p>
         </div>
         <div class="progress-block"><p id="progress-text" aria-live="polite">Loading quests…</p><progress id="progress" max="1" value="0" aria-label="Zone completion"></progress></div>
       </div>

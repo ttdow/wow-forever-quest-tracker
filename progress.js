@@ -23,6 +23,31 @@
     },
   });
 
+  const allianceRaces = Object.freeze(['Human', 'Dwarf', 'Night Elf', 'Gnome', 'Skyborne']);
+  const shamanRaces = Object.freeze(['Dwarf']);
+  const allowedRaces = () => characters[character] === 'Shaman' ? shamanRaces : allianceRaces;
+  const characterRaceKey = () => `wow-forever:race:v1:${directory}:character-${character}`;
+  const validRace = race => race === '' || allowedRaces().includes(race);
+
+  globalThis.CharacterRace = Object.freeze({
+    names: allianceRaces,
+    get options() { return allowedRaces(); },
+    get key() { return characterRaceKey(); },
+    load() {
+      try {
+        const saved = localStorage.getItem(characterRaceKey());
+        if (validRace(saved)) return saved;
+      } catch {
+        // Use the profile's default when storage is unavailable.
+      }
+      return character === '4' ? 'Gnome' : '';
+    },
+    save(race) {
+      if (!validRace(race)) throw new RangeError('Unknown race for this character');
+      localStorage.setItem(characterRaceKey(), race);
+    },
+  });
+
   const defaultQuestProfessions = Object.freeze(['Skinning', 'Cooking', 'Fishing', 'First Aid']);
   const questProfessionNames = Object.freeze([...defaultQuestProfessions, 'Alchemy', 'Herbalism']);
   const leatherworkingSpecializations = Object.freeze(['Tribal', 'Elemental', 'Dragonscale']);

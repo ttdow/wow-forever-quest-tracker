@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const state = { quests: [], forwardLinks: new Map(), completed: new Set(), expanded: new Set(), zone: 'Teldrassil', view: 'quests', section: 'quests', profession: 'Fishing', storageReady: false, loaded: false };
 const rows = $('#quests');
 const characterSelect = $('#character-select');
+const raceSelect = $('#race-select');
 characterSelect.value = CharacterSelection.active;
 const classLists = ['Rogue', 'Warrior', 'Shaman'];
 const seasonalLists = ['Feast of Winter Veil'];
@@ -16,6 +17,11 @@ const leatherworkingSelect = $('#quest-leatherworking');
 const questProfessionToggles = [...questProfessionPanel.querySelectorAll('input[type="checkbox"]')];
 let questProfessions;
 
+function readCharacterRace() {
+  raceSelect.replaceChildren(new Option('Any race', ''), ...CharacterRace.options.map(race => new Option(race, race)));
+  raceSelect.value = CharacterRace.load();
+}
+
 function readQuestProfessions() {
   questProfessions = QuestProfessions.load();
   leatherworkingSelect.value = questProfessions.leatherworking;
@@ -23,6 +29,7 @@ function readQuestProfessions() {
   $('#quest-profession-character').textContent = characterSelect.selectedOptions[0].label;
 }
 
+readCharacterRace();
 readQuestProfessions();
 const tierTab = $('#tier-tab');
 const bisTab = $('#bis-tab');
@@ -132,8 +139,10 @@ function profileList(zone) {
 
 function loadProfileQuests() {
   const name = activeClass();
+  const race = raceSelect.value;
   state.quests = questCatalog.filter(quest => profileList(quest.zone) === quest.zone &&
-    (!quest.classes || quest.classes.includes(name)) && matchesQuestProfessions(quest.requiresProfession));
+    (!quest.classes || quest.classes.includes(name)) && (!race || !quest.races || quest.races.includes(race)) &&
+    matchesQuestProfessions(quest.requiresProfession));
   state.forwardLinks = buildForwardLinks(state.quests);
 }
 
@@ -677,6 +686,8 @@ characterSelect.addEventListener('change', () => {
     $('#character-error').hidden = false;
     return;
   }
+  readCharacterRace();
+  $('#race-error').hidden = true;
   readQuestProfessions();
   $('#quest-profession-error').hidden = true;
   if (state.loaded) {
@@ -691,6 +702,22 @@ characterSelect.addEventListener('change', () => {
     state.zone = zone;
   }
   if (state.loaded || state.section !== 'quests') render();
+});
+
+raceSelect.addEventListener('change', () => {
+  const error = $('#race-error');
+  try {
+    CharacterRace.save(raceSelect.value);
+    error.hidden = true;
+  } catch {
+    raceSelect.value = CharacterRace.load();
+    error.hidden = false;
+    return;
+  }
+  if (state.loaded) {
+    loadProfileQuests();
+    render();
+  }
 });
 
 questProfessionPanel.addEventListener('change', () => {
@@ -760,6 +787,8 @@ try {
     stringFields.every(key => typeof quest[key] === 'string') &&
     /^\d+$/.test(quest.id) && Number.isInteger(quest.level) && quest.level >= 0 &&
     (quest.classes === undefined || (Array.isArray(quest.classes) && quest.classes.every(name => classLists.includes(name)))) &&
+    (quest.races === undefined || (Array.isArray(quest.races) && quest.races.length > 0 &&
+      quest.races.every(race => CharacterRace.names.includes(race)))) &&
     validQuestProfession(quest.requiresProfession) &&
     ['prerequisites', 'previousQuests'].every(key => quest[key] === undefined ||
       (Array.isArray(quest[key]) && quest[key].every(reference => reference &&
@@ -790,14 +819,15 @@ try {
 }
 
 window.addEventListener('storage', event => {
-  if (event.key === QuestProfessions.key || event.key === null) {
-    readQuestProfessions();
-    if (state.loaded) loadProfileQuests();
-  }
+  const raceChanged = event.key === CharacterRace.key || event.key === null;
+  const professionsChanged = event.key === QuestProfessions.key || event.key === null;
+  if (raceChanged) readCharacterRace();
+  if (professionsChanged) readQuestProfessions();
   if (!state.loaded) return;
+  if (raceChanged || professionsChanged) loadProfileQuests();
   const progressChanged = event.key === QuestProgress.key || event.key === null;
   if (progressChanged) readQuestProgress();
-  if (progressChanged || event.key === QuestProfessions.key) render();
+  if (raceChanged || professionsChanged || progressChanged) render();
 });
 
 window.addEventListener('hashchange', () => {
