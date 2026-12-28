@@ -2282,13 +2282,23 @@
     "name": "Deep Ocean, Vast Sea",
     "stage": "",
     "giver": "Gorbold Steelhand",
-    "coordinates": "",
+    "coordinates": "38.1, 41.2",
     "area": "Auberdine",
     "objective": "Recover two lockboxes from shipwrecks north of Auberdine",
     "areaConfidence": "High",
     "notes": "",
     "prerequisites": [],
-    "previousQuests": []
+    "previousQuests": [
+      {
+        "id": "97894",
+        "name": "Business in Auberdine",
+        "relation": "Breadcrumb",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ]
   },
   {
     "id": "1138",
@@ -2309,14 +2319,19 @@
     "id": "97894",
     "zone": "Darkshore",
     "level": 17,
+    "minimumLevel": 13,
     "name": "Business in Auberdine",
     "stage": "",
-    "giver": "Not recorded (hands in to Gorbold Steelhand)",
-    "coordinates": "",
-    "area": "Pickup unrecorded",
-    "objective": "Not recorded",
-    "areaConfidence": "Unconfirmed",
-    "notes": "Forever-specific; Gorbold Steelhand in Auberdine is confirmed as hand-in NPC, but starting source and objective absent",
+    "giver": "Borgus Steelhand",
+    "coordinates": "59.5, 34.3",
+    "area": "Stormwind City",
+    "objective": "Take the boat from Stormwind Harbor’s southernmost dock to Auberdine and speak with Gorbold Steelhand (38.1, 41.2).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverdb.net/quest/97894-business-in-auberdine",
+      "https://nether.wowhead.com/forever/tooltip/quest/97894"
+    ],
     "prerequisites": [],
     "previousQuests": []
   },
