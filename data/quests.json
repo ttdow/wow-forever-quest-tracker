@@ -84053,5 +84053,406 @@
       }
     ],
     "previousQuests": []
+  },
+  {
+    "id": "98895",
+    "zone": "Darkspear Islands",
+    "level": 39,
+    "minimumLevel": 30,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 30–39 · First turn-in",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98895",
+      "https://zephras.com/forever/enUS/quest/98895/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98896",
+    "zone": "Darkspear Islands",
+    "level": 39,
+    "minimumLevel": 30,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 30–39 · Repeatable",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "After completing any first-time Clash quest, turn in 3 more Darkspear Islands Marks of Honor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98896",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98895",
+        "name": "Darkspear Islands Clash",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "repeatable": true
+  },
+  {
+    "id": "98903",
+    "zone": "Darkspear Islands",
+    "level": 39,
+    "minimumLevel": 30,
+    "name": "The Battle for Darkspear Islands!",
+    "stage": "Levels 30–39",
+    "giver": "Brelinda McFarry",
+    "area": "Northwatch Hold, The Barrens",
+    "coordinates": "63.3, 58.8",
+    "objective": "Win one Darkspear Islands match and return to Brelinda McFarry.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98903",
+      "https://zephras.com/forever/enUS/quest/98903/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98913",
+    "zone": "Darkspear Islands",
+    "level": 39,
+    "minimumLevel": 30,
+    "name": "Theramore Basic Care Package",
+    "stage": "Levels 30–39 · Care package",
+    "giver": "Pickup unconfirmed",
+    "area": "",
+    "coordinates": "",
+    "objective": "Reach Friendly with the Theramore Expeditionary Force to qualify for the care package.",
+    "areaConfidence": "Unconfirmed",
+    "faction": "Alliance",
+    "notes": "The pickup NPC and coordinates are unconfirmed.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98913",
+      "https://forever-tool.com/en/quests/98913/",
+      "https://zephras.com/forever/enUS/quest/98913/"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98897",
+    "zone": "Darkspear Islands",
+    "level": 49,
+    "minimumLevel": 40,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 40–49 · First turn-in",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98897",
+      "https://zephras.com/forever/enUS/quest/98897/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98895"
+  },
+  {
+    "id": "98898",
+    "zone": "Darkspear Islands",
+    "level": 49,
+    "minimumLevel": 40,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 40–49 · Repeatable",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "After completing any first-time Clash quest, turn in 3 more Darkspear Islands Marks of Honor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98898",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98897",
+        "name": "Darkspear Islands Clash",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "repeatable": true
+  },
+  {
+    "id": "98904",
+    "zone": "Darkspear Islands",
+    "level": 49,
+    "minimumLevel": 40,
+    "name": "The Battle for Darkspear Islands!",
+    "stage": "Levels 40–49",
+    "giver": "Brelinda McFarry",
+    "area": "Northwatch Hold, The Barrens",
+    "coordinates": "63.3, 58.8",
+    "objective": "Win one Darkspear Islands match and return to Brelinda McFarry.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98904",
+      "https://zephras.com/forever/enUS/quest/98904/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98903"
+  },
+  {
+    "id": "98914",
+    "zone": "Darkspear Islands",
+    "level": 49,
+    "minimumLevel": 40,
+    "name": "Theramore Standard Care Package",
+    "stage": "Levels 40–49 · Care package",
+    "giver": "Pickup unconfirmed",
+    "area": "",
+    "coordinates": "",
+    "objective": "Reach Friendly with the Theramore Expeditionary Force to qualify for the care package.",
+    "areaConfidence": "Unconfirmed",
+    "faction": "Alliance",
+    "notes": "The pickup NPC and coordinates are unconfirmed.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98914",
+      "https://forever-tool.com/en/quests/98914/",
+      "https://zephras.com/forever/enUS/quest/98914/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98913"
+  },
+  {
+    "id": "98899",
+    "zone": "Darkspear Islands",
+    "level": 59,
+    "minimumLevel": 50,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 50–59 · First turn-in",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98899",
+      "https://zephras.com/forever/enUS/quest/98899/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98895"
+  },
+  {
+    "id": "98900",
+    "zone": "Darkspear Islands",
+    "level": 59,
+    "minimumLevel": 50,
+    "name": "Darkspear Islands Clash",
+    "stage": "Levels 50–59 · Repeatable",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "After completing any first-time Clash quest, turn in 3 more Darkspear Islands Marks of Honor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98900",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98899",
+        "name": "Darkspear Islands Clash",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "repeatable": true
+  },
+  {
+    "id": "98918",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "Conquering the Isles",
+    "stage": "Levels 50–60",
+    "giver": "Brelinda McFarry",
+    "area": "Northwatch Hold, The Barrens",
+    "coordinates": "63.3, 58.8",
+    "objective": "At Friendly with the Theramore Expeditionary Force, win while your team controls at least three bases.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98918",
+      "https://forever-tool.com/en/quests/98918/",
+      "https://zephras.com/forever/enUS/quest/98918/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98917",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "Darkspear Island Domination",
+    "stage": "Levels 50–60 · Exalted tabard",
+    "giver": "Brelinda McFarry",
+    "area": "Northwatch Hold, The Barrens",
+    "coordinates": "63.3, 58.8",
+    "objective": "At Exalted with the Theramore Expeditionary Force, win while your team controls all four bases to earn the Theramore Battle Tabard.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98917",
+      "https://zephras.com/forever/enUS/quest/98917/",
+      "https://www.icy-veins.com/wow-forever/darkspear-islands-pvp-reputations",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "98901",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Darkspear Islands Clash",
+    "stage": "Level 60 · First turn-in",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98901",
+      "https://zephras.com/forever/enUS/quest/98901/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98895"
+  },
+  {
+    "id": "98902",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "Darkspear Islands Clash",
+    "stage": "Level 60 · Repeatable",
+    "giver": "Alliance Brigadier General",
+    "area": "Military Ward, Ironforge",
+    "coordinates": "70.0, 89.4",
+    "objective": "After completing any first-time Clash quest, turn in 3 more Darkspear Islands Marks of Honor.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98902",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98901",
+        "name": "Darkspear Islands Clash",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "repeatable": true
+  },
+  {
+    "id": "98905",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "The Battle for Darkspear Islands!",
+    "stage": "Levels 50–60",
+    "giver": "Brelinda McFarry",
+    "area": "Northwatch Hold, The Barrens",
+    "coordinates": "63.3, 58.8",
+    "objective": "Win one Darkspear Islands match and return to Brelinda McFarry.",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98905",
+      "https://zephras.com/forever/enUS/quest/98905/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/pvp/battlegrounds/darkspear%20islands.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98903"
+  },
+  {
+    "id": "98915",
+    "zone": "Darkspear Islands",
+    "level": 60,
+    "minimumLevel": 50,
+    "name": "Theramore Advanced Care Package",
+    "stage": "Levels 50–60 · Care package",
+    "giver": "Pickup unconfirmed",
+    "area": "",
+    "coordinates": "",
+    "objective": "Reach Friendly with the Theramore Expeditionary Force to qualify for the care package.",
+    "areaConfidence": "Unconfirmed",
+    "faction": "Alliance",
+    "notes": "The pickup NPC and coordinates are unconfirmed.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/98915",
+      "https://forever-tool.com/en/quests/98915/",
+      "https://zephras.com/forever/enUS/quest/98915/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "alternativeTo": "98913"
   }
 ]

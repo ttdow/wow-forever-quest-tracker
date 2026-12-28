@@ -7,6 +7,7 @@ const characterSelect = $('#character-select');
 characterSelect.value = CharacterSelection.active;
 const classLists = ['Rogue', 'Warrior', 'Shaman'];
 const seasonalLists = ['Feast of Winter Veil'];
+const pvpLists = ['Alterac Valley', 'Darkspear Islands'];
 const tierList = name => `${name} Tier 0.5`;
 const tierLists = classLists.map(tierList);
 const activeClass = () => classLists[Number(CharacterSelection.active) - 1];
@@ -31,9 +32,9 @@ let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
 let zoneSort = sortControl.value;
-const zones = ['Teldrassil', 'Elwynn Forest', 'Dun Morogh', 'Westfall', 'Loch Modan', 'Wetlands', 'Duskwood', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Searing Gorge', 'Burning Steppes', 'Western Plaguelands', 'Eastern Plaguelands', 'Alterac Valley', 'Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
+const zones = ['Teldrassil', 'Elwynn Forest', 'Dun Morogh', 'Westfall', 'Loch Modan', 'Wetlands', 'Duskwood', 'Darkshore', 'Ashenvale', 'Stonetalon Mountains', 'Desolace', 'Badlands', "Shen'dralas", 'Feralas', 'Stranglethorn Vale', 'Felwood', 'Azshara', 'Riverglades', "Un'Goro Crater", 'Winterspring', 'Mount Hyjal', 'Silithus', 'Searing Gorge', 'Burning Steppes', 'Western Plaguelands', 'Eastern Plaguelands', 'Hall of Thanes', 'Deadmines', 'Ruins of Lordaeron', 'Wailing Caverns', 'Shadowfang Keep', 'Blackfathom Deeps', 'The Stockades', 'Gnomeregan', 'Excavation Site: Wetlands', 'The City of Dalaran', 'Razorfen Kraul', 'Razorfen Downs', 'Scarlet Monastery Graveyard', 'Scarlet Monastery Library', 'Scarlet Monastery Armory', 'Scarlet Monastery Cathedral', 'The Drowned City', "Krol'dok Stronghold", 'Uldaman', 'Maraudon', "Zul'Farrak", 'Alcaz Prison', 'Sunken Temple', 'Blackrock Depths', 'Blackmaw Hold', 'Dire Maul East', 'Dire Maul West', 'Dire Maul North', 'Lower Blackrock Spire', 'Upper Blackrock Spire', "The Shaper's Terrace", "Stratholme Live", "Stratholme Undead", "Scholomance"];
 const raids = globalThis.DungeonDrops?.raids ?? [];
-const questLists = [...zones, ...raids, ...seasonalLists];
+const questLists = [...zones, ...raids, ...pvpLists, ...seasonalLists];
 // Suggested leveling bands; keep the underlying names stable for routes and saves.
 const suggestedLevels = {
   'Teldrassil': [1, 10],
@@ -63,6 +64,7 @@ const suggestedLevels = {
   'Mount Hyjal': [55, 60],
   'Silithus': [55, 60],
   'Alterac Valley': [51, 60],
+  'Darkspear Islands': [30, 60],
   'Hall of Thanes': [13, 18],
   'Deadmines': [17, 26],
   'Ruins of Lordaeron': [15, 20],
@@ -112,6 +114,7 @@ function zoneLabel(zone) {
 function questListGroup(zone) {
   if (classLists.includes(zone)) return 'classes';
   if (seasonalLists.includes(zone)) return 'seasonal';
+  if (pvpLists.includes(zone)) return 'pvp';
   if (raids.includes(zone)) return 'raids';
   return hasDrops(zone) ? 'dungeons' : 'zones';
 }
@@ -185,7 +188,7 @@ function renderZoneNavigation() {
   professionToggle.setAttribute('aria-expanded', String(navigation.open === 'professions'));
   $('#professions-list').hidden = navigation.open !== 'professions';
   for (const button of document.querySelectorAll('[data-profession]')) button.setAttribute('aria-pressed', String(state.section === 'professions' && state.profession === button.dataset.profession));
-  for (const group of ['zones', 'dungeons', 'raids', 'classes', 'seasonal']) {
+  for (const group of ['zones', 'dungeons', 'raids', 'pvp', 'classes', 'seasonal']) {
     const toggle = $(`[data-zone-group="${group}"]`);
     const list = $(`#${group}-list`);
     toggle.disabled = !state.loaded;
@@ -304,7 +307,7 @@ function supportsView(zone, view) {
 
 function viewURL(zone, view) {
   if (classLists.includes(zone)) return `#${new URLSearchParams({ class: zone })}`;
-  if (tierLists.includes(zone) || seasonalLists.includes(zone) || (raids.includes(zone) && view === 'quests')) return `#${new URLSearchParams({ zone })}`;
+  if (tierLists.includes(zone) || seasonalLists.includes(zone) || pvpLists.includes(zone) || (raids.includes(zone) && view === 'quests')) return `#${new URLSearchParams({ zone })}`;
   return view === 'quests' ? location.pathname + location.search : `#${new URLSearchParams({ zone, view })}`;
 }
 
