@@ -23,7 +23,8 @@
     },
   });
 
-  const questProfessionNames = Object.freeze(['Skinning', 'Cooking', 'Fishing', 'First Aid']);
+  const defaultQuestProfessions = Object.freeze(['Skinning', 'Cooking', 'Fishing', 'First Aid']);
+  const questProfessionNames = Object.freeze([...defaultQuestProfessions, 'Alchemy', 'Herbalism']);
   const leatherworkingSpecializations = Object.freeze(['Tribal', 'Elemental', 'Dragonscale']);
   const questProfessionKey = () => `wow-forever:quest-professions:v1:${directory}:character-${character}`;
 
@@ -46,7 +47,7 @@
       } catch {
         // Use defaults when this profile has no readable settings.
       }
-      return { leatherworking: character === '1' ? 'Tribal' : 'None', enabled: [...questProfessionNames] };
+      return { leatherworking: character === '1' ? 'Tribal' : 'None', enabled: [...defaultQuestProfessions] };
     },
     save(settings) {
       localStorage.setItem(questProfessionKey(), JSON.stringify(validateQuestProfessions(settings)));

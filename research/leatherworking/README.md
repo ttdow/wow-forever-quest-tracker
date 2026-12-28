@@ -16,7 +16,7 @@ The browser loads the [checked-in recipe data](../../data/professions/leatherwor
 
 ## Quest availability
 
-Open **Quest professions** to set Leatherworking and its specialty for the current character. The initial settings use Tribal for Rogue and None for Warrior and Shaman. Each character can also toggle Skinning, Cooking, Fishing, and First Aid quests, which initially remain visible.
+Open **Quest professions** to set Leatherworking and its specialty for the current character. The initial settings use Tribal for Rogue 1 and None for Rogue 2, Warrior, and Shaman. Skinning, Cooking, Fishing, and First Aid quests are initially visible. Alchemy and Herbalism are opt-in for each character.
 
 Unspecialized leatherworkers can see quests that teach a specialty. A specialized leatherworker sees the quest for their own specialty and general Leatherworking quests. Known skill thresholds appear in expanded quest details. Completion stays saved when a quest is hidden, and the recipe reference pages are available to every character.
 

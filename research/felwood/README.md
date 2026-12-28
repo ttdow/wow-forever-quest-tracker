@@ -34,16 +34,17 @@ The newer Forever quests are **A Sampling of Putrescence (86577)**, **Stag Lord'
 
 ## First-time and repeatable salves
 
-The checklist includes the first-time and repeatable Alliance salve quests for Hunting and Skinning.
+The checklist includes the first-time and repeatable Alliance salve quests for Hunting, Skinning, and Herbalism. The Gathering route appears when Herbalism is enabled.
 
 | Route | First turn-in | Repeatable |
 | --- | --- | --- |
 | Hunting | 5882 | 4103 |
 | Skinning | 5885 | 4106 |
+| Gathering | 5884 | 4105 |
 
 The current pages and primary Classic creature relations identify **Arathandris Silversky** as the Alliance giver. The older Questie merged baseline incorrectly assigns some first-time Alliance IDs to Maybess/Horde and routes the repeatable steps directly from Cleansing Felwood. That baseline is not allowed to override the stronger references.
 
-The Classic primary quest table establishes **Cleansing Felwood (4101) → the applicable first-time turn-in → its matching repeatable hand-in**. Hunting takes six Corrupted Soul Shards for two Plant Salves. Skinning takes five Patches of Tainted Skin for the same reward.
+The quest chain is **Cleansing Felwood (4101) → first-time turn-in → repeatable hand-in**. Hunting takes six Corrupted Soul Shards, Skinning five Patches of Tainted Skin, and Gathering four Fel Creep. Each hand-in gives two Plant Salves. ForeverChanges lists Herbalism 1 for Gathering, while All The Things lists 225. The checklist shows the profession requirement. [ForeverChanges Gathering record](https://foreverchanges.pro/quest/4105/salve-via-gathering) · [All The Things Felwood records](https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua)
 
 The Horde Cleansing Felwood (4102), repeatable salves (4108–4112), and first-time salves (5887–5891) are excluded. Friendly shared NPCs such as Islen Waterseer are not excluded merely because they stand in Horde territory: **Cleansed Water Returns to Felwood (5159)** explicitly supports both factions and shows its actual Barrens pickup.
 

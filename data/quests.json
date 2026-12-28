@@ -84537,5 +84537,461 @@
       }
     ],
     "previousQuests": []
+  },
+  {
+    "id": "96045",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Alchemy",
+    "stage": "",
+    "giver": "Vosur Brakthel",
+    "coordinates": "66.5, 55.2",
+    "area": "Ironforge",
+    "objective": "Raise Alchemy to 20 and speak with Vosur Brakthel in Ironforge to learn Mana Well.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/96045/camping-101-alchemy",
+      "https://forever-tool.com/en/quests/96045/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "96055",
+    "zone": "Dun Morogh",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Herbalism",
+    "stage": "",
+    "giver": "Eric Brighthammer",
+    "coordinates": "46.7, 53.8",
+    "area": "Camp south of Kharanos",
+    "objective": "Raise Herbalism to 20 and speak with Reyna Stonebranch in Ironforge (55.6, 58.8) to learn Incense Candle.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/96055/camping-101-herbalism",
+      "https://forever-tool.com/en/quests/96055/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96608",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/dun%20morogh.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Herbalism",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "97915",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Alchemy",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45.0, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Raise Alchemy to 20 and speak with Alchemist Mallory in Elwynn Forest (39.8, 48.3) to learn Mana Well.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/97915/camping-101-alchemy",
+      "https://forever-tool.com/en/quests/97915/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/elwynn%20forest.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/elwynn%20forest.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "97921",
+    "zone": "Elwynn Forest",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Herbalism",
+    "stage": "",
+    "giver": "Sam Sarsaparilla",
+    "coordinates": "45.0, 63.3",
+    "area": "Camp near Goldshire",
+    "objective": "Raise Herbalism to 20 and speak with Herbalist Pomeroy in Elwynn Forest (39.8, 48.4) to learn Incense Candle.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/97921/camping-101-herbalism",
+      "https://forever-tool.com/en/quests/97921/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/elwynn%20forest.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "95998",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/elwynn%20forest.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Herbalism",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "97938",
+    "zone": "Teldrassil",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Alchemy",
+    "stage": "",
+    "giver": "Lyreena Duskblade",
+    "coordinates": "57.6, 56.6",
+    "area": "Dolanaar outskirts",
+    "objective": "Raise Alchemy to 20 and speak with Cyndra Kindwhisper in Dolanaar (57.6, 60.7) to learn Mana Well.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/97938/camping-101-alchemy",
+      "https://forever-tool.com/en/quests/97938/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96606",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/teldrassil.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "97944",
+    "zone": "Teldrassil",
+    "level": 6,
+    "minimumLevel": 4,
+    "name": "Camping 101: Herbalism",
+    "stage": "",
+    "giver": "Lyreena Duskblade",
+    "coordinates": "57.6, 56.6",
+    "area": "Dolanaar outskirts",
+    "objective": "Raise Herbalism to 20 and speak with Malorne Bladeleaf in Dolanaar (57.7, 60.6) to learn Incense Candle.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/97944/camping-101-herbalism",
+      "https://forever-tool.com/en/quests/97944/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/teldrassil.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "96606",
+        "name": "The Great Outdoors",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/teldrassil.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Herbalism",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "1581",
+    "zone": "Teldrassil",
+    "level": 8,
+    "minimumLevel": 4,
+    "name": "Elixirs for the Bladeleafs",
+    "stage": "",
+    "giver": "Syral Bladeleaf",
+    "coordinates": "56.1, 57.7",
+    "area": "Dolanaar",
+    "objective": "Bring 6 Elixirs of Minor Strength and 2 Elixirs of Minor Defense to Syral Bladeleaf.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/1581/elixirs-for-the-bladeleafs",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/teldrassil.lua"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 20
+    }
+  },
+  {
+    "id": "92109",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "My First Alchemy Set",
+    "stage": "",
+    "giver": "Odd Child",
+    "coordinates": "42.4, 72.7",
+    "area": "Barn in Moonbrook",
+    "objective": "Bring 5 Empty Vials, 5 Silverleaf, and 5 Peacebloom to the Odd Child.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/92109/my-first-alchemy-set",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://foreverdb.net/npc/249713"
+    ],
+    "prerequisites": [],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 1
+    }
+  },
+  {
+    "id": "92110",
+    "zone": "Westfall",
+    "level": 10,
+    "minimumLevel": 10,
+    "name": "My First Real Potion",
+    "stage": "",
+    "giver": "Odd Child",
+    "coordinates": "42.4, 72.7",
+    "area": "Barn in Moonbrook",
+    "objective": "Bring 3 Murloc Eyes to the Odd Child to earn the recipe for Minor Discolored Healing Potion.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/92110/my-first-real-potion",
+      "https://forever-tool.com/en/quests/92110/",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://foreverdb.net/npc/249713"
+    ],
+    "prerequisites": [
+      {
+        "id": "92109",
+        "name": "My First Alchemy Set",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 1
+    }
+  },
+  {
+    "id": "2501",
+    "zone": "Loch Modan",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Badlands Reagent Run II",
+    "stage": "Elite",
+    "giver": "Ghak Healtouch",
+    "coordinates": "37.1, 49.4",
+    "area": "Thelsamar",
+    "objective": "Fill 3 Thaumaturgy Vessels with blood from Scorched Guardian dragons in the Badlands. Return to Ghak Healtouch to learn Greater Mender's Potion.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/2501/badlands-reagent-run-ii",
+      "https://forever-tool.com/en/quests/2501/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "17",
+        "name": "Uldaman Reagent Run",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 210
+    }
+  },
+  {
+    "id": "2501",
+    "zone": "Badlands",
+    "level": 44,
+    "minimumLevel": 40,
+    "name": "Badlands Reagent Run II",
+    "stage": "Elite",
+    "giver": "Ghak Healtouch",
+    "coordinates": "37.1, 49.4",
+    "area": "Thelsamar, Loch Modan",
+    "objective": "Fill 3 Thaumaturgy Vessels with blood from Scorched Guardian dragons in the Badlands. Return to Ghak Healtouch to learn Greater Mender's Potion.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/2501/badlands-reagent-run-ii",
+      "https://forever-tool.com/en/quests/2501/",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "17",
+        "name": "Uldaman Reagent Run",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/loch%20modan.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Alchemy",
+      "minSkill": 210
+    }
+  },
+  {
+    "id": "715",
+    "zone": "Badlands",
+    "level": 37,
+    "minimumLevel": 35,
+    "name": "Liquid Stone",
+    "stage": "",
+    "giver": "Lucien Tosselwrench",
+    "coordinates": "25.8, 44.2",
+    "area": "Lotwil Veriatus's camp",
+    "objective": "Bring a Healing Potion and a Lesser Invisibility Potion to Lucien Tosselwrench to receive the Lesser Stoneshield Potion recipe.",
+    "areaConfidence": "High",
+    "sources": [
+      "https://foreverchanges.pro/quest/715/liquid-stone",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/eastern%20kingdoms/badlands.lua",
+      "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "714",
+        "name": "Gyro... What?",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/data/Classic/classicQuestDB.lua"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "5884",
+    "zone": "Felwood",
+    "level": 55,
+    "minimumLevel": 48,
+    "name": "Salve via Gathering",
+    "stage": "First turn-in",
+    "giver": "Arathandris Silversky",
+    "coordinates": "54.1, 86.8",
+    "area": "Southern Felwood",
+    "objective": "With a Cenarion Beacon, gather herbs in Felwood for 4 Fel Creep and trade them for 2 Cenarion Plant Salves.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/5884/salve-via-gathering",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "4101",
+        "name": "Cleansing Felwood",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Herbalism"
+    }
+  },
+  {
+    "id": "4105",
+    "zone": "Felwood",
+    "level": 55,
+    "minimumLevel": 48,
+    "name": "Salve via Gathering",
+    "stage": "Repeatable",
+    "giver": "Arathandris Silversky",
+    "coordinates": "54.1, 86.8",
+    "area": "Southern Felwood",
+    "objective": "With a Cenarion Beacon, gather herbs in Felwood for 4 Fel Creep and trade them for 2 Cenarion Plant Salves.",
+    "areaConfidence": "Approximate",
+    "sources": [
+      "https://foreverchanges.pro/quest/4105/salve-via-gathering",
+      "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+    ],
+    "prerequisites": [
+      {
+        "id": "5884",
+        "name": "Salve via Gathering",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/zones/kalimdor/felwood.lua"
+        ]
+      }
+    ],
+    "previousQuests": [],
+    "faction": "Alliance",
+    "requiresProfession": {
+      "name": "Herbalism"
+    },
+    "repeatable": true
   }
 ]
