@@ -709,6 +709,36 @@
     "previousQuests": []
   },
   {
+    "id": "2519",
+    "zone": "Teldrassil",
+    "level": 10,
+    "minimumLevel": 5,
+    "name": "The Temple of the Moon",
+    "stage": "",
+    "giver": "Sister Aquinne",
+    "coordinates": "29.1, 45.5",
+    "area": "Darnassus",
+    "objective": "Speak with Priestess A'moora at the Temple of the Moon in Darnassus (36.4, 86.1).",
+    "areaConfidence": "High",
+    "faction": "Alliance",
+    "sources": [
+      "https://foreverdb.net/quest/2519-the-temple-of-the-moon",
+      "https://forever-tool.com/en/quests/2519/"
+    ],
+    "prerequisites": [],
+    "previousQuests": [
+      {
+        "id": "98391",
+        "name": "The Sisterhood of Elune",
+        "relation": "Breadcrumb",
+        "evidence": "questie",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua"
+        ]
+      }
+    ]
+  },
+  {
     "id": "934",
     "zone": "Teldrassil",
     "level": 11,
