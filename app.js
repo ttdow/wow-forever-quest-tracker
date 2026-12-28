@@ -101,6 +101,7 @@ const suggestedLevels = {
   'Scholomance': [58, 60],
   "Onyxia's Lair": [60, 60],
   'The Barrow Deeps': [60, 60],
+  'Hyjal Summit': [60, 60],
 };
 const navigation = { open: null, zone: state.zone };
 let saveTimer;

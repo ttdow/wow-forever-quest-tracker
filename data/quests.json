@@ -84454,5 +84454,88 @@
     "prerequisites": [],
     "previousQuests": [],
     "alternativeTo": "98913"
+  },
+  {
+    "id": "93314",
+    "zone": "Hyjal Summit",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Gods of the Summit",
+    "stage": "Part 1 of 3",
+    "giver": "Jereman",
+    "area": "Rootspire, Hyjal Summit",
+    "coordinates": "",
+    "objective": "After defeating Bandalar, speak to Jereman. Defeat Sylvestris Dusksong, Kathris the Haunted, and Tracker Stillwind to finish exploring the three wings.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/93314",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://loreforeverwow.com/guides/wow-forever-gods-of-the-summit-quest-chain"
+    ],
+    "prerequisites": [],
+    "previousQuests": []
+  },
+  {
+    "id": "99600",
+    "zone": "Hyjal Summit",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Darkness Below",
+    "stage": "Part 2 of 3",
+    "giver": "Jereman",
+    "area": "Hyjal Summit",
+    "coordinates": "",
+    "objective": "Descend into the depths below Hyjal Summit, defeat Nythus the Dreambound, and speak to Jereman.",
+    "areaConfidence": "High",
+    "notes": "",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/99600",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://loreforeverwow.com/guides/wow-forever-gods-of-the-summit-quest-chain"
+    ],
+    "prerequisites": [
+      {
+        "id": "93314",
+        "name": "The Gods of the Summit",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+          "https://loreforeverwow.com/guides/wow-forever-gods-of-the-summit-quest-chain"
+        ]
+      }
+    ],
+    "previousQuests": []
+  },
+  {
+    "id": "99602",
+    "zone": "Hyjal Summit",
+    "level": 60,
+    "minimumLevel": 60,
+    "name": "The Wild King Must Die",
+    "stage": "Part 3 of 3",
+    "giver": "Jereman",
+    "area": "Nythus the Dreambound's chamber, Hyjal Summit",
+    "coordinates": "",
+    "objective": "Take the portal after Nythus to face the Wild King, Valdrus Blackthorne. Defeat him and report to Jereman.",
+    "areaConfidence": "High",
+    "notes": "Rewards the 22-slot Big Bauble Bag.",
+    "sources": [
+      "https://nether.wowhead.com/forever/tooltip/quest/99602",
+      "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+      "https://loreforeverwow.com/guides/wow-forever-gods-of-the-summit-quest-chain"
+    ],
+    "prerequisites": [
+      {
+        "id": "99600",
+        "name": "The Darkness Below",
+        "evidence": "quest-records",
+        "sources": [
+          "https://github.com/Questie/QuestieDB/blob/master/src/corrections/Forever/foreverQuestFixes.lua",
+          "https://loreforeverwow.com/guides/wow-forever-gods-of-the-summit-quest-chain"
+        ]
+      }
+    ],
+    "previousQuests": []
   }
 ]
