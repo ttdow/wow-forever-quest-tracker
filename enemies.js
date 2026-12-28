@@ -12,6 +12,10 @@ const guides = {
     file: 'barrow-deeps', source: 'barrow-deeps#enemies',
     reference: 'Bosses only. ≈ indicates estimated HP.',
   },
+  'Hyjal Summit': {
+    file: 'hyjal-summit', source: 'hyjal-summit#enemies',
+    reference: 'Health, armor, and kill times are from sampled 20-player clears.',
+  },
   'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true },
   'Stratholme Undead': {
     file: 'stratholme-undead', source: 'stratholme#enemies',
@@ -51,7 +55,7 @@ function health(enemy) {
   return (enemy.estimatedHealth ? '≈' : '') + range(enemy.health);
 }
 
-function enemyStats(enemy, paired) {
+function enemyStats(enemy, paired, showLink = true) {
   const stats = element('div', 'enemy-stats');
   if (paired) stats.append(link('npc', enemy.id, `${enemy.name} · #${enemy.id}`));
   const fields = [
@@ -69,7 +73,7 @@ function enemyStats(enemy, paired) {
     stat.append(element('strong', '', value));
     stats.append(stat);
   }
-  if (!paired) stats.append(link('npc', enemy.id, `NPC #${enemy.id}`));
+  if (!paired && showLink) stats.append(link('npc', enemy.id, `NPC #${enemy.id}`));
   return stats;
 }
 
@@ -83,11 +87,12 @@ function enemyCard(enemy, spells) {
     element('span', 'enemy-type', `${enemy.rank} · ${enemy.type}`)
   );
   if (enemy.level) summary.append(element('span', 'enemy-level', `Lv. ${enemy.level}`));
-  if (enemy.health && !enemy.partner) summary.append(element('span', 'enemy-hp', `${health(enemy)} HP`));
+  if (enemy.health && !enemy.partner) summary.append(element('span', 'enemy-hp', `${health(enemy)} ${enemy.sharedHealth ? 'shared HP' : 'HP'}`));
   if (enemy.reaction) summary.append(element('span', 'enemy-hp', enemy.reaction));
   const body = element('div', 'enemy-body');
-  body.append(enemyStats(enemy, Boolean(enemy.partner)));
+  body.append(enemyStats(enemy, Boolean(enemy.partner), !enemy.members?.length));
   if (enemy.partner) body.append(enemyStats(enemy.partner, true));
+  for (const member of enemy.members ?? []) body.append(enemyStats(member, true));
   if (enemy.note) body.append(element('p', 'enemy-note', enemy.note));
   if (enemy.skinning?.length) {
     const skinning = element('p', 'enemy-note');
@@ -99,7 +104,7 @@ function enemyCard(enemy, spells) {
     const spell = spells[id];
     const row = element('li');
     row.append(typeof id === 'number' ? link('spell', id, spell.name) : element('strong', '', spell.name),
-      element('span', 'enemy-cast', [spell.school, spell.cast].filter(Boolean).join(' · ')),
+      element('span', 'enemy-cast', [spell.caster, spell.school, spell.cast].filter(Boolean).join(' · ')),
       element('span', '', spell.effect));
     moves.append(row);
   }
@@ -121,6 +126,7 @@ function build({ enemies, spells }) {
       const card = enemyCard(enemy, spells);
       const text = [enemy.name, enemy.type, enemy.rank, enemy.level, enemy.id,
         enemy.partner?.name, enemy.partner?.id,
+        ...(enemy.members ?? []).flatMap(member => [member.name, member.id]),
         title, enemy.note, enemy.reaction, enemy.resistance, enemy.immune,
         ...(enemy.skinning?.length ? ['skinning', ...enemy.skinning] : []), ...enemy.moves.flatMap(id =>
           [id, ...Object.values(spells[id])])].join(' ').toLowerCase();

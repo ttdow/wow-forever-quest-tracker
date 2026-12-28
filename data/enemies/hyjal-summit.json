@@ -1,0 +1,1159 @@
+{
+  "zone": "Hyjal Summit",
+  "enemies": [
+    {
+      "id": 249790,
+      "name": "Bandalar, Summit Guardian",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1505108,
+        1505108
+      ],
+      "armor": 976,
+      "killSeconds": 128,
+      "kills": 9,
+      "note": "Face Bandalar away. Spread for Heaven's Wrath and free rooted players before the marks explode.",
+      "moves": [
+        1250494,
+        1330887,
+        1281782,
+        1250381,
+        1250387
+      ]
+    },
+    {
+      "id": 250070,
+      "name": "Old Gloomlurker",
+      "group": "boss",
+      "type": "Elemental",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1428900,
+        1428900
+      ],
+      "armor": 976,
+      "killSeconds": 133,
+      "kills": 9,
+      "note": "Fight close enough to see allies through the mist. Pull the boss away from spawned Horrors and kill them first.",
+      "moves": [
+        1271816,
+        1315307,
+        1271848,
+        1306438,
+        1289927,
+        1271867
+      ]
+    },
+    {
+      "id": 263564,
+      "name": "Time-Lost Battalion",
+      "group": "boss",
+      "type": "Humanoid, Giant, Dragonkin",
+      "rank": "Elite",
+      "level": "63",
+      "killSeconds": 147,
+      "kills": 9,
+      "members": [
+        {
+          "id": 250081,
+          "name": "Vaelorian the Sightless",
+          "health": [
+            485826,
+            485826
+          ]
+        },
+        {
+          "id": 250080,
+          "name": "Basaltus the Colossus",
+          "health": [
+            528693,
+            528693
+          ]
+        },
+        {
+          "id": 261790,
+          "name": "Astraea",
+          "health": [
+            428670,
+            428670
+          ]
+        }
+      ],
+      "note": "Vaelorian starts, then Basaltus and Astraea join. All three return for a second round. Keep a tank free for incoming bosses and spread for the overlapping attacks.",
+      "moves": [
+        1290793,
+        1313148,
+        1290729,
+        1291019,
+        1294592,
+        1291107,
+        1291080,
+        1313153,
+        1291146,
+        1291148,
+        1313330
+      ]
+    },
+    {
+      "id": 257638,
+      "name": "Sylvestris Dusksong & Stormwraith",
+      "group": "boss",
+      "type": "Humanoid & Beast",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1980455,
+        1980455
+      ],
+      "sharedHealth": true,
+      "killSeconds": 157,
+      "kills": 7,
+      "members": [
+        {
+          "id": 257638,
+          "name": "Sylvestris Dusksong"
+        },
+        {
+          "id": 250071,
+          "name": "Stormwraith"
+        }
+      ],
+      "note": "Sylvestris and Stormwraith share health. Switch to Stormwraith during Elune's Grace, then tank both when Sylvestris rejoins near 60%.",
+      "moves": [
+        1272771,
+        1272606,
+        1272758,
+        1272794,
+        1272962,
+        1272973,
+        1272982,
+        1307008
+      ]
+    },
+    {
+      "id": 249787,
+      "name": "Anara Chillwind",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1159124,
+        1159124
+      ],
+      "armor": 267,
+      "killSeconds": 103,
+      "kills": 8,
+      "note": "Place Lunar Mark pools away from the group. Use the bridge for Lunar Cascade and clear leftover stars with the voids from Umbral Mark.",
+      "moves": [
+        1271351,
+        1271414,
+        1286114,
+        1270650,
+        1288388,
+        1271352,
+        1270651,
+        1293991
+      ]
+    },
+    {
+      "id": 253861,
+      "name": "Elder Minderel",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "killSeconds": 188,
+      "kills": 9,
+      "members": [
+        {
+          "id": 253861,
+          "name": "Elder Minderel",
+          "health": [
+            914496,
+            914496
+          ]
+        },
+        {
+          "id": 254160,
+          "name": "Huntress Aelandra",
+          "health": [
+            251486,
+            251486
+          ]
+        },
+        {
+          "id": 254161,
+          "name": "Huntress Sylandris",
+          "health": [
+            251486,
+            251486
+          ]
+        }
+      ],
+      "note": "The Restoration of Ala'ro starts with the two Huntresses. Split them and kill them before healing Ala'ro to full to make Minderel vulnerable.",
+      "moves": [
+        1286043,
+        1288558,
+        1288559,
+        1288560,
+        1331079,
+        1289916,
+        1288561,
+        1288471,
+        1300821,
+        1306794,
+        1307848,
+        1331089,
+        1307882,
+        1293889
+      ]
+    },
+    {
+      "id": 250074,
+      "name": "Tracker Stillwind",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1613704,
+        1613704
+      ],
+      "armor": 976,
+      "killSeconds": 138,
+      "kills": 9,
+      "note": "Fire and Frost phases alternate about every 45 seconds. Leave room to run against Howling Wind during Frost.",
+      "moves": [
+        1294270,
+        1294269,
+        1288961,
+        1287976,
+        1289375,
+        1294274,
+        1288908,
+        1294273,
+        1288847,
+        1285990
+      ]
+    },
+    {
+      "id": 250076,
+      "name": "Ancient of Decay",
+      "group": "boss",
+      "type": "Elemental",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        1027826,
+        1027826
+      ],
+      "armor": 976,
+      "killSeconds": 83,
+      "kills": 9,
+      "note": "Stack to place mushrooms together during Putrefaction. Dispel Mycosis away from the group and keep a clear path for the raid.",
+      "moves": [
+        1258277,
+        1258572,
+        1258747,
+        1258753,
+        1259290
+      ]
+    },
+    {
+      "id": 250075,
+      "name": "Gharalis the Abyssal",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "63",
+      "killSeconds": 90,
+      "kills": 9,
+      "members": [
+        {
+          "id": 250075,
+          "name": "Gharalis the Abyssal",
+          "health": [
+            600138,
+            600138
+          ]
+        },
+        {
+          "id": 254472,
+          "name": "Kathris's spirit",
+          "health": [
+            619190,
+            619190
+          ]
+        }
+      ],
+      "note": "Reach 40% on Kathris's spirit after bringing Gharalis down. If the spirit phase ends first, Gharalis returns and the next spirit phase resumes where it left off.",
+      "moves": [
+        1263129,
+        1263086,
+        1263726,
+        1298627,
+        1287664
+      ]
+    },
+    {
+      "id": 250077,
+      "name": "Kathris the Haunted",
+      "group": "boss",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        3588543,
+        3588543
+      ],
+      "armor": 976,
+      "killSeconds": 111,
+      "kills": 9,
+      "note": "Interrupt Shriek and prioritize Fragmented Souls during each intermission. Drop Soul Rip pools away from Kathris to give the raid time to kill the adds.",
+      "moves": [
+        1269554,
+        1269546,
+        1289435,
+        1269404,
+        1270187,
+        1270498,
+        1269555
+      ]
+    },
+    {
+      "id": 250085,
+      "name": "Council of Thorns",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        2125489,
+        2125489
+      ],
+      "sharedHealth": true,
+      "killSeconds": 222,
+      "kills": 8,
+      "members": [
+        {
+          "id": 250085,
+          "name": "Mave Whisperwind",
+          "armor": 1931
+        },
+        {
+          "id": 250084,
+          "name": "Baelin Ashleaf",
+          "armor": 3731
+        },
+        {
+          "id": 250082,
+          "name": "Elder Sendariel",
+          "armor": 3556
+        },
+        {
+          "id": 250083,
+          "name": "Lady Starsong",
+          "armor": 3022
+        }
+      ],
+      "note": "Four druids share a health pool. Interrupt Mave, keep Baelin's roar away from the other druids, and avoid stacking Sendariel's and Starsong's auras on the raid.",
+      "moves": [
+        1289135,
+        1280634,
+        1280564,
+        1280669,
+        1289139,
+        1289140,
+        1289141,
+        1289238,
+        1289145,
+        1289144,
+        1289143,
+        1289126,
+        1281765,
+        1289130,
+        1289128,
+        1289131,
+        1289133,
+        1280468,
+        1280472,
+        1280471
+      ]
+    },
+    {
+      "id": 250078,
+      "name": "Nythus the Dreambound",
+      "group": "boss",
+      "type": "Dragonkin",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        2663470,
+        2663470
+      ],
+      "armor": 267,
+      "killSeconds": 175,
+      "kills": 9,
+      "note": "Keep the frontal away from the raid, free players from brambles, and burn during Dreamless Waking. Nythus becomes friendly at 10% HP.",
+      "moves": [
+        1315237,
+        1270262,
+        1271000,
+        1270260,
+        1270643,
+        1270648
+      ]
+    },
+    {
+      "id": 250079,
+      "name": "The Wild King",
+      "group": "boss",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "63",
+      "health": [
+        2389121,
+        2389121
+      ],
+      "armor": 267,
+      "killSeconds": 203,
+      "kills": 8,
+      "note": "Valdrus Blackthorne cycles through Raven, Thunder Lizard, and Spider forms. Wild Spirits begin at 65% and Wild Form combines mechanics at 45%.",
+      "moves": [
+        1270178,
+        1268774,
+        1269603,
+        1269585,
+        1268826,
+        1269904,
+        1269868,
+        1268815,
+        1269624,
+        1269767,
+        1269045,
+        1269047,
+        1269150,
+        1269048,
+        1269508
+      ]
+    }
+  ],
+  "spells": {
+    "1250494": {
+      "name": "Wild Slash",
+      "school": "Nature",
+      "cast": "1s cast",
+      "effect": "Frontal Nature strike. Face Bandalar away from the raid."
+    },
+    "1330887": {
+      "name": "Thorns Aura",
+      "school": "Nature",
+      "cast": "Passive",
+      "effect": "Reflects Nature damage to melee attackers."
+    },
+    "1281782": {
+      "name": "Force of Nature",
+      "school": "Nature",
+      "cast": "About every 60s",
+      "effect": "Calls seven Treants with 28,634 HP each. Pick them up and cleave them down."
+    },
+    "1250381": {
+      "name": "Entangling Roots",
+      "school": "Nature (Magic)",
+      "cast": "3s cast",
+      "effect": "Roots players for 9 seconds. Dispel the Magic debuff before Heaven's Wrath."
+    },
+    "1250387": {
+      "name": "Heaven's Wrath",
+      "school": "Nature",
+      "cast": "2s cast",
+      "effect": "Marks three players. Each mark explodes after 5 seconds and hits anyone within 10 yards."
+    },
+    "1271816": {
+      "name": "Unnerving Mist",
+      "school": "Nature",
+      "cast": "Persistent",
+      "effect": "Fog hides units more than about 23 yards away. Keep allies and adds in sight."
+    },
+    "1315307": {
+      "name": "Beseech the Mists",
+      "school": "Nature",
+      "cast": "3s cast",
+      "effect": "Summons a Mist-Forgotten Horror with 39,416 HP. Kill it before the next summon."
+    },
+    "1271848": {
+      "name": "Gruesome Wail",
+      "school": "Physical",
+      "effect": "Physical damage to players within 30 yards."
+    },
+    "1306438": {
+      "name": "Mournful Blow",
+      "school": "Physical",
+      "effect": "Knocks back the active tank and drops their threat. The other tank taunts."
+    },
+    "1289927": {
+      "name": "Renewing Fog",
+      "school": "Nature",
+      "cast": "While the Horror is near the boss",
+      "effect": "Heals the Horror. Move Old Gloomlurker away from the add."
+    },
+    "1271867": {
+      "name": "Writhing Agony",
+      "school": "Nature",
+      "cast": "While the Horror lives",
+      "effect": "Pulses raid-wide Nature damage every 2 seconds."
+    },
+    "1290793": {
+      "name": "Chaos Brand",
+      "school": "Fire",
+      "caster": "Vaelorian",
+      "effect": "Marks the tank for 8 seconds, leaving Fel Fire along their path."
+    },
+    "1313148": {
+      "name": "Fel Fire",
+      "school": "Fire",
+      "caster": "Vaelorian",
+      "effect": "Fire pools from Chaos Brand. Keep the raid's movement paths clear."
+    },
+    "1290729": {
+      "name": "Fel Kindling",
+      "school": "Fire (Magic)",
+      "caster": "Vaelorian",
+      "effect": "Burns marked players and splashes nearby allies. Dispel the Magic debuff."
+    },
+    "1291019": {
+      "name": "Metamorphosis",
+      "school": "Fire",
+      "caster": "Vaelorian",
+      "effect": "Enters demon form and fires Chaotic Attack for 10 seconds. Taunt when he returns to normal."
+    },
+    "1294592": {
+      "name": "Chaotic Attack",
+      "school": "Chromatic",
+      "caster": "Vaelorian",
+      "effect": "Fires missiles at random players during Metamorphosis. Spread about 10 yards to limit splash damage."
+    },
+    "1291107": {
+      "name": "Avalanche Wave",
+      "school": "Physical",
+      "caster": "Basaltus",
+      "effect": "Stomps the arena and knocks the raid into the air after a 4-second cast."
+    },
+    "1291080": {
+      "name": "Boulder Toss",
+      "school": "Physical",
+      "caster": "Basaltus",
+      "effect": "Rolls a boulder straight ahead. Move off its path."
+    },
+    "1313153": {
+      "name": "Curse of the Mountain",
+      "school": "Shadow (Curse)",
+      "caster": "Basaltus",
+      "effect": "Curses and roots players before Boulder Toss. Decurse promptly."
+    },
+    "1291146": {
+      "name": "Phasic Rend",
+      "school": "Arcane",
+      "caster": "Astraea",
+      "effect": "Stacking Arcane damage on the tank. It bursts across the raid when the debuff expires."
+    },
+    "1291148": {
+      "name": "Prismatic Aegis",
+      "school": "Arcane",
+      "caster": "Astraea",
+      "effect": "Absorb shield with raid-wide damage and moving orbs. Break the shield and dodge the orbs."
+    },
+    "1313330": {
+      "name": "Arcane Bloom",
+      "school": "Arcane (Magic)",
+      "caster": "Astraea",
+      "effect": "Magic debuff that launches and damages nearby players when cleared. Move away before dispelling."
+    },
+    "1272771": {
+      "name": "Charged Shot",
+      "school": "Physical",
+      "caster": "Sylvestris",
+      "effect": "Knocks back the tank and wipes their threat. Have the other tank ready to taunt."
+    },
+    "1272606": {
+      "name": "Rain of Arrows",
+      "school": "Physical",
+      "caster": "Sylvestris",
+      "effect": "Lingering arrow barrage at a player's location. Move out of the impact area."
+    },
+    "1272758": {
+      "name": "Ricochet",
+      "school": "Physical",
+      "caster": "Sylvestris",
+      "effect": "Arrow bounces between nearby players. Spread about 11 yards apart."
+    },
+    "1272794": {
+      "name": "Elune's Grace",
+      "school": "Arcane",
+      "caster": "Sylvestris",
+      "effect": "Near 80% shared health, greatly reduces damage to Sylvestris. Switch to Stormwraith."
+    },
+    "1272962": {
+      "name": "Storm Leap",
+      "school": "Nature",
+      "caster": "Stormwraith",
+      "effect": "Leaps to a random player and damages and slows others within 10 yards."
+    },
+    "1272973": {
+      "name": "Ruination",
+      "school": "Shadow (Curse)",
+      "caster": "Stormwraith",
+      "effect": "Deadly Shadow damage when this curse expires. Remove it before 10 seconds."
+    },
+    "1272982": {
+      "name": "Rupture",
+      "school": "Physical",
+      "caster": "Stormwraith",
+      "effect": "Short stacking bleed on the tank. Swap at two to three stacks."
+    },
+    "1307008": {
+      "name": "Lightning Aura",
+      "school": "Nature",
+      "caster": "Stormwraith",
+      "effect": "Pulses Nature damage nearby once both enemies are fighting."
+    },
+    "1271351": {
+      "name": "Lunar Mark",
+      "school": "Arcane (Magic)",
+      "cast": "Lunar phase",
+      "effect": "Magic damage over time. Dispel it away from the group to place the Collapsing Star safely."
+    },
+    "1271414": {
+      "name": "Collapsing Star",
+      "school": "Arcane",
+      "cast": "Lunar phase",
+      "effect": "Lingering Arcane damage and a movement slow. Stay out of the star."
+    },
+    "1286114": {
+      "name": "Starfall",
+      "school": "Arcane",
+      "cast": "2.5s cast",
+      "effect": "Stars land at players' locations. Move as the cast finishes."
+    },
+    "1270650": {
+      "name": "Lunar Fire",
+      "school": "Arcane (Magic)",
+      "cast": "Lunar phase",
+      "effect": "Tank debuff that bursts when dispelled. Swap tanks and dispel the affected tank away from others."
+    },
+    "1288388": {
+      "name": "Lunar Cascade",
+      "school": "Arcane",
+      "cast": "At about 50% HP",
+      "effect": "Anara moves to the central well and sends out three knockback waves. Break line of sight under the bridge."
+    },
+    "1271352": {
+      "name": "Umbral Mark",
+      "school": "Shadow (Magic)",
+      "cast": "Umbral phase",
+      "effect": "Magic debuff that creates a pulling void when dispelled. Use voids to consume leftover Collapsing Stars."
+    },
+    "1270651": {
+      "name": "Umbral Fire",
+      "school": "Shadow (Magic)",
+      "cast": "Umbral phase",
+      "effect": "Shadow version of Lunar Fire. Swap tanks and move clear of the raid before dispelling."
+    },
+    "1293991": {
+      "name": "Singularity",
+      "school": "Shadow",
+      "cast": "Umbral phase",
+      "effect": "Pulls players toward a lethal center. Run away from the middle if the cast occurs."
+    },
+    "1286043": {
+      "name": "Prismatic Affliction",
+      "school": "Shadow",
+      "caster": "Minderel",
+      "effect": "Applies three different debuffs across the raid. Assign separate curse, poison, and disease dispels."
+    },
+    "1288558": {
+      "name": "Enfeeble",
+      "school": "Shadow (Curse)",
+      "caster": "Minderel",
+      "effect": "Curse reduces damage dealt and bursts on expiration. Decurse it promptly."
+    },
+    "1288559": {
+      "name": "Bloom",
+      "school": "Nature (Poison)",
+      "caster": "Minderel",
+      "effect": "Heavy ticking Nature damage. Cleanse the poison."
+    },
+    "1288560": {
+      "name": "Wither",
+      "school": "Nature (Disease)",
+      "caster": "Minderel",
+      "effect": "Sustained Nature damage. Cure the disease."
+    },
+    "1331079": {
+      "name": "Moonfire",
+      "school": "Arcane",
+      "caster": "Minderel",
+      "effect": "Arcane hit followed by damage over time on several players. Heal through it."
+    },
+    "1289916": {
+      "name": "Cyclone",
+      "school": "Nature",
+      "caster": "Minderel",
+      "effect": "A tornado travels out and back, stunning and reducing healing received. Dodge both passes."
+    },
+    "1288561": {
+      "name": "Faerie Fire",
+      "school": "Nature",
+      "caster": "Minderel",
+      "effect": "Removes 4,125 armor and reduces resistances for 25 seconds. Swap tanks."
+    },
+    "1288471": {
+      "name": "Glaive",
+      "school": "Physical",
+      "caster": "Both Huntresses",
+      "effect": "Glaive bounces between players. Avoid tight stacks."
+    },
+    "1300821": {
+      "name": "Lucent Beam",
+      "school": "Arcane",
+      "caster": "Both Huntresses",
+      "effect": "Places a beam that keeps dealing Arcane damage. Move the boss and melee out."
+    },
+    "1306794": {
+      "name": "Lunar Rage",
+      "school": "Arcane",
+      "caster": "Both Huntresses",
+      "effect": "At 50% HP the Huntress channels heavy damage around herself. Melee can switch targets until it ends."
+    },
+    "1307848": {
+      "name": "Strength of the Moon",
+      "school": "Arcane",
+      "caster": "Both Huntresses",
+      "effect": "The Huntresses deal more damage when close together. Tank them apart."
+    },
+    "1331089": {
+      "name": "Berserk",
+      "school": "Physical",
+      "caster": "Druid of the Claw",
+      "effect": "Enraged bear gains extreme damage and attack speed. Stun and kite it."
+    },
+    "1307882": {
+      "name": "Debilitate",
+      "school": "Nature",
+      "caster": "Druid of the Talon",
+      "effect": "Channels damage on Ala'ro early in the fight, then targets the raid. Kill the druid quickly."
+    },
+    "1293889": {
+      "name": "Crystallize",
+      "school": "Frost",
+      "caster": "Ala'ro",
+      "effect": "Freezes Minderel and his adds for 10 seconds and makes them take more Fire damage."
+    },
+    "1294270": {
+      "name": "Fiery Armaments",
+      "school": "Fire",
+      "cast": "Fire phase",
+      "effect": "Empowers the boss's weapons with fire and enables Burning Blade and Multi-Shot."
+    },
+    "1294269": {
+      "name": "Burning Blade",
+      "school": "Fire",
+      "cast": "Fire phase",
+      "effect": "Heavy fire cleave in front of the boss. Only the tank should stand there."
+    },
+    "1288961": {
+      "name": "Multi-Shot",
+      "school": "Physical",
+      "cast": "4s channel",
+      "effect": "Fires repeated arrows in a cone aimed at a player. Move sideways out of it."
+    },
+    "1287976": {
+      "name": "Serrated Barb",
+      "school": "Physical",
+      "cast": "0.5s cast",
+      "effect": "Applies a heavy 15-second bleed to several players. Luffa can remove it."
+    },
+    "1289375": {
+      "name": "Biting Chill",
+      "school": "Frost",
+      "cast": "Persistent",
+      "effect": "Frost damage across the raid with a small movement slow."
+    },
+    "1294274": {
+      "name": "Frosted Armaments",
+      "school": "Frost",
+      "cast": "Frost phase",
+      "effect": "Empowers weapons with frost and introduces Freezing Arrow and Howling Wind."
+    },
+    "1288908": {
+      "name": "Pierce Armor",
+      "school": "Physical",
+      "cast": "Frost phase",
+      "effect": "Reduces the tank's armor by 75% for 15 seconds. Swap if the strike lands."
+    },
+    "1294273": {
+      "name": "Chilling Blade",
+      "school": "Frost",
+      "cast": "Frost phase",
+      "effect": "Stacking Frost damage and slow on the tank."
+    },
+    "1288847": {
+      "name": "Freezing Arrow",
+      "school": "Frost",
+      "cast": "1s cast",
+      "effect": "Places two traps that leave ice patches when triggered. The slow can help resist the wind."
+    },
+    "1285990": {
+      "name": "Howling Wind",
+      "school": "Frost",
+      "cast": "3s cast",
+      "effect": "Pushes the raid toward the edge of the platform. Run against the wind or use an ice patch."
+    },
+    "1258277": {
+      "name": "Putrid Strike",
+      "school": "Physical",
+      "effect": "Heavy Physical hit on the active tank."
+    },
+    "1258572": {
+      "name": "Rotting Breath",
+      "school": "Nature",
+      "effect": "Frontal Nature damage and a stacking 25% reduction to healing taken. Face away and swap tanks."
+    },
+    "1258747": {
+      "name": "Mycosis",
+      "school": "Nature (Disease)",
+      "effect": "Disease that drops a mushroom patch when dispelled. Take it away from the raid first."
+    },
+    "1258753": {
+      "name": "Spore-Scarred",
+      "school": "Nature",
+      "cast": "Mushroom patch",
+      "effect": "Stacking vulnerability to Nature damage. Standing in the patch can reapply Mycosis."
+    },
+    "1259290": {
+      "name": "Putrefaction",
+      "school": "Nature",
+      "cast": "7s channel",
+      "effect": "Mushrooms appear at players' feet and explode. Move as a group to leave clear ground."
+    },
+    "1263129": {
+      "name": "Vicious Bite",
+      "school": "Physical",
+      "effect": "Heavy bite followed by a 20-second tank bleed."
+    },
+    "1263086": {
+      "name": "Boiling Scream",
+      "school": "Physical",
+      "cast": "2s cast",
+      "effect": "Hits the raid with Physical damage and leaves an undispellable bleed."
+    },
+    "1263726": {
+      "name": "Rotting Spit",
+      "school": "Shadow",
+      "cast": "3s cast",
+      "effect": "Throws acid globs that leave damaging pools. Keep paths to the water clear."
+    },
+    "1298627": {
+      "name": "Reeking Miasma",
+      "school": "Nature",
+      "effect": "Slows marked players and splashes Nature damage around them. Enter the water to clear it."
+    },
+    "1287664": {
+      "name": "Unstable Possession",
+      "school": "Shadow",
+      "cast": "After the spirit phase",
+      "effect": "Gharalis returns at full HP if Kathris's spirit survives above 40%. The spirit's health carries over."
+    },
+    "1269554": {
+      "name": "Haunt",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Channels raid-wide Shadow damage. Use healing cooldowns as needed."
+    },
+    "1269546": {
+      "name": "Shriek",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Deals heavy raid-wide Shadow damage and silences for 6 seconds. Interrupt every cast."
+    },
+    "1289435": {
+      "name": "Tortured Mind",
+      "school": "Shadow (Curse)",
+      "effect": "Curse that mind-controls targets after 12 seconds. Decurse before it expires."
+    },
+    "1269404": {
+      "name": "Shrouding Bolt",
+      "school": "Shadow",
+      "cast": "1.5s cast",
+      "effect": "Heavy tank hit that doubles damage from the next Shrouding Bolt for 25 seconds. Swap tanks."
+    },
+    "1270187": {
+      "name": "Soul Vigor",
+      "school": "Shadow",
+      "cast": "Intermissions",
+      "effect": "Each ghost spawned increases Kathris's Shadow damage."
+    },
+    "1270498": {
+      "name": "Soul Tether",
+      "school": "Shadow",
+      "cast": "At 30%, 20%, and 10% HP",
+      "effect": "Kathris moves to the center and begins the Soul Rip intermission. Kill the incoming souls before they reach her."
+    },
+    "1269555": {
+      "name": "Soul Rip",
+      "school": "Shadow",
+      "cast": "5s debuff",
+      "effect": "Marked players splash Shadow damage, then drop a pool and spawn a Fragmented Soul with 9,258 HP. Spread and kill the adds."
+    },
+    "1289135": {
+      "name": "Lunar Guidance",
+      "school": "Arcane",
+      "caster": "Mave Whisperwind",
+      "effect": "Nearby council members deal 15% more damage. Separate them from Mave when needed."
+    },
+    "1280634": {
+      "name": "Tranquility",
+      "school": "Nature",
+      "caster": "Mave Whisperwind",
+      "effect": "Channels healing on the council. Interrupt it."
+    },
+    "1280564": {
+      "name": "Rejuvenation",
+      "school": "Nature (Magic)",
+      "caster": "Mave Whisperwind",
+      "effect": "Purgeable healing-over-time effect on a council member."
+    },
+    "1280669": {
+      "name": "Sunfire",
+      "school": "Fire",
+      "caster": "Mave Whisperwind",
+      "effect": "Direct Fire hit on her current target."
+    },
+    "1289139": {
+      "name": "Savage Guidance",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Nearby council members take 5% less damage."
+    },
+    "1289140": {
+      "name": "Rake",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Cat Form hit that leaves a short tank bleed."
+    },
+    "1289141": {
+      "name": "Rip",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Cat Form bleed and movement slow on the tank."
+    },
+    "1289238": {
+      "name": "Tiger's Fury",
+      "school": "Physical (Enrage)",
+      "caster": "Baelin Ashleaf",
+      "effect": "Cat Form enrage increases Physical damage by 30%. Remove with Tranquilizing Shot."
+    },
+    "1289145": {
+      "name": "Empowering Roar",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Bear Form roar buffs allied damage. Use a pillar to break line of sight to the other druids."
+    },
+    "1289144": {
+      "name": "Maul",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Heavy, frequent tank strike during Bear Form."
+    },
+    "1289143": {
+      "name": "Stun",
+      "school": "Physical",
+      "caster": "Baelin Ashleaf",
+      "effect": "Leaving Bear Form stuns Baelin and makes him take 25% more damage for 10 seconds."
+    },
+    "1289126": {
+      "name": "Emerald Weakness",
+      "school": "Nature",
+      "caster": "Elder Sendariel",
+      "effect": "Players near Sendariel receive 15% less healing."
+    },
+    "1281765": {
+      "name": "Force of Nature",
+      "school": "Nature",
+      "caster": "Elder Sendariel",
+      "effect": "Summons Treants with 21,825 HP. Pick them up and cleave them."
+    },
+    "1289130": {
+      "name": "Hurricane",
+      "school": "Nature",
+      "caster": "Elder Sendariel",
+      "effect": "Creates a sustained Nature storm with a 50% slow. Move out."
+    },
+    "1289128": {
+      "name": "Barkskin",
+      "school": "Nature",
+      "caster": "Elder Sendariel",
+      "effect": "Reduces damage to an ally or Treant by 75%. Swap targets when practical."
+    },
+    "1289131": {
+      "name": "Astral Weakness",
+      "school": "Arcane",
+      "caster": "Lady Starsong",
+      "effect": "Nearby players lose 75% Arcane resistance and take more Arcane and Nature damage."
+    },
+    "1289133": {
+      "name": "Mass Insect Swarm",
+      "school": "Nature (Poison)",
+      "caster": "Lady Starsong",
+      "effect": "Nature damage over time and reduced hit chance. Cleanse the poison."
+    },
+    "1280468": {
+      "name": "Moonfire",
+      "school": "Arcane (Magic)",
+      "caster": "Lady Starsong",
+      "effect": "Magic damage over time on the tank. Dispelling leaves an Arcane pool to avoid."
+    },
+    "1280472": {
+      "name": "Starsurge",
+      "school": "Arcane",
+      "caster": "Lady Starsong",
+      "effect": "Heavy Arcane cast on the tank. Keep the target topped up."
+    },
+    "1280471": {
+      "name": "Arcane Wrath",
+      "school": "Arcane",
+      "caster": "Lady Starsong",
+      "effect": "Frequent Arcane bolts on the tank."
+    },
+    "1315237": {
+      "name": "Breath of Decay",
+      "school": "Nature",
+      "cast": "3s cast",
+      "effect": "40-yard frontal Nature cone that adds a stacking 60% Nature vulnerability. Face away and swap at one or two stacks."
+    },
+    "1270262": {
+      "name": "Emerald Lightning",
+      "school": "Nature",
+      "cast": "2s cast",
+      "effect": "Targets the farthest player and jumps to allies within 12 yards. Assign spread ranged players to bait it."
+    },
+    "1271000": {
+      "name": "Crushing Brambles",
+      "school": "Nature",
+      "effect": "Roots five players in 12,833 HP brambles. Destroy the brambles before the rooted players are killed."
+    },
+    "1270260": {
+      "name": "Rootbound Agony",
+      "school": "Nature",
+      "cast": "Persistent",
+      "effect": "Nature damage across the raid every 2 seconds."
+    },
+    "1270643": {
+      "name": "Unstable Dream",
+      "school": "Nature",
+      "cast": "At full mana",
+      "effect": "Raid gains 15% haste and 1,000% mana regeneration for 30 seconds."
+    },
+    "1270648": {
+      "name": "Dreamless Waking",
+      "school": "Nature",
+      "cast": "After Unstable Dream",
+      "effect": "Nythus is stunned for 10 seconds and takes double damage. Save offensive cooldowns for this window."
+    },
+    "1270178": {
+      "name": "Cosmic Wrath",
+      "school": "Nature",
+      "cast": "Human form",
+      "effect": "Uninterruptible Nature bolt on the tank between animal forms."
+    },
+    "1268774": {
+      "name": "Dread Raven Form",
+      "school": "Physical",
+      "cast": "3s cast",
+      "effect": "Changes to Dread Raven Form and gains Dire Laceration and Dreadful Screech."
+    },
+    "1269603": {
+      "name": "Dire Laceration",
+      "school": "Physical",
+      "cast": "Raven and Wild forms",
+      "effect": "Tank bleed that halves healing received. Swap tanks."
+    },
+    "1269585": {
+      "name": "Dreadful Screech",
+      "school": "Shadow (Magic)",
+      "cast": "Raven form and Wild transition",
+      "effect": "Magic fear on five targets. Dispel it or use Tremor Totem."
+    },
+    "1268826": {
+      "name": "Thunder Lizard Form",
+      "school": "Physical",
+      "cast": "3s cast",
+      "effect": "Changes to Thunder Lizard Form and gains Chain Lightning and Savage Slam."
+    },
+    "1269904": {
+      "name": "Chain Lightning",
+      "school": "Nature",
+      "cast": "Lizard and Wild forms",
+      "effect": "Lightning starts at the tank and chains across the raid. Spread and keep the tank separated."
+    },
+    "1269868": {
+      "name": "Savage Slam",
+      "school": "Physical",
+      "cast": "Lizard form",
+      "effect": "Charges a player and stuns nearby players for 4 seconds. Clear the targeted area."
+    },
+    "1268815": {
+      "name": "Spider Form",
+      "school": "Physical",
+      "cast": "3s cast",
+      "effect": "Changes to Spider Form and gains Malignancy and Silken Tomb."
+    },
+    "1269624": {
+      "name": "Malignancy",
+      "school": "Nature (Poison)",
+      "cast": "Spider and Wild forms",
+      "effect": "Long Nature damage over time on five players. Cleanse the poison."
+    },
+    "1269767": {
+      "name": "Silken Tomb",
+      "school": "Physical",
+      "cast": "Spider form",
+      "effect": "Traps five players in 10,694 HP cocoons. Break them quickly."
+    },
+    "1269045": {
+      "name": "Dreamfall",
+      "school": "Nature",
+      "cast": "From 85% HP",
+      "effect": "Persistent raid-wide Nature damage every 2 seconds."
+    },
+    "1269047": {
+      "name": "Convoke the Spirits",
+      "school": "Nature",
+      "cast": "From 65% HP",
+      "effect": "Summons a 14,241 HP Wild Spirit that fixates on a player. Kill or control it before it arrives."
+    },
+    "1269150": {
+      "name": "Wild Form",
+      "school": "Physical",
+      "cast": "At 45% HP",
+      "effect": "Combines the animal forms and adds Assimilation. Silken Tomb and Savage Slam drop out in this phase."
+    },
+    "1269048": {
+      "name": "Assimilation",
+      "school": "Nature",
+      "cast": "Wild Form",
+      "effect": "Green pools damage players and heal Valdrus for damage dealt. Move clear immediately."
+    },
+    "1269508": {
+      "name": "Detonate",
+      "school": "Nature",
+      "caster": "Wild Spirit",
+      "effect": "Explodes when the spirit reaches its fixated target, damaging nearby players."
+    }
+  }
+}
