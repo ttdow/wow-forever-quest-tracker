@@ -34,6 +34,34 @@ test("Premier Grand Marshal weapons use their Forever hand restrictions and offe
   assert.equal(attacks[1].procChance, 0.05);
 });
 
+test("Onyxia gear is selectable and uses its weapon procs and creature bonuses", () => {
+  const { instances } = JSON.parse(readFileSync(new URL("../data/drops.json", import.meta.url)));
+  const drops = instances["Onyxia's Lair"].items;
+  const slots = {
+    "One-Hand": ["mainHand", "offHand"], "Main Hand": ["mainHand"], Thrown: ["ranged"],
+    Neck: ["neck"], Back: ["back"], Wrist: ["wrists"], Hands: ["hands"], Waist: ["waist"],
+    Finger: ["ring1", "ring2"], Trinket: ["trinket1", "trinket2"],
+  };
+  const rewards = [["280877", ["head"]], ["18404", ["neck"]], ["18403", slots.Finger], ["18406", slots.Trinket]];
+  const choices = drops.filter(drop => drop.rogueUsable && slots[drop.slot]).map(drop => [drop.id, slots[drop.slot]]);
+  for (const [id, allowed] of [...choices, ...rewards]) {
+    assert.equal(GEAR_ITEMS.filter(entry => entry.id === id).length, 1);
+    assert.deepEqual(GEAR_SLOTS.filter(slot => fitsGearSlot(item(id), slot)).map(slot => slot.id), allowed);
+  }
+
+  const raidGear = { mainHand: item("17075"), offHand: item("17068"), neck: item("18205"), ranged: item("228165") };
+  const sheet = target => gearComparison(settings, raidGear, raidGear, { target }).baseline;
+  const baseline = sheet("generic");
+  assert.equal(sheet("humanoid").attackPower - baseline.attackPower, 27);
+  assert.equal(sheet("dragonkin").attackPower - baseline.attackPower, 27);
+  const { attacks } = estimateDamage({ ...baseline, weaponProcRates: { viskag: 2, deathbringer: 3 } });
+  for (const [hand, key, ppm] of [[0, "viskag", 2], [1, "deathbringer", 3]]) {
+    const { speed } = hand === 0 ? baseline.mainHand : baseline.offHand;
+    assert.equal(attacks[hand].itemProc.chance, ppm * speed / 60);
+    assert.ok(attacks.find(attack => attack.type === key).expectedDps > 0);
+  }
+});
+
 test("Dal'Rend adds 50 AP once and only with both swords equipped", () => {
   const ap = (mainHand, offHand) => {
     const gear = { mainHand, offHand };

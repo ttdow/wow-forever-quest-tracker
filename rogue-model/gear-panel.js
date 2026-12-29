@@ -1,8 +1,8 @@
-import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=53";
+import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, WEAPON_PROCS } from "./simulator.js?v=54";
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=46";
+} from "./gear.js?v=47";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=4";
 
@@ -53,7 +53,10 @@ function itemDetails(item) {
   }
   if (item.set === "devilsaur") details.push("Devilsaur Armor (2 pieces grant +2% hit)");
   if (item.set === "dalRend") details.push("Dal’Rend’s Arms (2 pieces grant +50 AP)");
+  if (item.set === "grimstitch") details.push("Grimstitch Armor (2 pieces grant +1% hit, 4 grant +24 AP and +36 AP vs. Humanoids, 5 reduce Eviscerate and Death Mark Energy cost by 5)");
+  if (item.set === "eskhandar") details.push("Spirit of Eskhandar (2 pieces grant +30 AP vs. Humanoids, 3 grant +1% crit in the model)");
   if (item.set === "defias") details.push("Defias Enforcer’s Garb (4 pieces grant +1 Swords)");
+  if (item.unmodeled) details.push(`Outside DPS estimate · ${item.unmodeled}`);
   return details;
 }
 

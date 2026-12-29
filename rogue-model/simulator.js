@@ -75,6 +75,8 @@ export const RAID_WEAPON_PROCS = {
 
 // The Gear form has editable rate fields for these weapons only.
 export const WEAPON_PROCS = {
+  viskag: RAID_WEAPON_PROCS.viskag,
+  deathbringer: RAID_WEAPON_PROCS.deathbringer,
   firebolt: { name: "Teebu’s · Firebolt", rate: 1, school: "Fire", damage: 140, description: "Firebolt · 140 Fire damage" },
   deepWoodsWrath: { name: "Axe of the Deep Woods · Wrath", rate: 1, school: "Nature", damageRange: [105, 147],
     description: "Wrath · 105–147 Nature damage" },
