@@ -8,6 +8,10 @@ const group = $('#enemy-group');
 const expand = $('#enemy-expand');
 const groups = { boss: 'Bosses', rare: 'Rares', trash: 'Trash mobs', add: 'Encounter adds', outside: 'Cavern of Mists' };
 const guides = {
+  "Onyxia's Lair": {
+    file: 'onyxias-lair', source: 'onyxias-lair#enemies',
+    reference: 'Encounter health, armor, and kill time come from sampled 40-player clears.',
+  },
   'The Barrow Deeps': {
     file: 'barrow-deeps', source: 'barrow-deeps#enemies',
     reference: 'Bosses only. ≈ indicates estimated HP.',

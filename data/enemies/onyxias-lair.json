@@ -1,0 +1,149 @@
+{
+  "zone": "Onyxia's Lair",
+  "enemies": [
+    {
+      "id": 10184,
+      "name": "Onyxia",
+      "group": "boss",
+      "type": "Dragonkin",
+      "rank": "Boss",
+      "level": "63",
+      "health": [3989203, 3989203],
+      "armor": 976,
+      "killSeconds": 270,
+      "kills": 7,
+      "skinning": ["Scale of Onyxia"],
+      "note": "Stay on her flanks while she's grounded. She takes off around 65% and lands around 40%. Spread during the air phase and plan for raid-wide fear once she lands. She enrages after 12 minutes.",
+      "moves": [18435, 19983, 18500, 15847, 18392, 20171, 1297517, 1297588, 22191, 22686, 1297431, 19633, 20279]
+    },
+    {
+      "id": 12129,
+      "name": "Onyxian Warder",
+      "group": "trash",
+      "type": "Dragonkin",
+      "rank": "Elite",
+      "level": "60–63",
+      "note": "Entrance tunnel trash on the way to Onyxia.",
+      "moves": []
+    },
+    {
+      "id": 267197,
+      "name": "Onyxian Lair Guard",
+      "group": "add",
+      "type": "Dragonkin",
+      "rank": "Elite",
+      "level": "61",
+      "health": [472079, 472079],
+      "note": "Two guards join during the air phase. Off-tank them away from the raid and move out during Blast Nova.",
+      "moves": [1298428, 1298437, 1298438]
+    },
+    {
+      "id": 11262,
+      "name": "Onyxian Whelp",
+      "group": "add",
+      "type": "Dragonkin",
+      "rank": "Normal",
+      "level": "56–57",
+      "health": [34399, 34399],
+      "note": "Whelps hatch from the side pits during the air phase and continue spawning after Onyxia lands. Let tanks group them before using area damage.",
+      "moves": [21543]
+    }
+  ],
+  "spells": {
+    "18435": {
+      "name": "Flame Breath",
+      "school": "Fire",
+      "cast": "2s cast",
+      "effect": "A frontal cone used while Onyxia is on the ground. Keep her facing away from the raid."
+    },
+    "19983": {
+      "name": "Cleave",
+      "school": "Physical",
+      "effect": "Hits the tank and nearby targets in front of Onyxia."
+    },
+    "18500": {
+      "name": "Wing Buffet",
+      "school": "Physical",
+      "cast": "1s cast",
+      "effect": "Knocks back targets in front of Onyxia. The tank can brace against a wall."
+    },
+    "15847": {
+      "name": "Tail Sweep",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Knocks back players behind Onyxia and can send them into the whelp eggs."
+    },
+    "18392": {
+      "name": "Fireball",
+      "school": "Fire",
+      "cast": "3s cast",
+      "effect": "Bombards players during the air phase and splashes nearby allies. Spread out."
+    },
+    "20171": {
+      "name": "Summon Onyxian Whelps",
+      "effect": "Whelp waves hatch from the side pits during the air phase."
+    },
+    "1297517": {
+      "name": "Deep Breath (windup)",
+      "cast": "5s cast",
+      "effect": "Onyxia lines up a breath across the chamber during the air phase. Move sideways out of its path."
+    },
+    "1297588": {
+      "name": "Deep Breath (sweep)",
+      "school": "Fire",
+      "cast": "Triggered",
+      "effect": "Scorches players in the breath's path after the windup."
+    },
+    "22191": {
+      "name": "Heated Ground",
+      "school": "Fire",
+      "cast": "Triggered",
+      "effect": "Leaves a fire hazard along the Deep Breath path. Wait for it to clear before crossing."
+    },
+    "22686": {
+      "name": "Bellowing Roar",
+      "cast": "1.5s cast",
+      "effect": "Fears the raid after Onyxia lands. Fear Ward, Tremor Totem, and Berserker Rage can help keep the tank in place."
+    },
+    "1297431": {
+      "name": "Lava Eruption",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Lava erupts from the floor cracks in the final phase. Stand between the cracks."
+    },
+    "19633": {
+      "name": "Knock Away",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Knocks the target back and reduces their threat. Keep another tank high on threat."
+    },
+    "20279": {
+      "name": "Summon Player",
+      "cast": "Instant",
+      "effect": "Pulls an unreachable player into melee range during the final phase."
+    },
+    "1298428": {
+      "name": "Blast Nova",
+      "school": "Fire",
+      "cast": "5s cast",
+      "effect": "Deals Fire damage within 12 yards of the guard. Step out before the cast finishes."
+    },
+    "1298437": {
+      "name": "Ignite Weapon (buff)",
+      "school": "Fire",
+      "cast": "2s cast",
+      "effect": "Empowers the guard's melee attacks to splash Fire damage."
+    },
+    "1298438": {
+      "name": "Ignite Weapon (hit)",
+      "school": "Fire",
+      "cast": "Melee proc",
+      "effect": "An empowered hit splashes Fire damage within 5 yards of the target."
+    },
+    "21543": {
+      "name": "Teleport to Player",
+      "cast": "Instant",
+      "effect": "The whelp teleports to a player. Tanks should watch for whelps near the healers."
+    }
+  }
+}
