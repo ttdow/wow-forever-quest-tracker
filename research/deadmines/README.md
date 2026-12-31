@@ -1,0 +1,15 @@
+# Deadmines
+
+## Maps
+
+The [map](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Deadmines&view=map) has four views. Westfall approach covers the quest pickups, Moonbrook entrance and Alba Fairmoon at the exit. Entrance tunnels covers the instance portal and the undead branch for *Oh Brother…* and *Collecting Memories*. Dungeon mine runs from the instance portal to the Defias Cannon. Ironclad Cove covers the docks, ship and exit route. [Map data](../../data/maps/deadmines.json) · [ForeverDB dungeon registry](https://foreverdb.net/data/dungeons/36.json) · [Method's maps](https://www.method.gg/wow-forever/dungeons/the-deadmines#dungeon-map)
+
+The mine uses Forever minimap artwork (1125 × 725 pixels, build 1.60.1.71619). Classic spawn coordinates project to image pixels as `(2 × (−335.85 − worldY), 2 × (21.09 − worldX))`. The Mast Room and Goblin Foundry have three Classic chest candidates on this view. The Chest spawns layer starts hidden. [Minimap](https://foreverdb.net/img/dungeonmaps/36/1.webp) · [Classic spawn and chest-pool data](https://github.com/cmangos/classic-db/blob/master/Updates/Instances/036_deadmines.sql)
+
+Method’s illustrated entrance and cove maps provide approximate guide positions. Patrols can move from the marked locations. The forge marker shows the quest area, and Alba’s pickup at 52.5, 53.1 and hand-in at 38.7, 83.7 use Forever player observations. Map artwork is credited to Blizzard Entertainment. The Classic-derived location data uses [GPL-3.0](../desolace-map/LICENSE-GPL-3.0.txt). [Entrance tunnels artwork](https://www.method.gg/images/uploads/guides/1510413-the-deadmines-1.jpg) · [Ironclad Cove artwork](https://www.method.gg/images/uploads/guides/1510219-the-deadmines-3.jpg) · [Forge quest](https://foreverdb.net/quest/92753) · [Detonator quest](https://foreverdb.net/quest/92819)
+
+## Enemies
+
+The [Enemies tab](https://ttdow.github.io/wow-forever-quest-tracker/#zone=Deadmines&view=enemies) has 31 cards and 39 linked abilities. Sneed’s Shredder and Sneed share a card with separate stats. Miner Johnson and the two tunnel rares appear under Rares. Foreman Thistlenettle and the undead mining enemies appear under Entrance tunnels. [Enemy data](../../data/enemies/deadmines.json) · [Method encounter and trash guide](https://www.method.gg/wow-forever/dungeons/the-deadmines) · [Warcraft Tavern guide](https://www.warcrafttavern.com/forever/guides/the-deadmines/)
+
+Names, levels and ranks use Forever tooltips. HP comes from QuestieDB’s Forever records. Armor, mana, attack speeds and the Classic move assignments come from CMaNGOS templates and scripts. Some live tuning may differ. Kill times come from ForeverDB samples through December 29, 2026. The Sneed card shows the recorded encounter duration. [Forever NPC tooltip](https://nether.wowhead.com/forever/tooltip/npc/642) · [QuestieDB](https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua) · [Classic templates](https://github.com/cmangos/classic-db/releases/tag/latest) · [Forever encounter samples](https://foreverdb.net/data/dungeons/36.json)

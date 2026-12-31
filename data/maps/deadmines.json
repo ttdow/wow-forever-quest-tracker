@@ -1,0 +1,585 @@
+{
+  "zone": "Deadmines",
+  "updated": "2026-12-29",
+  "map": {
+    "appearance": "dungeon",
+    "source": "https://foreverdb.net/data/dungeons/36.json",
+    "coordinateSystem": "guide-image",
+    "attribution": "World of Warcraft © Blizzard Entertainment"
+  },
+  "floors": [
+    {
+      "id": "mine",
+      "name": "Dungeon mine",
+      "image": "./assets/maps/deadmines.webp",
+      "width": 1125,
+      "height": 725,
+      "source": "https://foreverdb.net/img/dungeonmaps/36/1.webp",
+      "coordinateSystem": "guide-image",
+      "note": "Follow the tunnels through the Mast Room and Goblin Foundry. Use the Defias Cannon to open the way to Ironclad Cove. Pins use Classic positions unless marked approximate.",
+      "focus": [
+        4,
+        5,
+        62,
+        96
+      ],
+      "worldProjection": {
+        "originX": 21.09,
+        "originY": -335.85,
+        "pixelsPerYard": 2.0
+      }
+    },
+    {
+      "id": "ironclad-cove",
+      "name": "Ironclad Cove",
+      "image": "./assets/maps/deadmines-ironclad-cove.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "https://www.method.gg/images/uploads/guides/1510219-the-deadmines-3.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "Cross the docks to the ship. Boss and exit pins are approximate. Cookie and Captain Greenskin patrol.",
+      "focus": [
+        13,
+        11,
+        83,
+        90
+      ]
+    },
+    {
+      "id": "entrance-tunnels",
+      "name": "Entrance tunnels",
+      "image": "./assets/maps/deadmines-entrance-tunnels.jpg",
+      "width": 1200,
+      "height": 675,
+      "source": "https://www.method.gg/images/uploads/guides/1510413-the-deadmines-1.jpg",
+      "coordinateSystem": "guide-image",
+      "note": "The undead miners and Foreman Thistlenettle are outside the instance. Take the southwest branch for both quests before entering the portal.",
+      "focus": [
+        22,
+        7,
+        74,
+        98
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Westfall approach",
+      "image": "./assets/maps/westfall.webp",
+      "width": 1002,
+      "height": 668,
+      "source": "https://foreverdb.net/img/maps/game/1436.webp",
+      "coordinateSystem": "zone-percent",
+      "note": "Pick up quests at Sentinel Hill, then enter the mines under Moonbrook. Alba Fairmoon waits at the exit in the hills south of town.",
+      "focus": [
+        32,
+        42,
+        63,
+        90
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "dungeon-entrance",
+      "name": "Dungeon entrance",
+      "category": "entrance",
+      "floor": "mine",
+      "x": 8.8222,
+      "y": 9.8381,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Inside the instance. Return through the portal to reach the Moonbrook tunnels.",
+      "world": {
+        "map": 36,
+        "x": -14.5732,
+        "y": -385.475,
+        "z": 62.4561
+      },
+      "destinationFloor": "entrance-tunnels"
+    },
+    {
+      "id": "rhahkzor",
+      "name": "Rhahk'Zor",
+      "category": "boss",
+      "floor": "mine",
+      "x": 20.8579,
+      "y": 58.6926,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "The first boss, next to the Factory Door.",
+      "world": {
+        "map": 36,
+        "x": -191.67081,
+        "y": -453.17554,
+        "z": 54.52111
+      },
+      "npcId": "644",
+      "drops": true
+    },
+    {
+      "id": "miner-johnson",
+      "name": "Miner Johnson",
+      "category": "rare",
+      "floor": "mine",
+      "x": 34.89,
+      "y": 48.045,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Possible rare in a side tunnel on the way to the Mast Room.",
+      "world": {
+        "map": 36,
+        "x": -153.07313537597656,
+        "y": -532.1063842773438,
+        "z": 49.682621002197266
+      },
+      "npcId": "3586",
+      "drops": true
+    },
+    {
+      "id": "sneed",
+      "name": "Sneed's Shredder and Sneed",
+      "category": "boss",
+      "floor": "mine",
+      "x": 30.7564,
+      "y": 91.1446,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "The Shredder patrols the Mast Room. Defeat it for the quest sprocket, then finish Sneed.",
+      "world": {
+        "map": 36,
+        "x": -309.30902,
+        "y": -508.85501,
+        "z": 57.30009
+      },
+      "npcId": "642",
+      "questIds": [
+        "2040"
+      ],
+      "drops": true
+    },
+    {
+      "id": "gilnid",
+      "name": "Gilnid",
+      "category": "boss",
+      "floor": "mine",
+      "x": 42.8101,
+      "y": 54.9127,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Gilnid guards the Goblin Foundry passage.",
+      "world": {
+        "map": 36,
+        "x": -177.9685821533203,
+        "y": -576.656982421875,
+        "z": 19.310699462890625
+      },
+      "npcId": "1763",
+      "drops": true
+    },
+    {
+      "id": "hidden-forge",
+      "name": "Hidden forge",
+      "category": "quest-target",
+      "floor": "mine",
+      "x": 43.2,
+      "y": 63.9,
+      "verification": "community-reference",
+      "sources": [
+        "destruction",
+        "classic"
+      ],
+      "note": "Place Alba Fairmoon’s explosives near the forge. This pin marks the foundry area, where the quest directs you.",
+      "approximate": true,
+      "questIds": [
+        "92753"
+      ]
+    },
+    {
+      "id": "gunpowder",
+      "name": "Defias Gunpowder",
+      "category": "quest-object",
+      "floor": "mine",
+      "x": 50.0327,
+      "y": 35.1722,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Pick up the gunpowder here, then use it on the cannon.",
+      "world": {
+        "map": 36,
+        "x": -106.4094,
+        "y": -617.28369,
+        "z": 13.84952
+      },
+      "objectId": "17155"
+    },
+    {
+      "id": "defias-cannon",
+      "name": "Defias Cannon",
+      "category": "quest-object",
+      "floor": "mine",
+      "x": 57.5687,
+      "y": 35.4901,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Fire the cannon using Defias Gunpowder. It breaks the Iron Clad Door and opens the way to the docks.",
+      "world": {
+        "map": 36,
+        "x": -107.56168,
+        "y": -659.67371,
+        "z": 7.21211
+      },
+      "objectId": "16398",
+      "destinationFloor": "ironclad-cove"
+    },
+    {
+      "id": "chest-101",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "mine",
+      "x": 25.1824,
+      "y": 91.8996,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Mast Room chest candidate from the Classic spawn pool.",
+      "world": {
+        "map": 36,
+        "x": -312.04596,
+        "y": -477.50092,
+        "z": 49.59791
+      },
+      "objectId": "75293",
+      "spawnGuid": 3600101
+    },
+    {
+      "id": "chest-102",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "mine",
+      "x": 34.9676,
+      "y": 88.8211,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Mast Room chest candidate from the Classic spawn pool.",
+      "world": {
+        "map": 36,
+        "x": -300.88666,
+        "y": -532.54248,
+        "z": 49.42362
+      },
+      "objectId": "75293",
+      "spawnGuid": 3600102
+    },
+    {
+      "id": "chest-103",
+      "name": "Large Battered Chest",
+      "category": "dungeon-chest",
+      "floor": "mine",
+      "x": 47.4436,
+      "y": 63.5299,
+      "verification": "classic-derived",
+      "sources": [
+        "classic",
+        "client"
+      ],
+      "note": "Goblin Foundry chest candidate from the Classic spawn pool.",
+      "world": {
+        "map": 36,
+        "x": -209.206,
+        "y": -602.72,
+        "z": 19.3065
+      },
+      "objectId": "75293",
+      "spawnGuid": 3600103
+    },
+    {
+      "id": "to-foundry",
+      "name": "Goblin Foundry passage",
+      "category": "entrance",
+      "floor": "ironclad-cove",
+      "x": 18.25,
+      "y": 68.0,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Follow this route from the foundry toward the docks.",
+      "destinationFloor": "mine"
+    },
+    {
+      "id": "smite",
+      "name": "Mr. Smite",
+      "category": "boss",
+      "floor": "ironclad-cove",
+      "x": 50.8333,
+      "y": 20.2963,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Guards the approach to the ship with two Defias Blackguards.",
+      "approximate": true,
+      "npcId": "646",
+      "drops": true
+    },
+    {
+      "id": "cookie",
+      "name": "Cookie",
+      "category": "boss",
+      "floor": "ironclad-cove",
+      "x": 54.1667,
+      "y": 52.8889,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Patrols the lower deck.",
+      "approximate": true,
+      "npcId": "645",
+      "drops": true
+    },
+    {
+      "id": "greenskin",
+      "name": "Captain Greenskin",
+      "category": "boss",
+      "floor": "ironclad-cove",
+      "x": 58.8333,
+      "y": 37.1852,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Patrols the upper deck with Defias escorts.",
+      "approximate": true,
+      "npcId": "647",
+      "drops": true
+    },
+    {
+      "id": "vancleef",
+      "name": "Edwin VanCleef",
+      "category": "boss",
+      "floor": "ironclad-cove",
+      "x": 58.8333,
+      "y": 44.5926,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "On the upper deck by the cabin. Loot VanCleef’s head and check for An Unsent Letter.",
+      "approximate": true,
+      "npcId": "639",
+      "questIds": [
+        "166",
+        "373"
+      ],
+      "drops": true
+    },
+    {
+      "id": "exit-route",
+      "name": "Passage toward Westfall",
+      "category": "entrance",
+      "floor": "ironclad-cove",
+      "x": 76.0833,
+      "y": 41.6296,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Cross the gangplank on the far side of the ship and follow the cavern wall to the exit tunnel. Alba is outside.",
+      "approximate": true,
+      "destinationFloor": "approach",
+      "questIds": [
+        "92753",
+        "92819"
+      ]
+    },
+    {
+      "id": "moonbrook-stairs",
+      "name": "Entrance from Moonbrook",
+      "category": "entrance",
+      "floor": "entrance-tunnels",
+      "x": 60.3333,
+      "y": 15.1111,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Follow the mine passages below Moonbrook. The undead miners occupy a separate branch.",
+      "destinationFloor": "approach"
+    },
+    {
+      "id": "portal",
+      "name": "Deadmines portal",
+      "category": "entrance",
+      "floor": "entrance-tunnels",
+      "x": 28.9167,
+      "y": 51.1111,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Enter here to start the instanced dungeon.",
+      "destinationFloor": "mine"
+    },
+    {
+      "id": "undead-miners",
+      "name": "Foreman Thistlenettle and undead miners",
+      "category": "quest-target",
+      "floor": "entrance-tunnels",
+      "x": 51.6667,
+      "y": 77.4815,
+      "verification": "community-reference",
+      "sources": [
+        "method"
+      ],
+      "note": "Kill Foreman Thistlenettle for his badge and the nearby undead miners for Miners’ Union Cards.",
+      "approximate": true,
+      "npcId": "626",
+      "questIds": [
+        "167",
+        "168"
+      ]
+    },
+    {
+      "id": "sentinel-hill",
+      "name": "Gryan Stoutmantle and Scout Riell",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 56.5,
+      "y": 47.45,
+      "verification": "community-reference",
+      "sources": [
+        "westfall"
+      ],
+      "note": "Pick up the VanCleef and bandana quests by the Sentinel Hill tower. Gryan is near 56.3, 47.5 and Scout Riell is near 56.7, 47.3.",
+      "questIds": [
+        "65",
+        "135",
+        "142",
+        "166",
+        "214"
+      ]
+    },
+    {
+      "id": "alba-pickup",
+      "name": "Alba Fairmoon",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 52.5,
+      "y": 53.1,
+      "verification": "forever-confirmed",
+      "sources": [
+        "destruction"
+      ],
+      "note": "Start the Destruction in Deadmines step here after completing Explosive Consultation.",
+      "npcId": "253279",
+      "questIds": [
+        "92753"
+      ]
+    },
+    {
+      "id": "moonbrook",
+      "name": "Moonbrook mine entrance",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 42.5,
+      "y": 71.8,
+      "verification": "community-reference",
+      "sources": [
+        "westfall",
+        "method"
+      ],
+      "note": "Enter the building in Moonbrook and take the passage down into the mines.",
+      "approximate": true,
+      "destinationFloor": "entrance-tunnels",
+      "questIds": [
+        "155"
+      ]
+    },
+    {
+      "id": "instance-portal-approach",
+      "name": "Deadmines instance portal (underground)",
+      "category": "entrance",
+      "floor": "approach",
+      "x": 38.16,
+      "y": 77.48,
+      "verification": "community-reference",
+      "sources": [
+        "client"
+      ],
+      "note": "The portal is below ground. Get there by following the tunnels from the Moonbrook entrance.",
+      "destinationFloor": "mine"
+    },
+    {
+      "id": "alba-exit",
+      "name": "Alba Fairmoon at the exit",
+      "category": "quest-giver",
+      "floor": "approach",
+      "x": 38.7,
+      "y": 83.7,
+      "verification": "forever-confirmed",
+      "sources": [
+        "destruction",
+        "detonator"
+      ],
+      "note": "Meet Alba in the hills south of Moonbrook, then use her detonator.",
+      "npcId": "253279",
+      "questIds": [
+        "92753",
+        "92819"
+      ]
+    }
+  ],
+  "sources": {
+    "client": {
+      "name": "ForeverDB dungeon registry",
+      "url": "https://foreverdb.net/data/dungeons/36.json"
+    },
+    "classic": {
+      "name": "CMaNGOS Deadmines spawn data",
+      "url": "https://github.com/cmangos/classic-db/blob/master/Updates/Instances/036_deadmines.sql"
+    },
+    "method": {
+      "name": "Method Deadmines guide",
+      "url": "https://www.method.gg/wow-forever/dungeons/the-deadmines"
+    },
+    "westfall": {
+      "name": "Forever Westfall map",
+      "url": "https://foreverdb.net/maps/1436"
+    },
+    "destruction": {
+      "name": "Destruction in Deadmines",
+      "url": "https://foreverdb.net/quest/92753"
+    },
+    "detonator": {
+      "name": "Destruction in Deadmines follow-up",
+      "url": "https://foreverdb.net/quest/92819"
+    }
+  }
+}

@@ -6,8 +6,12 @@ const list = $('#enemies');
 const search = $('#enemy-search');
 const group = $('#enemy-group');
 const expand = $('#enemy-expand');
-const groups = { boss: 'Bosses', rare: 'Rares', trash: 'Trash mobs', add: 'Encounter adds', outside: 'Cavern of Mists' };
+const groups = { boss: 'Bosses', rare: 'Rares', trash: 'Trash mobs', add: 'Encounter adds', outside: 'Entrance tunnels' };
 const guides = {
+  Deadmines: {
+    file: 'deadmines', source: 'deadmines#enemies',
+    reference: 'Combat stats and abilities use Forever and Classic references. Kill times are from ForeverDB.',
+  },
   "Onyxia's Lair": {
     file: 'onyxias-lair', source: 'onyxias-lair#enemies',
     reference: 'Encounter health, armor, and kill time come from sampled 40-player clears.',
@@ -20,7 +24,7 @@ const guides = {
     file: 'hyjal-summit', source: 'hyjal-summit#enemies',
     reference: 'Health, armor, and kill times are from sampled 20-player clears.',
   },
-  'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true },
+  'Wailing Caverns': { file: 'wailing-caverns', source: 'wailing-caverns-map#enemies', classic: true, outside: 'Cavern of Mists' },
   'Stratholme Undead': {
     file: 'stratholme-undead', source: 'stratholme#enemies',
     reference: 'Combat stats and move lists use Classic references. Kill times come from ForeverDB.',
@@ -118,10 +122,10 @@ function enemyCard(enemy, spells) {
   return card;
 }
 
-function build({ enemies, spells }) {
+function build({ enemies, spells }, outsideTitle) {
   const fragment = document.createDocumentFragment();
   const built = [];
-  for (const [key, title] of Object.entries(groups)) {
+  for (const [key, title] of Object.entries({ ...groups, outside: outsideTitle ?? groups.outside })) {
     const section = element('section', 'enemy-section');
     const heading = element('h2');
     const entries = [];
@@ -214,7 +218,7 @@ async function show(zone) {
     const data = await response.json();
     if (signal.aborted) return;
     if (data.zone !== zone) throw new Error('Wrong zone');
-    build(data);
+    build(data, guide.outside);
     filter();
   } catch {
     if (signal.aborted) return;

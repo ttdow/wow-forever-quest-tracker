@@ -1,0 +1,851 @@
+{
+  "zone": "Deadmines",
+  "enemies": [
+    {
+      "id": 644,
+      "name": "Rhahk'Zor",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "19",
+      "health": [
+        4490,
+        4490
+      ],
+      "armor": 817,
+      "swing": 3.5,
+      "group": "boss",
+      "killSeconds": 38,
+      "kills": 33,
+      "note": "Clear the Watchmen before pulling. Rhahk'Zor guards the Factory Door.",
+      "moves": [
+        6304
+      ]
+    },
+    {
+      "id": 642,
+      "name": "Sneed's Shredder",
+      "type": "Mechanical",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        3872,
+        3872
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "boss",
+      "killSeconds": 62,
+      "kills": 33,
+      "partner": {
+        "id": 643,
+        "name": "Sneed",
+        "health": [
+          2420,
+          2420
+        ],
+        "armor": 852,
+        "swing": 2.0
+      },
+      "note": "Clear space before pulling the Shredder. Sneed jumps out when it dies and disarms the tank. The quest sprocket comes from the Shredder.",
+      "moves": [
+        7399,
+        3603,
+        5141,
+        6713
+      ]
+    },
+    {
+      "id": 1763,
+      "name": "Gilnid",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        2904,
+        2904
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "boss",
+      "killSeconds": 36,
+      "kills": 33,
+      "note": "Pull Gilnid away from nearby foundry workers. Watch for patrols when returning through cleared rooms.",
+      "moves": [
+        5213
+      ]
+    },
+    {
+      "id": 646,
+      "name": "Mr. Smite",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        3872,
+        3872
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "boss",
+      "killSeconds": 76,
+      "kills": 33,
+      "note": "Kill the two Blackguards first. Smite stuns the party around two-thirds and one-third health while swapping weapons.",
+      "moves": [
+        6432,
+        12787,
+        6435
+      ]
+    },
+    {
+      "id": 645,
+      "name": "Cookie",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        2904,
+        2904
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "boss",
+      "killSeconds": 36,
+      "kills": 33,
+      "note": "Patrols the ship. Pull him clear of other packs and interrupt Cookie's Cooking.",
+      "moves": [
+        6306,
+        5174
+      ]
+    },
+    {
+      "id": 647,
+      "name": "Captain Greenskin",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        2904,
+        2904
+      ],
+      "armor": 852,
+      "swing": 2.5,
+      "group": "boss",
+      "killSeconds": 41,
+      "kills": 32,
+      "note": "Patrols the upper deck with Defias escorts. Face him away and remove Poisoned Harpoon if you can.",
+      "moves": [
+        5208,
+        5532
+      ]
+    },
+    {
+      "id": 639,
+      "name": "Edwin VanCleef",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "21",
+      "health": [
+        4168,
+        4168
+      ],
+      "armor": 888,
+      "swing": 1.5,
+      "group": "boss",
+      "killSeconds": 49,
+      "kills": 33,
+      "note": "Kill the two hidden Blackguards first. Be ready for another pair around half health. Loot VanCleef's head and check for An Unsent Letter.",
+      "moves": [
+        3391,
+        5200
+      ]
+    },
+    {
+      "id": 3586,
+      "name": "Miner Johnson",
+      "type": "Humanoid",
+      "rank": "Rare Elite",
+      "level": "19",
+      "health": [
+        1347,
+        1347
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "rare",
+      "killSeconds": 19,
+      "kills": 2,
+      "note": "May spawn in the side tunnel on the way to the Mast Room. The armor debuff makes nearby packs riskier.",
+      "moves": [
+        12097
+      ]
+    },
+    {
+      "id": 596,
+      "name": "Brainwashed Noble",
+      "type": "Humanoid",
+      "rank": "Rare Elite",
+      "level": "18",
+      "health": [
+        1061,
+        1061
+      ],
+      "mana": [
+        1020,
+        1020
+      ],
+      "armor": 422,
+      "swing": 2.0,
+      "group": "rare",
+      "note": "Rare caster in the uninstanced Moonbrook tunnels.",
+      "moves": [
+        12544,
+        228,
+        512,
+        9053
+      ]
+    },
+    {
+      "id": 599,
+      "name": "Marisa du'Paige",
+      "type": "Humanoid",
+      "rank": "Rare Elite",
+      "level": "18",
+      "health": [
+        1062,
+        1062
+      ],
+      "mana": [
+        2040,
+        2040
+      ],
+      "armor": 422,
+      "swing": 2.0,
+      "group": "rare",
+      "note": "Rare caster in the uninstanced Moonbrook tunnels.",
+      "moves": [
+        700,
+        228,
+        512,
+        9053
+      ]
+    },
+    {
+      "id": 598,
+      "name": "Defias Miner",
+      "type": "Humanoid",
+      "rank": "Normal",
+      "level": "17–18",
+      "health": [
+        417,
+        417
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Non-elite worker in the mine. It can run for help at low health.",
+      "moves": [
+        6016
+      ]
+    },
+    {
+      "id": 4416,
+      "name": "Defias Strip Miner",
+      "type": "Humanoid",
+      "rank": "Normal",
+      "level": "18–19",
+      "health": [
+        417,
+        449
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Non-elite worker in the deeper mine.",
+      "moves": [
+        6016
+      ]
+    },
+    {
+      "id": 1725,
+      "name": "Defias Watchman",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "16–18",
+      "health": [
+        1068,
+        1158
+      ],
+      "armor": 748,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Ranged guard found before and after the instance portal. Use corners to pull it into melee.",
+      "moves": [
+        6660
+      ]
+    },
+    {
+      "id": 634,
+      "name": "Defias Overseer",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "17–18",
+      "health": [
+        1158,
+        1251
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Kill it early when it is grouped with other Defias. One can arrive when the gunpowder is taken.",
+      "moves": [
+        5115
+      ]
+    },
+    {
+      "id": 1729,
+      "name": "Defias Evoker",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "17–18",
+      "health": [
+        990,
+        1062
+      ],
+      "mana": [
+        1876,
+        2040
+      ],
+      "armor": 633,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Interrupt Flamestrike or move out of the targeted area.",
+      "moves": [
+        11829,
+        12544,
+        4979
+      ]
+    },
+    {
+      "id": 4417,
+      "name": "Defias Taskmaster",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "18–19",
+      "health": [
+        1251,
+        1347
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Ranged guard in the Mast Room tunnels. Pull it around corners.",
+      "moves": [
+        6685,
+        6660
+      ]
+    },
+    {
+      "id": 4418,
+      "name": "Defias Wizard",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "18–19",
+      "health": [
+        1062,
+        1137
+      ],
+      "mana": [
+        2040,
+        2236
+      ],
+      "armor": 442,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Caster in the Mast Room tunnels. Interrupt Fireball to bring it closer.",
+      "moves": [
+        9053,
+        113,
+        4979
+      ]
+    },
+    {
+      "id": 641,
+      "name": "Goblin Woodcarver",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "18–19",
+      "health": [
+        1251,
+        1347
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Mast Room worker. Stay away from the tank to avoid the cleave.",
+      "moves": [
+        6466,
+        5532
+      ]
+    },
+    {
+      "id": 1731,
+      "name": "Goblin Craftsman",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "18–19",
+      "health": [
+        1251,
+        1347
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Foundry worker. Melt Ore splashes Fire damage and slows movement.",
+      "moves": [
+        5159
+      ]
+    },
+    {
+      "id": 622,
+      "name": "Goblin Engineer",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "18–19",
+      "health": [
+        1251,
+        1347
+      ],
+      "armor": 817,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Interrupt the golem summon to prevent an extra enemy.",
+      "moves": [
+        3605,
+        6660
+      ]
+    },
+    {
+      "id": 3947,
+      "name": "Goblin Shipbuilder",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "19–20",
+      "health": [
+        1347,
+        1452
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Melee workers around the dock and ship. They can flee at low health.",
+      "moves": []
+    },
+    {
+      "id": 657,
+      "name": "Defias Pirate",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "19–20",
+      "health": [
+        1347,
+        1452
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Found around the dock and ship, often with a summoned parrot.",
+      "moves": [
+        5172
+      ]
+    },
+    {
+      "id": 1732,
+      "name": "Defias Squallshaper",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "19–20",
+      "health": [
+        1137,
+        1215
+      ],
+      "mana": [
+        2236,
+        2404
+      ],
+      "armor": 690,
+      "swing": 2.0,
+      "group": "trash",
+      "note": "Ship caster. Watch for roots and pull it away from nearby packs.",
+      "moves": [
+        12544,
+        122,
+        1314069
+      ]
+    },
+    {
+      "id": 636,
+      "name": "Defias Blackguard",
+      "type": "Humanoid",
+      "rank": "Elite",
+      "level": "19–20",
+      "health": [
+        1347,
+        1452
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "add",
+      "note": "Stealthed guards accompany Mr. Smite and Edwin VanCleef. Kill them before pushing the boss into its next phase.",
+      "moves": [
+        6408
+      ]
+    },
+    {
+      "id": 2520,
+      "name": "Remote-Controlled Golem",
+      "type": "Mechanical",
+      "rank": "Elite",
+      "level": "18",
+      "health": [
+        1251,
+        1251
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "add",
+      "note": "A mechanical melee add summoned by Goblin Engineers.",
+      "moves": []
+    },
+    {
+      "id": 3450,
+      "name": "Defias Companion",
+      "type": "Beast",
+      "rank": "Normal",
+      "level": "14–15",
+      "health": [
+        300,
+        328
+      ],
+      "armor": 677,
+      "swing": 2.0,
+      "group": "add",
+      "note": "A non-elite parrot summoned by Defias Pirates.",
+      "moves": []
+    },
+    {
+      "id": 824,
+      "name": "Defias Digger",
+      "type": "Humanoid",
+      "rank": "Normal",
+      "level": "15–16",
+      "health": [
+        328,
+        356
+      ],
+      "armor": 713,
+      "swing": 2.0,
+      "group": "outside",
+      "note": "Non-elite worker near the Moonbrook entrance. Can run for help when injured.",
+      "moves": []
+    },
+    {
+      "id": 623,
+      "name": "Skeletal Miner",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "17–18",
+      "health": [
+        1158,
+        1251
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "outside",
+      "note": "In the undead branch. Drops Miners' Union Cards for Collecting Memories.",
+      "moves": [
+        12057
+      ]
+    },
+    {
+      "id": 624,
+      "name": "Undead Excavator",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "17–18",
+      "health": [
+        1158,
+        1251
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "outside",
+      "note": "In the undead branch. Drops Miners' Union Cards for Collecting Memories.",
+      "moves": [
+        5137
+      ]
+    },
+    {
+      "id": 625,
+      "name": "Undead Dynamiter",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "17–18",
+      "health": [
+        1158,
+        1251
+      ],
+      "armor": 782,
+      "swing": 2.0,
+      "group": "outside",
+      "note": "In the undead branch. Drops Miners' Union Cards for Collecting Memories.",
+      "moves": [
+        7395
+      ]
+    },
+    {
+      "id": 626,
+      "name": "Foreman Thistlenettle",
+      "type": "Undead",
+      "rank": "Elite",
+      "level": "20",
+      "health": [
+        1452,
+        1452
+      ],
+      "armor": 852,
+      "swing": 2.0,
+      "group": "outside",
+      "note": "In the undead branch. Drops Thistlenettle's Badge for Oh Brother…",
+      "moves": [
+        5219
+      ]
+    }
+  ],
+  "spells": {
+    "6304": {
+      "name": "Rhahk'Zor Slam",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Strikes and stuns the tank for 3 seconds."
+    },
+    "7399": {
+      "name": "Terrify",
+      "cast": "Instant",
+      "effect": "The Shredder fears a player for 4 seconds. Clear nearby packs so the target cannot run into them."
+    },
+    "3603": {
+      "name": "Distracting Pain",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "The Shredder slows the target's spellcasting for 15 seconds."
+    },
+    "5141": {
+      "name": "Eject Sneed",
+      "cast": "On death",
+      "effect": "Sneed emerges when the Shredder is destroyed."
+    },
+    "6713": {
+      "name": "Disarm",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Sneed disarms his target for 6 seconds."
+    },
+    "5213": {
+      "name": "Molten Metal",
+      "school": "Fire",
+      "cast": "2s cast",
+      "effect": "Deals periodic damage and slows the target's attacks and movement for 15 seconds."
+    },
+    "6432": {
+      "name": "Smite Stomp",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Stuns the group while Smite changes weapons. Finish his guards before this happens."
+    },
+    "12787": {
+      "name": "Thrash",
+      "school": "Physical",
+      "cast": "Proc",
+      "effect": "Smite can strike twice more during his middle phase."
+    },
+    "6435": {
+      "name": "Smite Slam",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Strikes and stuns the tank for 3 seconds in the final phase."
+    },
+    "6306": {
+      "name": "Acid Splash",
+      "school": "Nature",
+      "cast": "1s cast",
+      "effect": "Splashes acid that deals damage over time."
+    },
+    "5174": {
+      "name": "Cookie's Cooking",
+      "school": "Holy",
+      "cast": "2s cast",
+      "effect": "Cookie heals himself. Interrupt the cast."
+    },
+    "5208": {
+      "name": "Poisoned Harpoon",
+      "school": "Nature",
+      "cast": "2s cast",
+      "effect": "Hits the tank and applies a poison that deals damage over a minute."
+    },
+    "5532": {
+      "name": "Cleave",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Hits the primary target and a nearby ally."
+    },
+    "3391": {
+      "name": "Thrash",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "VanCleef gains two extra melee attacks."
+    },
+    "5200": {
+      "name": "VanCleef's Allies",
+      "cast": "Around 50% HP",
+      "effect": "Summons two more Defias Blackguards."
+    },
+    "12097": {
+      "name": "Pierce Armor",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Reduces the target's armor by 75% for 20 seconds."
+    },
+    "12544": {
+      "name": "Frost Armor",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Increases armor and slows attackers that hit in melee."
+    },
+    "228": {
+      "name": "Polymorph: Chicken",
+      "school": "Arcane",
+      "cast": "Instant",
+      "effect": "Turns the target into a chicken that cannot cast and deals reduced damage."
+    },
+    "512": {
+      "name": "Chains of Ice",
+      "school": "Frost",
+      "cast": "1.3s cast",
+      "effect": "The rare caster roots a target when injured."
+    },
+    "9053": {
+      "name": "Fireball",
+      "school": "Fire",
+      "cast": "3s cast",
+      "effect": "Hurls a fireball at one target."
+    },
+    "700": {
+      "name": "Sleep",
+      "cast": "1.5s cast",
+      "effect": "Puts a player to sleep. Damage wakes them."
+    },
+    "6016": {
+      "name": "Pierce Armor",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Reduces the target's armor by 50% for 20 seconds."
+    },
+    "6660": {
+      "name": "Shoot",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Fires a ranged shot. Use line of sight to force the shooter to move."
+    },
+    "5115": {
+      "name": "Battle Command",
+      "cast": "Instant",
+      "effect": "Increases nearby enemies' attack speed for 6 seconds."
+    },
+    "11829": {
+      "name": "Flamestrike",
+      "school": "Fire",
+      "cast": "3s cast",
+      "effect": "Damages players in the targeted area and leaves a burning patch. Interrupt or move out."
+    },
+    "4979": {
+      "name": "Quick Flame Ward",
+      "school": "Fire",
+      "cast": "1.5s cast",
+      "effect": "Protects an ally from Fire spells for 10 seconds."
+    },
+    "6685": {
+      "name": "Piercing Shot",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "A ranged shot that reduces the target's armor for 15 seconds."
+    },
+    "113": {
+      "name": "Chains of Ice",
+      "school": "Frost",
+      "cast": "1.5s cast",
+      "effect": "The Defias Wizard roots a player in place."
+    },
+    "6466": {
+      "name": "Axe Toss",
+      "school": "Physical",
+      "cast": "Instant",
+      "effect": "Throws an axe that briefly stuns its target."
+    },
+    "5159": {
+      "name": "Melt Ore",
+      "school": "Fire",
+      "cast": "1.5s cast",
+      "effect": "Deals Fire damage to nearby targets and slows their movement for 20 seconds."
+    },
+    "3605": {
+      "name": "Summon Remote-Controlled Golem",
+      "cast": "3s cast",
+      "effect": "Summons a mechanical melee add. Interrupt to prevent it."
+    },
+    "5172": {
+      "name": "Bloodsail Companion",
+      "cast": "Instant",
+      "effect": "Summons a Defias Companion parrot."
+    },
+    "122": {
+      "name": "Frost Nova",
+      "school": "Frost",
+      "cast": "Instant",
+      "effect": "Damages and roots players close to the caster."
+    },
+    "1314069": {
+      "name": "Fire Blast",
+      "school": "Fire",
+      "cast": "Instant",
+      "effect": "Deals immediate Fire damage to one target."
+    },
+    "6408": {
+      "name": "Faded",
+      "cast": "Before combat",
+      "effect": "Keeps the Blackguard stealthed until it joins the fight."
+    },
+    "12057": {
+      "name": "Strike",
+      "school": "Physical",
+      "cast": "Next melee",
+      "effect": "Adds damage to a melee attack."
+    },
+    "5137": {
+      "name": "Call of the Grave",
+      "school": "Shadow",
+      "cast": "2s cast",
+      "effect": "Places a curse that deals delayed Shadow damage."
+    },
+    "7395": {
+      "name": "Deadmines Dynamite",
+      "school": "Fire",
+      "cast": "2s cast",
+      "effect": "Throws dynamite that damages players in the target area."
+    },
+    "5219": {
+      "name": "Draw of Thistlenettle",
+      "cast": "2s cast",
+      "effect": "Thistlenettle starts casting when low on health."
+    }
+  }
+}

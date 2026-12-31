@@ -90,6 +90,22 @@ const zones = {
       approach: { guide: 'https://foreverdb.net/maps/1413' },
     },
   },
+  Deadmines: {
+    file: 'deadmines', report: 'deadmines', compactPins: true,
+    guide: 'https://foreverdb.net/dungeon/36-deadmines',
+    defaultHiddenLayers: ['dungeon-chest'],
+    sections: {
+      'entrance-tunnels': {
+        guide: 'https://www.method.gg/wow-forever/dungeons/the-deadmines#dungeon-map', provider: 'Method',
+        attribution: 'Map © Blizzard Entertainment · via Method',
+      },
+      'ironclad-cove': {
+        guide: 'https://www.method.gg/wow-forever/dungeons/the-deadmines#dungeon-map', provider: 'Method',
+        attribution: 'Map © Blizzard Entertainment · via Method',
+      },
+      approach: { guide: 'https://foreverdb.net/maps/1436' },
+    },
+  },
   Gnomeregan: { file: 'gnomeregan', guide: 'https://foreverdb.net/dungeon/90-gnomeregan', report: 'gnomeregan-map' },
   'Razorfen Kraul': { file: 'razorfen-kraul', guide: 'https://foreverdb.net/dungeon/47-razorfen-kraul', report: 'razorfen-kraul-map', defaultHiddenLayers: ['quest-object'] },
   'Razorfen Downs': { file: 'razorfen-downs', guide: 'https://foreverdb.net/dungeon/129-razorfen-downs', report: 'razorfen-downs-map' },
