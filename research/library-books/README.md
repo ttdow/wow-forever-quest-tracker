@@ -1,0 +1,9 @@
+# Library Books
+
+The checklist contains 38 distinct books with 39 pickup locations. Each row uses the book’s turn-in quest ID. Rumi of Gnomeregan has two pickups and a single turn-in. These books have Forever player observations, including *The Lessons of Ta’zo*, *The Apothecary’s Metaphysical Primer*, and *Ataeric: On Arcane Curiosities* in guarded Horde locations. [Checklist data](../../data/library-books.json) · [Warcraft Tavern locations](https://www.warcrafttavern.com/forever/guides/library-books/) · [ForeverChanges locations and research](https://foreverchanges.pro/library-books) · [Method locations](https://www.method.gg/wow-forever/wow-forever-all-library-books-locations-and-rewards)
+
+Coordinates use the object locations indexed by ForeverDB alongside the guide directions. Secrets of the Dreamers lists the entrance coordinate in The Barrens and the separate cave coordinate in its directions. The Scourge book uses the Stratholme approach location that agrees with the quest object and Warcraft Tavern. [Rumi’s two spawn records](https://foreverdb.net/quest/79093) · [Crimes Against Anatomy](https://foreverdb.net/quest/78147) · [Scourge book](https://foreverdb.net/quest/84401)
+
+The four reward quests require 10, 20, 25 and 35 distinct hand-ins. The current minimum levels are 1, 20, 35 and 50. The checkbox tracks collection. Hand-ins count toward the in-game milestones. [10-book quest](https://foreverdb.net/quest/78150) · [20-book quest](https://foreverdb.net/quest/79536) · [25-book quest](https://foreverdb.net/quest/82208) · [35-book quest](https://foreverdb.net/quest/84394)
+
+The cage key for *A Luddite’s Guide to Caring for Your Demonic Pet* is Mage-restricted in the Forever sources. *The Liminal and the Arcane* is documented in the Season of Discovery Nightmare Incursion. Both sit outside the tracker’s current character profiles and verified open-world collection. [Availability notes](https://foreverchanges.pro/library-books)

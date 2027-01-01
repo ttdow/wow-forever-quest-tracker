@@ -32,9 +32,11 @@ function readQuestProfessions() {
 readCharacterRace();
 readQuestProfessions();
 const tierTab = $('#tier-tab');
+const libraryTab = $('#library-tab');
 const bisTab = $('#bis-tab');
 const raidBisTab = $('#raid-bis-tab');
 const isBiSRoute = () => ['#rogue-bis', '#rogue-raid-bis'].includes(location.hash);
+const libraryRoute = '#library-books';
 let questCatalog = [];
 const sortControl = $('#sort');
 const chainOrder = sortControl.querySelector('[value="chain"]');
@@ -185,7 +187,7 @@ function completionCounts(quests) {
 
 function renderZoneNavigation() {
   const selection = state.section === 'bis' ? (state.raidBiS ? 'Rogue · BiS' : 'Rogue · Pre-BiS') :
-    state.section === 'professions' ? state.profession : state.zone;
+    state.section === 'library' ? 'Library Books' : state.section === 'professions' ? state.profession : state.zone;
   if (navigation.zone !== selection) { navigation.zone = selection; navigation.open = null; }
   $('#selected-zone').textContent = state.section === 'professions' ? selection : zoneLabel(selection);
   const activeTier = tierList(activeClass());
@@ -193,6 +195,7 @@ function renderZoneNavigation() {
   tierTab.dataset.zone = activeTier;
   tierTab.disabled = !state.loaded;
   tierTab.setAttribute('aria-pressed', String(state.section === 'quests' && state.zone === activeTier));
+  libraryTab.setAttribute('aria-pressed', String(state.section === 'library'));
   bisTab.setAttribute('aria-pressed', String(state.section === 'bis' && !state.raidBiS));
   raidBisTab.setAttribute('aria-pressed', String(state.section === 'bis' && state.raidBiS));
   const professionToggle = $('[data-zone-group="professions"]');
@@ -257,6 +260,13 @@ function selectZone(zone, updateHistory = true) {
     const toggle = tierLists.includes(zone) ? tierTab : $(`[data-zone-group="${questListGroup(zone)}"]`);
     toggle.focus({ preventScroll: true });
   }
+}
+
+function selectLibrary() {
+  state.section = 'library';
+  navigation.open = null;
+  if (location.hash !== libraryRoute) history.pushState({ section: 'library' }, '', libraryRoute);
+  render();
 }
 
 function selectBiS(raid = location.hash === '#rogue-raid-bis') {
@@ -355,6 +365,10 @@ function revealQuest(id, zone, updateHistory = true) {
 }
 
 function revealHashRoute() {
+  if (location.hash === libraryRoute) {
+    selectLibrary();
+    return true;
+  }
   if (isBiSRoute()) {
     selectBiS();
     return true;
@@ -489,6 +503,7 @@ function render() {
   renderZoneNavigation();
   $('#enemies-panel').hidden = state.section !== 'quests' || state.view !== 'enemies' || !supportsView(state.zone, 'enemies');
   $('#bis-panel').hidden = state.section !== 'bis';
+  $('#library-panel').hidden = state.section !== 'library';
   if (state.section !== 'professions') globalThis.ProfessionGuide?.hide();
   if (state.section !== 'quests') {
     $('#quest-panel').hidden = true;
@@ -496,7 +511,8 @@ function render() {
     $('.progress-block').hidden = true;
     globalThis.DungeonDrops?.hide();
     globalThis.ZoneMap?.hide();
-    if (state.section === 'bis') RogueBiS.show(state.raidBiS);
+    if (state.section === 'library') LibraryBooks.show();
+    else if (state.section === 'bis') RogueBiS.show(state.raidBiS);
     else globalThis.ProfessionGuide.show(state.profession);
     return;
   }
@@ -742,6 +758,7 @@ questProfessionPanel.addEventListener('change', () => {
   }
 });
 
+libraryTab.addEventListener('click', selectLibrary);
 bisTab.addEventListener('click', () => selectBiS(false));
 raidBisTab.addEventListener('click', () => selectBiS(true));
 $('#zone-navigation').addEventListener('click', event => {
@@ -776,7 +793,8 @@ $('#sort').addEventListener('change', render);
 
 renderZoneNavigation();
 // Reference panels load independently of the quest list and its saves.
-if (isBiSRoute()) selectBiS();
+if (location.hash === libraryRoute) selectLibrary();
+else if (isBiSRoute()) selectBiS();
 else selectProfession(new URLSearchParams(location.hash.slice(1)).get('profession'), false, new URLSearchParams(location.hash.slice(1)).get('item'));
 
 try {
@@ -832,7 +850,7 @@ window.addEventListener('storage', event => {
 });
 
 window.addEventListener('hashchange', () => {
-  if (state.loaded || isBiSRoute() || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
+  if (state.loaded || location.hash === libraryRoute || isBiSRoute() || globalThis.ProfessionGuide?.hasProfession(new URLSearchParams(location.hash.slice(1)).get('profession'))) revealHashRoute();
 });
 window.addEventListener('popstate', () => {
   if (revealHashRoute() || !state.loaded) return;

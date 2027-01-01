@@ -8,8 +8,8 @@
   <title>Quest tracker · WoW Forever</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f6850'/%3E%3Cpath d='m11 21 6 6 12-14' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=84">
-  <script src="./progress.js?v=68" defer></script>
+  <link rel="stylesheet" href="./style.css?v=85">
+  <script src="./progress.js?v=69" defer></script>
   <script src="./drops.js?v=94" defer></script>
   <script src="./enemies.js?v=8" defer></script>
   <script src="./vendor/leaflet/leaflet.js" defer></script>
@@ -17,7 +17,8 @@
   <script src="./recipe-guide.js?v=6" defer></script>
   <script src="./professions.js?v=62" defer></script>
   <script src="./rogue-bis.js?v=18" defer></script>
-  <script src="./app.js?v=121" defer></script>
+  <script src="./library-books.js?v=1" defer></script>
+  <script src="./app.js?v=122" defer></script>
 </head>
 <body>
   <noscript>Enable JavaScript to use the quest tracker.</noscript>
@@ -77,6 +78,7 @@
         <button type="button" id="bis-tab" aria-controls="bis-panel" aria-pressed="false">Pre-BiS</button>
         <button type="button" id="raid-bis-tab" aria-controls="bis-panel" aria-pressed="false">BiS</button>
         <button type="button" data-zone-group="professions" aria-expanded="false" aria-controls="professions-list">Professions</button>
+        <button type="button" id="library-tab" aria-controls="library-panel" aria-pressed="false">Library Books</button>
         <a class="tool-link" href="./rogue-model/">Rogue simulator</a>
         <span id="selected-zone">Teldrassil (1–10)</span>
       </div>
@@ -119,6 +121,40 @@
         <p id="empty" class="empty" role="status" hidden>No quests match your filters.</p>
       </div>
       <footer class="panel-footer"><span id="result-count" aria-live="polite"></span><span id="save-state" role="status">Saved in this browser</span></footer>
+    </section>
+    <section id="library-panel" class="quest-panel" aria-label="Library Books" hidden>
+      <div class="toolbar">
+        <div class="search-wrap"><input id="library-search" type="search" placeholder="Search books or locations…" aria-label="Search books or locations"></div>
+        <div class="filters">
+          <label class="sr-only" for="library-status">Book collection status</label>
+          <select id="library-status">
+            <option value="all">All books</option>
+            <option value="missing">Missing</option>
+            <option value="collected">Collected</option>
+          </select>
+        </div>
+        <span id="library-progress" role="status">Loading books…</span>
+      </div>
+      <details class="library-rewards">
+        <summary>Stormwind turn-in and rewards</summary>
+        <p>Visit Garion Wendell at the top of the Wizard’s Sanctum in the Mage Quarter (48.9, 86.5). Some higher-level books go to Jennea Cannon nearby (49.6, 85.8). You can hand in books individually.</p>
+        <ul>
+          <li><strong>10 books</strong> · Scholarly Pendant or Erudite’s Amulet</li>
+          <li><strong>20 books · Level 20</strong> · Field Researcher’s Loop or Philanthropist’s Ring</li>
+          <li><strong>25 books · Level 35</strong> · Truthseeker’s Bow, Crest of Elucidation, or Researcher’s Night Light</li>
+          <li><strong>35 books · Level 50</strong> · Antique Bulwark, Artifact Seeker’s Pendant, or Museum Keeper’s Chain</li>
+        </ul>
+      </details>
+      <div id="library-load-error" class="error" role="alert" hidden><span>Could not load the library books.</span> <button id="library-retry" type="button">Retry</button></div>
+      <p id="library-save-error" class="error" role="alert" hidden></p>
+      <div id="library-table-wrap" hidden>
+        <table class="library-table">
+          <thead><tr><th scope="col">Book</th><th scope="col">Where to find it</th></tr></thead>
+          <tbody id="library-rows"></tbody>
+        </table>
+      </div>
+      <p id="library-empty" class="empty" role="status" hidden>No books match your filters.</p>
+      <footer class="panel-footer"><span id="library-result-count"></span><span>Saved in this browser · <a href="./research/library-books/README.md" target="_blank" rel="noopener noreferrer">Sources</a></span></footer>
     </section>
     <section id="bis-panel" class="quest-panel" aria-labelledby="bis-heading" hidden>
       <div class="bis-intro">
