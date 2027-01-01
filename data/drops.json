@@ -4,7 +4,33 @@
   "instances": {
     "Deadmines": {
       "id": 36,
-      "source": "https://foreverdb.net/dungeon/36-deadmines",
+      "source": "https://foreverchanges.pro/dungeons/the-deadmines",
+      "referenceName": "ForeverChanges",
+      "trashSources": [
+        "Defias Miner",
+        "Defias Watchman",
+        "Defias Overseer / Defias Taskmaster",
+        "Defias Strip Miner",
+        "Defias Evoker / Defias Wizard",
+        "Goblin Woodcarver",
+        "Goblin Craftsman",
+        "Goblin Engineer",
+        "Goblin Shipbuilder",
+        "Defias Blackguard",
+        "Defias Pirate / Defias Squallshaper",
+        "Defias Pirate",
+        "Defias trash",
+        "Defias Digger",
+        "Defias Henchman",
+        "Defias Magician",
+        "Defias Conjurer",
+        "Skeletal Miner",
+        "Undead Excavator",
+        "Undead Dynamiter",
+        "Foreman Thistlenettle",
+        "Brainwashed Noble",
+        "Marisa du'Paige"
+      ],
       "items": [
         {
           "id": "5187",
@@ -21,13 +47,17 @@
           ],
           "source": "Rhahk'Zor",
           "sourceOrder": 1,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5187",
             "https://foreverdb.net/item/5187"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 31.09,
+            "source": "Rhahk'Zor"
+          }
         },
         {
           "id": "273289",
@@ -46,13 +76,17 @@
           ],
           "source": "Rhahk'Zor",
           "sourceOrder": 1,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/273289",
             "https://foreverdb.net/item/273289"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 31.91,
+            "source": "Rhahk'Zor"
+          }
         },
         {
           "id": "872",
@@ -70,196 +104,17 @@
           ],
           "source": "Rhahk'Zor",
           "sourceOrder": 1,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/872",
             "https://foreverdb.net/item/872"
-          ]
-        },
-        {
-          "id": "1945",
-          "name": "Woodworking Gloves",
-          "quality": 2,
-          "requiredLevel": 13,
-          "itemLevel": 18,
-          "slot": "Hands",
-          "type": "Leather",
-          "stats": [
-            "46 Armor",
-            "+3 Intellect",
-            "+2 Spirit"
           ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/1945"
-          ]
-        },
-        {
-          "id": "10401",
-          "name": "Blackened Defias Gloves",
-          "quality": 3,
-          "requiredLevel": 14,
-          "itemLevel": 19,
-          "slot": "Hands",
-          "type": "Leather",
-          "stats": [
-            "52 Armor",
-            "+6 Strength",
-            "+2 Stamina"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/10401"
-          ]
-        },
-        {
-          "id": "273293",
-          "name": "Bandsaw Wristbands",
-          "quality": 3,
-          "requiredLevel": 16,
-          "itemLevel": 21,
-          "slot": "Wrists",
-          "type": "Mail",
-          "stats": [
-            "82 Armor",
-            "+5 Stamina",
-            "Equip: Deals 5 to 7 Physical damage every time you block."
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": false,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/273293"
-          ]
-        },
-        {
-          "id": "2169",
-          "name": "Buzzer Blade",
-          "quality": 3,
-          "requiredLevel": 16,
-          "itemLevel": 21,
-          "slot": "Main hand",
-          "type": "Dagger",
-          "stats": [
-            "14–28 damage · 1.50s · 14.0 DPS",
-            "+9 Spell Damage Vs Elemental"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/2169"
-          ]
-        },
-        {
-          "id": "285292",
-          "name": "Dull Sawblade",
-          "quality": 3,
-          "requiredLevel": 16,
-          "itemLevel": 21,
-          "slot": "Thrown",
-          "type": "Thrown",
-          "stats": [
-            "15–28 damage · 1.70s · 12.6 DPS",
-            "+6 Attack Power",
-            "+2 Stamina"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/285292"
-          ]
-        },
-        {
-          "id": "5195",
-          "name": "Gold-flecked Gloves",
-          "quality": 3,
-          "requiredLevel": 17,
-          "itemLevel": 22,
-          "slot": "Hands",
-          "type": "Cloth",
-          "stats": [
-            "25 Armor",
-            "+7 Strength",
-            "+5 Fire Resistance"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/5195"
-          ]
-        },
-        {
-          "id": "1937",
-          "name": "Buzz Saw",
-          "quality": 3,
-          "requiredLevel": 18,
-          "itemLevel": 23,
-          "slot": "One-hand",
-          "type": "Sword",
-          "stats": [
-            "24–46 damage · 2.30s · 15.2 DPS",
-            "+3 Agility",
-            "+3 Stamina"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/1937"
-          ]
-        },
-        {
-          "id": "5194",
-          "name": "Taskmaster Axe",
-          "quality": 3,
-          "requiredLevel": 18,
-          "itemLevel": 23,
-          "slot": "Two-hand",
-          "type": "Two-hand axe",
-          "stats": [
-            "42–64 damage · 2.70s · 19.6 DPS",
-            "+8 Spirit",
-            "+8 Stamina"
-          ],
-          "source": "Sneed",
-          "sourceOrder": 2,
-          "dropEvidence": "classic",
-          "statsEvidence": "client",
-          "rogueUsable": false,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/5194"
-          ]
+          "wowheadDropRate": {
+            "percent": 32.39,
+            "source": "Rhahk'Zor"
+          }
         },
         {
           "id": "5443",
@@ -276,14 +131,18 @@
             "Equip: After entering combat, reduce the next instance of Physical damage taken within 20 sec by 15."
           ],
           "source": "Miner Johnson",
-          "sourceOrder": 3,
-          "dropEvidence": "classic",
-          "statsEvidence": "client",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5443",
             "https://foreverdb.net/item/5443"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 44.86,
+            "source": "Miner Johnson"
+          }
         },
         {
           "id": "5444",
@@ -301,60 +160,206 @@
             "+4 Attack Power"
           ],
           "source": "Miner Johnson",
-          "sourceOrder": 3,
-          "dropEvidence": "classic",
-          "statsEvidence": "client",
+          "sourceOrder": 2,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5444",
             "https://foreverdb.net/item/5444"
-          ]
-        },
-        {
-          "id": "1944",
-          "name": "Metalworking Gloves",
-          "quality": 2,
-          "requiredLevel": 13,
-          "itemLevel": 18,
-          "slot": "Hands",
-          "type": "Leather",
-          "stats": [
-            "46 Armor",
-            "+3 Strength",
-            "+1 Stamina"
           ],
-          "source": "Gilnid",
-          "sourceOrder": 4,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": true,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/1944"
-          ]
+          "wowheadDropRate": {
+            "percent": 50.15,
+            "source": "Miner Johnson"
+          }
         },
         {
-          "id": "10402",
-          "name": "Blackened Defias Boots",
+          "id": "2169",
+          "name": "Buzzer Blade",
           "quality": 3,
-          "requiredLevel": 15,
-          "itemLevel": 20,
-          "slot": "Feet",
-          "type": "Leather",
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Main hand",
+          "type": "Dagger",
           "stats": [
-            "59 Armor",
-            "+4 Stamina",
-            "+6 Agility"
+            "14–28 damage · 1.50s · 14.0 DPS",
+            "+9 Spell Damage Vs Elemental"
           ],
-          "source": "Gilnid",
-          "sourceOrder": 4,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "source": "Sneed's Shredder",
+          "sourceOrder": 3,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/10402"
-          ]
+            "https://nether.wowhead.com/forever/tooltip/item/2169",
+            "https://foreverdb.net/item/2169"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.69,
+            "source": "Sneed's Shredder"
+          }
+        },
+        {
+          "id": "285292",
+          "name": "Dull Sawblade",
+          "quality": 3,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Thrown",
+          "type": "Thrown",
+          "stats": [
+            "15–28 damage · 1.70s · 12.6 DPS",
+            "+6 Attack Power",
+            "+2 Stamina"
+          ],
+          "source": "Sneed's Shredder",
+          "sourceOrder": 3,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/285292",
+            "https://foreverdb.net/item/285292"
+          ],
+          "wowheadDropRate": {
+            "percent": 28.32,
+            "source": "Sneed's Shredder"
+          }
+        },
+        {
+          "id": "1937",
+          "name": "Buzz Saw",
+          "quality": 3,
+          "requiredLevel": 18,
+          "itemLevel": 23,
+          "slot": "One-hand",
+          "type": "Sword",
+          "stats": [
+            "24–46 damage · 2.30s · 15.2 DPS",
+            "+3 Agility",
+            "+3 Stamina"
+          ],
+          "source": "Sneed's Shredder",
+          "sourceOrder": 3,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1937",
+            "https://foreverdb.net/item/1937"
+          ],
+          "wowheadDropRate": {
+            "percent": 29.83,
+            "source": "Sneed's Shredder"
+          }
+        },
+        {
+          "id": "273293",
+          "name": "Bandsaw Wristbands",
+          "quality": 3,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Wrists",
+          "type": "Mail",
+          "stats": [
+            "82 Armor",
+            "+5 Stamina",
+            "Equip: Deals 5 to 7 Physical damage every time you block."
+          ],
+          "source": "Sneed",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273293",
+            "https://foreverdb.net/item/273293"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.06,
+            "source": "Sneed"
+          }
+        },
+        {
+          "id": "5195",
+          "name": "Gold-flecked Gloves",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Hands",
+          "type": "Cloth",
+          "stats": [
+            "25 Armor",
+            "+7 Strength",
+            "+5 Fire Resistance"
+          ],
+          "source": "Sneed",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5195",
+            "https://foreverdb.net/item/5195"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.92,
+            "source": "Sneed"
+          }
+        },
+        {
+          "id": "5194",
+          "name": "Taskmaster Axe",
+          "quality": 3,
+          "requiredLevel": 18,
+          "itemLevel": 23,
+          "slot": "Two-hand",
+          "type": "Two-hand axe",
+          "stats": [
+            "42–64 damage · 2.70s · 19.6 DPS",
+            "+8 Spirit",
+            "+8 Stamina"
+          ],
+          "source": "Sneed",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5194",
+            "https://foreverdb.net/item/5194"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.18,
+            "source": "Sneed"
+          }
+        },
+        {
+          "id": "273092",
+          "name": "Blueprint: Repair Bot",
+          "quality": 2,
+          "requiredLevel": 0,
+          "itemLevel": 25,
+          "slot": "Recipe",
+          "type": "Engineering recipe",
+          "stats": [
+            "Requires Engineering 140",
+            "Teaches the campsite Repair Bot."
+          ],
+          "source": "Sneed",
+          "sourceOrder": 4,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273092",
+            "https://foreverdb.net/item/273092"
+          ],
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 7.35,
+            "source": "Sneed"
+          }
         },
         {
           "id": "5199",
@@ -371,14 +376,18 @@
             "Equip: Reduces the crafting time of Smelt Copper, Smelt Tin, Smelt Bronze, and Smelt Silver by 25%."
           ],
           "source": "Gilnid",
-          "sourceOrder": 4,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "sourceOrder": 5,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5199",
             "https://foreverdb.net/item/5199"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 31.14,
+            "source": "Gilnid"
+          }
         },
         {
           "id": "1156",
@@ -393,82 +402,72 @@
             "+6 Intellect"
           ],
           "source": "Gilnid",
-          "sourceOrder": 4,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "sourceOrder": 5,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/1156",
             "https://foreverdb.net/item/1156"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 31.96,
+            "source": "Gilnid"
+          }
         },
         {
-          "id": "10403",
-          "name": "Blackened Defias Belt",
+          "id": "273297",
+          "name": "Goblin Hammer",
           "quality": 3,
-          "requiredLevel": 17,
-          "itemLevel": 22,
-          "slot": "Waist",
-          "type": "Leather",
+          "requiredLevel": 18,
+          "itemLevel": 23,
+          "slot": "Main hand",
+          "type": "Mace",
           "stats": [
-            "50 Armor",
-            "+18 Attack Power"
+            "21–40 damage · 2.00s · 15.25 DPS",
+            "+4 Stamina",
+            "+20 Armor"
           ],
-          "source": "Captain Greenskin",
+          "source": "Gilnid",
           "sourceOrder": 5,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/10403"
-          ]
+            "https://nether.wowhead.com/forever/tooltip/item/273297",
+            "https://foreverdb.net/item/273297"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.51,
+            "source": "Gilnid"
+          }
         },
         {
-          "id": "5201",
-          "name": "Emberstone Staff",
-          "quality": 3,
-          "requiredLevel": 17,
-          "itemLevel": 22,
-          "slot": "Two-hand",
-          "type": "Staff",
+          "id": "273086",
+          "name": "Blueprint: Anvil",
+          "quality": 2,
+          "requiredLevel": 0,
+          "itemLevel": 25,
+          "slot": "Recipe",
+          "type": "Blacksmithing recipe",
           "stats": [
-            "45–69 damage · 3.00s · 19.0 DPS",
-            "+8 Stamina",
-            "+8 Fire Resistance"
+            "Requires Blacksmithing 140",
+            "Teaches the campsite Anvil."
           ],
-          "source": "Captain Greenskin",
+          "source": "Gilnid",
           "sourceOrder": 5,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/5201"
-          ]
-        },
-        {
-          "id": "5200",
-          "name": "Impaling Harpoon",
-          "quality": 3,
-          "requiredLevel": 17,
-          "itemLevel": 22,
-          "slot": "Two-hand",
-          "type": "Polearm",
-          "stats": [
-            "36–55 damage · 2.40s · 19.0 DPS",
-            "+9 Agility",
-            "+5 Intellect"
+            "https://nether.wowhead.com/forever/tooltip/item/273086",
+            "https://foreverdb.net/item/273086"
           ],
-          "source": "Captain Greenskin",
-          "sourceOrder": 5,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
-          "rogueUsable": false,
-          "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
-            "https://foreverdb.net/item/5200"
-          ]
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 7.09,
+            "source": "Gilnid"
+          }
         },
         {
           "id": "284715",
@@ -484,13 +483,17 @@
           ],
           "source": "Mr. Smite",
           "sourceOrder": 6,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/284715",
             "https://foreverdb.net/item/284715"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 23.65,
+            "source": "Mr. Smite"
+          }
         },
         {
           "id": "5196",
@@ -507,13 +510,17 @@
           ],
           "source": "Mr. Smite",
           "sourceOrder": 6,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5196",
             "https://foreverdb.net/item/5196"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 23.76,
+            "source": "Mr. Smite"
+          }
         },
         {
           "id": "5192",
@@ -530,13 +537,17 @@
           ],
           "source": "Mr. Smite",
           "sourceOrder": 6,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5192",
             "https://foreverdb.net/item/5192"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 24.21,
+            "source": "Mr. Smite"
+          }
         },
         {
           "id": "7230",
@@ -553,13 +564,17 @@
           ],
           "source": "Mr. Smite",
           "sourceOrder": 6,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/7230",
             "https://foreverdb.net/item/7230"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 24.31,
+            "source": "Mr. Smite"
+          }
         },
         {
           "id": "5197",
@@ -576,13 +591,17 @@
           ],
           "source": "Cookie",
           "sourceOrder": 7,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5197",
             "https://foreverdb.net/item/5197"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 30.63,
+            "source": "Cookie"
+          }
         },
         {
           "id": "5198",
@@ -598,13 +617,17 @@
           ],
           "source": "Cookie",
           "sourceOrder": 7,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": false,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5198",
             "https://foreverdb.net/item/5198"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 28.45,
+            "source": "Cookie"
+          }
         },
         {
           "id": "273298",
@@ -620,13 +643,150 @@
           ],
           "source": "Cookie",
           "sourceOrder": 7,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/273298",
             "https://foreverdb.net/item/273298"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 29.8,
+            "source": "Cookie"
+          }
+        },
+        {
+          "id": "8490",
+          "name": "Cat Carrier (Siamese)",
+          "quality": 1,
+          "requiredLevel": 0,
+          "itemLevel": 20,
+          "slot": "Pet",
+          "type": "Companion pet",
+          "stats": [
+            "Teaches the Siamese Cat companion."
+          ],
+          "source": "Cookie",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/8490",
+            "https://foreverdb.net/item/8490"
+          ],
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 7.06,
+            "source": "Cookie"
+          }
+        },
+        {
+          "id": "273102",
+          "name": "Blueprint: Cookie's Feast",
+          "quality": 2,
+          "requiredLevel": 0,
+          "itemLevel": 25,
+          "slot": "Recipe",
+          "type": "Cooking recipe",
+          "stats": [
+            "Requires Cooking 140",
+            "Teaches the campsite Cookie's Feast."
+          ],
+          "source": "Cookie",
+          "sourceOrder": 7,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/273102",
+            "https://foreverdb.net/item/273102"
+          ],
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 7.2,
+            "source": "Cookie"
+          }
+        },
+        {
+          "id": "10403",
+          "name": "Blackened Defias Belt",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Waist",
+          "type": "Leather",
+          "stats": [
+            "50 Armor",
+            "+18 Attack Power"
+          ],
+          "source": "Captain Greenskin",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/10403",
+            "https://foreverdb.net/item/10403"
+          ],
+          "wowheadDropRate": {
+            "percent": 30.69,
+            "source": "Captain Greenskin"
+          }
+        },
+        {
+          "id": "5201",
+          "name": "Emberstone Staff",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Two-hand",
+          "type": "Staff",
+          "stats": [
+            "45–69 damage · 3.00s · 19.0 DPS",
+            "+8 Stamina",
+            "+8 Fire Resistance"
+          ],
+          "source": "Captain Greenskin",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5201",
+            "https://foreverdb.net/item/5201"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.71,
+            "source": "Captain Greenskin"
+          }
+        },
+        {
+          "id": "5200",
+          "name": "Impaling Harpoon",
+          "quality": 3,
+          "requiredLevel": 17,
+          "itemLevel": 22,
+          "slot": "Two-hand",
+          "type": "Polearm",
+          "stats": [
+            "36–55 damage · 2.40s · 19.0 DPS",
+            "+9 Agility",
+            "+5 Intellect"
+          ],
+          "source": "Captain Greenskin",
+          "sourceOrder": 8,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5200",
+            "https://foreverdb.net/item/5200"
+          ],
+          "wowheadDropRate": {
+            "percent": 31.32,
+            "source": "Captain Greenskin"
+          }
         },
         {
           "id": "10399",
@@ -643,14 +803,18 @@
             "+4 Strength"
           ],
           "source": "Edwin VanCleef",
-          "sourceOrder": 8,
-          "dropEvidence": "classic",
-          "statsEvidence": "client",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/10399",
             "https://foreverdb.net/item/10399"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 20.47,
+            "source": "Edwin VanCleef"
+          }
         },
         {
           "id": "5202",
@@ -668,14 +832,18 @@
             "+3 Spell Damage"
           ],
           "source": "Edwin VanCleef",
-          "sourceOrder": 8,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5202",
             "https://foreverdb.net/item/5202"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 19.45,
+            "source": "Edwin VanCleef"
+          }
         },
         {
           "id": "5193",
@@ -691,14 +859,18 @@
             "+3 Stamina"
           ],
           "source": "Edwin VanCleef",
-          "sourceOrder": 8,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5193",
             "https://foreverdb.net/item/5193"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 20.3,
+            "source": "Edwin VanCleef"
+          }
         },
         {
           "id": "5191",
@@ -713,16 +885,942 @@
             "+12 Attack Power"
           ],
           "source": "Edwin VanCleef",
-          "sourceOrder": 8,
-          "dropEvidence": "seen",
-          "statsEvidence": "client",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
           "rogueUsable": true,
           "sources": [
-            "https://foreverdb.net/dungeon/36-deadmines",
+            "https://nether.wowhead.com/forever/tooltip/item/5191",
             "https://foreverdb.net/item/5191"
-          ]
+          ],
+          "wowheadDropRate": {
+            "percent": 20.5,
+            "source": "Edwin VanCleef"
+          }
+        },
+        {
+          "id": "2874",
+          "name": "An Unsent Letter",
+          "quality": 1,
+          "requiredLevel": 16,
+          "itemLevel": 16,
+          "slot": "Quest",
+          "type": "Quest starter",
+          "stats": [
+            "Starts The Unsent Letter."
+          ],
+          "source": "Edwin VanCleef",
+          "sourceOrder": 9,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/2874",
+            "https://foreverdb.net/item/2874"
+          ],
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 43.1,
+            "source": "Edwin VanCleef"
+          }
+        },
+        {
+          "id": "1930",
+          "name": "Stonemason Cloak",
+          "quality": 2,
+          "requiredLevel": 13,
+          "itemLevel": 18,
+          "slot": "Back",
+          "type": "Cloth",
+          "stats": [
+            "16 Armor",
+            "+3 Stamina"
+          ],
+          "source": "Defias Miner",
+          "sourceOrder": 10,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1930",
+            "https://foreverdb.net/item/1930"
+          ],
+          "wowheadDropRate": {
+            "percent": 2.91,
+            "source": "Defias Miner"
+          }
+        },
+        {
+          "id": "1925",
+          "name": "Defias Rapier",
+          "quality": 2,
+          "requiredLevel": 11,
+          "itemLevel": 16,
+          "slot": "Main hand",
+          "type": "Sword",
+          "stats": [
+            "9–17 damage · 1.60s · 8.13 DPS",
+            "+2 Agility"
+          ],
+          "source": "Defias Watchman",
+          "sourceOrder": 11,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1925",
+            "https://foreverdb.net/item/1925"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.72,
+            "source": "Defias Watchman"
+          }
+        },
+        {
+          "id": "10401",
+          "name": "Blackened Defias Gloves",
+          "quality": 3,
+          "requiredLevel": 14,
+          "itemLevel": 19,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "52 Armor",
+            "+6 Strength",
+            "+2 Stamina"
+          ],
+          "source": "Defias Overseer / Defias Taskmaster",
+          "sourceOrder": 12,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/10401",
+            "https://foreverdb.net/item/10401",
+            "https://foreverchanges.pro/item/10401/blackened-defias-gloves",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "mobIds": [
+            634,
+            4417
+          ],
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/10401/blackened-defias-gloves",
+            "source": "ForeverChanges · unnamed mobs",
+            "samples": [
+              {
+                "percent": 4.3,
+                "drops": 33,
+                "kills": 773
+              },
+              {
+                "percent": 2.8,
+                "drops": 14,
+                "kills": 505
+              }
+            ]
+          }
+        },
+        {
+          "id": "10400",
+          "name": "Blackened Defias Leggings",
+          "quality": 3,
+          "requiredLevel": 14,
+          "itemLevel": 19,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "73 Armor",
+            "+6 Strength",
+            "+6 Agility"
+          ],
+          "source": "Defias Overseer / Defias Taskmaster",
+          "sourceOrder": 12,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/10400",
+            "https://foreverdb.net/item/10400",
+            "https://foreverchanges.pro/item/10400/blackened-defias-leggings",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "mobIds": [
+            634,
+            4417
+          ],
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/10400/blackened-defias-leggings",
+            "source": "ForeverChanges · unnamed mobs",
+            "samples": [
+              {
+                "percent": 2.3,
+                "drops": 18,
+                "kills": 773
+              },
+              {
+                "percent": 2.6,
+                "drops": 13,
+                "kills": 505
+              }
+            ]
+          }
+        },
+        {
+          "id": "10402",
+          "name": "Blackened Defias Boots",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Feet",
+          "type": "Leather",
+          "stats": [
+            "59 Armor",
+            "+4 Stamina",
+            "+6 Agility"
+          ],
+          "source": "Defias Strip Miner",
+          "sourceOrder": 13,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/10402",
+            "https://foreverdb.net/item/10402"
+          ],
+          "wowheadDropRate": {
+            "percent": 3.27,
+            "source": "Defias Strip Miner"
+          }
+        },
+        {
+          "id": "1929",
+          "name": "Silk-threaded Trousers",
+          "quality": 3,
+          "requiredLevel": 13,
+          "itemLevel": 18,
+          "slot": "Legs",
+          "type": "Cloth",
+          "stats": [
+            "31 Armor",
+            "+5 Agility",
+            "Equip: Increases spell damage and healing by up to 7."
+          ],
+          "source": "Defias Evoker / Defias Wizard",
+          "sourceOrder": 14,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1929",
+            "https://foreverdb.net/item/1929",
+            "https://foreverchanges.pro/item/1929/silk-threaded-trousers",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "mobIds": [
+            1729,
+            4418
+          ],
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/1929/silk-threaded-trousers",
+            "source": "ForeverChanges · unnamed mobs",
+            "samples": [
+              {
+                "percent": 1.5,
+                "drops": 9,
+                "kills": 601
+              },
+              {
+                "percent": 1.8,
+                "drops": 6,
+                "kills": 329
+              }
+            ]
+          }
+        },
+        {
+          "id": "1945",
+          "name": "Woodworking Gloves",
+          "quality": 2,
+          "requiredLevel": 13,
+          "itemLevel": 18,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "46 Armor",
+            "+3 Intellect",
+            "+2 Spirit"
+          ],
+          "source": "Goblin Woodcarver",
+          "sourceOrder": 15,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1945",
+            "https://foreverdb.net/item/1945"
+          ],
+          "wowheadDropRate": {
+            "percent": 7.37,
+            "source": "Goblin Woodcarver"
+          }
+        },
+        {
+          "id": "1944",
+          "name": "Metalworking Gloves",
+          "quality": 2,
+          "requiredLevel": 13,
+          "itemLevel": 18,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "46 Armor",
+            "+3 Strength",
+            "+1 Stamina"
+          ],
+          "source": "Goblin Craftsman",
+          "sourceOrder": 16,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1944",
+            "https://foreverdb.net/item/1944"
+          ],
+          "wowheadDropRate": {
+            "percent": 7.28,
+            "source": "Goblin Craftsman"
+          }
+        },
+        {
+          "id": "1936",
+          "name": "Goblin Screwdriver",
+          "quality": 3,
+          "requiredLevel": 13,
+          "itemLevel": 18,
+          "slot": "One-hand",
+          "type": "Dagger",
+          "stats": [
+            "12–22 damage · 1.40s · 12.14 DPS",
+            "+4 Agility"
+          ],
+          "source": "Goblin Engineer",
+          "sourceOrder": 17,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1936",
+            "https://foreverdb.net/item/1936"
+          ],
+          "wowheadDropRate": {
+            "percent": 2.79,
+            "source": "Goblin Engineer"
+          }
+        },
+        {
+          "id": "1943",
+          "name": "Goblin Mail Leggings",
+          "quality": 2,
+          "requiredLevel": 14,
+          "itemLevel": 19,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "144 Armor",
+            "+4 Strength",
+            "+3 Stamina"
+          ],
+          "source": "Goblin Shipbuilder",
+          "sourceOrder": 18,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1943",
+            "https://foreverdb.net/item/1943"
+          ],
+          "wowheadDropRate": {
+            "percent": 7.85,
+            "source": "Goblin Shipbuilder"
+          }
+        },
+        {
+          "id": "1934",
+          "name": "Stonemason Trousers",
+          "quality": 3,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Legs",
+          "type": "Leather",
+          "stats": [
+            "75 Armor",
+            "+7 Agility",
+            "+7 Spirit"
+          ],
+          "source": "Defias Blackguard",
+          "sourceOrder": 19,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1934",
+            "https://foreverdb.net/item/1934"
+          ],
+          "wowheadDropRate": {
+            "percent": 2.46,
+            "source": "Defias Blackguard"
+          }
+        },
+        {
+          "id": "1951",
+          "name": "Blackwater Cutlass",
+          "quality": 3,
+          "requiredLevel": 14,
+          "itemLevel": 19,
+          "slot": "One-hand",
+          "type": "Sword",
+          "stats": [
+            "17–32 damage · 1.90s · 12.89 DPS",
+            "+4 Agility"
+          ],
+          "source": "Defias Pirate / Defias Squallshaper",
+          "sourceOrder": 20,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1951",
+            "https://foreverdb.net/item/1951",
+            "https://foreverchanges.pro/item/1951/blackwater-cutlass",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "mobIds": [
+            657,
+            1732
+          ],
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/1951/blackwater-cutlass",
+            "source": "ForeverChanges · unnamed mobs",
+            "samples": [
+              {
+                "percent": 2.2,
+                "drops": 47,
+                "kills": 2137
+              },
+              {
+                "percent": 2.2,
+                "drops": 25,
+                "kills": 1143
+              }
+            ]
+          }
+        },
+        {
+          "id": "8492",
+          "name": "Parrot Cage (Green Wing Macaw)",
+          "quality": 1,
+          "requiredLevel": 0,
+          "itemLevel": 20,
+          "slot": "Pet",
+          "type": "Companion pet",
+          "stats": [
+            "Teaches the Green Wing Macaw companion."
+          ],
+          "source": "Defias Pirate",
+          "sourceOrder": 21,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/8492",
+            "https://foreverdb.net/item/8492"
+          ],
+          "supply": true,
+          "wowheadDropRate": {
+            "percent": 1.64,
+            "source": "Defias Pirate"
+          }
+        },
+        {
+          "id": "5787",
+          "name": "Pattern: Murloc Scale Breastplate",
+          "quality": 1,
+          "requiredLevel": 0,
+          "itemLevel": 19,
+          "slot": "Recipe",
+          "type": "Leatherworking recipe",
+          "stats": [
+            "Requires Leatherworking 70",
+            "Teaches Murloc Scale Breastplate."
+          ],
+          "source": "Defias Pirate",
+          "sourceOrder": 21,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5787",
+            "https://foreverdb.net/item/5787",
+            "https://foreverchanges.pro/item/5787/pattern-murloc-scale-breastplate",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "supply": true,
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/5787/pattern-murloc-scale-breastplate",
+            "source": "ForeverChanges · unnamed mob",
+            "samples": [
+              {
+                "percent": 0.84,
+                "drops": 18,
+                "kills": 2137
+              }
+            ]
+          }
+        },
+        {
+          "id": "7997",
+          "name": "Red Defias Mask",
+          "quality": 0,
+          "requiredLevel": 0,
+          "itemLevel": 15,
+          "slot": "Head",
+          "type": "Leather",
+          "stats": [
+            "51 Armor",
+            "Rogue only"
+          ],
+          "source": "Defias trash",
+          "sourceOrder": 22,
+          "dropEvidence": "seen",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/7997",
+            "https://foreverdb.net/item/7997",
+            "https://foreverchanges.pro/item/7997/red-defias-mask",
+            "https://github.com/ATTWoWAddon/AllTheThings/blob/master/.contrib/.db/forever/dungeons%20%26%20raids/the%20deadmines.lua"
+          ],
+          "mobIds": [
+            598,
+            4416,
+            657,
+            824
+          ],
+          "dropSamples": {
+            "url": "https://foreverchanges.pro/item/7997/red-defias-mask",
+            "source": "ForeverChanges · Defias Digger",
+            "samples": [
+              {
+                "percent": 1.9,
+                "drops": 23,
+                "kills": 1182
+              }
+            ]
+          }
+        },
+        {
+          "id": "1926",
+          "name": "Weighted Sap",
+          "quality": 2,
+          "requiredLevel": 10,
+          "itemLevel": 15,
+          "slot": "Main hand",
+          "type": "Mace",
+          "stats": [
+            "12–22 damage · 2.20s · 7.73 DPS",
+            "+1 Strength",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Defias Digger",
+          "sourceOrder": 23,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1926",
+            "https://foreverdb.net/item/1926"
+          ],
+          "wowheadDropRate": {
+            "percent": 2.3,
+            "source": "Defias Digger"
+          }
+        },
+        {
+          "id": "1927",
+          "name": "Deadmines Cleaver",
+          "quality": 2,
+          "requiredLevel": 10,
+          "itemLevel": 15,
+          "slot": "Main hand",
+          "type": "Axe",
+          "stats": [
+            "14–27 damage · 2.60s · 7.88 DPS",
+            "+1 Spirit",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Defias Henchman",
+          "sourceOrder": 24,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1927",
+            "https://foreverdb.net/item/1927"
+          ],
+          "wowheadDropRate": {
+            "percent": 5.98,
+            "source": "Defias Henchman"
+          }
+        },
+        {
+          "id": "1928",
+          "name": "Defias Mage Staff",
+          "quality": 2,
+          "requiredLevel": 11,
+          "itemLevel": 16,
+          "slot": "Two-hand",
+          "type": "Staff",
+          "stats": [
+            "17–27 damage · 2.80s · 7.86 DPS",
+            "+4 Intellect",
+            "Equip: Increases spell damage and healing by up to 8.",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Defias Magician",
+          "sourceOrder": 25,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1928",
+            "https://foreverdb.net/item/1928"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.62,
+            "source": "Defias Magician"
+          }
+        },
+        {
+          "id": "1933",
+          "name": "Staff of Conjuring",
+          "quality": 2,
+          "requiredLevel": 10,
+          "itemLevel": 15,
+          "slot": "Two-hand",
+          "type": "Staff",
+          "stats": [
+            "18–27 damage · 3.00s · 7.50 DPS",
+            "Equip: Increases spell damage and healing by up to 8.",
+            "Use: Conjures food. (5 min cooldown)",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Defias Conjurer",
+          "sourceOrder": 26,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1933",
+            "https://foreverdb.net/item/1933"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.33,
+            "source": "Defias Conjurer"
+          }
+        },
+        {
+          "id": "1959",
+          "name": "Cold Iron Pick",
+          "quality": 2,
+          "requiredLevel": 12,
+          "itemLevel": 17,
+          "slot": "Two-hand",
+          "type": "Axe",
+          "stats": [
+            "27–41 damage · 3.00s · 11.33 DPS",
+            "+2 Stamina",
+            "+4 Spirit",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Skeletal Miner",
+          "sourceOrder": 27,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1959",
+            "https://foreverdb.net/item/1959"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.83,
+            "source": "Skeletal Miner"
+          }
+        },
+        {
+          "id": "4676",
+          "name": "Skeletal Gauntlets",
+          "quality": 2,
+          "requiredLevel": 12,
+          "itemLevel": 17,
+          "slot": "Hands",
+          "type": "Mail",
+          "stats": [
+            "99 Armor",
+            "+3 Strength",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Undead Excavator",
+          "sourceOrder": 28,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/4676",
+            "https://foreverdb.net/item/4676"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.46,
+            "source": "Undead Excavator"
+          }
+        },
+        {
+          "id": "1958",
+          "name": "Petrified Shinbone",
+          "quality": 2,
+          "requiredLevel": 12,
+          "itemLevel": 17,
+          "slot": "Main hand",
+          "type": "Mace",
+          "stats": [
+            "12–23 damage · 2.00s · 8.75 DPS",
+            "+2 Stamina",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Undead Dynamiter",
+          "sourceOrder": 29,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/1958",
+            "https://foreverdb.net/item/1958"
+          ],
+          "wowheadDropRate": {
+            "percent": 6.91,
+            "source": "Undead Dynamiter"
+          }
+        },
+        {
+          "id": "2167",
+          "name": "Foreman's Gloves",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Hands",
+          "type": "Leather",
+          "stats": [
+            "48 Armor",
+            "+5 Strength",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Foreman Thistlenettle",
+          "sourceOrder": 30,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/2167",
+            "https://foreverdb.net/item/2167"
+          ],
+          "wowheadDropRate": {
+            "percent": 1.72,
+            "source": "Foreman Thistlenettle"
+          }
+        },
+        {
+          "id": "2166",
+          "name": "Foreman's Leggings",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Legs",
+          "type": "Mail",
+          "stats": [
+            "147 Armor",
+            "+3 Agility",
+            "+3 Stamina",
+            "+3 Spirit",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Foreman Thistlenettle",
+          "sourceOrder": 30,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/2166",
+            "https://foreverdb.net/item/2166"
+          ],
+          "wowheadDropRate": {
+            "percent": 1.42,
+            "source": "Foreman Thistlenettle"
+          }
+        },
+        {
+          "id": "2168",
+          "name": "Foreman's Boots",
+          "quality": 2,
+          "requiredLevel": 16,
+          "itemLevel": 21,
+          "slot": "Feet",
+          "type": "Cloth",
+          "stats": [
+            "24 Armor",
+            "+4 Stamina",
+            "+2 Intellect",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Foreman Thistlenettle",
+          "sourceOrder": 30,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/2168",
+            "https://foreverdb.net/item/2168"
+          ],
+          "wowheadDropRate": {
+            "percent": 1.49,
+            "source": "Foreman Thistlenettle"
+          }
+        },
+        {
+          "id": "3902",
+          "name": "Staff of Nobles",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Two-hand",
+          "type": "Staff",
+          "stats": [
+            "25–38 damage · 3.20s · 9.84 DPS",
+            "+2 Stamina",
+            "+5 Spirit",
+            "Equip: Increases healing by up to 22 and spell damage by up to 7.",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Brainwashed Noble",
+          "sourceOrder": 31,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": false,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/3902",
+            "https://foreverdb.net/item/3902"
+          ],
+          "wowheadDropRate": {
+            "percent": 16.67,
+            "source": "Brainwashed Noble"
+          }
+        },
+        {
+          "id": "5967",
+          "name": "Girdle of Nobility",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Waist",
+          "type": "Cloth",
+          "stats": [
+            "19 Armor",
+            "+3 Stamina",
+            "+4 Intellect",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Brainwashed Noble",
+          "sourceOrder": 31,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/5967",
+            "https://foreverdb.net/item/5967"
+          ],
+          "wowheadDropRate": {
+            "percent": 19.57,
+            "source": "Brainwashed Noble"
+          }
+        },
+        {
+          "id": "3019",
+          "name": "Noble's Robe",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Chest",
+          "type": "Cloth",
+          "stats": [
+            "34 Armor",
+            "+1 Strength",
+            "+4 Stamina",
+            "+4 Spirit",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Marisa du'Paige",
+          "sourceOrder": 32,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/3019",
+            "https://foreverdb.net/item/3019"
+          ],
+          "wowheadDropRate": {
+            "percent": 18.14,
+            "source": "Marisa du'Paige"
+          }
+        },
+        {
+          "id": "4660",
+          "name": "Walking Boots",
+          "quality": 2,
+          "requiredLevel": 15,
+          "itemLevel": 20,
+          "slot": "Feet",
+          "type": "Cloth",
+          "stats": [
+            "23 Armor",
+            "+3 Agility",
+            "+4 Intellect",
+            "Entrance tunnels outside the instance."
+          ],
+          "source": "Marisa du'Paige",
+          "sourceOrder": 32,
+          "dropEvidence": "wowhead",
+          "statsEvidence": "wowhead",
+          "rogueUsable": true,
+          "sources": [
+            "https://nether.wowhead.com/forever/tooltip/item/4660",
+            "https://foreverdb.net/item/4660"
+          ],
+          "wowheadDropRate": {
+            "percent": 18.81,
+            "source": "Marisa du'Paige"
+          }
         }
-      ]
+      ],
+      "creatures": {
+        "598": "Defias Miner",
+        "634": "Defias Overseer",
+        "657": "Defias Pirate",
+        "824": "Defias Digger",
+        "1729": "Defias Evoker",
+        "1732": "Defias Squallshaper",
+        "4416": "Defias Strip Miner",
+        "4417": "Defias Taskmaster",
+        "4418": "Defias Wizard"
+      }
     },
     "Wailing Caverns": {
       "id": 43,

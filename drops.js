@@ -42,10 +42,22 @@ function cell(text, className, label) {
   return element;
 }
 
+function validPercent(percent) {
+  return Number.isFinite(percent) && percent >= 0 && percent <= 100;
+}
+
 function hasWowheadRate(item) {
   const rate = item.wowheadDropRate;
-  return Number.isFinite(rate?.percent) && rate.percent >= 0 && rate.percent <= 100 &&
+  return validPercent(rate?.percent) &&
     typeof rate.source === 'string' && rate.source.trim() !== '';
+}
+
+function hasDropSamples(item) {
+  const record = item.dropSamples;
+  return typeof record?.url === 'string' && record.url.startsWith('https://') &&
+    typeof record.source === 'string' && Array.isArray(record.samples) && record.samples.length > 0 &&
+    record.samples.every(sample => validPercent(sample?.percent) && Number.isInteger(sample.drops) &&
+      Number.isInteger(sample.kills) && sample.drops > 0 && sample.kills >= sample.drops);
 }
 
 function creatureNames(item) {
@@ -110,11 +122,11 @@ function render() {
   const fragment = document.createDocumentFragment();
   for (const [boss, items] of groups) {
     const supplies = items.every(item => item.supply);
-    const showRates = items.some(hasWowheadRate);
+    const rateLabel = items.some(hasDropSamples) ? 'Drop chance' : items.some(hasWowheadRate) ? 'Wowhead rate' : '';
     const lootColumns = supplies
       ? [['item', 'Item'], ['type', 'Type'], ['stats', 'Sources']]
       : [['item', 'Item'], ['type', 'Slot / type'], ['level', 'Req. level'], ['stats', 'Base stats / effects']];
-    if (showRates) lootColumns.push(['rate', 'Wowhead rate']);
+    if (rateLabel) lootColumns.push(['rate', rateLabel]);
     lootColumns.push(['evidence', 'Drop evidence']);
     const card = document.createElement('details');
     card.className = 'boss-card';
@@ -146,7 +158,7 @@ function render() {
     }
     head.append(titles);
     const body = document.createElement('tbody');
-    for (const item of items) body.append(itemRow(item, showRates, supplies));
+    for (const item of items) body.append(itemRow(item, rateLabel, supplies));
     table.append(columns, head, body);
     wrapper.append(table);
     card.append(summary, wrapper);
@@ -165,30 +177,39 @@ function render() {
   $('#drop-reference').hidden = false;
 }
 
-function wowheadRateCell(item) {
-    const element = cell('', 'drop-rate', 'Wowhead rate');
-    if (!hasWowheadRate(item)) {
-      element.title = 'No rate verified from Wowhead.';
-      return element;
-    }
+function dropRateCell(item, label) {
+  const element = cell('', 'drop-rate', label);
+  const link = document.createElement('a');
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  let attribution;
+  if (hasWowheadRate(item)) {
     const { percent, source } = item.wowheadDropRate;
-    const link = document.createElement('a');
     link.href = `https://www.wowhead.com/forever/item=${item.id}#dropped-by`;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
     link.textContent = `${percent.toFixed(2)}%`;
     link.title = `Wowhead drop rate from ${source}`;
-    element.replaceChildren(link);
-    if (source !== item.source) {
-      const mob = document.createElement('span');
-      mob.className = 'drop-rate-source';
-      mob.textContent = source;
-      element.append(mob);
-    }
+    if (source !== item.source) attribution = source;
+  } else if (hasDropSamples(item)) {
+    const { url, source, samples } = item.dropSamples;
+    link.href = url;
+    link.textContent = samples.map(sample => `${sample.percent}%`).join(' / ');
+    link.title = samples.map(sample => `${sample.drops.toLocaleString('en-US')} in ${sample.kills.toLocaleString('en-US')} kills`).join(' · ');
+    attribution = source;
+  } else {
+    element.title = 'No verified drop chance.';
     return element;
+  }
+  element.replaceChildren(link);
+  if (attribution) {
+    const source = document.createElement('span');
+    source.className = 'drop-rate-source';
+    source.textContent = attribution;
+    element.append(source);
+  }
+  return element;
 }
 
-function itemRow(item, showRates, supplies) {
+function itemRow(item, rateLabel, supplies) {
     const row = document.createElement('tr');
     row.className = 'drop-row';
     row.dataset.itemId = item.id;
@@ -248,10 +269,11 @@ function itemRow(item, showRates, supplies) {
       reference.textContent = evidenceLabels.wowhead;
       evidence.replaceChildren(reference);
     }
-    row.append(name, cell(supplies ? item.type : `${item.slot} · ${item.type}`, 'drop-type', supplies ? 'Type' : 'Slot / type'));
+  const type = item.supply || supplies ? item.type : `${item.slot} · ${item.type}`;
+  row.append(name, cell(type, 'drop-type', supplies ? 'Type' : 'Slot / type'));
     if (!supplies) row.append(cell(item.requiredLevel || '—', 'drop-level', 'Required level'));
     row.append(stats);
-    if (showRates) row.append(wowheadRateCell(item));
+  if (rateLabel) row.append(dropRateCell(item, rateLabel));
     row.append(evidence);
     return row;
 }
