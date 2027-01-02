@@ -90,6 +90,11 @@ export const GUIDE_ITEMS = [
   { id: "280020", icon: "inv_weapon_rifle_04", name: "Deep Jungle Rifle", slot: "ranged", attackPower: 14, hit: 0.5,
     weapon: { type: "gun", minDamage: 70, maxDamage: 130, speed: 3.1 } },
 
+  // The Barrow Deeps drops.
+  { id: "278555", icon: "8095489", name: "Deepscar Knucklebreaker", slot: "weapon", unique: true,
+    weapon: { type: "mace", minDamage: 97, maxDamage: 181, speed: 2.7 },
+    attackPower: 18, crit: 0.5, humanoidAp: 42, unmodeled: "+5 Stamina" },
+
   // Onyxia’s Lair drops and equippable token and quest rewards.
   { id: "17068", icon: "inv_axe_09", name: "Deathbringer", slot: "weapon",
     weapon: { type: "axe", minDamage: 104, maxDamage: 195, speed: 2.9, itemProc: "deathbringer" } },

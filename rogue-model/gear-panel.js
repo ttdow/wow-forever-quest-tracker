@@ -2,7 +2,7 @@ import { estimateDamage, FLAME_LASH, HAMMER_FROSTBOLT, MAELSTROM, NUMBING_PAIN, 
 import {
   ARMOR_ENERGIZE_REFERENCE_PPM, fitsGearSlot, gearComparison, gearSetSummary,
   GEAR_ITEMS, GEAR_SLOTS, GEAR_STATS,
-} from "./gear.js?v=47";
+} from "./gear.js?v=48";
 import { attachTooltip, statTooltip } from "./stat-tooltip.js?v=2";
 import { slotEnchant } from "./enchants.js?v=4";
 
@@ -13,6 +13,7 @@ const formatPercent = new Intl.NumberFormat(undefined, { style: "percent", maxim
 const gearItemCollator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const upperBodySlots = new Set(["head", "neck", "shoulders", "back", "chest", "wrists"]);
 const WOW_ICON_BASE = "https://render-us.worldofwarcraft.com/icons/56/";
+const WOWHEAD_ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/";
 
 function itemLabel(item) {
   return item.variant ? `${item.name} · ${item.variant}` : item.name;
@@ -218,7 +219,8 @@ export function mountGearPanel(preset, { readScenario, onEquippedChange }) {
       const row = choices[slot.id];
       const current = assignedItem(row.equipped);
       const proposed = assignedItem(row.proposed);
-      const source = current?.icon ? `${WOW_ICON_BASE}${encodeURIComponent(current.icon)}.jpg` : null;
+      const iconBase = /^\d+$/.test(current?.icon) ? WOWHEAD_ICON_BASE : WOW_ICON_BASE;
+      const source = current?.icon ? `${iconBase}${encodeURIComponent(current.icon)}.jpg` : null;
       if (source !== image.getAttribute("src")) {
         icon.removeAttribute("data-loaded");
         if (source) image.src = source;
